@@ -338,3 +338,97 @@ session; each question is asked with long-term facts off and on.
 | Everything before the memory work | $0.26 |
 | Memory and facts experiments, including the judge and the re-run after fixes | $0.24 |
 | **Total for this project** | **$0.50** |
+
+## Semantic search (`npm run eval:prepare`, `eval:retrieval`, `eval:backends`)
+
+The design and the pgvector/Qdrant comparison are in [retrieval.md](retrieval.md).
+
+**Setup.**
+- **Corpus:** the 188 Kubernetes "Concepts" pages (kubernetes/website@1ca71da), embedded with
+  local **bge-m3**, so no API cost.
+- **Queries:** 10 test queries. Seven are paraphrases that avoid the documents' wording; three use
+  exact identifiers (`PodDisruptionBudget maxUnavailable`, `ExternalName CNAME`, `livenessProbe
+  failureThreshold`).
+- **Labels:** relevance is per document (two queries have two relevant documents), so the same
+  labels score every chunk size.
+- **Metric:** **recall@5** is the share of relevant documents among the top 5 chunks returned.
+  MRR is shown as well.
+- **Repeats:** each configuration ran 5 times; a range is shown where results varied between runs.
+
+### Cosine-only vs hybrid, and the effect of chunk size
+
+| Chunk size (overlap) | Chunks | Mean tokens | pgvector cosine | pgvector hybrid | Qdrant cosine | Qdrant hybrid |
+|---|---:|---:|---:|---:|---:|---:|
+| 256 (32) | 2,531 | 209 | 0.60 | 0.65 | 0.60 | **0.80** |
+| **512 (64), baseline** | 1,225 | 429 | 0.65 | 0.75 | 0.65 | **0.79** (0.75–0.85) |
+| 1024 (128) | 624 | 842 | 0.75 | 0.75 | 0.75 | **0.85** |
+
+MRR at 512: cosine 0.52 on both backends; hybrid 0.57 on pgvector, 0.66 on Qdrant.
+
+Per query at the 512 baseline (recall@5):
+
+| Query | Kind | Cosine (both) | pgvector hybrid | Qdrant hybrid |
+|---|---|---:|---:|---:|
+| q01 keep replicas during node drain | paraphrase | 1 | 1 | 1 |
+| q02 `PodDisruptionBudget maxUnavailable` | identifier | 1 | 1 | 1 |
+| q03 node low on memory or disk | paraphrase | 1 | 1 | 1 |
+| q04 one log agent on every machine | paraphrase | 0 | 0 | **1** |
+| q05 stable hostname and own disk | paraphrase | 1 | 1 | 1 |
+| q06 where to keep passwords (2 relevant) | paraphrase | 0.5 | 0.5 | 0.5 |
+| q07 only frontend may talk to backend | paraphrase | 0 | **1** | **1** |
+| q08 `ExternalName CNAME` | identifier | 1 | 1 | 1 |
+| q09 keep workloads off GPU machines (2 relevant) | paraphrase | 0 | 0 | 0 |
+| q10 `livenessProbe failureThreshold` | identifier | 1 | 1 | 1 |
+
+**Findings:**
+- **Cosine results are identical on both backends** (same embeddings, same HNSW parameters,
+  recall@10 of the index against an exact scan = 1.0). Every difference comes from the keyword
+  side.
+- **Hybrid helps on paraphrases, not identifiers.** bge-m3 already finds all three identifier
+  queries. Hybrid search wins where a paraphrase still shares a few distinctive words with the
+  document: "talk to … backend pods" with NetworkPolicy, "agent on every machine" with DaemonSet.
+- **BM25 beats Postgres ranking.** Qdrant's BM25 found q04; Postgres's keyword side was pulled
+  towards the logging pages by "log".
+- **Plain Postgres full-text search made hybrid worse than cosine** before pruning was added:
+
+  | Chunk size | Cosine | Hybrid, plain full-text | Hybrid, frequent terms pruned |
+  |---|---:|---:|---:|
+  | 256 | 0.60 | 0.60 (MRR 0.39) | 0.65 (MRR 0.51) |
+  | 512 | 0.65 | 0.60 (MRR 0.43) | 0.75 (MRR 0.57) |
+  | 1024 | 0.75 | 0.70 (MRR 0.57) | 0.75 (MRR 0.68) |
+
+  `ts_rank_cd` has no IDF, so "node" (in 47% of chunks) outweighed "drain" (1.6%). Dropping query
+  terms that occur in more than 20% of chunks fixed it.
+- **Larger chunks raised document recall** (cosine 0.60 → 0.65 → 0.75). With 842-token chunks,
+  five results cover more distinct documents and each chunk carries more context. The cost is
+  that the same five results become about 4,200 tokens of context for an LLM instead of about
+  1,000, and less precise passages.
+- **q09 fails everywhere.** "Keep ordinary workloads off machines reserved for GPU jobs" shares
+  neither words nor enough meaning with "taints and tolerations". Closing that gap needs query
+  rewriting (or a HyDE-style expansion), not a different index.
+
+### pgvector vs Qdrant: performance
+
+Same chunks, same vectors, m = 16 / ef_construction = 100 / ef_search = 100.
+- Latency is database time only, from 200 sequential queries (20 passes over the 10).
+- QPS is 200 queries at concurrency 8.
+- The filter is `section = "workloads"`.
+
+| Collection | Backend | Cosine p50 / p95 | Cosine, filtered p50 | Hybrid p50 / p95 | QPS cosine / hybrid | Write | Index build | Disk |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 256 (2,531) | pgvector | 1.2 / 1.5 ms | 2.1 ms | 5.5 / 6.7 ms | 4,002 / 1,037 | 1.6 s | 0.8 s | 38.8 MB |
+| 256 (2,531) | Qdrant | 1.1 / 1.4 ms | 1.1 ms | 1.4 / 1.8 ms | 2,818 / 2,395 | 1.7 s | 0.2 s | 33.6 MB |
+| 512 (1,225) | pgvector | 3.4 / 3.8 ms\* | 1.3 ms | 3.1 / 3.7 ms | 1,388 / 1,859 | 0.9 s | 0.3 s | 20.3 MB |
+| 512 (1,225) | Qdrant | 1.3 / 1.6 ms | 1.3 ms | 1.5 / 1.9 ms | 2,882 / 2,061 | 1.3 s | 0.2 s | 20.4 MB |
+| 1024 (624) | pgvector | 2.0 / 2.4 ms\* | 1.0 ms | 2.2 / 3.0 ms | 2,268 / 2,645 | 0.7 s | 0.2 s | 12.7 MB |
+| 1024 (624) | Qdrant | 1.3 / 1.9 ms | 1.3 ms | 1.6 / 2.2 ms | 2,805 / 2,379 | 1.2 s | 0.1 s | 14.2 MB |
+
+\* Postgres's planner chose an exact sequential scan instead of the HNSW index for these two
+smaller tables (checked with `EXPLAIN ANALYZE`). That is why they are slower than the larger,
+index-scanned 256 collection.
+
+- Embedding the corpus with local bge-m3 took 42–54 s per configuration. That is far more than
+  writing and indexing in either database (≤ 2.5 s).
+- Container memory at rest: Postgres 119 MB, Qdrant 484 MB.
+- These retrieval experiments made no paid API calls. Total hosted spend for the project stays at
+  $0.50.

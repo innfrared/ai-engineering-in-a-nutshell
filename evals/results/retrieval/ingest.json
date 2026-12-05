@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-05T21:05:22.692Z",
+  "embeddingModel": "bge-m3",
+  "reports": [
+    {
+      "collection": "k8s_256",
+      "chunking": {
+        "maxTokens": 256,
+        "overlapTokens": 32
+      },
+      "embeddingModel": "bge-m3",
+      "documents": 188,
+      "chunks": 2531,
+      "chunkTokens": {
+        "mean": 209,
+        "max": 676
+      },
+      "embedded": {
+        "documents": 188,
+        "chunks": 2531,
+        "tokens": 654605,
+        "costUSD": 0,
+        "ms": 53562
+      },
+      "stores": {
+        "pgvector": {
+          "written": 188,
+          "skipped": 0,
+          "deleted": 0,
+          "writeMs": 1572,
+          "indexMs": 831,
+          "totalChunks": 2531,
+          "bytes": 40689664
+        },
+        "qdrant": {
+          "written": 188,
+          "skipped": 0,
+          "deleted": 0,
+          "writeMs": 1743,
+          "indexMs": 210,
+          "totalChunks": 2531,
+          "bytes": 35201024
+        }
+      }
+    },
+    {
+      "collection": "k8s_512",
+      "chunking": {
+        "maxTokens": 512,
+        "overlapTokens": 64
+      },
+      "embeddingModel": "bge-m3",
+      "documents": 188,
+      "chunks": 1225,
+      "chunkTokens": {
+        "mean": 429,
+        "max": 676
+      },
+      "embedded": {
+        "documents": 188,
+        "chunks": 1225,
+        "tokens": 647542,
+        "costUSD": 0,
+        "ms": 42320
+      },
+      "stores": {
+        "pgvector": {
+          "written": 188,
+          "skipped": 0,
+          "deleted": 0,
+          "writeMs": 941,
+          "indexMs": 349,
+          "totalChunks": 1225,
+          "bytes": 21282816
+        },
+        "qdrant": {
+          "written": 188,
+          "skipped": 0,
+          "deleted": 0,
+          "writeMs": 1318,
+          "indexMs": 206,
+          "totalChunks": 1225,
+          "bytes": 21422080
+        }
+      }
+    },
+    {
+      "collection": "k8s_1024",
+      "chunking": {
+        "maxTokens": 1024,
+        "overlapTokens": 128
+      },
+      "embeddingModel": "bge-m3",
+      "documents": 188,
+      "chunks": 624,
+      "chunkTokens": {
+        "mean": 842,
+        "max": 1023
+      },
+      "embedded": {
+        "documents": 188,
+        "chunks": 624,
+        "tokens": 644082,
+        "costUSD": 0,
+        "ms": 44537
+      },
+      "stores": {
+        "pgvector": {
+          "written": 188,
+          "skipped": 0,
+          "deleted": 0,
+          "writeMs": 686,
+          "indexMs": 157,
+          "totalChunks": 624,
+          "bytes": 13271040
+        },
+        "qdrant": {
+          "written": 188,
+          "skipped": 0,
+          "deleted": 0,
+          "writeMs": 1174,
+          "indexMs": 106,
+          "totalChunks": 624,
+          "bytes": 14901248
+        }
+      }
+    }
+  ]
+}

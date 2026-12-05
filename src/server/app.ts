@@ -6,6 +6,9 @@ import type { ChatService } from "../memory/chat-service.ts";
 import { ContextOverflowError } from "../memory/context.ts";
 import type { MemoryStore } from "../memory/store.ts";
 import { MEMORY_MODES } from "../memory/types.ts";
+import { UnknownBackendError, type Search } from "../retrieval/search.ts";
+import { BACKENDS } from "../retrieval/store.ts";
+import { SEARCH_MODES } from "../retrieval/types.ts";
 
 const Id = z.string().regex(/^[A-Za-z0-9_-]{1,64}$/, "1–64 characters: letters, digits, _ or -");
 
@@ -19,19 +22,68 @@ const ChatRequest = z.object({
   useFacts: z.boolean().default(true),
 });
 
+const SearchRequest = z.object({
+  query: z.string().trim().min(1).max(2000),
+  /** Omit to use the default collection. */
+  collection: z.string().regex(/^[a-z0-9_]+$/).optional(),
+  k: z.number().int().min(1).max(50).default(5),
+  mode: z.enum(SEARCH_MODES).default("hybrid"),
+  backend: z.enum(BACKENDS).default("pgvector"),
+  filter: z.object({ section: z.string().regex(/^[a-z0-9-]+$/).optional() }).optional(),
+});
+
 export interface AppDependencies {
-  chat: ChatService;
-  store: MemoryStore;
-  /** Readiness check for /health, e.g. a Redis ping. */
+  /** Chat with memory; mounted when both are given. */
+  chat?: ChatService;
+  store?: MemoryStore;
+  /** Semantic search; mounted when given. */
+  search?: Search;
+  defaultCollection?: string;
+  /** Readiness check for /health, e.g. pings to Redis and the databases. */
   ping?: () => Promise<boolean>;
 }
 
 const problem = (c: Context, status: 400 | 404 | 413 | 429 | 500, message: string, details?: unknown) =>
   c.json({ error: { message, ...(details !== undefined && { details }) } }, status);
 
-export function createApp({ chat, store, ping }: AppDependencies) {
+export function createApp({ chat, store, search, defaultCollection = "k8s_512", ping }: AppDependencies) {
   const app = new Hono();
 
+  if (search) {
+    app.post("/search", async (c) => {
+      const body = SearchRequest.safeParse(await c.req.json().catch(() => null));
+      if (!body.success) return problem(c, 400, "Invalid request body", z.flattenError(body.error).fieldErrors);
+      const { collection = defaultCollection, ...rest } = body.data;
+      const result = await search({ ...rest, collection });
+      return c.json({
+        collection,
+        mode: rest.mode,
+        backend: rest.backend,
+        hits: result.hits.map((h) => ({ docPath: h.docPath, title: h.title, headings: h.headings, section: h.section, score: h.score, text: h.text })),
+        timings: { embedMs: Math.round(result.timings.embedMs), searchMs: Math.round(result.timings.searchMs) },
+      });
+    });
+  }
+
+  if (chat && store) mountChat(app, chat, store);
+
+  app.get("/health", async (c) => {
+    const ok = ping ? await ping().catch(() => false) : true;
+    return c.json({ ok }, ok ? 200 : 503);
+  });
+
+  app.onError((err, c) => {
+    if (err instanceof ContextOverflowError) return problem(c, 413, err.message);
+    if (err instanceof BudgetExceededError) return problem(c, 429, err.message);
+    if (err instanceof UnknownBackendError) return problem(c, 400, err.message);
+    console.error(JSON.stringify({ ts: new Date().toISOString(), level: "error", event: "http.error", path: c.req.path, message: err.message }));
+    return problem(c, 500, "Internal error");
+  });
+
+  return app;
+}
+
+function mountChat(app: Hono, chat: ChatService, store: MemoryStore) {
   app.post("/chat", async (c) => {
     const body = ChatRequest.safeParse(await c.req.json().catch(() => null));
     if (!body.success) return problem(c, 400, "Invalid request body", z.flattenError(body.error).fieldErrors);
@@ -70,18 +122,4 @@ export function createApp({ chat, store, ping }: AppDependencies) {
     await store.deleteFacts(userId.data, key ? [key] : undefined);
     return c.body(null, 204);
   });
-
-  app.get("/health", async (c) => {
-    const ok = ping ? await ping().catch(() => false) : true;
-    return c.json({ ok }, ok ? 200 : 503);
-  });
-
-  app.onError((err, c) => {
-    if (err instanceof ContextOverflowError) return problem(c, 413, err.message);
-    if (err instanceof BudgetExceededError) return problem(c, 429, err.message);
-    console.error(JSON.stringify({ ts: new Date().toISOString(), level: "error", event: "http.error", path: c.req.path, message: err.message }));
-    return problem(c, 500, "Internal error");
-  });
-
-  return app;
 }

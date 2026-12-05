@@ -30,3 +30,15 @@ export function costUSD(model: string, usage: CompletionUsage | undefined, local
     1_000_000
   );
 }
+
+/** USD per 1M input tokens for embedding models (same source and date as above). */
+export const EMBEDDING_PRICES: Record<string, number> = {
+  "text-embedding-3-small": 0.02,
+  "text-embedding-3-large": 0.13,
+};
+
+export function embeddingCostUSD(model: string, tokens: number, local: boolean): number | null {
+  if (local) return 0;
+  const price = EMBEDDING_PRICES[model];
+  return price === undefined ? null : (tokens * price) / 1_000_000;
+}

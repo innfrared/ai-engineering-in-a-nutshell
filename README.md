@@ -11,9 +11,13 @@ backed by an evaluation suite with measured results:
 - **Chat API with memory** (`POST /chat`, Redis): a sliding window of recent turns, a rolling
   summary of older ones, a token budget enforced before every call, and long-term facts about the
   user that survive new sessions
+- **Semantic search** (`POST /search`) over a chunked markdown corpus in PostgreSQL + pgvector and
+  in Qdrant, cosine-only or hybrid (vector + keyword, fused with RRF), with an incremental
+  ingestion job
 
 Results and analysis: [docs/results.md](docs/results.md). Memory design and the long-term facts
-policy: [docs/memory.md](docs/memory.md).
+policy: [docs/memory.md](docs/memory.md). Search design and pgvector vs Qdrant:
+[docs/retrieval.md](docs/retrieval.md).
 
 ## Layout
 
@@ -46,10 +50,20 @@ src/                      application code
     store.ts              storage interface
     redis-store.ts        Redis implementation (transcript, summary cursor, facts)
     tokens.ts             token counting
+  embeddings/
+    embedder.ts           batched embeddings (Ollama bge-m3 or OpenAI), usage and cost
+  retrieval/
+    markdown.ts           front matter, shortcode and comment cleanup
+    chunker.ts            heading-aware chunking with overlap and a context header
+    ingest.ts             incremental ingestion job: hash, embed changed, write, index
+    store.ts              VectorStore interface shared by both backends
+    pg-store.ts           Postgres + pgvector: HNSW, tsvector/GIN, hybrid RRF in SQL
+    qdrant-store.ts       Qdrant: dense + server-side BM25, hybrid RRF via prefetch
+    search.ts             embed the query, search the chosen backend
   server/
-    app.ts                HTTP routes (Hono): /chat, sessions, facts, health
+    app.ts                HTTP routes (Hono): /chat, /search, sessions, facts, health
     main.ts               wiring and graceful shutdown
-  cli/                    chat and agent command-line entry points
+  cli/                    chat, agent and ingest command-line entry points
 evals/                    measurement, separate from the application
   datasets/               prompts and gold-labelled messages
   model-comparison/       local vs hosted, pairwise LLM judge with position swap
@@ -57,11 +71,14 @@ evals/                    measurement, separate from the application
   agent/                  tool-calling scenarios with programmatic checks
   injection/              attacks with baseline and hardened defences
   memory/                 none vs full vs summary memory; long-term facts across sessions
+  retrieval/              recall@5 by chunk size, backend and mode; pgvector vs Qdrant benchmark
   results/                committed JSON output of every suite
 test/                     offline unit tests, mirroring src/
 docs/results.md           measured results and analysis
 docs/memory.md            chat memory design and when long-term facts should be used
-docker-compose.yml        Redis 8 with append-only persistence
+docs/retrieval.md         search design and the pgvector vs Qdrant comparison
+docker-compose.yml        Redis 8, Postgres 18 + pgvector 0.8.7, Qdrant 1.20
+scripts/fetch-k8s-docs.sh downloads the test corpus at a pinned commit
 ```
 
 ## Design decisions
@@ -96,7 +113,8 @@ docker-compose.yml        Redis 8 with append-only persistence
 npm install
 cp .env.example .env          # add OPENAI_API_KEY
 ollama pull qwen3:8b
-docker compose up -d          # Redis on 127.0.0.1:6380
+docker compose up -d          # Redis :6380, Postgres :5433, Qdrant :6335 (localhost only)
+./scripts/fetch-k8s-docs.sh   # search corpus (Kubernetes concept docs, CC BY 4.0)
 npm run check                 # typecheck + unit tests (offline, no API calls)
 ```
 
@@ -115,6 +133,11 @@ npm run eval:injection  -- --provider hosted --trials 5
 npm run serve                                                   # chat API on 127.0.0.1:8787
 npm run eval:memory     -- --provider hosted                    # none vs full vs summary
 npm run eval:facts      -- --provider hosted                    # long-term facts across sessions
+
+npm run ingest -- --collection k8s_512 --chunk-tokens 512 --overlap 64
+npm run eval:prepare                                            # ingest 3 chunk sizes into both backends
+npm run eval:retrieval                                          # recall@5: chunk size × backend × mode
+npm run eval:backends                                           # pgvector vs Qdrant latency, QPS, storage
 ```
 
 `--provider local` (the default) costs nothing. Paid calls stop at `BUDGET_USD` per process.

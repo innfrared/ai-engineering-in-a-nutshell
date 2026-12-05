@@ -29,6 +29,15 @@ const Env = z.object({
   SUMMARY_TOKEN_LIMIT: z.coerce.number().int().positive().default(300),
   /** Sessions expire after inactivity; long-term facts do not. */
   SESSION_TTL_SECONDS: z.coerce.number().int().positive().default(7 * 24 * 3600),
+
+  DATABASE_URL: z.url().default("postgres://llm:llm@127.0.0.1:5433/llm"),
+  QDRANT_URL: z.url().default("http://127.0.0.1:6335"),
+  /** Which provider serves embeddings: local (Ollama) is free; hosted uses OpenAI. */
+  EMBEDDING_PROVIDER: z.enum(["local", "hosted"]).default("local"),
+  EMBEDDING_MODEL: z.string().default("bge-m3"),
+  EMBEDDING_DIMENSIONS: z.coerce.number().int().positive().default(1024),
+  /** Collection POST /search uses when the request names none. */
+  SEARCH_COLLECTION: z.string().regex(/^[a-z0-9_]+$/).default("k8s_512"),
 });
 
 export const env = Env.parse(process.env);

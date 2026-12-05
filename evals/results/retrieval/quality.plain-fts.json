@@ -1,0 +1,1724 @@
+{
+  "date": "2026-12-05T21:05:23.313Z",
+  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "embeddingModel": "bge-m3",
+  "k": 5,
+  "runs": [
+    {
+      "collection": "k8s_256",
+      "backend": "pgvector",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.6,
+        "mrr": 0.583,
+        "recallParaphrase": 0.429,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/statefulset.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/controllers/deployment.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/replicaset.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/security-checklist.md",
+            "security/security-checklist.md",
+            "configuration/secret.md",
+            "configuration/_index.md",
+            "configuration/secret.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/multi-tenancy.md",
+            "workloads/workload-api/disruption-and-priority.md",
+            "workloads/workload-api/disruption-and-priority.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "scheduling-eviction/assign-pod-node.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/taint-and-toleration.md",
+            "resource-management/resource-managers.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "configuration/windows-resource-management.md",
+            "security/rbac-good-practices.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_256",
+      "backend": "pgvector",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.6,
+        "mrr": 0.39,
+        "recallParaphrase": 0.5,
+        "recallIdentifier": 0.833
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.2,
+          "top": [
+            "architecture/nodes.md",
+            "architecture/nodes.md",
+            "architecture/nodes.md",
+            "workloads/management.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "cluster-administration/swap-memory-management.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/windows-storage.md",
+            "storage/persistent-volumes.md",
+            "workloads/pods/pod-hostname.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "containers/_index.md",
+            "containers/images.md",
+            "security/security-checklist.md",
+            "architecture/garbage-collection.md",
+            "workloads/pods/init-containers.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "scheduling-eviction/pod-priority-preemption.md",
+            "services-networking/network-policies.md",
+            "workloads/pods/_index.md",
+            "services-networking/network-policies.md",
+            "workloads/pods/advanced-pod-config.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.2,
+          "top": [
+            "workloads/workload-api/_index.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "scheduling-eviction/taint-and-toleration.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_256",
+      "backend": "qdrant",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.6,
+        "mrr": 0.583,
+        "recallParaphrase": 0.429,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/statefulset.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/controllers/deployment.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/replicaset.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/security-checklist.md",
+            "security/security-checklist.md",
+            "configuration/secret.md",
+            "configuration/_index.md",
+            "configuration/secret.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/multi-tenancy.md",
+            "workloads/workload-api/disruption-and-priority.md",
+            "workloads/workload-api/disruption-and-priority.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "scheduling-eviction/assign-pod-node.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/taint-and-toleration.md",
+            "resource-management/resource-managers.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "configuration/windows-resource-management.md",
+            "security/rbac-good-practices.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_256",
+      "backend": "qdrant",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.8,
+        "mrr": 0.542,
+        "recallParaphrase": 0.714,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "architecture/nodes.md",
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "cluster-administration/dra.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/deployment.md",
+            "workloads/pods/disruptions.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/controllers/deployment.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md",
+            "scheduling-eviction/node-pressure-eviction.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.25,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "workloads/controllers/daemonset.md",
+            "cluster-administration/logging.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/pods/_index.md",
+            "workloads/controllers/replicaset.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "security/security-checklist.md",
+            "configuration/secret.md",
+            "configuration/secret.md",
+            "windows/intro.md",
+            "security/security-checklist.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/multi-tenancy.md",
+            "services-networking/service.md",
+            "overview/working-with-objects/labels.md",
+            "workloads/workload-api/disruption-and-priority.md",
+            "security/security-checklist.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "workloads/controllers/job.md",
+            "scheduling-eviction/taint-and-toleration.md",
+            "resource-management/resource-managers.md",
+            "workloads/controllers/job.md",
+            "scheduling-eviction/workload-aware-preemption.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_512",
+      "backend": "pgvector",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.65,
+        "mrr": 0.517,
+        "recallParaphrase": 0.5,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/pods/disruptions.md",
+            "workloads/management.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/statefulset.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/pod-condition.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/security-checklist.md",
+            "security/hardening-guide/authentication-mechanisms.md",
+            "configuration/secret.md",
+            "configuration/_index.md",
+            "security/hardening-guide/authentication-mechanisms.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/workload-api/disruption-and-priority.md",
+            "security/multi-tenancy.md",
+            "security/pod-security-standards.md",
+            "security/security-checklist.md",
+            "workloads/workload-api/disruption-and-priority.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "scheduling-eviction/assign-pod-node.md",
+            "services-networking/service.md",
+            "services-networking/windows-networking.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/rbac-good-practices.md",
+            "workloads/controllers/job.md",
+            "configuration/windows-resource-management.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "policy/pid-limiting.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_512",
+      "backend": "pgvector",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.6,
+        "mrr": 0.433,
+        "recallParaphrase": 0.429,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "architecture/nodes.md",
+            "architecture/nodes.md",
+            "cluster-administration/node-shutdown.md",
+            "cluster-administration/node-autoscaling.md",
+            "scheduling-eviction/assign-pod-node.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md",
+            "scheduling-eviction/node-pressure-eviction.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "storage/persistent-volumes.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/deployment.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/hardening-guide/authentication-mechanisms.md",
+            "security/hardening-guide/authentication-mechanisms.md",
+            "containers/_index.md",
+            "security/security-checklist.md",
+            "containers/images.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "scheduling-eviction/pod-priority-preemption.md",
+            "services-networking/network-policies.md",
+            "workloads/pods/static-pods.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/_index.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "security/rbac-good-practices.md",
+            "workloads/controllers/job.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_512",
+      "backend": "qdrant",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.65,
+        "mrr": 0.517,
+        "recallParaphrase": 0.5,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/pods/disruptions.md",
+            "workloads/management.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/statefulset.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/pod-condition.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/security-checklist.md",
+            "security/hardening-guide/authentication-mechanisms.md",
+            "configuration/secret.md",
+            "configuration/_index.md",
+            "security/hardening-guide/authentication-mechanisms.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/workload-api/disruption-and-priority.md",
+            "security/multi-tenancy.md",
+            "security/pod-security-standards.md",
+            "security/security-checklist.md",
+            "workloads/workload-api/disruption-and-priority.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "scheduling-eviction/assign-pod-node.md",
+            "services-networking/service.md",
+            "services-networking/windows-networking.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/rbac-good-practices.md",
+            "workloads/controllers/job.md",
+            "configuration/windows-resource-management.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "policy/pid-limiting.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_512",
+      "backend": "qdrant",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.75,
+        "mrr": 0.67,
+        "recallParaphrase": 0.643,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/autoscaling/horizontal-pod-autoscale.md",
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/deployment.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/deployment.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "storage/ephemeral-storage.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.2,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/logging.md",
+            "workloads/controllers/daemonset.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicaset.md",
+            "cluster-administration/system-metrics.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/statefulset.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "security/security-checklist.md",
+            "configuration/secret.md",
+            "configuration/_index.md",
+            "security/hardening-guide/authentication-mechanisms.md",
+            "configuration/secret.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "overview/working-with-objects/labels.md",
+            "workloads/workload-api/disruption-and-priority.md",
+            "security/multi-tenancy.md",
+            "services-networking/service.md",
+            "security/pod-security-standards.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/controllers/job.md",
+            "security/rbac-good-practices.md",
+            "workloads/controllers/job.md",
+            "policy/pid-limiting.md",
+            "workloads/controllers/job.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_1024",
+      "backend": "pgvector",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.75,
+        "mrr": 0.667,
+        "recallParaphrase": 0.643,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/management.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/pod-condition.md",
+            "security/pod-security-standards.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "architecture/nodes.md",
+            "storage/ephemeral-storage.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/system-logs.md",
+            "cluster-administration/logging.md",
+            "architecture/_index.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/replicaset.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/security-checklist.md",
+            "security/hardening-guide/authentication-mechanisms.md",
+            "configuration/secret.md",
+            "configuration/secret.md",
+            "security/security-checklist.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "security/pod-security-standards.md",
+            "services-networking/network-policies.md",
+            "security/pod-security-standards.md",
+            "workloads/controllers/daemonset.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "overview/working-with-objects/names.md",
+            "services-networking/ingress.md",
+            "scheduling-eviction/assign-pod-node.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "configuration/windows-resource-management.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "cluster-administration/swap-memory-management.md",
+            "resource-management/resource-managers.md",
+            "policy/pid-limiting.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_1024",
+      "backend": "pgvector",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.7,
+        "mrr": 0.57,
+        "recallParaphrase": 0.571,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.2,
+          "top": [
+            "architecture/nodes.md",
+            "architecture/nodes.md",
+            "scheduling-eviction/assign-pod-node.md",
+            "cluster-administration/node-autoscaling.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/deployment.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "architecture/nodes.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "architecture/nodes.md",
+            "cluster-administration/swap-memory-management.md",
+            "cluster-administration/swap-memory-management.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "architecture/_index.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/controllers/statefulset.md",
+            "workloads/management.md",
+            "storage/persistent-volumes.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "security/security-checklist.md",
+            "containers/images.md",
+            "containers/images.md",
+            "workloads/pods/downward-api.md",
+            "containers/images.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/network-policies.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/controllers/daemonset.md",
+            "workloads/pods/_index.md",
+            "services-networking/network-policies.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "services-networking/windows-networking.md",
+            "services-networking/service.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "workloads/controllers/job.md",
+            "workloads/workload-api/_index.md",
+            "policy/pid-limiting.md",
+            "workloads/workload-api/_index.md",
+            "workloads/_index.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_1024",
+      "backend": "qdrant",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.75,
+        "mrr": 0.667,
+        "recallParaphrase": 0.643,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/management.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/disruptions.md",
+            "workloads/pods/pod-condition.md",
+            "security/pod-security-standards.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "architecture/nodes.md",
+            "storage/ephemeral-storage.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/system-logs.md",
+            "cluster-administration/logging.md",
+            "architecture/_index.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicationcontroller.md",
+            "workloads/controllers/replicaset.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/security-checklist.md",
+            "security/hardening-guide/authentication-mechanisms.md",
+            "configuration/secret.md",
+            "configuration/secret.md",
+            "security/security-checklist.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "security/pod-security-standards.md",
+            "services-networking/network-policies.md",
+            "security/pod-security-standards.md",
+            "workloads/controllers/daemonset.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "overview/working-with-objects/names.md",
+            "services-networking/ingress.md",
+            "scheduling-eviction/assign-pod-node.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "configuration/windows-resource-management.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "cluster-administration/swap-memory-management.md",
+            "resource-management/resource-managers.md",
+            "policy/pid-limiting.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "k8s_1024",
+      "backend": "qdrant",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.85,
+        "mrr": 0.673,
+        "recallParaphrase": 0.786,
+        "recallIdentifier": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-drain-replicas",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/autoscaling/horizontal-pod-autoscale.md",
+            "workloads/management.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/replicationcontroller.md"
+          ]
+        },
+        {
+          "id": "q02-pdb-keyword",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/pods/disruptions.md",
+            "workloads/controllers/deployment.md"
+          ]
+        },
+        {
+          "id": "q03-node-out-of-memory",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "scheduling-eviction/node-pressure-eviction.md",
+            "cluster-administration/swap-memory-management.md",
+            "cluster-administration/swap-memory-management.md",
+            "scheduling-eviction/node-pressure-eviction.md",
+            "scheduling-eviction/node-pressure-eviction.md"
+          ]
+        },
+        {
+          "id": "q04-agent-every-node",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.2,
+          "top": [
+            "cluster-administration/logging.md",
+            "cluster-administration/observability.md",
+            "cluster-administration/logging.md",
+            "cluster-administration/logging.md",
+            "workloads/controllers/daemonset.md"
+          ]
+        },
+        {
+          "id": "q05-stable-identity",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md",
+            "architecture/self-healing.md"
+          ]
+        },
+        {
+          "id": "q06-passwords",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "security/hardening-guide/authentication-mechanisms.md",
+            "security/security-checklist.md",
+            "configuration/secret.md",
+            "configuration/secret.md",
+            "containers/images.md"
+          ]
+        },
+        {
+          "id": "q07-restrict-traffic",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.2,
+          "top": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "overview/working-with-objects/labels.md",
+            "services-networking/service.md",
+            "security/pod-security-standards.md",
+            "services-networking/network-policies.md"
+          ]
+        },
+        {
+          "id": "q08-externalname",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "services-networking/service.md",
+            "services-networking/service.md",
+            "overview/working-with-objects/names.md",
+            "services-networking/service.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "q09-dedicated-nodes",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "configuration/windows-resource-management.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "scheduling-eviction/workload-aware-preemption.md",
+            "policy/pid-limiting.md"
+          ]
+        },
+        {
+          "id": "q10-liveness",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

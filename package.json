@@ -14,19 +14,27 @@
     "test": "vitest run",
     "check": "tsc && vitest run",
     "eval:memory": "node --env-file-if-exists=.env evals/memory/run.ts",
-    "eval:facts": "node --env-file-if-exists=.env evals/memory/facts.ts"
+    "eval:facts": "node --env-file-if-exists=.env evals/memory/facts.ts",
+    "ingest": "node --env-file-if-exists=.env src/cli/ingest.ts",
+    "eval:retrieval": "node --env-file-if-exists=.env evals/retrieval/run.ts",
+    "eval:backends": "node --env-file-if-exists=.env evals/retrieval/backends.ts",
+    "eval:prepare": "node --env-file-if-exists=.env evals/retrieval/prepare.ts"
   },
   "type": "module",
   "dependencies": {
     "@hono/node-server": "^2.1.11",
+    "@qdrant/js-client-rest": "^1.20.0",
     "gpt-tokenizer": "^4.1.2",
     "hono": "^4.13.23",
     "openai": "^7.71.0",
+    "pg": "^8.23.1",
+    "pgvector": "^0.3.1",
     "redis": "^6.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },

@@ -1,0 +1,65 @@
+{
+  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "queries": [
+    {
+      "id": "q01-drain-replicas",
+      "query": "How can I keep at least a few replicas of my app running while nodes are drained for maintenance?",
+      "kind": "paraphrase",
+      "relevant": ["workloads/pods/disruptions.md"]
+    },
+    {
+      "id": "q02-pdb-keyword",
+      "query": "PodDisruptionBudget maxUnavailable",
+      "kind": "identifier",
+      "relevant": ["workloads/pods/disruptions.md"]
+    },
+    {
+      "id": "q03-node-out-of-memory",
+      "query": "What does the kubelet do when a node runs low on memory or disk space?",
+      "kind": "paraphrase",
+      "relevant": ["scheduling-eviction/node-pressure-eviction.md"]
+    },
+    {
+      "id": "q04-agent-every-node",
+      "query": "Run exactly one copy of a log collection agent on every machine in the cluster",
+      "kind": "paraphrase",
+      "relevant": ["workloads/controllers/daemonset.md"]
+    },
+    {
+      "id": "q05-stable-identity",
+      "query": "Each replica needs a stable hostname and its own persistent disk that survives rescheduling",
+      "kind": "paraphrase",
+      "relevant": ["workloads/controllers/statefulset.md"]
+    },
+    {
+      "id": "q06-passwords",
+      "query": "Where should database passwords and API tokens go instead of being baked into the container image?",
+      "kind": "paraphrase",
+      "relevant": ["configuration/secret.md", "security/secrets-good-practices.md"]
+    },
+    {
+      "id": "q07-restrict-traffic",
+      "query": "Only allow my frontend pods to talk to the backend pods and block everything else",
+      "kind": "paraphrase",
+      "relevant": ["services-networking/network-policies.md"]
+    },
+    {
+      "id": "q08-externalname",
+      "query": "ExternalName CNAME",
+      "kind": "identifier",
+      "relevant": ["services-networking/service.md"]
+    },
+    {
+      "id": "q09-dedicated-nodes",
+      "query": "Keep ordinary workloads off machines that are reserved for GPU jobs",
+      "kind": "paraphrase",
+      "relevant": ["scheduling-eviction/taint-and-toleration.md", "scheduling-eviction/assign-pod-node.md"]
+    },
+    {
+      "id": "q10-liveness",
+      "query": "livenessProbe failureThreshold restart a deadlocked container",
+      "kind": "identifier",
+      "relevant": ["workloads/pods/probes.md", "workloads/pods/pod-lifecycle.md"]
+    }
+  ]
+}
