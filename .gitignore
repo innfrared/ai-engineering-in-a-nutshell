@@ -1,4 +1,4 @@
 node_modules/
 .env
-results/traces.jsonl
+logs/
 .idea/

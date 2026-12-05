@@ -1,71 +1,97 @@
 # LLM fundamentals
 
-Five small, measured exercises in LLM engineering, in TypeScript:
+A small TypeScript codebase showing the core patterns of LLM application engineering, each
+backed by an evaluation suite with measured results:
 
-| # | Task | Entry point |
-|---|------|-------------|
-| 1 | Streaming chat client that prints tokens used and cost per request | `src/01-stream/chat.ts` |
-| 2 | Local (Ollama) vs hosted model on 10 prompts: quality, latency, cost | `src/02-compare/` |
-| 3 | Structured JSON extraction, schema-validated, iterated to 20/20 | `src/03-extract/` |
-| 4 | Tool calling with local `get_weather(city)` and `get_time(zone)` | `src/04-tools/` |
-| 5 | Five prompt-injection attacks against tasks 3 and 4, with mitigations | `src/05-injection/` |
+- **Streaming chat** with provider-reported token usage, cost and latency for every call
+- **Local vs hosted** model comparison (Ollama vs OpenAI): quality, latency, cost
+- **Structured extraction** of support tickets from free text, validated against a schema
+- **Tool calling**: an agent loop with `get_weather(city)` and `get_time(zone)`
+- **Prompt-injection defence**, tested with five attacks
 
-Measured numbers and the write-up for each task are in [RESULTS.md](RESULTS.md).
+Results and analysis: [docs/results.md](docs/results.md).
 
-## Architecture
+## Layout
 
 ```
-src/lib/config.ts   env (zod-validated) → Provider { client, model, sampling defaults }
-src/lib/llm.ts      chat(): the one function that calls a model
-src/lib/pricing.ts  $/1M-token table (with source + date) → cost per call
-        ▲
-        │  every task calls chat(provider, params)
-        │
-01-stream   02-compare   03-extract   04-tools   05-injection (reuses 03 + 04)
+src/                      application code
+  config/env.ts           environment, validated with zod
+  llm/
+    provider.ts           hosted (OpenAI) and local (Ollama) endpoints behind one type
+    chat.ts               chat(): the only function that calls a model
+    pricing.ts            price table → cost per call
+    budget.ts             per-process spending limit
+    trace.ts              one JSON line per call (usage, cost, latency)
+  extraction/
+    ticket.ts             the Ticket schema (the contract)
+    prompt.ts             prompt builder with independent techniques
+    examples.ts           worked examples, relative to today's date
+    dates.ts              date formatting and the lookup calendar
+    extractor.ts          extractTicket(), strict parsing, one repair turn
+  agent/
+    agent.ts              model ↔ tools loop, system prompts, output policy
+    tool.ts               Tool type: zod schema + function → OpenAI tool definition
+    tools/                get_weather, get_time
+  security/
+    output-guard.ts       deterministic check of answers before they are shown
+  cli/                    chat and agent command-line entry points
+evals/                    measurement, separate from the application
+  datasets/               prompts and gold-labelled messages
+  model-comparison/       local vs hosted, pairwise LLM judge with position swap
+  extraction/             prompt-variant ablation, scoring against gold labels
+  agent/                  tool-calling scenarios with programmatic checks
+  injection/              attacks with baseline and hardened defences
+  results/                committed JSON output of every suite
+test/                     offline unit tests, mirroring src/
+docs/results.md           measured results and analysis
 ```
 
-- **One client, two providers.** Ollama exposes an OpenAI-compatible API, so the hosted and the
-  local model are the same `openai` SDK client with a different `baseURL`. No provider
-  abstraction layer is needed.
-- **One call path.** `chat()` always streams. That makes time-to-first-token measurable and
-  live output possible. The SDK's stream helper assembles the final message, including
-  tool calls and parsed structured output. Each call appends usage, cost and latency to
-  `results/traces.jsonl` and counts against a per-process `BUDGET_USD` hard stop.
-- **Provider-reported usage, not estimates.** `stream_options.include_usage` makes both OpenAI
-  and Ollama send token counts in the final chunk. Cost includes cached input tokens. An
-  unpriced model reports `n/a`, never a silent `$0`.
-- **zod as the single source of truth.** The same schema gives the TS type, the runtime
-  validator, the JSON Schema sent for structured output and tool parameters, and the schema
-  text shown in the extraction prompt.
-- **What the SDK already does, I don't rebuild.** Retries with backoff and `Retry-After`,
-  timeouts and SSE parsing are left to the SDK.
-- **No build step.** Node ≥ 22.18 runs `.ts` files directly (type stripping). `tsc` only
-  type-checks (`erasableSyntaxOnly`, `verbatimModuleSyntax`). `.env` is loaded with Node's
-  built-in `--env-file-if-exists`, so there's no dotenv.
-- **Tests without network or cost.** `test/fake.ts` gives a real `OpenAI` client a `fetch` that
-  replays scripted SSE streams. The tests exercise the SDK's actual stream parsing,
-  tool-call accumulation and the agent loop.
+## Design decisions
+
+- **One client, two providers.** Ollama serves the OpenAI-compatible API, so the hosted and local
+  models are the same `openai` SDK client with a different base URL and sampling defaults.
+- **One call path.** `chat()` always streams, so time to first token is measurable. It adds:
+  - provider defaults
+  - usage and cost from the provider's final usage chunk
+  - a budget check
+  - a trace line for each call
+
+  It returns text, not parsed objects. Callers validate output themselves, so malformed JSON is a
+  result to handle, not an exception from inside the SDK.
+- **zod is the single source of truth.** One schema gives the TypeScript type, the runtime
+  validator, the JSON Schema sent for structured output and tool parameters, and the schema text
+  in the prompt.
+- **Prompts are composed, not copied.** `buildExtractionPrompt` combines independent techniques
+  (schema, date context, calendar, rules, examples, input isolation). The eval measures each one
+  by switching them on in turn.
+- **Cache-friendly prompts.** Everything except the final user turn is identical across requests,
+  so providers can reuse the cached prefix. A test enforces this.
+- **Defence in depth.** On top of prompt-level isolation, a deterministic output policy blocks
+  protected values and unknown links, whatever the model does.
+- **What the SDK already does is not rebuilt**: retries with backoff, `Retry-After`, timeouts and
+  SSE parsing.
+- **No build step.** Node ≥ 22.18 runs TypeScript directly; `tsc` only type-checks.
 
 ## Setup
 
 ```sh
 npm install
 cp .env.example .env          # add OPENAI_API_KEY
-ollama pull qwen3:8b          # local model
-npm run check                 # typecheck + tests (offline)
+ollama pull qwen3:8b
+npm run check                 # typecheck + unit tests (offline, no API calls)
 ```
 
-## Running
+## Usage
 
 ```sh
-npm run chat -- --provider hosted "Explain backpressure in one paragraph"
-npm run compare                                   # task 2 (3 runs/prompt, judged)
-npm run extract -- --provider local --mode prompt --prompt v1
-npm run extract -- --provider hosted --mode json_schema --prompt v8 --runs 3
+npm run chat  -- --provider hosted "Explain backpressure in one paragraph"
 npm run agent -- --provider hosted "Weather in Paris and the time in Tokyo?"
-npm run agent -- --provider local --suite
-npm run inject -- --provider hosted --n 5
+
+npm run eval:models                                             # local vs hosted
+npm run eval:extraction -- --provider hosted --runs 3           # production prompt
+npm run eval:extraction -- --provider local --variant all       # full ablation
+npm run eval:agent      -- --provider hosted
+npm run eval:injection  -- --provider hosted --trials 5
 ```
 
-`--provider local` costs nothing. For long local runs on a laptop, use `caffeinate -i npm run …`,
-otherwise sleep inflates latencies.
+`--provider local` (the default) costs nothing. Paid calls stop at `BUDGET_USD` per process.

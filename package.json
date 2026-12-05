@@ -1,13 +1,14 @@
 {
   "name": "llm-fundamentals",
   "version": "1.0.0",
-  "description": "LLM engineering fundamentals: streaming, local vs hosted, structured output, tool calling, prompt injection",
+  "description": "LLM application patterns: streaming with cost tracking, structured extraction, tool calling, prompt-injection defence, and the evals that measure them",
   "scripts": {
-    "chat": "node --env-file-if-exists=.env src/01-stream/chat.ts",
-    "compare": "node --env-file-if-exists=.env src/02-compare/run.ts",
-    "extract": "node --env-file-if-exists=.env src/03-extract/run.ts",
-    "agent": "node --env-file-if-exists=.env src/04-tools/run.ts",
-    "inject": "node --env-file-if-exists=.env src/05-injection/run.ts",
+    "chat": "node --env-file-if-exists=.env src/cli/chat.ts",
+    "agent": "node --env-file-if-exists=.env src/cli/agent.ts",
+    "eval:models": "node --env-file-if-exists=.env evals/model-comparison/run.ts",
+    "eval:extraction": "node --env-file-if-exists=.env evals/extraction/run.ts",
+    "eval:agent": "node --env-file-if-exists=.env evals/agent/run.ts",
+    "eval:injection": "node --env-file-if-exists=.env evals/injection/run.ts",
     "typecheck": "tsc",
     "test": "vitest run",
     "check": "tsc && vitest run"
