@@ -84,6 +84,19 @@ describe("buildContext", () => {
     expect(ctx.report.budgetActions).toEqual([expect.stringMatching(/left out fact "old_fact"/)]);
   });
 
+  it("puts knowledge in the last message and drops the lowest-ranked items to fit", async () => {
+    const items = ["first source " + "word ".repeat(150), "second source " + "word ".repeat(150), "third source " + "word ".repeat(150)];
+    const knowledge = { items: items as unknown[], render: (message: string, kept: unknown[]) => `${kept.join("\n")}\n\nQuestion: ${message}` };
+    const all = await buildContext(request({ mode: "none", knowledge }));
+    expect(all.messages.at(-1)!.content).toContain("third source");
+    expect(all.messages[0]!.content).not.toContain("source");
+
+    const limit = all.report.estimatedTokens - 100;
+    const fitted = await buildContext(request({ mode: "none", knowledge, limits: { windowTurns: 2, tokenLimit: limit, summaryTokenLimit: 100 } }));
+    expect(fitted.knowledge).toEqual(items.slice(0, 2));
+    expect(fitted.report).toMatchObject({ knowledgeIncluded: 2, budgetActions: [expect.stringMatching(/lowest-ranked source/)] });
+  });
+
   it("refuses a message that cannot fit on its own", async () => {
     await expect(buildContext(request({ message: "word ".repeat(500), limits: { windowTurns: 2, tokenLimit: 100, summaryTokenLimit: 50 } }))).rejects.toBeInstanceOf(ContextOverflowError);
   });

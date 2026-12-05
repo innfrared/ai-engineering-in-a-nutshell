@@ -104,6 +104,11 @@ export class PgVectorStore implements VectorStore {
     if (docPaths.length) await this.#pool.query(`DELETE FROM ${table(collection)} WHERE doc_path = ANY($1)`, [docPaths]);
   }
 
+  async documentChunks(collection: string, docPath: string) {
+    const { rows } = await this.#pool.query(`SELECT id, doc_hash, content FROM ${table(collection)} WHERE doc_path = $1 ORDER BY chunk_index`, [docPath]);
+    return rows.map((r) => ({ id: r.id as string, docHash: r.doc_hash as string, text: r.content as string }));
+  }
+
   /** Index builds are faster after a bulk load than row by row during it. */
   async finalize(collection: string): Promise<{ indexMs: number }> {
     const t = table(collection);

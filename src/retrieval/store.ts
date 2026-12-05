@@ -19,6 +19,8 @@ export interface VectorStore {
   /** Replaces all chunks of one document atomically. */
   replaceDocument(collection: string, docPath: string, chunks: Chunk[], vectors: number[][]): Promise<void>;
   deleteDocuments(collection: string, docPaths: string[]): Promise<void>;
+  /** The stored chunks of one document, in order. */
+  documentChunks(collection: string, docPath: string): Promise<{ id: string; docHash: string; text: string }[]>;
   /** Builds or refreshes search indexes after a load; returns how long it took. */
   finalize(collection: string): Promise<{ indexMs: number }>;
   search(collection: string, query: SearchQuery): Promise<SearchHit[]>;

@@ -18,11 +18,13 @@
     "ingest": "node --env-file-if-exists=.env src/cli/ingest.ts",
     "eval:retrieval": "node --env-file-if-exists=.env evals/retrieval/run.ts",
     "eval:backends": "node --env-file-if-exists=.env evals/retrieval/backends.ts",
-    "eval:prepare": "node --env-file-if-exists=.env evals/retrieval/prepare.ts"
+    "eval:prepare": "node --env-file-if-exists=.env evals/retrieval/prepare.ts",
+    "eval:rag": "node --env-file-if-exists=.env evals/rag/run.ts"
   },
   "type": "module",
   "dependencies": {
     "@hono/node-server": "^2.1.11",
+    "@huggingface/transformers": "^4.3.2",
     "@qdrant/js-client-rest": "^1.20.0",
     "gpt-tokenizer": "^4.1.2",
     "hono": "^4.13.23",

@@ -4,17 +4,28 @@ import type { Embedder } from "../embeddings/embedder.ts";
 import { chunkDocument, type ChunkingOptions } from "./chunker.ts";
 import { parseMarkdown } from "./markdown.ts";
 import type { Backend, VectorStore } from "./store.ts";
-import type { Chunk } from "./types.ts";
+import type { Chunk, SourceDocument } from "./types.ts";
 
 export interface IngestOptions {
-  dir: string;
   collection: string;
   chunking: ChunkingOptions;
   embedder: Embedder;
   stores: VectorStore[];
   /** Drop and recreate the collection instead of updating it. */
   rebuild?: boolean;
+  /** Delete stored documents that are not in this batch (folder sync). Off for single uploads. */
+  prune?: boolean;
   log?: (message: string) => void;
+}
+
+export interface StoreReport {
+  written: number;
+  skipped: number;
+  deleted: number;
+  writeMs: number;
+  indexMs: number;
+  totalChunks: number;
+  bytes?: number;
 }
 
 export interface IngestReport {
@@ -25,30 +36,30 @@ export interface IngestReport {
   chunks: number;
   chunkTokens: { mean: number; max: number };
   embedded: { documents: number; chunks: number; tokens: number; costUSD: number; ms: number };
-  stores: Record<string, { written: number; skipped: number; deleted: number; writeMs: number; indexMs: number; totalChunks: number; bytes?: number }>;
+  stores: Record<string, StoreReport>;
 }
 
-async function markdownFiles(dir: string): Promise<string[]> {
+export async function readMarkdownFolder(dir: string): Promise<SourceDocument[]> {
   const entries = await readdir(dir, { recursive: true, withFileTypes: true });
-  return entries
-    .filter((e) => e.isFile() && e.name.endsWith(".md"))
-    .map((e) => join(e.parentPath, e.name))
-    .sort();
-}
-
-/**
- * Ingestion job: parse and chunk every markdown file, embed what changed, write it to each store,
- * then build indexes. Re-running is cheap: documents whose content hash is unchanged in a store
- * are skipped there, and documents that disappeared from the folder are deleted.
- */
-export async function ingestDirectory(options: IngestOptions): Promise<IngestReport> {
-  const { dir, collection, chunking, embedder, stores, log = () => {} } = options;
-
+  const files = entries.filter((e) => e.isFile() && e.name.endsWith(".md")).map((e) => join(e.parentPath, e.name)).sort();
   const documents = [];
-  for (const file of await markdownFiles(dir)) {
+  for (const file of files) {
     const doc = parseMarkdown(relative(dir, file), await readFile(file, "utf8"));
     if (doc.body) documents.push(doc);
   }
+  return documents;
+}
+
+/**
+ * Writes documents to every store, idempotently:
+ * - a document whose content hash is already stored is skipped (no embedding, no write)
+ * - a changed document has all of its old chunks replaced by the new ones in one atomic step,
+ *   so a shorter new version leaves no stale chunks behind
+ * - with `prune`, stored documents missing from the batch are deleted
+ * Each changed chunk is embedded once, however many stores receive it.
+ */
+export async function ingestDocuments(documents: SourceDocument[], options: IngestOptions): Promise<IngestReport> {
+  const { collection, chunking, embedder, stores, prune = false, log = () => {} } = options;
   const chunksByDoc = new Map<string, Chunk[]>(documents.map((d) => [d.path, chunkDocument(d, chunking)]));
   const allChunks = [...chunksByDoc.values()].flat();
   log(`${documents.length} documents → ${allChunks.length} chunks (max ${chunking.maxTokens} tokens, overlap ${chunking.overlapTokens})`);
@@ -59,7 +70,7 @@ export async function ingestDirectory(options: IngestOptions): Promise<IngestRep
     await store.ensureCollection(collection, embedder.dimensions, { rebuild: options.rebuild });
     const stored = await store.documentHashes(collection);
     const toWrite = new Set(documents.filter((d) => stored.get(d.path) !== d.hash).map((d) => d.path));
-    const toDelete = [...stored.keys()].filter((path) => !chunksByDoc.has(path));
+    const toDelete = prune ? [...stored.keys()].filter((path) => !chunksByDoc.has(path)) : [];
     plans.set(store.backend, { toWrite, toDelete });
   }
   const needed = new Set([...plans.values()].flatMap((p) => [...p.toWrite]));
@@ -67,10 +78,10 @@ export async function ingestDirectory(options: IngestOptions): Promise<IngestRep
   const pendingChunks = pending.flatMap((d) => chunksByDoc.get(d.path)!);
 
   const embedStarted = performance.now();
-  const embedded = await embedder.embed(pendingChunks.map((c) => c.text), `ingest/${collection}`);
+  const embedded = pendingChunks.length ? await embedder.embed(pendingChunks.map((c) => c.text), `ingest/${collection}`) : { vectors: [], tokens: 0, costUSD: 0 };
   const embedMs = performance.now() - embedStarted;
   const vectorOf = new Map(pendingChunks.map((c, i) => [c.id, embedded.vectors[i]!]));
-  log(`embedded ${pendingChunks.length} chunks from ${pending.length} changed documents in ${(embedMs / 1000).toFixed(1)}s`);
+  if (pendingChunks.length) log(`embedded ${pendingChunks.length} chunks from ${pending.length} changed documents in ${(embedMs / 1000).toFixed(1)}s`);
 
   const report: IngestReport = {
     collection,
@@ -78,7 +89,9 @@ export async function ingestDirectory(options: IngestOptions): Promise<IngestRep
     embeddingModel: embedder.model,
     documents: documents.length,
     chunks: allChunks.length,
-    chunkTokens: { mean: Math.round(allChunks.reduce((n, c) => n + c.tokens, 0) / allChunks.length), max: Math.max(...allChunks.map((c) => c.tokens)) },
+    chunkTokens: allChunks.length
+      ? { mean: Math.round(allChunks.reduce((n, c) => n + c.tokens, 0) / allChunks.length), max: Math.max(...allChunks.map((c) => c.tokens)) }
+      : { mean: 0, max: 0 },
     embedded: { documents: pending.length, chunks: pendingChunks.length, tokens: embedded.tokens, costUSD: embedded.costUSD, ms: Math.round(embedMs) },
     stores: {},
   };
@@ -92,7 +105,8 @@ export async function ingestDirectory(options: IngestOptions): Promise<IngestRep
     }
     await store.deleteDocuments(collection, plan.toDelete);
     const writeMs = performance.now() - started;
-    const { indexMs } = await store.finalize(collection);
+    const changed = plan.toWrite.size + plan.toDelete.length > 0;
+    const { indexMs } = changed ? await store.finalize(collection) : { indexMs: 0 };
     const stats = await store.stats(collection);
     report.stores[store.backend] = {
       written: plan.toWrite.size,
@@ -103,7 +117,12 @@ export async function ingestDirectory(options: IngestOptions): Promise<IngestRep
       totalChunks: stats.chunks,
       ...(stats.bytes !== undefined && { bytes: stats.bytes }),
     };
-    log(`${store.backend}: wrote ${plan.toWrite.size} documents in ${(writeMs / 1000).toFixed(1)}s, indexed in ${(indexMs / 1000).toFixed(1)}s, ${stats.chunks} chunks stored`);
+    log(`${store.backend}: wrote ${plan.toWrite.size}, skipped ${documents.length - plan.toWrite.size}, deleted ${plan.toDelete.length}; ${stats.chunks} chunks stored`);
   }
   return report;
+}
+
+/** Folder sync: ingest every markdown file and delete stored documents that are gone. */
+export async function ingestDirectory(options: IngestOptions & { dir: string }): Promise<IngestReport> {
+  return ingestDocuments(await readMarkdownFolder(options.dir), { ...options, prune: true });
 }

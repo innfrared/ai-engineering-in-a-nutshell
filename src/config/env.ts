@@ -38,6 +38,14 @@ const Env = z.object({
   EMBEDDING_DIMENSIONS: z.coerce.number().int().positive().default(1024),
   /** Collection POST /search uses when the request names none. */
   SEARCH_COLLECTION: z.string().regex(/^[a-z0-9_]+$/).default("k8s_512"),
+
+  /** Answering from documents (RAG) in POST /chat. */
+  RAG_BACKEND: z.enum(["pgvector", "qdrant"]).default("pgvector"),
+  RAG_K: z.coerce.number().int().min(1).max(20).default(5),
+  /** Public base URL of the corpus, used for citation links. */
+  CORPUS_BASE_URL: z.url().default("https://kubernetes.io/docs/concepts/"),
+  /** Names the corpus for the query rewriter. */
+  CORPUS_NAME: z.string().default("the Kubernetes documentation"),
 });
 
 export const env = Env.parse(process.env);

@@ -5,6 +5,7 @@ import { extractFactUpdate, toFacts } from "./facts.ts";
 import type { MemoryStore } from "./store.ts";
 import { summarize } from "./summarizer.ts";
 import type { MemoryMode, Turn } from "./types.ts";
+import { extractCitations, type Citations, type Source } from "../rag/sources.ts";
 
 export const DEFAULT_SYSTEM_PROMPT = "You are a helpful assistant. Answer concisely, in at most about 120 words, unless the user asks for more.";
 
@@ -17,6 +18,12 @@ export interface TurnRequest {
   useFacts?: boolean;
   /** Learn new long-term facts from this message. Defaults to `useFacts`. */
   learnFacts?: boolean;
+  /** Answer from retrieved documents when the service has a knowledge provider. Defaults to true. */
+  useKnowledge?: boolean;
+  /** Receives the sources that made it into the prompt, before generation starts. */
+  onSources?: (sources: Source[]) => void;
+  /** Receives each answer token as it streams in. */
+  onToken?: (token: string) => void;
 }
 
 export interface TurnResult {
@@ -24,11 +31,22 @@ export interface TurnResult {
   usage: { promptTokens: number; completionTokens: number; costUSD: number };
   latencyMs: number;
   context: ContextReport;
+  /** Sources shown to the model (empty without retrieval). */
+  sources: Source[];
+  citations: Citations;
+  /** The queries retrieval actually ran (after rewriting). */
+  searchQueries: string[];
+}
+
+/** Retrieval for answering from documents: finds sources for a question and formats the final message. */
+export interface KnowledgeProvider {
+  retrieve(question: string, history: Turn[]): Promise<{ sources: Source[]; queries: string[]; costUSD: number }>;
+  render(question: string, sources: Source[]): string;
 }
 
 /** Structured events for logs and evals: one per turn, plus one per background memory task. */
 export type MemoryEvent =
-  | ({ event: "chat.turn"; userId: string; sessionId: string; tokensIn: number; tokensOut: number; costUSD: number; latencyMs: number } & ContextReport)
+  | ({ event: "chat.turn"; userId: string; sessionId: string; tokensIn: number; tokensOut: number; costUSD: number; latencyMs: number; citedSources?: number; invalidCitations?: number } & ContextReport)
   | { event: "memory.summary"; userId: string; sessionId: string; foldedMessages: number; summaryTokens?: number; costUSD: number; latencyMs: number; calls: number }
   | { event: "memory.facts"; userId: string; sessionId: string; upserted: string[]; removed: string[]; costUSD: number; latencyMs: number; invalid?: string }
   | { event: "memory.error"; userId: string; sessionId: string; task: string; message: string };
@@ -37,6 +55,7 @@ export interface ChatServiceOptions {
   store: MemoryStore;
   provider: Provider;
   limits: ContextLimits;
+  knowledge?: KnowledgeProvider;
   systemPrompt?: string;
   log?: (event: MemoryEvent) => void;
   now?: () => Date;
@@ -57,6 +76,7 @@ export class ChatService {
   readonly #store: MemoryStore;
   readonly #provider: Provider;
   readonly #limits: ContextLimits;
+  readonly #knowledge?: KnowledgeProvider;
   readonly #systemPrompt: string;
   readonly #log: (event: MemoryEvent) => void;
   readonly #now: () => Date;
@@ -66,6 +86,7 @@ export class ChatService {
     this.#store = options.store;
     this.#provider = options.provider;
     this.#limits = options.limits;
+    this.#knowledge = options.knowledge;
     this.#systemPrompt = options.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
     this.#log = options.log ?? (() => {});
     this.#now = options.now ?? (() => new Date());
@@ -76,7 +97,7 @@ export class ChatService {
     const learnFacts = request.learnFacts ?? useFacts;
     const key = `${userId}:${sessionId}`;
 
-    const result = this.#enqueue(key, () => this.#answer({ ...request, mode, useFacts }));
+    const result = this.#enqueue(key, () => this.#answer({ ...request, mode, useFacts, useKnowledge: request.useKnowledge ?? true }));
     // Background upkeep: queued right behind the turn (so it runs before the session's next turn)
     // and skipped if the turn failed. The caller does not wait for it.
     void this.#enqueue(key, async () => {
@@ -90,9 +111,15 @@ export class ChatService {
     while (this.#queues.has(`${userId}:${sessionId}`)) await this.#queues.get(`${userId}:${sessionId}`);
   }
 
-  async #answer(req: Required<Pick<TurnRequest, "userId" | "sessionId" | "message" | "mode" | "useFacts">>): Promise<TurnResult> {
+  async #answer(req: TurnRequest & Required<Pick<TurnRequest, "mode" | "useFacts" | "useKnowledge">>): Promise<TurnResult> {
     const { userId, sessionId, message, mode } = req;
     const [session, facts] = await Promise.all([this.#store.loadSession(userId, sessionId), req.useFacts ? this.#store.loadFacts(userId) : []]);
+
+    // Retrieval sees recent turns so follow-up questions can be resolved before searching.
+    const knowledge = this.#knowledge && req.useKnowledge ? this.#knowledge : undefined;
+    const retrieved = knowledge
+      ? await knowledge.retrieve(message, session.turns.slice(-this.#limits.windowTurns * MESSAGES_PER_TURN))
+      : { sources: [], queries: [], costUSD: 0 };
 
     let summaryCost = 0;
     const context = await buildContext({
@@ -107,12 +134,14 @@ export class ChatService {
         summaryCost += s.costUSD;
         return s.summary;
       },
+      ...(knowledge && { knowledge: { items: retrieved.sources, render: knowledge.render } }),
     });
+    req.onSources?.(context.knowledge);
     if (context.summaryChanged) {
       await this.#store.saveSummary(userId, sessionId, context.session.summary, context.session.summarizedCount);
     }
 
-    const r = await chat(this.#provider, { messages: context.messages }, { tag: `chat/${sessionId}` });
+    const r = await chat(this.#provider, { messages: context.messages }, { tag: `chat/${sessionId}`, onToken: req.onToken });
     const at = this.#now().toISOString();
     const turns: Turn[] = [
       { role: "user", content: message, at },
@@ -120,9 +149,20 @@ export class ChatService {
     ];
     await this.#store.appendTurns(userId, sessionId, turns);
 
-    const usage = { promptTokens: r.usage?.prompt_tokens ?? 0, completionTokens: r.usage?.completion_tokens ?? 0, costUSD: (r.costUSD ?? 0) + summaryCost };
-    this.#log({ event: "chat.turn", userId, sessionId, tokensIn: usage.promptTokens, tokensOut: usage.completionTokens, costUSD: usage.costUSD, latencyMs: r.latencyMs, ...context.report });
-    return { reply: r.text, usage, latencyMs: r.latencyMs, context: context.report };
+    const usage = { promptTokens: r.usage?.prompt_tokens ?? 0, completionTokens: r.usage?.completion_tokens ?? 0, costUSD: (r.costUSD ?? 0) + summaryCost + retrieved.costUSD };
+    const citations = extractCitations(r.text, context.knowledge);
+    this.#log({
+      event: "chat.turn",
+      userId,
+      sessionId,
+      tokensIn: usage.promptTokens,
+      tokensOut: usage.completionTokens,
+      costUSD: usage.costUSD,
+      latencyMs: r.latencyMs,
+      ...context.report,
+      ...(knowledge && { citedSources: citations.cited.length, invalidCitations: citations.invalid.length }),
+    });
+    return { reply: r.text, usage, latencyMs: r.latencyMs, context: context.report, sources: context.knowledge, citations, searchQueries: retrieved.queries };
   }
 
   async #maintain(userId: string, sessionId: string, mode: MemoryMode, learnFrom: string | null): Promise<void> {

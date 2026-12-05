@@ -1,0 +1,1123 @@
+{
+  "date": "2026-12-05T21:49:01.395Z",
+  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "collection": "k8s_512",
+  "generator": "hosted:gpt-5-mini (reasoning minimal)",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "results": [
+    {
+      "variant": "baseline",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rewrite": false,
+        "rerank": false,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 0.75,
+        "recall": 0.675,
+        "mrr": 0.571,
+        "medianRetrievalMs": 22
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 72.70579100000003,
+          "queries": [
+            "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?"
+          ],
+          "retrieved": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/replicaset.md"
+          ]
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 26.072542,
+          "queries": [
+            "How do I run a batch task to completion and have it retried if it fails?"
+          ],
+          "retrieved": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md"
+          ]
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 19.093042000000025,
+          "queries": [
+            "How can I schedule a backup to run every night at 2 am?"
+          ],
+          "retrieved": [
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/cron-jobs.md"
+          ]
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 26.445666999999958,
+          "queries": [
+            "What is the difference between liveness, readiness and startup probes?"
+          ],
+          "retrieved": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ]
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 15.681749999999965,
+          "queries": [
+            "How are sidecar containers different from init containers?"
+          ],
+          "retrieved": [
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "configuration/_index.md",
+            "workloads/pods/sidecar-containers.md"
+          ]
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 22.074333000000024,
+          "queries": [
+            "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "overview/working-with-objects/finalizers.md",
+            "workloads/pods/pod-lifecycle.md"
+          ]
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 24.275792000000024,
+          "queries": [
+            "Which quality of service class does a pod get if every container's requests equal its limits?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ]
+        },
+        {
+          "id": "g08",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 21.840749999999957,
+          "queries": [
+            "How do I cap the total CPU and memory that one team can use in its namespace?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/windows-resource-management.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/pod-qos.md"
+          ]
+        },
+        {
+          "id": "g09",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 23.54499999999996,
+          "queries": [
+            "How can I give containers default memory requests and limits when they don't specify any?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/pod-qos.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md"
+          ]
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 24.23020800000006,
+          "queries": [
+            "How can an application inside a pod learn its own pod name and namespace without calling the API server?"
+          ],
+          "retrieved": [
+            "workloads/pods/_index.md",
+            "services-networking/service.md",
+            "overview/working-with-objects/common-labels.md",
+            "workloads/pods/downward-api.md",
+            "overview/working-with-objects/common-labels.md"
+          ]
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 21.36479099999997,
+          "queries": [
+            "How do I route external HTTP traffic to different services based on the host name?"
+          ],
+          "retrieved": [
+            "services-networking/service.md",
+            "services-networking/ingress.md",
+            "services-networking/gateway.md",
+            "services-networking/service.md",
+            "services-networking/ingress.md"
+          ]
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 20.03220900000008,
+          "queries": [
+            "What DNS name should a pod use to reach a service in another namespace?"
+          ],
+          "retrieved": [
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md"
+          ]
+        },
+        {
+          "id": "g13",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 21.655624999999986,
+          "queries": [
+            "How do I keep a database's data when its pod is rescheduled onto a different node?"
+          ],
+          "retrieved": [
+            "configuration/configmap.md",
+            "workloads/pods/_index.md",
+            "storage/volume-populators-and-data-sources.md",
+            "workloads/pods/_index.md",
+            "storage/volume-populators-and-data-sources.md"
+          ]
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 25.246250000000032,
+          "queries": [
+            "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?"
+          ],
+          "retrieved": [
+            "storage/ephemeral-volumes.md",
+            "storage/storage-capacity.md",
+            "storage/dynamic-provisioning.md",
+            "storage/persistent-volumes.md",
+            "storage/windows-storage.md"
+          ]
+        },
+        {
+          "id": "g15",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 22.52866700000004,
+          "queries": [
+            "How do I take a point-in-time copy of a persistent volume?"
+          ],
+          "retrieved": [
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 21.549624999999992,
+          "queries": [
+            "How do I make sure my replicas are spread evenly across availability zones?"
+          ],
+          "retrieved": [
+            "workloads/controllers/deployment.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "services-networking/topology-aware-routing.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ]
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 21.18587500000001,
+          "queries": [
+            "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?"
+          ],
+          "retrieved": [
+            "workloads/pods/advanced-pod-config.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ]
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 24.220332999999982,
+          "queries": [
+            "What are the three Pod Security Standards levels and how are they enforced?"
+          ],
+          "retrieved": [
+            "security/pod-security-admission.md",
+            "security/security-checklist.md",
+            "security/pod-security-standards.md",
+            "security/security-checklist.md",
+            "security/pod-security-admission.md"
+          ]
+        },
+        {
+          "id": "g19",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 28.826416999999992,
+          "queries": [
+            "How can I provide configuration files to a container without rebuilding the image?"
+          ],
+          "retrieved": [
+            "security/security-checklist.md",
+            "containers/images.md",
+            "containers/images.md",
+            "containers/images.md",
+            "workloads/pods/init-containers.md"
+          ]
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 21.441583000000037,
+          "queries": [
+            "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/_index.md",
+            "configuration/manage-resources-containers.md",
+            "resource-management/resource-managers.md"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "rerank",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rewrite": false,
+        "rerank": true,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 0.95,
+        "recall": 0.9,
+        "mrr": 0.854,
+        "medianRetrievalMs": 3584
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 5926.5563329999995,
+          "queries": [
+            "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?"
+          ],
+          "retrieved": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md"
+          ]
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3533.3234170000005,
+          "queries": [
+            "How do I run a batch task to completion and have it retried if it fails?"
+          ],
+          "retrieved": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md"
+          ]
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3252.126542,
+          "queries": [
+            "How can I schedule a backup to run every night at 2 am?"
+          ],
+          "retrieved": [
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/deployment.md",
+            "workloads/pods/init-containers.md"
+          ]
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3422.9064579999995,
+          "queries": [
+            "What is the difference between liveness, readiness and startup probes?"
+          ],
+          "retrieved": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md"
+          ]
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3402.548624999996,
+          "queries": [
+            "How are sidecar containers different from init containers?"
+          ],
+          "retrieved": [
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/sidecar-containers.md"
+          ]
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3429.697165999998,
+          "queries": [
+            "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/disruptions.md"
+          ]
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4394.712582999997,
+          "queries": [
+            "Which quality of service class does a pod get if every container's requests equal its limits?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md"
+          ]
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3377.1007919999975,
+          "queries": [
+            "How do I cap the total CPU and memory that one team can use in its namespace?"
+          ],
+          "retrieved": [
+            "policy/resource-quotas.md",
+            "policy/limit-range.md",
+            "policy/resource-quotas.md",
+            "configuration/windows-resource-management.md",
+            "configuration/manage-resources-containers.md"
+          ]
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 3580.870999999999,
+          "queries": [
+            "How can I give containers default memory requests and limits when they don't specify any?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/downward-api.md",
+            "policy/limit-range.md",
+            "workloads/pods/pod-qos.md"
+          ]
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4314.360832999999,
+          "queries": [
+            "How can an application inside a pod learn its own pod name and namespace without calling the API server?"
+          ],
+          "retrieved": [
+            "workloads/pods/downward-api.md",
+            "workloads/pods/static-pods.md",
+            "security/security-checklist.md",
+            "configuration/configmap.md",
+            "workloads/pods/_index.md"
+          ]
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3692.0189579999933,
+          "queries": [
+            "How do I route external HTTP traffic to different services based on the host name?"
+          ],
+          "retrieved": [
+            "services-networking/ingress.md",
+            "services-networking/gateway.md",
+            "services-networking/service.md",
+            "services-networking/topology-aware-routing.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3678.483248999997,
+          "queries": [
+            "What DNS name should a pod use to reach a service in another namespace?"
+          ],
+          "retrieved": [
+            "services-networking/service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "security/multi-tenancy.md"
+          ]
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3886.049291999996,
+          "queries": [
+            "How do I keep a database's data when its pod is rescheduled onto a different node?"
+          ],
+          "retrieved": [
+            "workloads/controllers/statefulset.md",
+            "workloads/pods/pod-lifecycle.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/_index.md",
+            "scheduling-eviction/pod-scheduling-readiness.md"
+          ]
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3590.155249999996,
+          "queries": [
+            "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?"
+          ],
+          "retrieved": [
+            "storage/dynamic-provisioning.md",
+            "storage/storage-classes.md",
+            "storage/persistent-volumes.md",
+            "storage/storage-capacity.md",
+            "storage/volume-snapshots.md"
+          ]
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3673.058207999995,
+          "queries": [
+            "How do I take a point-in-time copy of a persistent volume?"
+          ],
+          "retrieved": [
+            "storage/volume-snapshots.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/volumes.md",
+            "storage/persistent-volumes.md"
+          ]
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3586.320458000002,
+          "queries": [
+            "How do I make sure my replicas are spread evenly across availability zones?"
+          ],
+          "retrieved": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "workloads/controllers/deployment.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ]
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 3626.2305410000045,
+          "queries": [
+            "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?"
+          ],
+          "retrieved": [
+            "workloads/pods/advanced-pod-config.md",
+            "configuration/manage-resources-containers.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/_index.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ]
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3500.1514580000003,
+          "queries": [
+            "What are the three Pod Security Standards levels and how are they enforced?"
+          ],
+          "retrieved": [
+            "security/pod-security-admission.md",
+            "security/pod-security-standards.md",
+            "security/pod-security-admission.md",
+            "security/security-checklist.md",
+            "security/security-checklist.md"
+          ]
+        },
+        {
+          "id": "g19",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 3494.6064590000024,
+          "queries": [
+            "How can I provide configuration files to a container without rebuilding the image?"
+          ],
+          "retrieved": [
+            "configuration/_index.md",
+            "workloads/pods/init-containers.md",
+            "security/security-checklist.md",
+            "containers/images.md",
+            "architecture/garbage-collection.md"
+          ]
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3497.3971669999883,
+          "queries": [
+            "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "scheduling-eviction/pod-scheduling-readiness.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md"
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "rerank+rewrite",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rewrite": true,
+        "rerank": true,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 1,
+        "recall": 0.95,
+        "mrr": 0.925,
+        "medianRetrievalMs": 7279
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6823.530624999985,
+          "queries": [
+            "What is the difference between a Deployment and a ReplicaSet in Kubernetes, and which resource should I create directly?",
+            "Deployment vs ReplicaSet differences Kubernetes",
+            "when to create Deployment or ReplicaSet kubernetes.io"
+          ],
+          "retrieved": [
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/_index.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md"
+          ]
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 8472.058292000002,
+          "queries": [
+            "How do I run a batch task to completion in Kubernetes and have it retried if it fails?",
+            "Kubernetes Job run to completion retry on failure",
+            "batch/v1 Job backoffLimit restartPolicy"
+          ],
+          "retrieved": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md"
+          ]
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 9326.423832999993,
+          "queries": [
+            "How can I schedule a backup Job to run every night at 2 AM in Kubernetes?",
+            "CronJob schedule nightly 2am cron expression",
+            "batch/v1 CronJob schedule cron expression \"0 2 * * *\""
+          ],
+          "retrieved": [
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md"
+          ]
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6654.402000000002,
+          "queries": [
+            "What is the difference between livenessProbe, readinessProbe, and startupProbe in Kubernetes Pod containers?",
+            "livenessProbe vs readinessProbe vs startupProbe Kubernetes",
+            "kubelet probe types liveness readiness startup documentation"
+          ],
+          "retrieved": [
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/init-containers.md"
+          ]
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6420.80562400003,
+          "queries": [
+            "How are sidecar containers different from init containers in a Kubernetes Pod?",
+            "sidecar container vs init container Kubernetes differences",
+            "initContainers vs sidecar containers Kubernetes Pod lifecycle"
+          ],
+          "retrieved": [
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md"
+          ]
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 7856.888416000002,
+          "queries": [
+            "When I delete a Pod, how long does Kubernetes wait before forcibly killing the Pod's containers, and can I change that timeout?",
+            "Pod deletion grace period terminationGracePeriodSeconds",
+            "pod deletion timeout SIGTERM SIGKILL kubelet grace period"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md"
+          ]
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 7219.240124000004,
+          "queries": [
+            "Which Pod QoS (Quality of Service) class is assigned when every container in the Pod has its resource requests equal to its resource limits?",
+            "Pod QoS class requests equal limits",
+            "kubernetes pod qos Guaranteed Burstable BestEffort requests limits"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "resource-management/resource-managers.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md"
+          ]
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6988.263875000004,
+          "queries": [
+            "How do I cap the total CPU and memory that one team can use in a specific Namespace in Kubernetes?",
+            "ResourceQuota CPU memory limit per namespace",
+            "resourcequota.spec.hard kubernetes CPU memory"
+          ],
+          "retrieved": [
+            "policy/resource-quotas.md",
+            "configuration/manage-resources-containers.md",
+            "policy/resource-quotas.md",
+            "security/multi-tenancy.md",
+            "configuration/manage-resources-containers.md"
+          ]
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 6990.31150000004,
+          "queries": [
+            "How can I provide default memory requests and limits for containers that do not specify resource requests and limits?",
+            "LimitRange default memory requests and limits",
+            "LimitRange spec.limits request limit memory"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "policy/limit-range.md",
+            "policy/limit-range.md",
+            "policy/limit-range.md",
+            "configuration/manage-resources-containers.md"
+          ]
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 10874.237417000026,
+          "queries": [
+            "How can an application running inside a Pod learn its own Pod name and namespace without calling the Kubernetes API server?",
+            "Downward API pod name namespace example",
+            "envFrom downward API metadata.name metadata.namespace"
+          ],
+          "retrieved": [
+            "workloads/pods/downward-api.md",
+            "workloads/pods/_index.md",
+            "containers/container-environment.md",
+            "workloads/controllers/_index.md",
+            "services-networking/_index.md"
+          ]
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 9064.70524900005,
+          "queries": [
+            "How do I route external HTTP traffic to different Kubernetes Services based on the request hostname?",
+            "Ingress host-based routing Kubernetes",
+            "Ingress resource rules host path routing"
+          ],
+          "retrieved": [
+            "services-networking/ingress.md",
+            "services-networking/ingress.md",
+            "services-networking/ingress.md",
+            "services-networking/ingress.md",
+            "services-networking/service.md"
+          ]
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 5794.001958000037,
+          "queries": [
+            "What DNS name should a Pod use to reach a Service in another Namespace?",
+            "Service DNS name cross-namespace fully qualified domain name Kubernetes",
+            "Kubernetes service DNS format <service>.<namespace>.svc.cluster.local"
+          ],
+          "retrieved": [
+            "security/multi-tenancy.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md"
+          ]
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 11460.20879199999,
+          "queries": [
+            "How do I keep a database's data when its Pod is rescheduled onto a different node?",
+            "PersistentVolume and PersistentVolumeClaim for stateful applications",
+            "StatefulSet vs Deployment persistent storage best practices"
+          ],
+          "retrieved": [
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md",
+            "storage/persistent-volumes.md",
+            "workloads/controllers/statefulset.md",
+            "storage/volumes.md"
+          ]
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 7978.250834000006,
+          "queries": [
+            "How can PersistentVolumes be created automatically when a user requests a volume, instead of an administrator pre-creating PersistentVolumes?",
+            "Dynamic provisioning PersistentVolumeClaim PersistentVolume provisioning",
+            "PersistentVolumeClaim storageClass dynamic provisioning storageclass.kubernetes.io/is-default-class"
+          ],
+          "retrieved": [
+            "storage/dynamic-provisioning.md",
+            "storage/dynamic-provisioning.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/storage-classes.md"
+          ]
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 7339.686292999977,
+          "queries": [
+            "How do I take a point-in-time copy (snapshot) of a PersistentVolume or PVC in Kubernetes?",
+            "VolumeSnapshot CSI snapshot PersistentVolumeClaim snapshotting",
+            "VolumeSnapshotClass VolumeSnapshot API Kubernetes"
+          ],
+          "retrieved": [
+            "storage/volume-snapshots.md",
+            "storage/volume-snapshots.md",
+            "storage/persistent-volumes.md",
+            "storage/volume-pvc-datasource.md",
+            "storage/volume-snapshots.md"
+          ]
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 7130.078875000036,
+          "queries": [
+            "How do I make sure my Pod replicas are spread evenly across Kubernetes availability zones (topology.kubernetes.io/zone)?",
+            "Pod topologySpreadConstraints availability zones topology.kubernetes.io/zone",
+            "pod anti-affinity topologySpreadConstraints evenly distribute across zones"
+          ],
+          "retrieved": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/assign-pod-node.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ]
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 6686.869916000025,
+          "queries": [
+            "If a high-priority Pod cannot be scheduled, how does Kubernetes make room for the high-priority Pod?",
+            "Pod Priority and Preemption how preemption works",
+            "scheduling.k8s.io PriorityClass preemption Kubernetes"
+          ],
+          "retrieved": [
+            "workloads/pods/advanced-pod-config.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ]
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 8999.826417999982,
+          "queries": [
+            "What are the three Pod Security Standards levels and how are those Pod Security Standards levels enforced in Kubernetes?",
+            "Pod Security Standards levels privileged baseline restricted",
+            "PodSecurity admission controller enforcement modes audit enforce warn"
+          ],
+          "retrieved": [
+            "security/pod-security-admission.md",
+            "security/pod-security-standards.md",
+            "security/pod-security-admission.md",
+            "security/security-checklist.md",
+            "security/pod-security-standards.md"
+          ]
+        },
+        {
+          "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 9960.656792000023,
+          "queries": [
+            "How can I provide configuration files to a container without rebuilding the container image in Kubernetes?",
+            "ConfigMap mount files into Pod container",
+            "kubernetes ConfigMap as file volume or environment variables"
+          ],
+          "retrieved": [
+            "configuration/configmap.md",
+            "configuration/configmap.md",
+            "security/security-checklist.md",
+            "configuration/configmap.md",
+            "configuration/_index.md"
+          ]
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 6942.399124999996,
+          "queries": [
+            "Why does a Pod remain in Pending with an \"Insufficient cpu\" message, and how do Pod resource requests and limits affect Kubernetes scheduling?",
+            "Pod Pending Insufficient cpu scheduling resource requests Kubernetes",
+            "kubernetes scheduler resourceRequests resourceLimits cpu memory Pod scheduling"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/_index.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

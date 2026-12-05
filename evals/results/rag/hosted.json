@@ -1,0 +1,1535 @@
+{
+  "date": "2026-12-05T21:56:46.584Z",
+  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "collection": "k8s_512",
+  "generator": "hosted:gpt-5-mini (reasoning minimal)",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "results": [
+    {
+      "variant": "baseline",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rewrite": false,
+        "rerank": false,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 0.75,
+        "recall": 0.675,
+        "mrr": 0.571,
+        "medianRetrievalMs": 40,
+        "faithfulness": 0.852,
+        "fullyFaithful": 14,
+        "citedExpected": 0.75,
+        "invalidCitations": 0,
+        "answerCostUSD": 0.01676
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 60.9015,
+          "queries": [
+            "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?"
+          ],
+          "retrieved": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/replicaset.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A ReplicaSet’s purpose is to maintain a stable set of identical Pods (create/delete Pods to match .spec.replicas) and it links to Pods via ownerReferences; it uses a selector and a pod template to acquire and create Pods as needed [1].  \nA Deployment is a higher‑level controller that provides declarative updates for Pods and ReplicaSets: you declare desired state in a Deployment and its controller creates/updates ReplicaSets and rolls out changes at a controlled rate (creating new ReplicaSets, scaling them up/down, supporting rollbacks, pausing/resuming, etc.) [4, 3].\n\nBecause Deployments manage ReplicaSets and provide declarative updates and rollout features, you should create a Deployment rather than managing ReplicaSets directly in most cases (use a ReplicaSet directly only if you need custom update orchestration or do not require updates) [1, 4].",
+          "answerCostUSD": 0.00100025
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 40.04266599999937,
+          "queries": [
+            "How do I run a batch task to completion and have it retried if it fails?"
+          ],
+          "retrieved": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Create a Job: a Job creates one or more Pods and will retry Pods until a specified number of successful completions is reached [2]. A simple single-run batch task is a Job with default completions (1) and will start a new Pod if the first Pod fails or is deleted [2]. Control retry behavior with .spec.backoffLimit (number of retries before the Job is marked failed; default 6) — failed Pods are recreated with exponential backoff (10s, 20s, 40s … capped at 10 minutes) [1, 4]. For parallel/ indexed Jobs see .spec.completions, .spec.parallelism and optional .spec.completionMode=\"Indexed\" (and per-index retry via .spec.backoffLimitPerIndex) [5, 1]. Use restartPolicy=\"Never\" when debugging to avoid Pod restarts obscuring failures [1].",
+          "answerCostUSD": 0.00045485
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 41.932332999999744,
+          "queries": [
+            "How can I schedule a backup to run every night at 2 am?"
+          ],
+          "retrieved": [
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/cron-jobs.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use a CronJob with a schedule that follows cron syntax; \"every night at 2 AM\" is \"0 2 * * *\" [3]. The .spec.schedule field of a CronJob must be set to that value (for example: .spec.schedule: \"0 2 * * *\") [3].",
+          "answerCostUSD": 0.0007485
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 37.221166999999696,
+          "queries": [
+            "What is the difference between liveness, readiness and startup probes?"
+          ],
+          "retrieved": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "- Liveness probes determine when to restart a container (they detect problems like deadlocks). If a container fails its liveness probe more times than configured, the kubelet restarts that container [3]. Liveness probes do not wait for readiness probes and can be delayed with initialDelaySeconds or by using a startup probe [3, 5]. Liveness probes must be used carefully because incorrect configuration can cause cascading restarts under load [1, 3].\n\n- Readiness probes determine when a container is ready to accept traffic. If a readiness probe fails, the Pod’s IP is removed from Service EndpointSlices so it stops receiving traffic; readiness probes run for the container’s whole lifecycle and can be used to delay sending traffic until initialization or to take a container out of service for maintenance [1, 3, 4].\n\n- Startup probes verify that the application in a container has finished starting. If configured, Kubernetes will not run liveness or readiness probes until the startup probe succeeds, giving long-starting containers extra time; startup probes run only at startup, and if they fail the kubelet kills the container (subject to its restart policy) [3, 2].",
+          "answerCostUSD": 0.0011265
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 25.722874999999476,
+          "queries": [
+            "How are sidecar containers different from init containers?"
+          ],
+          "retrieved": [
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "configuration/_index.md",
+            "workloads/pods/sidecar-containers.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "- Sidecar containers run concurrently with the main application container and remain active for the lifetime of the Pod, whereas init containers run sequentially before the main containers start and must complete successfully before the Pod becomes ready [1, 2, 5].  \n- Init containers run to completion and do not continue alongside the main containers; sidecars run alongside and provide supporting functionality without executing the primary application logic [1, 2, 5].  \n- Sidecars have independent lifecycles: they can be started, stopped, and restarted without affecting app containers; init containers are ordered and must finish before the next one runs or before app containers start [2, 1].  \n- Init containers do not support lifecycle, livenessProbe, readinessProbe, or startupProbe fields; sidecars (being running containers) do support probes to control their lifecycle [1, 2].  \n- Both share the Pod’s network and can share volumes, but init containers cannot exchange messages with app containers during startup (only one-way data via volumes); sidecars can interact directly with app containers while running [2, 1].  \n- Kubernetes implements sidecars as a special case of init containers (restartable containers defined under spec.initContainers with restartPolicy set to keep them running), which lets them benefit from init ordering while continuing to run for the Pod’s lifetime [3, 5].",
+          "answerCostUSD": 0.00118025
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 44.803625000000466,
+          "queries": [
+            "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "overview/working-with-objects/finalizers.md",
+            "workloads/pods/pod-lifecycle.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "By default, Kubernetes gives a Pod a 30-second graceful termination period before forcibly killing its containers [1]. You can change that grace period when deleting a Pod (for example with kubectl delete --grace-period=<seconds>) to specify a different timeout [1]. Setting --grace-period=0 together with --force causes immediate (forcible) deletion from the API server and triggers immediate cleanup on the node; note the API server does not wait for kubelet confirmation and the process may continue running on the node briefly before being killed [1]. The kubelet sends SIGTERM (or the container image STOPSIGNAL) first and sends SIGKILL after the grace period expires [2].",
+          "answerCostUSD": 0.0003898
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 40.45658299999923,
+          "queries": [
+            "Which quality of service class does a pod get if every container's requests equal its limits?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "If every Container in the Pod has both CPU and memory requests and limits, and each request equals its corresponding limit, the Pod is assigned the Guaranteed QoS class [1, 2].",
+          "answerCostUSD": 0.00063825
+        },
+        {
+          "id": "g08",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 40.05249999999796,
+          "queries": [
+            "How do I cap the total CPU and memory that one team can use in its namespace?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/windows-resource-management.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/pod-qos.md"
+          ],
+          "faithfulness": 0.25,
+          "unsupported": [
+            "The provided sources do not contain instructions for capping total CPU and memory usage per namespace.",
+            "The sources do not mention ResourceQuota or LimitRange.",
+            "The answer cannot invent steps or commands."
+          ],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "The provided sources do not contain instructions for capping total CPU and memory usage per namespace (for example, using ResourceQuota or LimitRange). I can't invent steps or commands; the sources only describe how requests/limits work for pods/containers, CPU and memory enforcement, and kubelet cgroup behavior [1,3,4,5,2]. If you want, provide documentation excerpts about ResourceQuota or namespace-level controls and I will answer based only on those.",
+          "answerCostUSD": 0.0008475
+        },
+        {
+          "id": "g09",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 37.9721669999999,
+          "queries": [
+            "How can I give containers default memory requests and limits when they don't specify any?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/pod-qos.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md"
+          ],
+          "faithfulness": 0,
+          "unsupported": [
+            "The provided sources do not include any information about configuring default resource requests or limits.",
+            "The provided documents do not answer how to give containers default memory requests and limits when they do not specify any."
+          ],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "The provided sources do not include any information about configuring default resource requests or limits (for example via LimitRanges or a mutating admission webhook). I can't answer from the given documents. [1–5]",
+          "answerCostUSD": 0.00073175
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 44.61958400000003,
+          "queries": [
+            "How can an application inside a pod learn its own pod name and namespace without calling the API server?"
+          ],
+          "retrieved": [
+            "workloads/pods/_index.md",
+            "services-networking/service.md",
+            "overview/working-with-objects/common-labels.md",
+            "workloads/pods/downward-api.md",
+            "overview/working-with-objects/common-labels.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "An application in a Pod can get its Pod name and namespace via the Downward API without calling the API server: inject them as environment variables or expose them as files in a downwardAPI volume using fieldRef for metadata.name and metadata.namespace [4].",
+          "answerCostUSD": 0.000754
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 40.07345900000655,
+          "queries": [
+            "How do I route external HTTP traffic to different services based on the host name?"
+          ],
+          "retrieved": [
+            "services-networking/service.md",
+            "services-networking/ingress.md",
+            "services-networking/gateway.md",
+            "services-networking/service.md",
+            "services-networking/ingress.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use an Ingress (or Gateway + HTTPRoute) that defines host-based routing rules. An Ingress rule can list an optional host and one or more paths; a request’s Host header (and path) must match a rule before the Ingress routes traffic to the specified Service backend [5]. Example: create an Ingress with rules that map host first.bar.com → service1 and second.bar.com → service2 (an ingress controller will program a load balancer to satisfy the Ingress and expose its address) [2, 5]. Alternatively, with Gateway API, create a Gateway (listener address assigned by the controller) and an HTTPRoute that specifies hostnames and backendRefs to Services to achieve the same host-based routing [3].",
+          "answerCostUSD": 0.00097675
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 39.1497920000038,
+          "queries": [
+            "What DNS name should a pod use to reach a service in another namespace?"
+          ],
+          "retrieved": [
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A Pod should include the service's namespace in the name, e.g. use\ndata.prod (or the fully qualified name data.prod.svc.cluster.local) to reach the data Service in the prod namespace from a Pod in another namespace [1].",
+          "answerCostUSD": 0.00075875
+        },
+        {
+          "id": "g13",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 44.87416600000142,
+          "queries": [
+            "How do I keep a database's data when its pod is rescheduled onto a different node?"
+          ],
+          "retrieved": [
+            "configuration/configmap.md",
+            "workloads/pods/_index.md",
+            "storage/volume-populators-and-data-sources.md",
+            "workloads/pods/_index.md",
+            "storage/volume-populators-and-data-sources.md"
+          ],
+          "faithfulness": 0.2,
+          "unsupported": [
+            "The sources describe using persistent volumes and PVCs so data survives pod rescheduling.",
+            "You should attach your database to a PersistentVolumeClaim so its storage is independent of the Pod lifecycle.",
+            "When the Pod is rescheduled on another node, the PVC can be re-mounted to the new Pod.",
+            "If you need to populate a volume from another source such as a snapshot or clone, you can use volume data sources or volume populators."
+          ],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "The sources describe using persistent volumes (PVCs) and populated volumes so data survives pod rescheduling: attach your database to a PersistentVolumeClaim (PVC) so its storage is independent of the Pod lifecycle; when the Pod is rescheduled on another node the PVC can be re-mounted to the new Pod (see guidance to learn about Persistent Volumes) [5]. If you need to populate a volume from another source (snapshot/clone), use volume data sources / volume populators and, for cross-namespace sources, configure ReferenceGrant and enable the appropriate feature gates so the PVC can be created from that data source [3, 5].",
+          "answerCostUSD": 0.00088775
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 47.30658300000505,
+          "queries": [
+            "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?"
+          ],
+          "retrieved": [
+            "storage/ephemeral-volumes.md",
+            "storage/storage-capacity.md",
+            "storage/dynamic-provisioning.md",
+            "storage/persistent-volumes.md",
+            "storage/windows-storage.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can enable dynamic volume provisioning: cluster administrators create one or more StorageClass objects that specify a provisioner and parameters, and when a user creates a PersistentVolumeClaim Kubernetes automatically provisions a PersistentVolume for that claim instead of requiring an admin to pre-create volumes [3].",
+          "answerCostUSD": 0.00076175
+        },
+        {
+          "id": "g15",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 37.404624999995576,
+          "queries": [
+            "How do I take a point-in-time copy of a persistent volume?"
+          ],
+          "retrieved": [
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md"
+          ],
+          "faithfulness": 0.8181818181818182,
+          "unsupported": [
+            "This is a point-in-time copy.",
+            "You should specify the snapshot name and a storageClass that uses an out-of-tree CSI plugin."
+          ],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "The provided sources describe snapshot and clone features: you can create a PersistentVolumeClaim from a VolumeSnapshot (point-in-time copy) using a CSI-based snapshot by setting the PVC's dataSource to the VolumeSnapshot (kind: VolumeSnapshot, apiGroup: snapshot.storage.k8s.io) and specifying the snapshot name and a storageClass that uses an out-of-tree CSI plugin [1]. Volume snapshots only support out-of-tree CSI volume plugins; in-tree plugins are deprecated [1]. Volume cloning (creating a PVC from an existing PVC) is also available for CSI volume plugins by setting the PVC's dataSource to the existing PersistentVolumeClaim name and kind PersistentVolumeClaim [1].",
+          "answerCostUSD": 0.000924
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 32.45316699999967,
+          "queries": [
+            "How do I make sure my replicas are spread evenly across availability zones?"
+          ],
+          "retrieved": [
+            "workloads/controllers/deployment.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "services-networking/topology-aware-routing.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use Pod topology spread constraints to declare that Pods must be spread across an availability-zone topology (nodes labeled with their zone). The scheduler will try to place Pods evenly across the topologyKey you choose (for example a node label like zone) and you can control strictness with whenUnsatisfiable (e.g., DoNotSchedule) and maxSkew to limit allowed imbalance [2, 5]. Pods and their topologySpreadConstraints must have matching labelSelector so each Pod counts in spread calculations; otherwise spreading can be incorrect [3]. Note the scheduler determines topology domains from existing nodes, so empty node pools (scaled to zero) won't be considered until a node appears [3].",
+          "answerCostUSD": 0.00090575
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 43.81900000000314,
+          "queries": [
+            "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?"
+          ],
+          "retrieved": [
+            "workloads/pods/advanced-pod-config.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "If a high-priority Pod cannot be scheduled due to lack of resources, the kube-scheduler will try to preempt (evict) lower-priority Pods to make room for the higher-priority Pod [1]. The scheduler selects victims with the lowest priorities first and prefers nodes whose set of Pods has the lowest priority; it also attempts (best-effort) to avoid preempting Pods protected by PodDisruptionBudgets, but may violate them if no other victims exist [1, 2, 5]. Preemption only removes Pods with lower priority than the pending Pod and may remove the minimum number necessary to make the pending Pod schedulable [2, 5].",
+          "answerCostUSD": 0.00091525
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 38.69062500000291,
+          "queries": [
+            "What are the three Pod Security Standards levels and how are they enforced?"
+          ],
+          "retrieved": [
+            "security/pod-security-admission.md",
+            "security/security-checklist.md",
+            "security/pod-security-standards.md",
+            "security/security-checklist.md",
+            "security/pod-security-admission.md"
+          ],
+          "faithfulness": 0.9166666666666666,
+          "unsupported": [
+            "Pod Security is enforced at namespace creation time."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The three Pod Security Standards levels are privileged, baseline, and restricted [1].  \nThey are enforced by the built‑in Pod Security admission controller at namespace creation time using per‑namespace labels that set a mode and level: modes are enforce (reject violating pods), audit (add an audit annotation but allow), and warn (show a user warning but allow) [1, 5]. Enforcement is applied to pods; audit and warn modes are also applied to workload resources (pod templates) to help catch violations early, while enforce mode is not applied to workload resources, only to the resulting pods [5].",
+          "answerCostUSD": 0.00084
+        },
+        {
+          "id": "g19",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 34.73433400000067,
+          "queries": [
+            "How can I provide configuration files to a container without rebuilding the image?"
+          ],
+          "retrieved": [
+            "security/security-checklist.md",
+            "containers/images.md",
+            "containers/images.md",
+            "containers/images.md",
+            "workloads/pods/init-containers.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "The sources describe using init containers to place values into configuration files (for example: \"Place values into a configuration file and run a template tool to dynamically generate a configuration file for the main app container\") and to clone content into a shared Volume that the app container can use [5]. They also note that init containers can have different images (so you don't need to add tools to the app image) and run to completion before app containers start, letting them prepare files in a Volume that app containers then read [5].",
+          "answerCostUSD": 0.00086075
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 36.2711249999993,
+          "queries": [
+            "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/_index.md",
+            "configuration/manage-resources-containers.md",
+            "resource-management/resource-managers.md"
+          ],
+          "faithfulness": 0.8571428571428571,
+          "unsupported": [
+            "Resource quotas can limit total namespace consumption and prevent scheduling if quotas are exhausted."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A Pod stays Pending with a FailedScheduling / \"insufficient cpu\" message because the scheduler cannot find any node whose allocatable resources can satisfy the Pod's resource requests (so the Pod remains unscheduled) [1]. The scheduler reports events showing that no nodes are available (for example \"0/42 nodes available: insufficient cpu\") when requests exceed node allocatable capacity [1, 4].\n\nResource requests determine whether a Pod \"fits\" on a node: the scheduler uses each Pod's CPU and memory requests when deciding placement and compares them to each Node's .status.allocatable (which is less than node capacity because system daemons reserve some resources) [2]. If a Pod requests more CPU than any node's allocatable CPUs (or more memory than allocatable memory), it will never be scheduled until you either increase node capacity, reduce the Pod's requests, terminate other Pods to free resources, or change taints/tolerations so other nodes are considered [1, 2]. Resource quotas can also limit total namespace consumption and prevent scheduling if quotas are exhausted [2].",
+          "answerCostUSD": 0.001059
+        }
+      ]
+    },
+    {
+      "variant": "rerank",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rewrite": false,
+        "rerank": true,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 0.95,
+        "recall": 0.9,
+        "mrr": 0.854,
+        "medianRetrievalMs": 3482,
+        "faithfulness": 0.975,
+        "fullyFaithful": 17,
+        "citedExpected": 0.95,
+        "invalidCitations": 0,
+        "answerCostUSD": 0.01771
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4650.786876000013,
+          "queries": [
+            "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?"
+          ],
+          "retrieved": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A ReplicaSet maintains a stable set of identical Pods by creating and deleting Pods to reach a desired replicas count; it is linked to its Pods via ownerReferences and matches Pods by a selector and pod template [1]. A Deployment is a higher‑level controller that provides declarative updates for Pods and ReplicaSets: you declare desired state in a Deployment and the Deployment controller creates/upgrades ReplicaSets, performs controlled rollouts, rollbacks, scaling, and other lifecycle actions [2, 5]. Therefore you should generally create a Deployment rather than managing ReplicaSets directly, unless you need custom update orchestration or you don't require updates at all [1].",
+          "answerCostUSD": 0.0008635
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3777.080500000011,
+          "queries": [
+            "How do I run a batch task to completion and have it retried if it fails?"
+          ],
+          "retrieved": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Create a Job. A Job creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate; when the specified successful completions is reached, the Job is complete [1]. By default a simple (non‑parallel) Job runs one Pod and will start a new Pod if the first Pod fails (for example due to node failure) [1]. Configure the Job’s .spec.completions/.spec.parallelism for parallelism modes as needed (leave both unset for a single non‑parallel Job) [3]. Control how many retries are allowed with .spec.backoffLimit (defaults to 6); failed Pods are recreated with exponential backoff (10s, 20s, 40s … capped at 10m) and when the backoff limit is exceeded the Job is marked failed [4, 2].",
+          "answerCostUSD": 0.00095475
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3482.6491239999887,
+          "queries": [
+            "How can I schedule a backup to run every night at 2 am?"
+          ],
+          "retrieved": [
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/deployment.md",
+            "workloads/pods/init-containers.md"
+          ],
+          "faithfulness": 0.6666666666666666,
+          "unsupported": [
+            "This will create a Job every night at 02:00.",
+            "This will create a Job according to the cluster's schedule interpretation."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Set the CronJob's .spec.schedule to the cron expression for 2:00 AM daily: \"0 2 * * *\" [3]. The schedule field is required and uses standard cron syntax (minute hour day-of-month month day-of-week) [3]. For example, a CronJob manifest would include:\n\n.spec:\n  schedule: \"0 2 * * *\"\n\nThis will create a Job every night at 02:00 according to the cluster's schedule interpretation [1, 3].",
+          "answerCostUSD": 0.000834
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3504.150248999984,
+          "queries": [
+            "What is the difference between liveness, readiness and startup probes?"
+          ],
+          "retrieved": [
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md"
+          ],
+          "faithfulness": 0.9411764705882353,
+          "unsupported": [
+            "Liveness probes run periodically during the container’s lifetime."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "- Startup probes verify whether the application in a container has finished starting. If configured, Kubernetes does not run liveness or readiness probes until the startup probe succeeds; it is only executed at startup and if it fails the kubelet kills the container (subject to the pod restart policy) [1].  \n- Liveness probes determine when to restart a container (for example to recover from a deadlock). They run periodically during the container’s lifetime and if a liveness probe fails more than the configured tolerance the kubelet restarts the container; they do not wait for readiness probes to succeed and can be delayed with initialDelaySeconds or replaced by a startup probe during startup [1, 2].  \n- Readiness probes determine when a container is ready to accept traffic. They run for the container’s whole lifecycle; when a readiness probe fails the Pod is marked not ready and its IP is removed from Service EndpointSlices so it stops receiving traffic [1, 2].",
+          "answerCostUSD": 0.001012
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3410.3011660000047,
+          "queries": [
+            "How are sidecar containers different from init containers?"
+          ],
+          "retrieved": [
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/sidecar-containers.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "- Sidecar containers run alongside the main app container and remain running for the lifetime of the Pod, whereas init containers run to completion before the main application container starts and do not continue running afterwards [1, 4].  \n- Init containers run sequentially and each must succeed before the next (and before app containers start); sidecars can be started and run concurrently with app containers and have independent lifecycles (can be started, stopped, restarted) [1, 2, 4].  \n- Init containers do not support lifecycle probes (`lifecycle`, `livenessProbe`, `readinessProbe`, `startupProbe`), while sidecar containers do support probes to control their lifecycle [1, 2].  \n- Init containers cannot exchange messages with app containers during startup (they stop before app starts); sidecars can interact directly with the app because they share network and (optionally) volumes and run concurrently [2].  \n- Sidecars may be implemented by placing a restartable container in `initContainers` (with `restartPolicy: Always`), causing it to behave as a sidecar that continues running after Pod startup and benefiting from init ordering semantics when mixed with regular init containers [4, 5].",
+          "answerCostUSD": 0.0011155
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3487.3148749999964,
+          "queries": [
+            "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/disruptions.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "By default Kubernetes gives a Pod a 30‑second graceful termination period before forcibly killing its containers [3, 1, 2]. You can change that grace period when deleting a Pod (for example with kubectl delete --grace-period=<seconds>) and set it to 0 to force immediate deletion; note kubectl requires --force together with --grace-period=0 to perform a forced delete [1].",
+          "answerCostUSD": 0.00084875
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3456.5542499999865,
+          "queries": [
+            "Which quality of service class does a pod get if every container's requests equal its limits?"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "If every Container in the Pod has both CPU and memory requests and limits, and each container's CPU request equals its CPU limit and its memory request equals its memory limit, the Pod is assigned the Guaranteed QoS class [1, 2].",
+          "answerCostUSD": 0.000738
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3499.871291000003,
+          "queries": [
+            "How do I cap the total CPU and memory that one team can use in its namespace?"
+          ],
+          "retrieved": [
+            "policy/resource-quotas.md",
+            "policy/limit-range.md",
+            "policy/resource-quotas.md",
+            "configuration/windows-resource-management.md",
+            "configuration/manage-resources-containers.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use a ResourceQuota in that team's namespace to limit aggregate CPU and memory requests and/or limits. ResourceQuota can set items such as requests.cpu (or memory) and limits.cpu (or memory) to cap the total across all non‑terminal pods in the namespace [1, 3]. If a create/update would exceed those hard limits the API server rejects it with HTTP 403 Forbidden [1]. Note: quotas apply per namespace only when a ResourceQuota object exists there, and if cluster capacity is less than the sum of all namespaces' quotas contention is handled first‑come‑first‑served [3].",
+          "answerCostUSD": 0.00090225
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 3370.325874999995,
+          "queries": [
+            "How can I give containers default memory requests and limits when they don't specify any?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/downward-api.md",
+            "policy/limit-range.md",
+            "workloads/pods/pod-qos.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can use a LimitRange to supply defaults for memory requests and limits in a namespace. A LimitRange can declare default memory request and/or default memory limit values that the admission controller applies to containers that do not specify them [4]. Cite: [4].",
+          "answerCostUSD": 0.00071725
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3453.222832999978,
+          "queries": [
+            "How can an application inside a pod learn its own pod name and namespace without calling the API server?"
+          ],
+          "retrieved": [
+            "workloads/pods/downward-api.md",
+            "workloads/pods/static-pods.md",
+            "security/security-checklist.md",
+            "configuration/configmap.md",
+            "workloads/pods/_index.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can use the Downward API to expose Pod fields into the container without calling the API server. The Pod's name (metadata.name) and namespace (metadata.namespace) can be provided either as environment variables or as files in a downwardAPI volume, letting the application read them from its environment or the filesystem [1].",
+          "answerCostUSD": 0.00077875
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3481.909249999997,
+          "queries": [
+            "How do I route external HTTP traffic to different services based on the host name?"
+          ],
+          "retrieved": [
+            "services-networking/ingress.md",
+            "services-networking/gateway.md",
+            "services-networking/service.md",
+            "services-networking/topology-aware-routing.md",
+            "services-networking/service.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use an Ingress with host-based rules (name‑based virtual hosting). An Ingress can route HTTP traffic to different Services based on the Host header (for example, route requests for first.bar.com to service1 and second.bar.com to service2) and the Ingress controller will provision a load balancer that satisfies the Ingress and exposes its address in the Address field [1]. If you need TLS, specify a TLS secret (tls.crt and tls.key) in the Ingress; TLS hosts are multiplexed on port 443 using SNI if the controller supports it [1].",
+          "answerCostUSD": 0.0009135
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3404.8143330000166,
+          "queries": [
+            "What DNS name should a pod use to reach a service in another namespace?"
+          ],
+          "retrieved": [
+            "services-networking/service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "security/multi-tenancy.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A Pod must qualify the Service name with the Service's namespace, e.g. use my-service.my-ns [2]. The fully qualified form my-service.my-ns.svc.<cluster-domain> (for example my-service.my-ns.svc.cluster.local) also works [1, 2].",
+          "answerCostUSD": 0.000755
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3842.7216250000056,
+          "queries": [
+            "How do I keep a database's data when its pod is rescheduled onto a different node?"
+          ],
+          "retrieved": [
+            "workloads/controllers/statefulset.md",
+            "workloads/pods/pod-lifecycle.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/_index.md",
+            "scheduling-eviction/pod-scheduling-readiness.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Kubernetes Pods are ephemeral and a given Pod UID is not rescheduled to another node; replacements are created instead [2]. To keep database data when a Pod is moved, use persistent storage: a StatefulSet creates a PersistentVolumeClaim per Pod from each VolumeClaimTemplate so each Pod gets its own PersistentVolume (backed by a StorageClass or the default) that is mounted when the Pod (re)starts; those PersistentVolumes are not deleted when the Pod or StatefulSet are deleted and must be removed manually if desired [1]. Thus, run the DB with a PersistentVolumeClaim (for example via a StatefulSet's VolumeClaimTemplate) so data persists across Pod replacement and node changes [1, 2].",
+          "answerCostUSD": 0.000953
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3481.803458999988,
+          "queries": [
+            "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?"
+          ],
+          "retrieved": [
+            "storage/dynamic-provisioning.md",
+            "storage/storage-classes.md",
+            "storage/persistent-volumes.md",
+            "storage/storage-capacity.md",
+            "storage/volume-snapshots.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use dynamic volume provisioning: define one or more StorageClass objects that name a provisioner and parameters; when a user creates a PersistentVolumeClaim, the cluster will automatically provision a matching PersistentVolume using the StorageClass instead of requiring an admin to pre-create a PV [1].",
+          "answerCostUSD": 0.00076525
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3487.925125000009,
+          "queries": [
+            "How do I take a point-in-time copy of a persistent volume?"
+          ],
+          "retrieved": [
+            "storage/volume-snapshots.md",
+            "storage/persistent-volumes.md",
+            "storage/persistent-volumes.md",
+            "storage/volumes.md",
+            "storage/persistent-volumes.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You take a point-in-time copy of a persistent volume by creating a VolumeSnapshot, which is a user request for a snapshot of a volume; the snapshot is represented by a VolumeSnapshot object and (for admin-managed snapshots) a VolumeSnapshotContent object on the cluster [1]. VolumeSnapshotClass lets you specify storage-specific attributes for those snapshots [1]. [1]",
+          "answerCostUSD": 0.00073325
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3413.1756250000035,
+          "queries": [
+            "How do I make sure my replicas are spread evenly across availability zones?"
+          ],
+          "retrieved": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "workloads/controllers/deployment.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use Pod topology spread constraints to declare even distribution across your zone topology domain. Set spec.topologySpreadConstraints with a topologyKey that references your zone label (for example topologyKey: topology.kubernetes.io/zone or a custom zone label) and an appropriate maxSkew (e.g., 1) so replicas are balanced across zones; also set whenUnsatisfiable to DoNotSchedule if you want scheduling to block when the constraint can't be satisfied [1, 3]. The topologyKey applies only to nodes with that label (nodes without the label are skipped) [3]. You can also change maxSkew, topologyKey (for node-level distribution), or whenUnsatisfiable (to ScheduleAnyway to allow scheduling even if the constraint is violated) to tune behavior [3, 4]. If you prefer cluster defaults, PodTopologySpread plugin provides cluster-level default constraints you can configure or disable [1, 5].",
+          "answerCostUSD": 0.0010275
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 3452.545000000013,
+          "queries": [
+            "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?"
+          ],
+          "retrieved": [
+            "workloads/pods/advanced-pod-config.md",
+            "configuration/manage-resources-containers.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/_index.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "If a higher-priority Pod cannot be scheduled due to lack of resources, the kube-scheduler will try to preempt (terminate) lower-priority Pods to make room so the higher-priority Pod can be scheduled [1]. Preemption chooses victims with lower priority than the preemptor and prefers nodes whose set of Pods has the lowest priority; PodDisruptionBudgets may influence which node is chosen [1, 5]. If a Pod is being resized in-place and cannot proceed because of insufficient node capacity (with the appropriate feature gate), the scheduler can also preempt lower-priority Pods on that node to free the required resources [2, 3].",
+          "answerCostUSD": 0.0009355
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3518.7216659999976,
+          "queries": [
+            "What are the three Pod Security Standards levels and how are they enforced?"
+          ],
+          "retrieved": [
+            "security/pod-security-admission.md",
+            "security/pod-security-standards.md",
+            "security/pod-security-admission.md",
+            "security/security-checklist.md",
+            "security/security-checklist.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The three Pod Security Standards levels are: privileged, baseline, and restricted [2]. These are enforced by the built‑in Pod Security admission controller at the namespace level: namespaces are labeled to set a mode (enforce, audit, warn) and a level (privileged, baseline, restricted) for each mode; in enforce mode policy violations cause pod creation to be rejected, in audit mode violations add an audit annotation but allow the pod, and in warn mode violations produce a user warning but allow the pod [1, 3]. Audit and warn checks are also applied to workload resources (pod templates) to catch violations early; enforce is applied only to the resulting Pod objects [3].",
+          "answerCostUSD": 0.000892
+        },
+        {
+          "id": "g19",
+          "hit": 0,
+          "recall": 0,
+          "rr": 0,
+          "retrievalMs": 4005.3087910000177,
+          "queries": [
+            "How can I provide configuration files to a container without rebuilding the image?"
+          ],
+          "retrieved": [
+            "configuration/_index.md",
+            "workloads/pods/init-containers.md",
+            "security/security-checklist.md",
+            "containers/images.md",
+            "architecture/garbage-collection.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "You can provide configuration files to a container without rebuilding its image by using either a sidecar container or an init container to place the files into a shared volume that the app container mounts. A sidecar runs alongside the app in the same Pod and can fetch configuration over the network and write it into a volume mounted by both containers [1]. An init container runs to completion before the app starts and can write configuration files into a Pod-local volume for the main container to use [1, 2]. Alternatively, an init container can write env-file data to a local volume that the kubelet reads before starting the app container (environment-variable via files) [1].",
+          "answerCostUSD": 0.00091625
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3466.186040999979,
+          "queries": [
+            "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "scheduling-eviction/pod-scheduling-readiness.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md"
+          ],
+          "faithfulness": 0.8888888888888888,
+          "unsupported": [
+            "The scheduler treats the requested CPU and memory as reserved on a node."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A Pod stays Pending with an \"insufficient cpu\" FailedScheduling event because the scheduler cannot find any node whose allocatable resources can satisfy the Pod's resource requests (so the Pod is never placed) [1]. The scheduler checks each node’s capacity/allocatable and ensures the sum of requests of already-scheduled containers plus the new Pod’s requests does not exceed what the node can provide; if no node passes that check the Pod remains unscheduled and you see the FailedScheduling message [4, 2].\n\nResource requests affect scheduling because the scheduler uses requests (not actual current usage) to decide placement: it treats the requested CPU and memory as reserved on a node, refusing to place a Pod if adding its requests would exceed the node’s capacity/allocatable for that resource type [4, 2]. Node.allocatable is less than node capacity because system daemons consume resources, so a Pod that requests more than a node’s allocatable (or more than any node’s allocatable) will never be scheduled [2, 5].",
+          "answerCostUSD": 0.00105875
+        }
+      ]
+    },
+    {
+      "variant": "rerank+rewrite",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rewrite": true,
+        "rerank": true,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 1,
+        "recall": 0.95,
+        "mrr": 0.86,
+        "medianRetrievalMs": 6895,
+        "faithfulness": 0.964,
+        "fullyFaithful": 16,
+        "citedExpected": 1,
+        "invalidCitations": 0,
+        "answerCostUSD": 0.02231
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 5203.548875000008,
+          "queries": [
+            "What is the difference between a Deployment and a ReplicaSet in Kubernetes, and which of the two should I create directly?",
+            "Deployment vs ReplicaSet differences",
+            "when to create ReplicaSet directly vs Deployment"
+          ],
+          "retrieved": [
+            "workloads/controllers/replicaset.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md",
+            "workloads/controllers/deployment.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A ReplicaSet's purpose is to maintain a stable set of replica Pods (ensure a specified number of identical Pods are running) by creating and deleting Pods per its pod template and selector [1]. A Deployment is a higher-level object that provides declarative updates for Pods and ReplicaSets: you declare desired state and the Deployment controller creates/upgrades ReplicaSets, performs rolling updates, rollbacks, scaling, pause/resume, and manages rollout status [2,3,4].\n\nRecommendation: use a Deployment instead of directly managing ReplicaSets unless you need custom update orchestration or do not require updates at all; Deployments are preferred for most use cases [1,2].",
+          "answerCostUSD": 0.00110825
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 8168.233585000009,
+          "queries": [
+            "How do I run a batch task to completion in Kubernetes and have it retried if it fails?",
+            "Kubernetes Job run to completion retry on failure",
+            "batch/v1 Job backoffLimit restartPolicy onFailure"
+          ],
+          "retrieved": [
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/job.md"
+          ],
+          "faithfulness": 0.9,
+          "unsupported": [
+            "You should set restartPolicy to Never for Jobs."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Create a Job object. A Job runs one or more Pods to completion and will retry failed Pods until the specified number of successful completions is reached [3]. The Job controller recreates failed Pods with exponential backoff (10s, 20s, 40s ... up to 10 minutes) and counts retries toward the Job's .spec.backoffLimit; when that limit is reached the Job is considered failed [1]. Example: apply a Job manifest (see example job.yaml) with desired .spec.completions, .spec.parallelism, .spec.backoffLimit and .spec.template (set restartPolicy to Never for Jobs) and run:\nkubectl apply -f https://kubernetes.io/examples/controllers/job.yaml\nThe Job will create Pods, retry failing Pods, and report completion when the required successes are met [2, 5, 1].",
+          "answerCostUSD": 0.00113625
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 9525.51520699996,
+          "queries": [
+            "How can I schedule a backup Job to run every night at 2:00 AM in Kubernetes?",
+            "CronJob schedule nightly 2:00 AM cron schedule field schedule",
+            "kubectl create cronjob schedule timezone cronjob.spec.schedule"
+          ],
+          "retrieved": [
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/job.md",
+            "workloads/controllers/cron-jobs.md",
+            "workloads/controllers/job.md"
+          ],
+          "faithfulness": 0.7272727272727273,
+          "unsupported": [
+            "You can create a CronJob whose .spec.schedule is set to run a backup job at 2:00 AM every day.",
+            "CronJob schedules use standard cron expressions in .spec.schedule.",
+            "The schedule string \"0 2 * * *\" means 2:00 AM every day."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can create a CronJob whose .spec.schedule is a cron expression for 2:00 AM nightly (e.g., \"0 2 * * *\") and set the Job template for your backup work. CronJob schedules use standard cron expressions in .spec.schedule; for 2 AM every day use \"0 2 * * *\" [1].  \n\nNotes from the docs you should consider when creating it:\n- Do not put CRON_TZ or TZ in the schedule string; use the CronJob time zone field instead if you need a timezone different from the cluster default [1].  \n- If you want late-but-still-acceptable starts, set .spec.startingDeadlineSeconds; otherwise missed runs have no deadline (and missed ones can be skipped and treated as failed) [4].  \n- Concurrency behavior is controlled by .spec.concurrencyPolicy (Allow, Forbid, Replace) if overlapping runs matter [4].",
+          "answerCostUSD": 0.001186
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6110.502042000007,
+          "queries": [
+            "What is the difference between livenessProbe, readinessProbe, and startupProbe in Kubernetes?",
+            "livenessProbe vs readinessProbe vs startupProbe Kubernetes",
+            "kubelet probe liveness readiness startup behavior"
+          ],
+          "retrieved": [
+            "workloads/pods/probes.md",
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md",
+            "workloads/pods/probes.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "- Startup probes verify whether the application inside a container has finished starting. If configured, Kubernetes does not run liveness or readiness probes until the startup probe succeeds; startup probes run only at startup and, if they fail, the kubelet kills the container and applies the pod’s restart policy [1, 2, 3].  \n- Liveness probes detect when a container is unhealthy and should be restarted (for example, a deadlock). If a liveness probe fails enough times, the kubelet restarts that container; liveness probes run periodically and do not wait for readiness probes to pass unless you delay them with initialDelaySeconds or use a startup probe [1, 2, 3].  \n- Readiness probes determine when a container is ready to receive traffic. If a readiness probe fails, the Pod’s IP is removed from Service endpoints (the Pod is marked not Ready) but the container is kept running and probes continue [3].",
+          "answerCostUSD": 0.00119375
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 5743.514666999981,
+          "queries": [
+            "How are sidecar containers different from init containers in a Kubernetes Pod?",
+            "sidecar container vs init container Kubernetes differences",
+            "initContainers vs sidecar containers Pod lifecycle container startup"
+          ],
+          "retrieved": [
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/sidecar-containers.md",
+            "workloads/pods/init-containers.md",
+            "workloads/pods/init-containers.md",
+            "workloads/pods/sidecar-containers.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "- Sidecar containers run alongside the main application containers and continue running for the lifetime of the Pod; init containers run to completion before app containers start and do not continue running alongside them [1, 3, 4].  \n- Sidecars can be started, stopped, and restarted independently of app containers; init containers run sequentially and each must complete successfully before the next (and before app containers start) [1, 2, 3, 4].  \n- Sidecars support probes (liveness/readiness/startup) and lifecycle fields; regular init containers do not support lifecycle, livenessProbe, readinessProbe, or startupProbe [1, 3].  \n- Sidecars share network/storage with app containers and can interact directly; init containers can use shared volumes for data exchange but cannot exchange messages with app containers during startup because they stop before app containers start [1, 3].  \n- Init containers affect Pod readiness/startup ordering (sequential guarantees); sidecars defined as restartable init-like containers can be mixed with regular init containers but continue running after start and do not block Pod completion in Jobs when main container finishes [5].",
+          "answerCostUSD": 0.00126925
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 8030.180208000063,
+          "queries": [
+            "When I delete a Pod, how long does Kubernetes wait before forcibly killing the Pod's containers, and can I change that timeout?",
+            "pod deletion grace period pod.spec.terminationGracePeriodSeconds",
+            "graceful termination of Pods preStop hook terminationGracePeriodSeconds"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-lifecycle.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-termination.md",
+            "workloads/pods/pod-termination.md",
+            "cluster-administration/node-shutdown.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "By default Kubernetes gives Pods a 30-second graceful termination period before forcible shutdown (SIGKILL) is sent to any remaining container processes [3, 4]. You can change that per-Pod with the Pod spec field terminationGracePeriodSeconds, and when deleting with kubectl you can override the grace period using --grace-period=<seconds> (the default is 30) — and set --force with --grace-period=0 to perform an immediate force deletion [3, 2]. After the grace period expires the kubelet will send SIGKILL and transition the Pod to a terminal phase and the API server deletes the Pod object [2, 4].",
+          "answerCostUSD": 0.0011525
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 7222.021957000019,
+          "queries": [
+            "Which Pod QoS (Quality of Service) class is assigned when every container's cpu and memory requests equal their limits?",
+            "Pod QoS class requests equal limits Guaranteed",
+            "kubernetes qos class Guaranteed Burstable BestEffort requests limits"
+          ],
+          "retrieved": [
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md",
+            "resource-management/resource-managers.md",
+            "workloads/pods/pod-qos.md",
+            "workloads/pods/pod-qos.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "If every Container in the Pod has its CPU and memory requests equal to its CPU and memory limits, the Pod is assigned the Guaranteed QoS class [1, 2].",
+          "answerCostUSD": 0.0009515
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 6149.898374999932,
+          "queries": [
+            "How do I limit the total CPU and memory a team can use in a given Kubernetes Namespace?",
+            "ResourceQuota CPU memory per namespace",
+            "ResourceQuota hard limits pods cpu memory kubernetes"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "policy/resource-quotas.md",
+            "policy/resource-quotas.md",
+            "policy/limit-range.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use a ResourceQuota object in the team's namespace to cap the total requested/limited CPU and memory usage [3]. ResourceQuota supports the compute resource keys limits.cpu, limits.memory, requests.cpu (or cpu), and requests.memory; setting those enforces the summed limits or requests across all non-terminal pods in that namespace [3]. ResourceQuota is enforced when present in the namespace and is enabled via the API server admission plugin ResourceQuota [3]. You can combine a LimitRange to set defaults so pods supply requests/limits automatically (ResourceQuota may require every new pod to set requests or limits for cpu or memory) [4]. Examples and detailed guidance are in the ResourceQuota and LimitRange docs referenced above [3, 4].",
+          "answerCostUSD": 0.0011645
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.2,
+          "retrievalMs": 9134.492750999983,
+          "queries": [
+            "How can I provide default CPU and memory resource requests and limits for containers that do not specify any in their Pod or container spec?",
+            "LimitRange default request limit memory cpu",
+            "ResourceQuota LimitRange apply default resource requests and limits Kubernetes"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "workloads/pods/downward-api.md",
+            "policy/limit-range.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can use a LimitRange in the namespace to provide defaults for containers that do not specify memory requests or limits. A LimitRange can define default memory request and/or default memory limit values that the admission controller applies to Pods and Containers started with no memory requests or limits in their specs [5]. If you also need to set namespace-wide minimum/maximum constraints for memory, use LimitRange for those as well [5]. If you set a limit but not a request and no admission default applies, Kubernetes will copy the limit into the request automatically (i.e., limit becomes the request) [3].",
+          "answerCostUSD": 0.00105975
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 9637.143290999928,
+          "queries": [
+            "How can an application running inside a Pod learn its own Pod name and Namespace without calling the Kubernetes API server?",
+            "pod name environment variables downward API",
+            "Downward API pod name namespace file"
+          ],
+          "retrieved": [
+            "workloads/pods/downward-api.md",
+            "containers/container-environment.md",
+            "workloads/pods/_index.md",
+            "workloads/pods/_index.md",
+            "workloads/controllers/_index.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "An application inside a Pod can get the Pod name and namespace via the Downward API by having the Pod inject those fields as environment variables or as files in a downwardAPI volume. The available fields include metadata.name (pod name) and metadata.namespace (pod namespace) which can be provided to the container via fieldRef [1]. The Container environment notes the Pod name and namespace are available as environment variables via the Downward API [2].",
+          "answerCostUSD": 0.00098
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 8458.458249999967,
+          "queries": [
+            "How do I route external HTTP traffic to different Kubernetes Services based on the request hostname?",
+            "Ingress hostname routing host path rules ingress.kubernetes.io",
+            "Kubernetes Ingress rules host-based routing example"
+          ],
+          "retrieved": [
+            "services-networking/ingress.md",
+            "services-networking/ingress.md",
+            "services-networking/ingress.md",
+            "services-networking/ingress.md",
+            "services-networking/service.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use an Ingress with host-based rules (name-based virtual hosting). Define an Ingress resource whose rules map each host to the desired Service; the Ingress controller provisions a load balancer and routes requests by Host header to the matching backend Service [2]. If you omit hosts, rules apply to all traffic; when hosts are provided, the controller uses the Host header to select the correct Service at the single IP address [2, 3]. TLS for those hosts can be provided via a TLS secret (tls.crt/tls.key) and SNI if the controller supports it [2].",
+          "answerCostUSD": 0.0011267500000000001
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 5862.841041999927,
+          "queries": [
+            "What DNS name should a Pod use to reach a Service in another Namespace in the same Kubernetes cluster?",
+            "Kubernetes DNS for Service in another Namespace",
+            "service DNS name namespace cluster.local format"
+          ],
+          "retrieved": [
+            "services-networking/service.md",
+            "workloads/controllers/statefulset.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md",
+            "services-networking/dns-pod-service.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A Pod must qualify the Service name with its namespace, e.g. use data.prod (or the full FQDN data.prod.svc.cluster.local) to reach the Service in the prod namespace from a Pod in another namespace [3].",
+          "answerCostUSD": 0.000936
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 12686.232415000093,
+          "queries": [
+            "How do I keep a database's data when its Pod is rescheduled onto a different Node in Kubernetes?",
+            "PersistentVolume and PersistentVolumeClaim for stateful applications",
+            "StatefulSet vs Deployment persistent storage best practices"
+          ],
+          "retrieved": [
+            "workloads/controllers/statefulset.md",
+            "storage/volumes.md",
+            "storage/persistent-volumes.md",
+            "workloads/controllers/statefulset.md",
+            "workloads/controllers/statefulset.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use PersistentVolumes (via a PersistentVolumeClaim) so the data is stored outside the Pod and preserved when the Pod is rescheduled. A StatefulSet can create stable storage for each Pod using .spec.volumeClaimTemplates, which creates a PersistentVolumeClaim per Pod; those PersistentVolumes are not deleted when Pods or the StatefulSet are deleted, and are mounted into the Pod on reschedule so data persists across Pod moves/restarts [4, 5, 1, 3]. Persistent volumes exist beyond any single Pod’s lifetime, while ephemeral volumes do not [2, 3].",
+          "answerCostUSD": 0.001104
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6868.956209000025,
+          "queries": [
+            "How can PersistentVolumes be created automatically when a user requests a PersistentVolumeClaim, instead of a cluster administrator pre-creating PersistentVolumes?",
+            "dynamic provisioning PersistentVolumeClaim PersistentVolume StorageClass",
+            "PersistentVolume dynamic provisioning storageclass.kubernetes.io/is-default-class"
+          ],
+          "retrieved": [
+            "storage/dynamic-provisioning.md",
+            "storage/dynamic-provisioning.md",
+            "storage/persistent-volumes.md",
+            "storage/storage-classes.md",
+            "storage/persistent-volumes.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can enable dynamic volume provisioning so volumes are created on-demand when users make PersistentVolumeClaims. This uses StorageClass objects that specify a provisioner (volume plugin) and parameters; administrators pre-create StorageClass(es), and users request storage by naming a StorageClass in their PVC (storageClassName) which causes Kubernetes to automatically provision a PersistentVolume for that claim [1, 2, 3, 5].",
+          "answerCostUSD": 0.00099925
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6308.3544160000165,
+          "queries": [
+            "How do I take a point-in-time copy (snapshot) of a PersistentVolumeClaim or PersistentVolume in Kubernetes?",
+            "VolumeSnapshot PersistentVolumeClaim snapshot Kubernetes",
+            "snapshot.storage.k8s.io VolumeSnapshot API"
+          ],
+          "retrieved": [
+            "storage/volume-snapshots.md",
+            "storage/volume-snapshots.md",
+            "storage/volume-snapshots.md",
+            "storage/volume-snapshots.md",
+            "storage/persistent-volumes.md"
+          ],
+          "faithfulness": 0.8571428571428571,
+          "unsupported": [
+            "The sources state this as copying the contents of a PersistentVolume specifically."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You take a point-in-time copy of a PersistentVolume by creating a VolumeSnapshot for the PVC (a snapshot of the volume) and then (optionally) creating a PVC from that VolumeSnapshot to restore/clone the data [1]. A VolumeSnapshot is a user request that will be bound to a VolumeSnapshotContent (pre-provisioned or dynamically provisioned) by the snapshot controller [1, 2, 4]. To restore, create a PersistentVolumeClaim that uses the VolumeSnapshot as its dataSource (kind: VolumeSnapshot, apiGroup: snapshot.storage.k8s.io) in the PVC spec [5].",
+          "answerCostUSD": 0.0010605
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6906.213792000024,
+          "queries": [
+            "How do I ensure Kubernetes Pods from my ReplicaSet/Deployment are spread evenly across availability zones (failure domains)?",
+            "pod topology spread constraints across zones",
+            "topologySpreadConstraints failure-domain.beta.kubernetes.io/zone"
+          ],
+          "retrieved": [
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/topology-spread-constraints.md",
+            "scheduling-eviction/assign-pod-node.md"
+          ],
+          "faithfulness": 0.8,
+          "unsupported": [
+            "Ensure nodes have the zone label.",
+            "Standard node labels include zone keys."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Use Pod Topology Spread Constraints to spread Pods across your zone topology key (nodes must have zone labels). Set a topology spread constraint with topologyKey = your zone label (for example topology.kubernetes.io/zone), maxSkew = 1 (to require even distribution), and whenUnsatisfiable = DoNotSchedule (to avoid placing pods that would violate the constraint) in the Pod spec's spec.topologySpreadConstraints field [1, 2, 3]. Nodes that lack the zone label are skipped, so ensure nodes have the zone label (standard node labels include zone keys) [2, 5]. Alternatively, you can configure cluster-level default constraints for the PodTopologySpread plugin so Pods that belong to Services/ReplicaSets/StatefulSets inherit the zone spreading constraint when they don't define one themselves [4].",
+          "answerCostUSD": 0.00118875
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6365.331209000025,
+          "queries": [
+            "If a high-priority Pod cannot be scheduled, how does Kubernetes make room for the high-priority Pod?",
+            "Pod Priority and Preemption how preemption works",
+            "priorityClass preemption Kubernetes make room for higher priority pod"
+          ],
+          "retrieved": [
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "scheduling-eviction/pod-priority-preemption.md",
+            "workloads/pods/advanced-pod-config.md",
+            "scheduling-eviction/pod-priority-preemption.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "If a higher-priority Pod cannot be scheduled due to lack of resources, the kube-scheduler will try to preempt (evict) lower-priority Pods to free resources so the pending Pod can be scheduled [2]. Preemption only happens when the pending Pod has higher priority than the victims; non-preempting PriorityClasses (preemptionPolicy: Never) will be ordered ahead in the queue but will not preempt other Pods [5]. The scheduler orders pending Pods by priority and will attempt preemption when needed to make room [1, 4].",
+          "answerCostUSD": 0.00108225
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 6883.714541999972,
+          "queries": [
+            "What are the three Pod Security Standards (Privileged, Baseline, and Restricted) levels and how are they enforced in Kubernetes?",
+            "Pod Security Standards Privileged Baseline Restricted enforcement",
+            "PodSecurityAdmission / Pod Security Admission Controller PodSecurityPolicy replacement"
+          ],
+          "retrieved": [
+            "security/pod-security-admission.md",
+            "security/pod-security-standards.md",
+            "security/pod-security-standards.md",
+            "security/pod-security-admission.md",
+            "security/pod-security-standards.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The three Pod Security Standards levels are: Privileged, Baseline, and Restricted [2]. Pod Security admission enforces these at the namespace level using labels that set a mode (enforce, audit, warn) and a level; enforce rejects pods that violate the policy, audit adds an audit annotation but allows the pod, and warn shows a user-facing warning but allows the pod [1, 4]. Audit and warn modes are also applied to workload resources (pod templates) to catch violations early; enforce mode is applied only to the resulting Pod objects, not workload resources [4].",
+          "answerCostUSD": 0.00105
+        },
+        {
+          "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 8812.26904100005,
+          "queries": [
+            "How can I provide configuration files to a container without rebuilding the container image in Kubernetes?",
+            "ConfigMap mounting configuration files into container",
+            "kubernetes ConfigMap volume mount environment variables"
+          ],
+          "retrieved": [
+            "configuration/_index.md",
+            "overview/_index.md",
+            "configuration/configmap.md",
+            "configuration/configmap.md",
+            "configuration/configmap.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You can provide configuration to a container without rebuilding its image in several ways:\n\n- Mount a ConfigMap as files in a volume: create a ConfigMap, add it to the Pod spec under spec.volumes[].configMap.name, then mount that volume into the container with spec.containers[].volumeMounts[].mountPath; each ConfigMap key becomes a file in that mount [5].  \n- Use ConfigMap values as environment variables: reference keys via env.valueFrom.configMapKeyRef or use envFrom to populate multiple env vars from a ConfigMap [3].  \n- Use an init container or a sidecar to fetch configuration and write it into a shared Pod volume that the app container then reads (init containers run before the main container; sidecars run alongside each Pod and write into a volume mounted into both containers) [1].  \n\nIf you need automatic file updates, note that using subPath prevents automatic updates (mounted ConfigMap updates are not seen when using subPath) [3].",
+          "answerCostUSD": 0.0012504999999999999
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 6339.477917000069,
+          "queries": [
+            "Why does a Pod remain in Pending with an 'insufficient cpu' message, and how do Pod resource requests and limits affect scheduling?",
+            "Pod Pending insufficient cpu why scheduling resource requests",
+            "kube-scheduler resource requests vs limits scheduling decision insufficient cpu"
+          ],
+          "retrieved": [
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md",
+            "configuration/manage-resources-containers.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "A Pod stays in Pending with an \"insufficient cpu\" (FailedScheduling) message because the scheduler could not find any node whose available capacity satisfies the Pod's resource requests for CPU (the sum of requests for scheduled containers must be less than the node's capacity) [1, 5]. While actual CPU usage on nodes can be low, the scheduler enforces the capacity check to protect against future peaks, so a Pod whose requests exceed all node capacities will remain unscheduled [2, 5].\n\nResource requests affect scheduling because the scheduler uses the requests (not limits) to decide where to place a Pod: it sums container CPU and memory requests and only schedules the Pod onto a node that has enough spare capacity for those requests [2, 5]. Requests also influence runtime behavior: the kubelet passes requests and limits to the container runtime/cgroups; CPU requests typically act as a scheduling weight (containers with larger requests get proportionally more CPU on contention) while CPU limits act as a hard ceiling enforced by throttling [3].",
+          "answerCostUSD": 0.001315
+        }
+      ]
+    }
+  ]
+}

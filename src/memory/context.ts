@@ -14,7 +14,17 @@ export interface ContextLimits {
   summaryTokenLimit: number;
 }
 
-export interface ContextRequest {
+/**
+ * Retrieved material sent with the question, ranked best first. `render` builds the final user
+ * message from the question and the items that fit, so the memory layer does not need to know
+ * what the items are.
+ */
+export interface Knowledge<T> {
+  items: T[];
+  render: (message: string, items: T[]) => string;
+}
+
+export interface ContextRequest<T = unknown> {
   systemPrompt: string;
   facts: Fact[];
   session: Session;
@@ -23,6 +33,7 @@ export interface ContextRequest {
   limits: ContextLimits;
   /** Folds turns into a summary. Injected so the budget logic stays testable without a model. */
   summarize: (previous: string, turns: Turn[], maxTokens: number) => Promise<string>;
+  knowledge?: Knowledge<T>;
 }
 
 export interface ContextReport {
@@ -32,12 +43,15 @@ export interface ContextReport {
   turnsIncluded: number;
   summaryIncluded: boolean;
   factsIncluded: number;
+  knowledgeIncluded: number;
   /** What the budget had to do to make the prompt fit, in order. Empty when it fit as is. */
   budgetActions: string[];
 }
 
-export interface Context {
+export interface Context<T = unknown> {
   messages: PromptMessage[];
+  /** The knowledge items that made it into the prompt (a prefix of the ranked list). */
+  knowledge: T[];
   report: ContextReport;
   /** The session with any summary changes made while fitting the budget; persist when `summaryChanged`. */
   session: Session;
@@ -55,16 +69,18 @@ const MESSAGES_PER_TURN = 2;
  * Until it fits, in order of least information lost:
  *   1. summary mode: fold the oldest verbatim turn into the summary
  *      other modes: drop the oldest turn
- *   2. shorten the summary
- *   3. drop the least recently confirmed fact
+ *   2. drop the lowest-ranked knowledge item, keeping at least one
+ *   3. shorten the summary
+ *   4. drop the least recently confirmed fact
  * If the system prompt and the message alone exceed the limit, it throws ContextOverflowError.
  */
-export async function buildContext(req: ContextRequest): Promise<Context> {
+export async function buildContext<T>(req: ContextRequest<T>): Promise<Context<T>> {
   const { limits, mode } = req;
   const budgetActions: string[] = [];
   let session = { ...req.session };
   let summaryChanged = false;
   let facts = [...req.facts].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  let knowledge = [...(req.knowledge?.items ?? [])];
 
   // Turns the model sees verbatim. Summary mode starts after the summary's cursor.
   let history: Turn[] = mode === "none" ? [] : mode === "full" ? session.turns : session.turns.slice(session.summarizedCount);
@@ -96,7 +112,8 @@ export async function buildContext(req: ContextRequest): Promise<Context> {
     return [
       { role: "system", content: system },
       ...history.map((t) => ({ role: t.role, content: t.content })),
-      { role: "user", content: req.message },
+      // Knowledge goes into the last message so the start of the prompt stays cacheable.
+      { role: "user", content: req.knowledge ? req.knowledge.render(req.message, knowledge) : req.message },
     ];
   };
 
@@ -113,6 +130,9 @@ export async function buildContext(req: ContextRequest): Promise<Context> {
         budgetActions.push(`over budget (${tokens} > ${limits.tokenLimit}): dropped the oldest turn`);
       }
       history = history.slice(count);
+    } else if (knowledge.length > 1) {
+      knowledge = knowledge.slice(0, -1);
+      budgetActions.push(`over budget (${tokens} > ${limits.tokenLimit}): left out the lowest-ranked source`);
     } else if (mode === "summary" && session.summary && countTextTokens(session.summary) > 50) {
       const target = Math.floor(countTextTokens(session.summary) / 2);
       session = { ...session, summary: await req.summarize(session.summary, [], target) };
@@ -130,6 +150,7 @@ export async function buildContext(req: ContextRequest): Promise<Context> {
 
   return {
     messages,
+    knowledge,
     session,
     summaryChanged,
     report: {
@@ -139,6 +160,7 @@ export async function buildContext(req: ContextRequest): Promise<Context> {
       turnsIncluded: Math.ceil(history.length / MESSAGES_PER_TURN),
       summaryIncluded: mode === "summary" && Boolean(session.summary),
       factsIncluded: facts.length,
+      knowledgeIncluded: knowledge.length,
       budgetActions,
     },
   };

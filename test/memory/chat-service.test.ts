@@ -75,6 +75,42 @@ describe("ChatService", () => {
     expect((await store.loadFacts("u1")).map((f) => f.key)).toEqual(["home_city"]);
   });
 
+  it("answers from retrieved sources, streams tokens and stores the raw question", async () => {
+    const model = fakeProvider((req) => {
+      const system: string = req.messages[0].content;
+      if (system.startsWith("You maintain")) return say('{"upsert":[],"remove":[]}');
+      return say("Pods get 30 seconds [1]. Also [9].", { prompt_tokens: 300, completion_tokens: 12 });
+    });
+    const store = new InMemoryStore();
+    const source = { n: 1, docPath: "workloads/pods/pod-termination.md", title: "Termination", headings: [], text: "grace period 30s", url: "u" };
+    const seenHistory: number[] = [];
+    const service = new ChatService({
+      store,
+      provider: model.provider,
+      limits: { windowTurns: 2, tokenLimit: 4000, summaryTokenLimit: 200 },
+      knowledge: {
+        retrieve: async (_q, history) => (seenHistory.push(history.length), { sources: [source], queries: ["q"], costUSD: 0.001 }),
+        render: (q, sources) => `<sources>${sources.map((s) => s.text).join()}</sources> ${q}`,
+      },
+    });
+    const tokens: string[] = [];
+    const sourcesSeen: unknown[] = [];
+
+    const r = await service.reply({ userId: "u", sessionId: "s", message: "How long?", useFacts: false, onToken: (t) => tokens.push(t), onSources: (s) => sourcesSeen.push(s) });
+
+    expect(tokens.join("")).toBe("Pods get 30 seconds [1]. Also [9].");
+    expect(sourcesSeen).toEqual([[source]]);
+    expect(r.citations).toEqual({ cited: [source], invalid: [9] });
+    expect(r.usage.costUSD).toBeCloseTo(0.001 + (300 * 0.25 + 12 * 2) / 1e6, 9);
+    expect(model.requests.at(-1)!.messages.at(-1).content).toBe("<sources>grace period 30s</sources> How long?");
+    expect((await store.loadSession("u", "s")).turns[0]!.content).toBe("How long?");
+
+    await service.reply({ userId: "u", sessionId: "s", message: "And then?", useFacts: false });
+    expect(seenHistory).toEqual([0, 2]);
+    await service.reply({ userId: "u", sessionId: "s", message: "No docs please", useFacts: false, useKnowledge: false });
+    expect(seenHistory).toEqual([0, 2]);
+  });
+
   it("logs background failures without failing the turn", async () => {
     const model = fakeProvider((req) => {
       if (req.messages[0].content.startsWith("You maintain a small long-term profile")) return say("not json");

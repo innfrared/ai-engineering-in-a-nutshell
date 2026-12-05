@@ -14,10 +14,13 @@ backed by an evaluation suite with measured results:
 - **Semantic search** (`POST /search`) over a chunked markdown corpus in PostgreSQL + pgvector and
   in Qdrant, cosine-only or hybrid (vector + keyword, fused with RRF), with an incremental
   ingestion job
+- **Answering from documents** (RAG in `POST /chat`): query rewriting, hybrid retrieval and
+  cross-encoder reranking, cited answers streamed over SSE, on top of the chat memory; document
+  upload with idempotent replacement
 
 Results and analysis: [docs/results.md](docs/results.md). Memory design and the long-term facts
 policy: [docs/memory.md](docs/memory.md). Search design and pgvector vs Qdrant:
-[docs/retrieval.md](docs/retrieval.md).
+[docs/retrieval.md](docs/retrieval.md). RAG design and evaluation: [docs/rag.md](docs/rag.md).
 
 ## Layout
 
@@ -50,18 +53,26 @@ src/                      application code
     store.ts              storage interface
     redis-store.ts        Redis implementation (transcript, summary cursor, facts)
     tokens.ts             token counting
+  rag/
+    retriever.ts          rewrite → multi-query hybrid search → RRF → rerank → top k
+    query-rewriter.ts     standalone question + documentation-term queries
+    reranker.ts           local cross-encoder (bge-reranker-v2-m3, ONNX)
+    prompt.ts             RAG system prompt; sources placed in the final message
+    sources.ts            numbered sources, citation links, citation checking
+    knowledge.ts          connects retrieval to the chat service
   embeddings/
     embedder.ts           batched embeddings (Ollama bge-m3 or OpenAI), usage and cost
   retrieval/
     markdown.ts           front matter, shortcode and comment cleanup
     chunker.ts            heading-aware chunking with overlap and a context header
-    ingest.ts             incremental ingestion job: hash, embed changed, write, index
+    ingest.ts             idempotent ingestion: hash, embed changed, replace, prune, index
+    document-index.ts     single-document upsert/remove for uploads
     store.ts              VectorStore interface shared by both backends
     pg-store.ts           Postgres + pgvector: HNSW, tsvector/GIN, hybrid RRF in SQL
     qdrant-store.ts       Qdrant: dense + server-side BM25, hybrid RRF via prefetch
     search.ts             embed the query, search the chosen backend
   server/
-    app.ts                HTTP routes (Hono): /chat, /search, sessions, facts, health
+    app.ts                HTTP routes (Hono): /chat (JSON or SSE), /search, /documents, sessions, facts, health
     main.ts               wiring and graceful shutdown
   cli/                    chat, agent and ingest command-line entry points
 evals/                    measurement, separate from the application
@@ -72,11 +83,13 @@ evals/                    measurement, separate from the application
   injection/              attacks with baseline and hardened defences
   memory/                 none vs full vs summary memory; long-term facts across sessions
   retrieval/              recall@5 by chunk size, backend and mode; pgvector vs Qdrant benchmark
+  rag/                    golden-set eval: hit rate, recall, MRR, faithfulness, citations
   results/                committed JSON output of every suite
 test/                     offline unit tests, mirroring src/
 docs/results.md           measured results and analysis
 docs/memory.md            chat memory design and when long-term facts should be used
 docs/retrieval.md         search design and the pgvector vs Qdrant comparison
+docs/rag.md               RAG design, streaming format, idempotent ingestion, evaluation
 docker-compose.yml        Redis 8, Postgres 18 + pgvector 0.8.7, Qdrant 1.20
 scripts/fetch-k8s-docs.sh downloads the test corpus at a pinned commit
 ```
@@ -138,6 +151,11 @@ npm run ingest -- --collection k8s_512 --chunk-tokens 512 --overlap 64
 npm run eval:prepare                                            # ingest 3 chunk sizes into both backends
 npm run eval:retrieval                                          # recall@5: chunk size × backend × mode
 npm run eval:backends                                           # pgvector vs Qdrant latency, QPS, storage
+
+npm run eval:rag                                                # golden set: retrieval + faithfulness, all variants
+npm run eval:rag -- --no-answers                                # retrieval metrics only
 ```
+
+The reranker model (~570 MB) downloads into `.cache/models` on first use.
 
 `--provider local` (the default) costs nothing. Paid calls stop at `BUDGET_USD` per process.

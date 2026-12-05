@@ -82,6 +82,14 @@ export class QdrantStore implements VectorStore {
     await this.#client.delete(collection, { wait: true, filter: { must: [{ key: "doc_path", match: { any: docPaths } }] } });
   }
 
+  async documentChunks(collection: string, docPath: string) {
+    const page = await this.#client.scroll(collection, { filter: { must: [{ key: "doc_path", match: { value: docPath } }] }, limit: 10_000, with_payload: true, with_vector: false });
+    return page.points
+      .map((p) => p.payload as unknown as Payload)
+      .sort((a, b) => Number(a.chunk_id.split("#")[1]) - Number(b.chunk_id.split("#")[1]))
+      .map((p) => ({ id: p.chunk_id, docHash: p.doc_hash, text: p.content }));
+  }
+
   /** Qdrant indexes in the background; wait until every vector is in the graph. */
   async finalize(collection: string): Promise<{ indexMs: number }> {
     const started = performance.now();

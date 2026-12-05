@@ -1,11 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { Hono, type Context } from "hono";
+import { streamSSE } from "hono/streaming";
 import { z } from "zod";
 import { BudgetExceededError } from "../llm/budget.ts";
 import type { ChatService } from "../memory/chat-service.ts";
 import { ContextOverflowError } from "../memory/context.ts";
 import type { MemoryStore } from "../memory/store.ts";
 import { MEMORY_MODES } from "../memory/types.ts";
+import type { IngestReport } from "../retrieval/ingest.ts";
 import { UnknownBackendError, type Search } from "../retrieval/search.ts";
 import { BACKENDS } from "../retrieval/store.ts";
 import { SEARCH_MODES } from "../retrieval/types.ts";
@@ -20,7 +22,24 @@ const ChatRequest = z.object({
   memory: z.enum(MEMORY_MODES).default("summary"),
   /** Use and update long-term facts. Off for incognito-style requests. */
   useFacts: z.boolean().default(true),
+  /** Answer from the indexed documents (when the server has them). */
+  useKnowledge: z.boolean().default(true),
+  /** Stream the answer as Server-Sent Events: sources, delta…, done. */
+  stream: z.boolean().default(false),
 });
+
+const DocumentUpload = z.object({
+  /** Stable identifier of the document, e.g. "workloads/pods/probes.md". Re-uploading the same path replaces it. */
+  path: z.string().regex(/^[A-Za-z0-9_\-./]+\.md$/).refine((p) => !p.includes(".."), "must not contain .."),
+  content: z.string().min(1).max(2_000_000),
+});
+
+/** Adds, replaces and removes single documents in the search index. */
+export interface DocumentIndex {
+  upsert(path: string, content: string): Promise<IngestReport>;
+  remove(path: string): Promise<void>;
+  chunks(path: string): Promise<{ id: string; docHash: string; text: string }[]>;
+}
 
 const SearchRequest = z.object({
   query: z.string().trim().min(1).max(2000),
@@ -38,6 +57,8 @@ export interface AppDependencies {
   store?: MemoryStore;
   /** Semantic search; mounted when given. */
   search?: Search;
+  /** Document upload; mounted when given. */
+  documents?: DocumentIndex;
   defaultCollection?: string;
   /** Readiness check for /health, e.g. pings to Redis and the databases. */
   ping?: () => Promise<boolean>;
@@ -46,8 +67,29 @@ export interface AppDependencies {
 const problem = (c: Context, status: 400 | 404 | 413 | 429 | 500, message: string, details?: unknown) =>
   c.json({ error: { message, ...(details !== undefined && { details }) } }, status);
 
-export function createApp({ chat, store, search, defaultCollection = "k8s_512", ping }: AppDependencies) {
+export function createApp({ chat, store, search, documents, defaultCollection = "k8s_512", ping }: AppDependencies) {
   const app = new Hono();
+
+  if (documents) {
+    app.put("/documents", async (c) => {
+      const body = DocumentUpload.safeParse(await c.req.json().catch(() => null));
+      if (!body.success) return problem(c, 400, "Invalid request body", z.flattenError(body.error).fieldErrors);
+      const report = await documents.upsert(body.data.path, body.data.content);
+      const changed = Object.values(report.stores).some((s) => s.written > 0);
+      return c.json({ path: body.data.path, changed, chunks: report.chunks, stores: report.stores });
+    });
+    app.get("/documents/chunks", async (c) => {
+      const path = DocumentUpload.shape.path.safeParse(c.req.query("path"));
+      if (!path.success) return problem(c, 400, "Invalid path");
+      return c.json({ path: path.data, chunks: await documents.chunks(path.data) });
+    });
+    app.delete("/documents", async (c) => {
+      const path = DocumentUpload.shape.path.safeParse(c.req.query("path"));
+      if (!path.success) return problem(c, 400, "Invalid path");
+      await documents.remove(path.data);
+      return c.body(null, 204);
+    });
+  }
 
   if (search) {
     app.post("/search", async (c) => {
@@ -87,10 +129,40 @@ function mountChat(app: Hono, chat: ChatService, store: MemoryStore) {
   app.post("/chat", async (c) => {
     const body = ChatRequest.safeParse(await c.req.json().catch(() => null));
     if (!body.success) return problem(c, 400, "Invalid request body", z.flattenError(body.error).fieldErrors);
-    const { userId, message, memory, useFacts } = body.data;
+    const { userId, message, memory, useFacts, useKnowledge, stream } = body.data;
     const sessionId = body.data.sessionId ?? randomUUID();
-    const turn = await chat.reply({ userId, sessionId, message, mode: memory, useFacts });
-    return c.json({ sessionId, reply: turn.reply, usage: turn.usage, latencyMs: Math.round(turn.latencyMs), context: turn.context });
+    const request = { userId, sessionId, message, mode: memory, useFacts, useKnowledge };
+    const citation = (s: { n: number; docPath: string; title: string; headings: string[]; url: string }) => ({ n: s.n, docPath: s.docPath, title: s.title, headings: s.headings, url: s.url });
+
+    if (!stream) {
+      const turn = await chat.reply(request);
+      return c.json({
+        sessionId,
+        reply: turn.reply,
+        sources: turn.sources.map(citation),
+        citations: { cited: turn.citations.cited.map((s) => s.n), invalid: turn.citations.invalid },
+        searchQueries: turn.searchQueries,
+        usage: turn.usage,
+        latencyMs: Math.round(turn.latencyMs),
+        context: turn.context,
+      });
+    }
+
+    // Server-Sent Events: "sources" before the first token, "delta" per token, then "done".
+    return streamSSE(c, async (sse) => {
+      let writes = Promise.resolve();
+      const send = (event: string, data: unknown) => {
+        writes = writes.then(() => sse.writeSSE({ event, data: typeof data === "string" ? data : JSON.stringify(data) }));
+      };
+      send("session", { sessionId });
+      try {
+        const turn = await chat.reply({ ...request, onSources: (sources) => send("sources", sources.map(citation)), onToken: (t) => send("delta", t) });
+        send("done", { citations: { cited: turn.citations.cited.map((s) => s.n), invalid: turn.citations.invalid }, searchQueries: turn.searchQueries, usage: turn.usage, context: turn.context });
+      } catch (e) {
+        send("error", { message: e instanceof ContextOverflowError || e instanceof BudgetExceededError ? e.message : "Internal error" });
+      }
+      await writes;
+    });
   });
 
   app.get("/users/:userId/sessions/:sessionId", async (c) => {
