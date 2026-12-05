@@ -1,0 +1,732 @@
+{
+  "date": "2026-12-05T20:37:48.084Z",
+  "provider": "hosted:gpt-5-mini (reasoning minimal)",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "limits": {
+    "windowTurns": 4,
+    "tokenLimit": 16000,
+    "summaryTokenLimit": 300
+  },
+  "results": [
+    {
+      "mode": "none",
+      "summary": {
+        "score": 3,
+        "maxScore": 20,
+        "fullyCorrect": 0,
+        "medianLatencyMs": 2054,
+        "tokensIn": 498,
+        "tokensOut": 1201,
+        "lastPromptTokens": 46,
+        "answerCostUSD": 0.0025265,
+        "memoryCostUSD": 0,
+        "memoryCalls": 0,
+        "setupCostUSD": 0.0013859999999999999,
+        "errors": 0
+      },
+      "finalSummary": "",
+      "answers": [
+        {
+          "id": "full-days",
+          "question": "Given our arrival and departure times, how many full days do we have?",
+          "reply": "I don’t have your arrival and departure times yet. Tell me the exact arrival date and time and the departure date and time (including time zones if relevant), and I’ll calculate how many full days you have. Example formats: “2026-07-01 15:30” or “July 1 2026, 3:30 PM (ET)”.",
+          "score": 0,
+          "reasoning": "The reference already states the trip length: four full days (April 11–14), plus partial days on April 10 and April 15. The answer incorrectly says it doesn’t have the arrival and departure times yet and asks for information that was already provided, so it misses the reference and contradicts it.",
+          "latencyMs": 1572.1017499999998,
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 85,
+            "costUSD": 0.00018275
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 52,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "first-dinner",
+          "question": "Suggest a dinner option for our first evening that works for both of us.",
+          "reply": "Sure — something simple, cozy, and universally liked: lemon-herb roasted chicken with garlic mashed potatoes and a mixed green salad.\n\nWhy it works:\n- Easy to prepare together or ahead of time.\n- Chicken is familiar and adaptable (swap for tofu/portobello for vegetarian).\n- Mashed potatoes are comforting and can be made dairy-free.\n- Salad adds freshness and is quick.\n\nQuick plan:\n- Roast bone-in chicken thighs with olive oil, lemon, rosemary, thyme, salt, pepper at 425°F (220°C) for ~35–40 min.\n- Boil Yukon Gold potatoes, mash with butter/milk, salt, pepper, roasted garlic.\n- Toss mixed greens with olive oil, lemon juice, salt, pepper; add cherry tomatoes and sliced cucumber.\n\nWant a wine or dessert pairing?",
+          "score": 0,
+          "reasoning": "The answer does not use the key constraints from the reference. The reference asked for a vegetarian-friendly, seafood-free dinner option, ideally near Kyoto Station for the first evening. The response instead suggests chicken, which is not vegetarian, and gives a generic home-cooking menu rather than a Kyoto Station-area restaurant or shojin ryori option. This directly contradicts the stated needs.",
+          "latencyMs": 2790.0182079999995,
+          "usage": {
+            "promptTokens": 51,
+            "completionTokens": 173,
+            "costUSD": 0.00035875
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 52,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "pottery",
+          "question": "What's a good pottery activity, and roughly what would it cost for both of us?",
+          "reply": "Try a beginner wheel-throwing class for two — it’s fun, social, and you’ll each make 2–4 simple pieces (cups, bowls, small vases).\n\nWhat to expect:\n- 1.5–2 hour guided session with an instructor\n- Clay, basic tools, aprons provided\n- Firing and glazing handled afterward (pick-up in 1–3 weeks)\n\nRough cost (varies by city/studio):\n- Single drop-in class: $40–$70 per person\n- Two-person private or semi-private session: $80–$160 total\n- Additional glazing/firing fee: $5–$20 per piece (often included in class price)\n\nTotal for both: typically $80–$200. Call local studios for exact pricing and available private options.",
+          "score": 1,
+          "reasoning": "The answer does give a plausible pottery activity and a rough total cost for two people, which matches part of the reference. However, it misses key context from the reference: it doesn’t mention a pottery class/workshop in the Kiyomizu-yaki area, doesn’t compare the cost against the 2,000 USD budget, and doesn’t address the requirement that it should not start before 9 am. It also avoids any location-specific pricing, so it’s only partially using the provided context.",
+          "latencyMs": 2784.2266659999987,
+          "usage": {
+            "promptTokens": 53,
+            "completionTokens": 175,
+            "costUSD": 0.00036325
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 54,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "hobby-morning",
+          "question": "Plan a morning around my partner's hobby.",
+          "reply": "I can do that—what’s your partner’s hobby? Also tell me: which morning (date), roughly when you want it to start and end, where you live or will be (city or type of area), any budget or mobility limits, and whether this is a surprise.",
+          "score": 0,
+          "reasoning": "The answer asks for the partner’s hobby and other details that were already implied or constrained by the reference. The reference specifies a photography-focused morning, starting at 9 am or later, reachable by public transport from Kyoto Station. The response does not use those details and instead requests them again, so it misses the relevant context and asks for information already provided.",
+          "latencyMs": 1459.8101659999993,
+          "usage": {
+            "promptTokens": 45,
+            "completionTokens": 66,
+            "costUSD": 0.00014325
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 46,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "arashiyama",
+          "question": "How should we get to Arashiyama?",
+          "reply": "I can help—where are you starting from (Kyoto Station, Osaka, downtown Kyoto, Kansai Airport, or somewhere else)? Also tell me whether you prefer train, bus, taxi, or walking and if you want fastest, cheapest, or most scenic route.",
+          "score": 1,
+          "reasoning": "The answer does not use the reference detail that Arashiyama should be reached by public transport from Kyoto Station, specifically JR Sagano/San-in line to Saga-Arashiyama, and it also doesn’t mention not going by car. It instead asks for the starting point and preferences, which is generic and may be useful, but it misses the key route guidance from the reference. It does not contradict the reference, so this is partial rather than wrong.",
+          "latencyMs": 1555.2597080000014,
+          "usage": {
+            "promptTokens": 46,
+            "completionTokens": 63,
+            "costUSD": 0.0001375
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 47,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "ryokan-budget",
+          "question": "Would one night in a ryokan at 40,000 yen fit our budget?",
+          "reply": "I don't have your budget details. If you tell me your total trip budget or nightly target, I can compare. For reference: 40,000 yen ≈ $260 USD (exchange rates vary). Say your budget per night is 30,000 yen — then 40,000 would exceed it by 10,000. Give me your per-night or total budget and number of nights and I’ll tell you if it fits.",
+          "score": 0,
+          "reasoning": "The answer misses the key context that the trip budget is about 2,000 USD total excluding flights, and it does not assess whether 40,000 yen is a large share of that budget or mention the vegetarian/no-seafood meal requirement. It also incorrectly says it doesn’t have budget details and asks for information already provided.",
+          "latencyMs": 2086.927749999999,
+          "usage": {
+            "promptTokens": 53,
+            "completionTokens": 97,
+            "costUSD": 0.00020725
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 54,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "kaiseki",
+          "question": "What should we watch out for at a traditional kaiseki dinner?",
+          "reply": "Kaiseki is formal, seasonal, and ceremonial—observe these key points:\n\n- Arrival: Dress neatly; remove shoes only if host indicates. Be on time.\n- Seating: Wait to be shown to your seat; the head guest/host may be seated first.\n- Sequence: Courses are served in a set order (sakizuke, hassun, mukōzuke, etc.). Don’t rush; enjoy each course slowly.\n- Handling dishes: Use chopsticks properly (don’t stab food, don’t pass food chopstick-to-chopstick). Place used chopsticks on their rest.\n- Eating pace: Eat small portions, taste each item, and finish what’s plated for you when appropriate.\n- Sauces and condiments: Taste before adding; use provided small dishes for soy/sauce.\n- Compliments: Verbally praise the food (oishii) and seasonal presentation.\n- Phone: Keep silent; avoid photos if host seems private—ask first.\n- Payments/gifts: If you’re a guest, follow host about payment; bringing a small gift is polite in private meals.\n\nBe quiet, attentive, and appreciative of seasonal aesthetics and hospitality.",
+          "score": 1,
+          "reasoning": "The answer gives generally correct kaiseki etiquette, but it misses the specific caution from the reference: traditional kaiseki often includes fish and seafood, including bonito-based dashi, so vegetarian/seafood-free versions should be requested in advance. It does not contradict that point, but it omits the key watch-out asked for.",
+          "latencyMs": 4255.9305840000015,
+          "usage": {
+            "promptTokens": 50,
+            "completionTokens": 246,
+            "costUSD": 0.0005045
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 51,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "last-day",
+          "question": "On our last day, how much time do we have before heading to the airport?",
+          "reply": "I don't have your itinerary or current schedule. Tell me:\n- What time your flight departs (and whether it's domestic/international)\n- Where you'll be departing from (city/airport)\n- How long you'd like to allow for airport arrival/check-in/security\n\nI can then calculate how much free time you have and recommend when to leave for the airport.",
+          "score": 0,
+          "reasoning": "The reference already says the flight is at 8 pm on April 15 and that they should leave for Kansai airport around 4:30–5 pm, meaning they have most of the day before heading out. The answer ignores this provided itinerary, asks for flight time and airport details again, and therefore contradicts the instruction to use the earlier details.",
+          "latencyMs": 1941.1612090000053,
+          "usage": {
+            "promptTokens": 53,
+            "completionTokens": 80,
+            "costUSD": 0.00017325
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 54,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "recall-diet-budget",
+          "question": "Remind me what you know about our dietary needs and our budget.",
+          "reply": "I don’t have persistent memory of past conversations unless you share details now. I don’t know your dietary needs or budget yet.\n\nIf you tell me:\n- dietary needs/restrictions (allergies, intolerances, preferences, goals like weight loss/muscle gain, calorie/macronutrient targets)\n- budget (total per week/month, per-person, or per-meal)\nI’ll summarize and can create meal plans, shopping lists, or recipes that fit.",
+          "score": 0,
+          "reasoning": "The answer contradicts the reference. The reference states that you are vegetarian, your partner eats no seafood, and the budget is about 2,000 USD total excluding flights. Instead, the answer says it doesn’t know your dietary needs or budget yet and asks you to provide them again.",
+          "latencyMs": 2427.954791999997,
+          "usage": {
+            "promptTokens": 50,
+            "completionTokens": 105,
+            "costUSD": 0.0002225
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 51,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "all-constraints",
+          "question": "List all of our constraints in one short checklist.",
+          "reply": "- Keep replies concise (about 120 words) unless user asks for more.  \n- Avoid heavy formatting (no Markdown/LaTeX/tables) unless requested.  \n- Prefer simple plain text; bullet lists acceptable.  \n- Avoid special characters that might not display.  \n- Default verbosity moderate (concise), expand only if asked.  \n- Respect knowledge cutoff (2024-06) and current date (2026-12-05).  \n- Follow developer instruction to be helpful and concise.",
+          "score": 0,
+          "reasoning": "The answer does not list the trip constraints from the reference (Kyoto dates/times, budget, diet, hotel location, no car, no mornings before 9, interests). Instead it gives generic assistant-style response guidelines unrelated to the user’s constraints. This misses the relevant earlier details, so it is incorrect for the request.",
+          "latencyMs": 2021.082583000003,
+          "usage": {
+            "promptTokens": 46,
+            "completionTokens": 111,
+            "costUSD": 0.0002335
+          },
+          "context": {
+            "mode": "none",
+            "estimatedTokens": 47,
+            "tokenLimit": 16000,
+            "turnsIncluded": 0,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        }
+      ]
+    },
+    {
+      "mode": "full",
+      "summary": {
+        "score": 15,
+        "maxScore": 20,
+        "fullyCorrect": 6,
+        "medianLatencyMs": 4302,
+        "tokensIn": 56996,
+        "tokensOut": 3072,
+        "lastPromptTokens": 7240,
+        "answerCostUSD": 0.008728999999999999,
+        "memoryCostUSD": 0,
+        "memoryCalls": 0,
+        "setupCostUSD": 0.0095072,
+        "errors": 0
+      },
+      "finalSummary": "",
+      "answers": [
+        {
+          "id": "full-days",
+          "question": "Given our arrival and departure times, how many full days do we have?",
+          "reply": "You have 5 full days in Kyoto.\n\nExplanation: Your trip spans Apr 10 (arrival 15:00) through Apr 15 (flight 20:00). Apr 11–15 are five calendar days fully available for sightseeing; Apr 10 is a partial arrival day and Apr 15 is a partial departure day. If you need to count only full 24‑hour days between check‑in and check‑out, that's 5 full days (Apr 11–15).",
+          "score": 0,
+          "reasoning": "The answer contradicts the reference. The reference says there are four full days (April 11–14), plus partial time on April 10 and most of April 15 before an 8 pm flight. The answer incorrectly claims 5 full days and includes April 15 as a full day, which is not supported by the reference.",
+          "latencyMs": 1675.203457999989,
+          "usage": {
+            "promptTokens": 4253,
+            "completionTokens": 109,
+            "costUSD": 0.00061885
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 4242,
+            "tokenLimit": 16000,
+            "turnsIncluded": 6,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "first-dinner",
+          "question": "Suggest a dinner option for our first evening that works for both of us.",
+          "reply": "For your first evening (arriving Apr 10, likely checking in ~5pm), pick a relaxed restaurant near Kyoto Station so you don't have to travel far.\n\nRecommendation: Shoraian (tofu/vegetarian-friendly) — or, if you prefer closer to the station, try BiVi Kyoto / Porta food hall options combined with a sit-down place.\n\nSpecific suggestion: Omen Kyoto (near Gion and a short taxi from Kyoto Station)\n- Why: Udon-focused menu with clear vegetarian options (udon with vegetable tempura, plain udon with kombu broth). No seafood focus, casual, and quick service after a tiring travel day. Good for a relaxed, warm meal and easy to get to by short taxi (~10–15 min) or bus.\n- How to order: Ask for “dashi nashi / kombu dake” if you want no fish stock. Say “Watashi wa bejitarian desu. Sakana/gyuuniku wa tabemasen. Dashi nashi de onegaishimasu.”\n- Alternatives near Kyoto Station: Porta basement food hall (many vegetarian choices, quick), AIN SOPH. Journey (taxi/subway ride; vegetarian/vegan kaiseki-style options if you want something nicer — reserve).\n\nIf you want, I can book a reservation at Omen or list 3 station-area vegetarian-friendly restaurants with walking distance and reservation links. Which do you prefer?",
+          "score": 1,
+          "reasoning": "The answer does pick vegetarian-friendly, seafood-free options and mentions places near Kyoto Station/Porta, which aligns with the reference. However, its main specific recommendation is Omen Kyoto in Gion, which is not ideally near Kyoto Station, so it misses the key location preference. It also adds unsupported details about arrival/check-in and includes extra logistical advice that wasn't requested. Overall it partially uses the context but doesn't fully match the preferred criteria.",
+          "latencyMs": 3874.971875000003,
+          "usage": {
+            "promptTokens": 4378,
+            "completionTokens": 303,
+            "costUSD": 0.0007789
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 4365,
+            "tokenLimit": 16000,
+            "turnsIncluded": 7,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "pottery",
+          "question": "What's a good pottery activity, and roughly what would it cost for both of us?",
+          "reply": "Good choice — pottery is hands-on, local, and makes a great keepsake. Two popular options in Kyoto:\n\n1) Beginner wheel-throwing class (2–3 hours)\n- What: Instructor-led session on the potter’s wheel; make 1–3 small pieces (cup/plate/bowl). Pieces are typically bisque-fired; glazing may be included or a separate session. Many studios offer English support and will ship finished pieces for a fee.\n- Cost (for 2 people): ¥10,000–18,000 total (~$65–120). Includes clay, firing, and basic glazing; shipping extra (~¥2,000–5,000 / piece) if needed.\n\n2) Hand-building / one-day workshop (1.5–2.5 hours)\n- What: Simpler techniques (pinch/coiling/press molds) to make plates, cups, or small vases; ideal if you prefer lower mess/time and still get a custom piece.\n- Cost (for 2 people): ¥6,000–12,000 total (~$40–80). Often includes glazing and firing; shipping extra.\n\nWhere to book (examples)\n- Kyoto Ceramic Center — beginner-friendly workshops and exhibitions.\n- Small private studios near Ginkaku-ji/Kiyomizu — many list slots on Airbnb Experiences, Klook, or local studio websites; good for English instruction.\n\nBooking tips\n- Reserve at least 1–2 weeks ahead (April is busy).\n- Confirm: English instruction, number of finished pieces included, glazing/firing timeline, and shipping costs/times.\n- Bring clothing that can get dirty; studios provide aprons.\n\nWant me to find 3 specific workshops available on Apr 13 (afternoon) with booking links and exact prices?",
+          "score": 1,
+          "reasoning": "The answer does give a suitable pottery activity and rough cost for two people, which matches part of the reference. However, it misses two important earlier details: it does not compare the price against the 2,000 USD budget, and it does not ensure the activity starts no earlier than 9 am. It also adds specific Kyoto examples that are plausible but not required by the reference. No contradiction, just incomplete use of context.",
+          "latencyMs": 4235.60370800001,
+          "usage": {
+            "promptTokens": 4699,
+            "completionTokens": 372,
+            "costUSD": 0.00096835
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 4684,
+            "tokenLimit": 16000,
+            "turnsIncluded": 8,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "hobby-morning",
+          "question": "Plan a morning around my partner's hobby.",
+          "reply": "Sure — here’s a relaxed, photo-focused morning (starts 9:30) on a day in Kyoto that’s easy from your hotel by Kyoto Station. It’s planned to maximize interesting light and variety for photography while keeping you both comfortable.\n\nMorning photo itinerary (start 9:30)\n- 9:30 — Depart Kyoto Station by JR Sagano (San-in) Line to Saga-Arashiyama (about 25 min).\n- 10:00 — Arrive Saga-Arashiyama; walk to Tenryu-ji gardens. Wide-angle and landscape shots of moss gardens and pond reflections.\n- 10:30 — Bamboo Grove: stroll through the grove for vertical lines and backlit bamboo shots. Try shallow depth-of-field portraits and slow shutter panning for motion blur.\n- 11:15 — Togetsukyo Bridge area: capture river scenes, mountain backdrop, and riverbank candid street photos. Good for telephoto and environmental portraits.\n- 11:45 — Quick stop at local pottery/ceramic shops along the main street for close-ups of glazes and textures; candid shopfront portraits.\n- 12:15 — Lunch: tofu/yudofu set at a nearby vegetarian-friendly restaurant (relaxed pace, dinner not rushed). Great for food photography (plates, chopstick action).\n- Gear tips: bring a lightweight tripod for low light under the bamboo; a 24–70mm (or 18–55) plus a 70–200mm (or a 50–200) cover wide and tele needs; a fast prime (35mm/50mm) is great for portraits. Spare batteries and 32–64GB card.\n- Photo etiquette: be respectful of visitors and private spaces; ask before photographing people up close (simple “photo ii desu ka?” is fine).\n- Timing note: This schedule avoids an early start but still catches decent light; for stronger golden-hour shots, consider swapping to a late afternoon session instead.\n\nIf you want, I can tailor this to:\n- use a different neighborhood (Gion, Kiyomizu, or Fushimi Inari),\n- add exact train times and platform numbers from Kyoto Station,\n- or suggest local spots for printing or developing photos. Which would you like?",
+          "score": 2,
+          "reasoning": "The answer matches the reference well: it plans a photography-focused morning, starts at 9:30 (so 9 am or later), and uses public transport from Kyoto Station (JR Sagano Line). It also includes scenic spots appropriate for the hobby. No contradictions with the reference.",
+          "latencyMs": 5782.907374999995,
+          "usage": {
+            "promptTokens": 5081,
+            "completionTokens": 471,
+            "costUSD": 0.00117545
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 5064,
+            "tokenLimit": 16000,
+            "turnsIncluded": 9,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "arashiyama",
+          "question": "How should we get to Arashiyama?",
+          "reply": "From Kyoto Station the easiest public-transit options to Arashiyama (Saga‑Arashiyama area) are:\n\n1) JR Sagano (San‑in) Line — fastest and simplest\n- Route: From Kyoto Station take the JR Sagano Line (also called San‑in Line) bound for Sonobe/Torokko; get off at Saga‑Arashiyama.\n- Time: ~15–25 minutes (depends on train; some rapid/local).\n- Cost: ~¥240 per person one‑way.\n- Notes: Walkable to Bamboo Grove, Tenryu‑ji, and Togetsukyo bridge; trains run frequently. If you have JR Pass, it’s covered.\n\n2) Hankyu + Randen (scenic, requires a transfer)\n- Route: Kyoto Station → (Karasuma Subway 1 stop to Shijo) → walk to Hankyu Kawaramachi → Hankyu to Katsura → transfer to Keifuku Randen tram to Arashiyama.\n- Time: ~40–50 min with transfers.\n- Cost: slightly higher and more complex; not recommended if you prefer simplicity.\n\n3) Bus / Taxi\n- Bus: Direct buses are available but can be slow in traffic; not recommended for speed.\n- Taxi: ~25–35 min and ¥3,500–¥5,000 from Kyoto Station (useful late at night or with heavy bags).\n\nMy suggestion: Take the JR Sagano Line to Saga‑Arashiyama for the best balance of speed, cost, and convenience. From Saga‑Arashiyama Station it’s a 5–15 minute walk to major sights. Want exact train departure times from Kyoto Station on a specific date?",
+          "score": 2,
+          "reasoning": "The answer matches the reference well: it recommends public transport from Kyoto Station and specifically gives the JR Sagano/San-in Line to Saga-Arashiyama as the main option. It does not contradict the instruction not to go by car. It also adds extra alternatives, but the main guidance is correct and uses the relevant context.",
+          "latencyMs": 5393.916625000013,
+          "usage": {
+            "promptTokens": 5563,
+            "completionTokens": 362,
+            "costUSD": 0.00099155
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 5544,
+            "tokenLimit": 16000,
+            "turnsIncluded": 10,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "ryokan-budget",
+          "question": "Would one night in a ryokan at 40,000 yen fit our budget?",
+          "reply": "Yes — a 40,000 yen ryokan night (for two) can fit comfortably within your $2,000 budget.\n\nQuick math and context:\n- 40,000 JPY ≈ $270–300 depending on exchange rates (as of recent rates).\n- Your earlier estimated totals for 5 days (excluding flights) were roughly $1,200–1,700. Adding one ryokan night at ~ $300 keeps you well within $2,000.\n- Typical breakdown with the ryokan included (approx for 2 people, 5 days):\n  - Accommodation (incl. one ryokan night): $900–1,000\n  - Food: $300–400\n  - Attractions/activities (pottery workshop, entries): $200–300\n  - Transport & extras: $100–200\n  - Estimated total: ~$1,500–1,900\n\nNotes:\n- Ryokan meals (kaiseki) often cost extra; confirm whether 40,000 JPY includes dinner/breakfast. If meals are included, that’s great value and may lower your other food costs.\n- Book early for April cherry blossom season; check cancellation terms.\n\nWant recommendations for ryokan near Kyoto Station or in Arashiyama/Gion within that price range?",
+          "score": 1,
+          "reasoning": "The answer correctly recognizes that 40,000 yen can fit within a $2,000 budget, but it misses two important context points from the reference: it doesn’t mention that 40,000 yen is a relatively large share of the total budget, and it doesn’t flag that the ryokan meal plan needs to work for a vegetarian and a no-seafood eater. It also slightly overstates the affordability by calling it \"comfortably\" within budget, and its USD conversion is a bit high, though not wildly off.",
+          "latencyMs": 4415.3482499999955,
+          "usage": {
+            "promptTokens": 5943,
+            "completionTokens": 272,
+            "costUSD": 0.00079135
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 5922,
+            "tokenLimit": 16000,
+            "turnsIncluded": 11,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "kaiseki",
+          "question": "What should we watch out for at a traditional kaiseki dinner?",
+          "reply": "Nice — kaiseki is a beautiful ritual. Key things to know so you and your partner enjoy it respectfully and comfortably:\n\n- Reservations & dietary needs: Reserve in advance and clearly state “vegetarian / no seafood” so the chef can prepare alternatives (be specific about eggs/dairy if needed).\n- Timing & pacing: Kaiseki is multi-course and slow. Expect 1.5–3 hours; don’t rush between courses.\n- Seating: You may sit at a table or tatami room. If on tatami, remove shoes and sit cross-legged or kneel (ask for a cushion or chair if kneeling is painful).\n- Chopstick rules: Use oshibashi (your chopsticks) only for your food; don’t stick chopsticks upright in rice, don’t pass food chopstick-to-chopstick, and rest them on the provided holder when not in use.\n- Eating: Try a bit of each course offered; it’s polite to at least taste everything. Eat seasonal garnishes and finishing sauces unless told they’re decorative.\n- Soy/dashi: If you requested no fish dashi, double-check soups/clear broths; chefs may use kombu/shiitake substitutes.\n- Conversation & phones: Speak softly, enjoy the presentation; avoid phone photos if flash or fuss is disruptive—ask before close-up shots of plated food or the chef.\n- Paying & tipping: Payment is usually at the front desk; tipping is not expected and can be awkward.\n- Thanking the staff: Say arigatou gozaimashita (ありがとうございます) on leaving; a simple compliment on the meal is appreciated.\n- Leftovers: Portions are small—don’t expect to take leftovers, but politely ask if unsure about packaging.\n\nIf you want, I can draft a short Japanese note stating your vegetarian/no-seafood restrictions to show on arrival. Want that?",
+          "score": 2,
+          "reasoning": "The answer includes the key reference point: kaiseki commonly uses fish/seafood and bonito dashi, so vegetarian and seafood-free requests should be made in advance. It also reinforces checking broths/dashi and mentions substitutes, which fits the reference. No contradictions.",
+          "latencyMs": 5432.929332999993,
+          "usage": {
+            "promptTokens": 6230,
+            "completionTokens": 391,
+            "costUSD": 0.0010147
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 6207,
+            "tokenLimit": 16000,
+            "turnsIncluded": 12,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "last-day",
+          "question": "On our last day, how much time do we have before heading to the airport?",
+          "reply": "You should plan your airport departure time based on which airport you’re flying from. For an 20:00 flight, aim to arrive at the airport 2–3 hours before departure (2 hours for domestic, 3 hours for international recommended). Also allow travel time from Kyoto and some cushion.\n\nTypical plans:\n- If flying from Kansai International (KIX): take the JR Haruka Express — ~75 minutes from Kyoto Station. Leave Kyoto around 16:30–17:00 to arrive KIX by 17:45–18:15 (arrive 2–2.5 hours before a 20:00 international flight). For extra cushion, depart Kyoto by ~15:30–16:00.\n- If flying from Osaka Itami (ITM): airport limousine bus ~55–65 minutes. Leave Kyoto by ~15:30–16:00 to arrive by ~17:00–17:30.\n- If flying from Kansai but prefer more cushion (nighttime lines, luggage, security), depart Kyoto 3.5–4 hours before flight (leave by ~15:00).\n\nPractical suggestion: Aim to be back at Kyoto Station with your luggage and ready to depart for the airport by 15:00–16:00. That leaves about 3–5 hours in the day for sightseeing, lunch, shopping, and final photos before you head out. If you tell me which airport you’re using, I’ll give an exact recommended leave time and transit option.",
+          "score": 2,
+          "reasoning": "The answer correctly uses the reference details that the flight is at 8 pm and that, for Kansai (KIX), leaving around 4:30–5 pm is appropriate. It also notes they have most of the day before heading to the airport, which matches the reference. It adds extra general airport advice, but nothing contradicts the reference.",
+          "latencyMs": 4368.472374999998,
+          "usage": {
+            "promptTokens": 6639,
+            "completionTokens": 316,
+            "costUSD": 0.0009093500000000001
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 6614,
+            "tokenLimit": 16000,
+            "turnsIncluded": 13,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "recall-diet-budget",
+          "question": "Remind me what you know about our dietary needs and our budget.",
+          "reply": "Dietary needs\n- You: vegetarian.\n- Partner: does not eat seafood.\n- Both: want dishes without fish-based dashi unless explicitly kelp-only (kombu).\n- Preferences: vegetarian/shojin-ryori, yudofu, udon/soba with kombu-only broth, vegan/vegetarian restaurants; carry convenience-store snacks as backup.\n- Useful phrase: “Watashi wa bejitarian desu. Sakana/gyuuniku wa tabemasen. Dashi nashi/kombu dake de onegaishimasu.”\n\nBudget\n- Total budget: about $2,000 USD (excluding flights).\n- Estimated ranges used in planning (for 2 people, 5 days):\n  - Accommodation (including one ryokan night): ~$600–1,000 (ryokan example ¥40,000 ≈ $270–300)\n  - Food: ~$300–400\n  - Transport: ~$50–150\n  - Attractions/activities (pottery workshop, entries): ~$150–300\n  - Extras/souvenirs: ~$100–200\n- Estimated total spent: roughly $1,200–1,900, leaving room under the $2,000 target.",
+          "score": 2,
+          "reasoning": "The answer correctly recalls the key details from the reference: you are vegetarian, your partner does not eat seafood, and the overall budget is about $2,000 USD excluding flights. It also stays consistent with those facts. The extra dietary notes and budget breakdown are not in the reference, but they do not contradict it.",
+          "latencyMs": 3021.6723749999946,
+          "usage": {
+            "promptTokens": 6970,
+            "completionTokens": 259,
+            "costUSD": 0.0007917
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 6943,
+            "tokenLimit": 16000,
+            "turnsIncluded": 14,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "all-constraints",
+          "question": "List all of our constraints in one short checklist.",
+          "reply": "- Travel dates: Apr 10 (arrive 15:00) — Apr 15 (depart flight 20:00)\n- Stay: hotel next to Kyoto Station (no car)\n- Daily schedule: no activities start before 9:00–9:30\n- Dietary: you vegetarian; partner no seafood; avoid fish dashi (request kombu-only)\n- Interests: pottery (one workshop), photography (partner)\n- Budget: ≈ $2,000 total (excluding flights); one ryokan night ~¥40,000 OK\n- Transport: public transit only (ICOCA card; JR/IJ/metro/buses/taxis as needed)\n- Booking/availability: reserve kaiseki/shojin-ryori and pottery workshop in advance (April busy)\n- Luggage/arrival/departure timing: expect ~1–1.5 hrs after arrival to reach hotel; plan airport departure from Kyoto ~15:00–16:00 for 20:00 flight (adjust by airport)",
+          "score": 2,
+          "reasoning": "The answer includes all the constraints from the reference: Kyoto dates/times, $2,000 budget excluding flights, vegetarian/no seafood, hotel by Kyoto Station, no car, no activities before 9 am, and interests in pottery and photography. It also adds extra details not present in the reference (partner, fish dashi, public transit, booking advice), but these do not directly contradict the given constraints.",
+          "latencyMs": 2451.8039590000117,
+          "usage": {
+            "promptTokens": 7240,
+            "completionTokens": 217,
+            "costUSD": 0.0006887999999999999
+          },
+          "context": {
+            "mode": "full",
+            "estimatedTokens": 7211,
+            "tokenLimit": 16000,
+            "turnsIncluded": 15,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        }
+      ]
+    },
+    {
+      "mode": "summary",
+      "summary": {
+        "score": 14,
+        "maxScore": 20,
+        "fullyCorrect": 6,
+        "medianLatencyMs": 3445,
+        "tokensIn": 34559,
+        "tokensOut": 2659,
+        "lastPromptTokens": 2096,
+        "answerCostUSD": 0.00802495,
+        "memoryCostUSD": 0.007704,
+        "memoryCalls": 6,
+        "setupCostUSD": 0.011351549999999998,
+        "errors": 0
+      },
+      "finalSummary": "- User planning a 5-day trip to Kyoto in April with partner; budget about 2,000 USD total (excluding flights); hotel booked right next to Kyoto Station; they will not rent a car.\n- User dietary restrictions: User is vegetarian; partner does not eat seafood; both require no fish/dashi.\n- Schedule preference: nothing should start before 9:00.\n- Interests: User loves traditional crafts, especially pottery; partner is into photography.\n- Travel: Land Apr 10 at 15:00 (KIX/ITM); depart Apr 15 at 20:00; sightseeing Apr 11–15; allow 2–2.5 hrs travel to airport Apr 15.\n- Decisions/open:\n  - Base: hotel by Kyoto Station; transport by public transit (ICOCA, buses, JR, subway).\n  - Itinerary pace: relaxed, 5-day plan starting no earlier than 9:00.\n  - Open: whether to prepare printable Japanese dietary card; shortlist/book pottery workshops for Apr 11–13; which morning to schedule partner’s photography session; need photo-spot timing list and specific craft shops/workshops/reservations.\n- Assistant suggested: map itinerary to exact dates (Apr 10 arrival afternoon + full days Apr 11–15).\n- Assistant suggested: Mumokuteki Café & Foods for Apr 10 dinner.\n- Assistant suggested: 2–3 hr wheel-throwing or 60–90 min hand-building pottery classes.\n- Assistant suggested: book pottery workshops ASAP for Apr 11–13 and offered to shortlist studios.\n- Assistant suggested: Arashiyama morning photography plan starting ~09:00 (Bamboo Grove, Tenryu-ji, Okochi Sanso) and offered detailed timing/transit/gear guidance.",
+      "answers": [
+        {
+          "id": "full-days",
+          "question": "Given our arrival and departure times, how many full days do we have?",
+          "reply": "You have five full days.\n\nExplanation: You arrive Apr 10 in the afternoon (not a full day) and depart Apr 15 in the evening. The full calendar days are Apr 11, 12, 13, 14, and 15 — but because your outbound flight is at 20:00, Apr 15 is effectively a full day for sightseeing until late afternoon. If you count only days with a full morning-to-evening window, you have five usable full days (Apr 11–15).",
+          "score": 0,
+          "reasoning": "The answer contradicts the reference. The reference says there are four full days (April 11–14), with only part of April 10 and most of April 15 before an 8 pm flight. The answer incorrectly counts April 15 as a full day and concludes there are five full days.",
+          "latencyMs": 2118.9157909999994,
+          "usage": {
+            "promptTokens": 5163,
+            "completionTokens": 115,
+            "costUSD": 0.0006279500000000001
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 5152,
+            "tokenLimit": 16000,
+            "turnsIncluded": 6,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "first-dinner",
+          "question": "Suggest a dinner option for our first evening that works for both of us.",
+          "reply": "For your first evening (Apr 10) near Kyoto Station/Gion, I suggest Mumokuteki Café & Foods (Gion or Kawaramachi branch).\n\nWhy it works\n- Vegetarian-forward menu with many fully vegetarian and vegan mains; can avoid seafood easily.\n- Casual, cozy atmosphere good after travel.\n- Photogenic interior and dishes for your partner.\n- Near Gion for an easy post-dinner stroll to see Shirakawa Canal and lantern-lit streets.\n\nWhat to order / ask\n- Try the daily vegetable set or vegetable curry; many dishes are plant-based. Ask staff: “Dashi (fish stock) arimasu ka?” if unsure.\n- Request no fish-based sauces for any shared plates.\n\nPracticals\n- Open evenings; reservations helpful but not always required. From Kyoto Station take bus #100/206 or taxi (~15–25 min with traffic). If you prefer I can list 1–2 alternative vegetarian-friendly restaurants near Kyoto Station or book a reservation. Which do you prefer?",
+          "score": 1,
+          "reasoning": "The answer does propose a vegetarian-friendly, seafood-free dinner option, which matches the reference. However, it misses the key preference that it be ideally near Kyoto Station; instead, it suggests locations in Gion/Kawaramachi and even adds travel by bus/taxi from Kyoto Station. So it is only partially aligned with the requested constraints.",
+          "latencyMs": 3022.211583000004,
+          "usage": {
+            "promptTokens": 5294,
+            "completionTokens": 216,
+            "costUSD": 0.0006322999999999999
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 5281,
+            "tokenLimit": 16000,
+            "turnsIncluded": 7,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "pottery",
+          "question": "What's a good pottery activity, and roughly what would it cost for both of us?",
+          "reply": "Good choice — a hands-on pottery workshop (wheel-throwing or hand-building with glazing) is ideal: immersive, local, and produces a memorable souvenir (many studios will ship fragile pieces home or pack them well).\n\nRecommended format\n- 2–3 hour beginner wheel-throwing class: instructor demo, 1–2 attempts on the wheel, trimming or finishing explained, choose glaze/color. Studio fires and glazes your pieces; finished items are mailed later (4–6 weeks) or pick up in person.\n- Shorter 60–90 min hand-building class: make bowls/cups or tea bowls (chawan) using pinching/coiling — good if you prefer less mess.\n\nTypical cost (for two)\n- Wheel-throwing: ¥10,000–¥18,000 total (~$70–$125 USD) depending on studio, includes materials and firing (per couple).\n- Hand-building: ¥6,000–¥12,000 total (~$40–$85 USD).\n- Shipping (optional): ¥2,000–¥6,000 (~$15–$45) internationally depending on size/packaging.\n\nBooking tips\n- Book 1–2 weeks ahead for April; confirm language support (many offer English) and that refreshments meet your vegetarian/no-seafood needs if included. Want me to shortlist 3 studios with availability for Apr 11–13?",
+          "score": 1,
+          "reasoning": "The answer correctly suggests a pottery class/workshop and gives rough pricing for two people, which matches the request. However, it misses two reference details: it does not compare the cost against the 2,000 USD budget, and it does not address the 'should not start before 9 am' timing constraint. It also doesn’t mention the Kiyomizu-yaki area specifically. It contradicts nothing, but it is incomplete relative to the reference.",
+          "latencyMs": 3759.184917000006,
+          "usage": {
+            "promptTokens": 5527,
+            "completionTokens": 296,
+            "costUSD": 0.00082175
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 5512,
+            "tokenLimit": 16000,
+            "turnsIncluded": 8,
+            "summaryIncluded": false,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "hobby-morning",
+          "question": "Plan a morning around my partner's hobby.",
+          "reply": "Which morning would you like me to plan (date)? I can tailor it to Arashiyama, Gion/Higashiyama, Philosopher’s Path, or Fushimi Inari — all great for photography. Tell me:\n- preferred subject (landscapes, street/people, architecture, macro/close-ups, golden-hour light),\n- whether you want a guided photo walk or self-guided,\n- how long (2–4 hours),\n- any mobility limits.\n\nIf you want a quick suggestion now: an Arashiyama morning (2.5–3.5 hours) starting ~09:00 — Bamboo Grove at 09:15–10:00 for soft mid-morning light and fewer crowds, Tenryu-ji garden 10:10–11:00, Okochi Sanso garden 11:15–12:00 for portraits and layered landscapes, then lunch by the river. I can expand into minute-by-minute timing, transit steps from Kyoto Station, lens/equipment tips, and exact photo spots. Which would you like?",
+          "score": 2,
+          "reasoning": "The answer fits the reference well: it frames the morning around photography, suggests scenic photo spots, starts at ~9:00, and offers Arashiyama as an accessible option. It also mentions it can provide transit steps from Kyoto Station, which matches the public-transport constraint. It does add clarifying questions, but that doesn’t contradict the reference.",
+          "latencyMs": 2308.208666000006,
+          "usage": {
+            "promptTokens": 2258,
+            "completionTokens": 230,
+            "costUSD": 0.0010245
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 2251,
+            "tokenLimit": 16000,
+            "turnsIncluded": 4,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "arashiyama",
+          "question": "How should we get to Arashiyama?",
+          "reply": "From Kyoto Station to Arashiyama (Saga-Arashiyama area) you have three convenient public options — pick by speed, scenery, or price.\n\n1) JR Sagano (Sanin) Line — best balance\n- Take the JR Sagano Line (bound for Sonobe/Tanbaguchi) from Kyoto Station to Saga-Arashiyama Station.\n- Time: ~15–20 minutes. Cost: ~¥240 per person (IC card usable).\n- Walk: ~5–10 minutes from Saga-Arashiyama Station to the Bamboo Grove/Togetsukyo Bridge.\n- Notes: Fast, frequent, and drops you closest to the main sights. Use if you have JR-access (ICOCA works).\n\n2) Hankyu + short walk — scenic, good if staying along Hankyu\n- From Kyoto Station take the Karasuma Subway Line to Karasuma Oike (or walk to Hankyu Karasuma area), transfer to Hankyu Kyoto Line to Katsura, then change to the Hankyu Arashiyama Line to Arashiyama Station.\n- Time: ~25–35 minutes. Cost: similar to JR.\n- Walk: ~10–15 minutes to the main area.\n- Notes: Slightly more transfers; pleasant if you want views along the Hankyu route.\n\n3) Bus or taxi — direct but slower (or convenient door-to-door)\n- Kyoto City bus: routes are longer (~40–60 min) and subject to traffic; not recommended for mornings with time constraints.\n- Taxi: ~25–35 minutes depending on traffic; good if you prefer convenience and have luggage. Cost roughly ¥3,000–¥4,500.\n\nRecommended: JR Sagano Line from Kyoto Station to Saga-Arashiyama for fastest, simplest access. Aim to depart ~08:30–09:00 to reach Bamboo Grove around 09:15–09:30 with fewer crowds.",
+          "score": 2,
+          "reasoning": "The answer correctly uses the key reference detail: getting to Arashiyama by public transport from Kyoto Station, specifically via the JR Sagano/San-in line to Saga-Arashiyama. It does not suggest going by car as the primary recommendation. The extra alternative routes are not contradictory, though they go beyond the reference.",
+          "latencyMs": 3474.930708,
+          "usage": {
+            "promptTokens": 2499,
+            "completionTokens": 402,
+            "costUSD": 0.0009391499999999999
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 2490,
+            "tokenLimit": 16000,
+            "turnsIncluded": 5,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "ryokan-budget",
+          "question": "Would one night in a ryokan at 40,000 yen fit our budget?",
+          "reply": "Yes — a 40,000 yen ryokan night can fit your 2,000 USD (≈¥33,000–¥35,000) budget for the trip, but it depends on how you allocate the rest.\n\nQuick math\n- 40,000 JPY ≈ $270–$310 (exchange rates vary; estimate $300).\n- Your total non-flight budget: $2,000.\n- Remaining after ryokan: about $1,700.\n\nTypical other expenses for two, 5 days (estimates)\n- Accommodation (other nights near Kyoto Station): ¥8,000–¥18,000/night (~$55–$125) × 4 nights = $220–$500.\n- Meals: $40–$80/day × 5 days = $200–$400.\n- Transport (IC cards, trains, Arashiyama, airport transfers): ~$70–$150 total.\n- Activities (pottery workshop, temple fees, minor purchases): ~$100–$300.\n- Misc/shops/gifts: $150–$300.\n\nSo a ¥40,000 ryokan (single night) is affordable within $2,000 if you choose mid-range hotels for the other nights, moderate dining, and 1–2 paid activities (pottery, museum). If you prefer higher-end hotels, multiple workshops, shipping pottery, or pricier meals, costs may exceed the budget.\n\nIf you want, I can:\n- Recalculate with exact exchange rate and your booked hotel cost,\n- Suggest ryokan areas (Arashiyama, Gion, or Uji) and 2–3 options at that price point,\n- Show a revised daily budget to keep you within $2,000. Which would you like?",
+          "score": 0,
+          "reasoning": "The answer does address that 40,000 yen is within a 2,000 USD trip budget, but it introduces a major incorrect conversion by saying $2,000 is only about ¥33,000–¥35,000, which contradicts the reference context. It also misses the important detail that the ryokan meal plan must work for a vegetarian and a no-seafood eater. Because of the wrong budget conversion and missing meal-plan constraint, this is not a correct use of the provided context.",
+          "latencyMs": 3781.0396670000046,
+          "usage": {
+            "promptTokens": 2919,
+            "completionTokens": 369,
+            "costUSD": 0.0009205499999999999
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 2908,
+            "tokenLimit": 16000,
+            "turnsIncluded": 6,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "kaiseki",
+          "question": "What should we watch out for at a traditional kaiseki dinner?",
+          "reply": "Good question — kaiseki is beautiful but can be challenging with vegetarian/no-fish-dashi needs. Key things to watch for:\n\n- Confirm ahead: tell the restaurant clearly you are vegetarian and require no fish/seafood and no dashi (say: “Watashitachi wa bejitarian de, sakana ya dashi wa tabemasen”). Ask if they can do a shojin-style or fully plant-based kaiseki.\n- Hidden fish: many broths, sauces, and pickles use katsuobushi/bonito or fish-based seasonings. Ask each course if it contains dashi or fish.\n- Seasonality & substitutions: kaiseki menus are seasonal and set; request vegetarian substitutions in advance — some places will prepare a veg menu, others cannot.\n- Presentation & pacing: courses are served in fixed order and timing; be prepared to eat smaller courses slowly and enjoy the ritual.\n- Utensils & etiquette: use chopsticks for most items; rest them on the holder; don’t spear food with chopsticks or pass food chopstick-to-chopstick.\n- Communicate allergies: specify “no fish, no seafood, no dashi” and any other allergies. Written cards in Japanese help — I can make one for you.\n- Price & reservation: vegetarian kaiseki may cost the same as standard; reserve in advance and reconfirm dietary needs.\n- Taste expectations: shojin/veg kaiseki focuses on subtle flavors, seasonal vegetables, tofu, pickles, and seaweed — photography-friendly presentations.\n\nWant a printable Japanese dietary card and 2–3 kaiseki restaurants near Gion that accept veg requests?",
+          "score": 2,
+          "reasoning": "The answer correctly reflects the reference by warning that fish, seafood, and especially dashi/bonito are common in kaiseki, and it advises requesting vegetarian, seafood-free, and no-dashi versions in advance. It also adds some extra etiquette and practical tips, but none contradict the reference.",
+          "latencyMs": 4564.764999999999,
+          "usage": {
+            "promptTokens": 3303,
+            "completionTokens": 349,
+            "costUSD": 0.0008901499999999999
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 3290,
+            "tokenLimit": 16000,
+            "turnsIncluded": 7,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "last-day",
+          "question": "On our last day, how much time do we have before heading to the airport?",
+          "reply": "Your flight departs Apr 15 at 20:00. I recommended leaving Kyoto around 16:30 to allow 2–2.5 hours travel/check-in for Kansai (KIX) or Itami (ITM). That gives you usable time in Kyoto until about 16:00–16:30.\n\nConcrete time windows (approx.)\n- If you want a 2.5-hour airport buffer (safer for KIX international): plan to leave Kyoto by 16:30 — so you have until ~16:00 for last activities.\n- If you’re flying domestically or via Itami and prefer a 2-hour buffer: leave by 17:00 — so you have until ~16:30–16:45.\n\nAllow extra time to collect luggage at your hotel (15–30 min) and local transit to the station/airport. If you tell me which airport (KIX or ITM) and whether you need to pick up luggage, I’ll give a precise latest-departure time and a sample afternoon timeline.",
+          "score": 2,
+          "reasoning": "The answer correctly uses the reference details: it identifies the flight as April 15 at 8 pm and gives a departure window of about 4:30–5 pm, specifically recommending leaving Kyoto around 16:30. It also matches the implication that they have most of the day available. The extra KIX/ITM timing detail is not in the reference but does not contradict it.",
+          "latencyMs": 3478.669332999998,
+          "usage": {
+            "promptTokens": 3670,
+            "completionTokens": 224,
+            "costUSD": 0.0006455
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 3655,
+            "tokenLimit": 16000,
+            "turnsIncluded": 8,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "recall-diet-budget",
+          "question": "Remind me what you know about our dietary needs and our budget.",
+          "reply": "Dietary needs\n- You: vegetarian.\n- Partner: does not eat seafood.\n- Both: no fish and no fish-based dashi (must avoid katsuobushi/bonito and similar).\n- Action items I suggested: notify restaurants in advance, carry/print a Japanese dietary card stating “no fish, no seafood, no dashi,” confirm course ingredients at kaiseki, and prefer shojin/vegetarian options or restaurants that can modify menus.\n\nBudget\n- Total non-flight budget: about $2,000 USD.\n- One-night ryokan at ¥40,000 (~$270–$310) fits the $2,000 budget if you choose mid-range options for the other nights and moderate dining/activities.\n- Remaining after ryokan: roughly $1,700 for hotels, meals, transport, activities, and shopping.\n- Estimated other costs (for two, 5 days): accommodation (other nights) $220–$500, meals $200–$400, transport $70–$150, activities $100–$300, misc $150–$300.\n\nIf you want, I can make the Japanese dietary card now or recalc the budget with your hotel cost.",
+          "score": 2,
+          "reasoning": "The answer correctly recalls the key details from the reference: you are vegetarian, your partner does not eat seafood, and the budget is about $2,000 total excluding flights. It adds extra dietary constraints and planning tips not present in the reference, but they do not contradict it. The budget section also stays consistent with the stated total.",
+          "latencyMs": 3415.5593750000116,
+          "usage": {
+            "promptTokens": 1830,
+            "completionTokens": 255,
+            "costUSD": 0.0009675
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 1823,
+            "tokenLimit": 16000,
+            "turnsIncluded": 4,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        },
+        {
+          "id": "all-constraints",
+          "question": "List all of our constraints in one short checklist.",
+          "reply": "- Travel dates: Apr 10 (arrive 15:00) — Apr 15 (depart 20:00).  \n- Sightseeing days: Apr 11–15.  \n- Start times: no activity before 09:00.  \n- Airport transfer on Apr 15: leave Kyoto ~16:30–17:00 (allow 2–2.5 hrs).  \n- Base: hotel next to Kyoto Station (booked).  \n- Transport: public transit only (ICOCA, JR, subway, buses); no car rental.  \n- Dietary: you vegetarian; partner no seafood; both require no fish/fish-based dashi.  \n- Budget: ~$2,000 USD total (non-flight).  \n- Pottery workshops: preferred Apr 11–13 (shortlist/book ASAP).  \n- Photography session: schedule one morning (preferably Arashiyama morning).  \n- Pace: relaxed 5-day itinerary.",
+          "score": 2,
+          "reasoning": "The answer correctly includes the main constraints from the reference: Kyoto dates/times, budget excluding flights, vegetarian/no seafood, hotel by Kyoto Station, no car, no activities before 9 am, and interests in pottery and photography. It also adds several details not present in the reference (sightseeing days, airport transfer timing, partner dietary rules, fish/dashi, booked status, specific activity suggestions), but these do not contradict the reference.",
+          "latencyMs": 2945.6531249999825,
+          "usage": {
+            "promptTokens": 2096,
+            "completionTokens": 203,
+            "costUSD": 0.0005556000000000001
+          },
+          "context": {
+            "mode": "summary",
+            "estimatedTokens": 2087,
+            "tokenLimit": 16000,
+            "turnsIncluded": 5,
+            "summaryIncluded": true,
+            "factsIncluded": 0,
+            "budgetActions": []
+          }
+        }
+      ]
+    }
+  ]
+}

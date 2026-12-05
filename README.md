@@ -8,8 +8,12 @@ backed by an evaluation suite with measured results:
 - **Structured extraction** of support tickets from free text, validated against a schema
 - **Tool calling**: an agent loop with `get_weather(city)` and `get_time(zone)`
 - **Prompt-injection defence**, tested with five attacks
+- **Chat API with memory** (`POST /chat`, Redis): a sliding window of recent turns, a rolling
+  summary of older ones, a token budget enforced before every call, and long-term facts about the
+  user that survive new sessions
 
-Results and analysis: [docs/results.md](docs/results.md).
+Results and analysis: [docs/results.md](docs/results.md). Memory design and the long-term facts
+policy: [docs/memory.md](docs/memory.md).
 
 ## Layout
 
@@ -34,6 +38,17 @@ src/                      application code
     tools/                get_weather, get_time
   security/
     output-guard.ts       deterministic check of answers before they are shown
+  memory/
+    chat-service.ts       a chat turn: queue, budget, model call, background upkeep
+    context.ts            prompt assembly under a token budget (trim or summarise to fit)
+    summarizer.ts         rolling summary of older turns
+    facts.ts              long-term facts: extraction policy and rendering
+    store.ts              storage interface
+    redis-store.ts        Redis implementation (transcript, summary cursor, facts)
+    tokens.ts             token counting
+  server/
+    app.ts                HTTP routes (Hono): /chat, sessions, facts, health
+    main.ts               wiring and graceful shutdown
   cli/                    chat and agent command-line entry points
 evals/                    measurement, separate from the application
   datasets/               prompts and gold-labelled messages
@@ -41,9 +56,12 @@ evals/                    measurement, separate from the application
   extraction/             prompt-variant ablation, scoring against gold labels
   agent/                  tool-calling scenarios with programmatic checks
   injection/              attacks with baseline and hardened defences
+  memory/                 none vs full vs summary memory; long-term facts across sessions
   results/                committed JSON output of every suite
 test/                     offline unit tests, mirroring src/
 docs/results.md           measured results and analysis
+docs/memory.md            chat memory design and when long-term facts should be used
+docker-compose.yml        Redis 8 with append-only persistence
 ```
 
 ## Design decisions
@@ -78,6 +96,7 @@ docs/results.md           measured results and analysis
 npm install
 cp .env.example .env          # add OPENAI_API_KEY
 ollama pull qwen3:8b
+docker compose up -d          # Redis on 127.0.0.1:6380
 npm run check                 # typecheck + unit tests (offline, no API calls)
 ```
 
@@ -92,6 +111,10 @@ npm run eval:extraction -- --provider hosted --runs 3           # production pro
 npm run eval:extraction -- --provider local --variant all       # full ablation
 npm run eval:agent      -- --provider hosted
 npm run eval:injection  -- --provider hosted --trials 5
+
+npm run serve                                                   # chat API on 127.0.0.1:8787
+npm run eval:memory     -- --provider hosted                    # none vs full vs summary
+npm run eval:facts      -- --provider hosted                    # long-term facts across sessions
 ```
 
 `--provider local` (the default) costs nothing. Paid calls stop at `BUDGET_USD` per process.

@@ -32,11 +32,11 @@ export const callTools = (...calls: { name: string; args: object }[]): Turn => (
  * A real OpenAI client whose fetch replays scripted SSE turns, so tests exercise the SDK's
  * actual stream parsing and accumulation with no network. `requests` records every body sent.
  */
-export function fakeProvider(turns: Turn[], over: Partial<Provider> = {}) {
+export function fakeProvider(turns: Turn[] | ((request: Record<string, any>) => Turn), over: Partial<Provider> = {}) {
   const requests: Record<string, any>[] = [];
   const fetch = async (_url: unknown, init?: RequestInit) => {
     requests.push(JSON.parse(String(init?.body)));
-    const turn = turns.shift();
+    const turn = typeof turns === "function" ? turns(requests.at(-1)!) : turns.shift();
     if (!turn) throw new Error("fakeProvider: no scripted turn left");
     const base = { id: "chatcmpl-fake", object: "chat.completion.chunk", created: 0, model: "fake-model" };
     const chunks: object[] = [

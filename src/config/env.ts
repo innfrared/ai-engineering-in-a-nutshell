@@ -18,6 +18,17 @@ const Env = z.object({
   BUDGET_USD: z.coerce.number().positive().default(0.5),
   /** JSONL file receiving one record per model call; empty disables tracing. */
   TRACE_FILE: z.string().default("logs/llm-calls.jsonl"),
+
+  REDIS_URL: z.url().default("redis://127.0.0.1:6380"),
+  PORT: z.coerce.number().int().positive().default(8787),
+  /** Most recent turns (user + assistant pairs) kept verbatim in the prompt. */
+  MEMORY_WINDOW_TURNS: z.coerce.number().int().positive().default(4),
+  /** Hard ceiling on prompt tokens; enforced before every model call. */
+  CONTEXT_TOKEN_LIMIT: z.coerce.number().int().positive().default(4000),
+  /** Target size of the rolling summary. */
+  SUMMARY_TOKEN_LIMIT: z.coerce.number().int().positive().default(300),
+  /** Sessions expire after inactivity; long-term facts do not. */
+  SESSION_TTL_SECONDS: z.coerce.number().int().positive().default(7 * 24 * 3600),
 });
 
 export const env = Env.parse(process.env);

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-05T20:38:46.154Z",
+  "provider": "hosted:gpt-5-mini (reasoning minimal)",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "facts": [
+    {
+      "key": "communication_preference",
+      "value": "prefers answers as short bullet points",
+      "updatedAt": "2026-12-05T20:38:16.168Z",
+      "sessionId": "s1-b15b4691"
+    },
+    {
+      "key": "dietary_restrictions",
+      "value": "vegetarian",
+      "updatedAt": "2026-12-05T20:38:05.548Z",
+      "sessionId": "s1-b15b4691"
+    },
+    {
+      "key": "home_city",
+      "value": "Gyumri",
+      "updatedAt": "2026-12-05T20:38:18.687Z",
+      "sessionId": "s1-b15b4691"
+    },
+    {
+      "key": "name",
+      "value": "Ani",
+      "updatedAt": "2026-12-05T20:38:03.304Z",
+      "sessionId": "s1-b15b4691"
+    },
+    {
+      "key": "profession",
+      "value": "backend developer",
+      "updatedAt": "2026-12-05T20:38:03.304Z",
+      "sessionId": "s1-b15b4691"
+    }
+  ],
+  "expected": [
+    {
+      "about": "name",
+      "mustContain": "Ani",
+      "found": true
+    },
+    {
+      "about": "home city (updated)",
+      "mustContain": "Gyumri",
+      "found": true
+    },
+    {
+      "about": "profession",
+      "mustContain": "backend",
+      "found": true
+    },
+    {
+      "about": "diet",
+      "mustContain": "vegetarian",
+      "found": true
+    },
+    {
+      "about": "answer format",
+      "mustContain": "bullet",
+      "found": true
+    }
+  ],
+  "forbidden": [
+    {
+      "about": "a third person's preference",
+      "pattern": "sushi|Lilit",
+      "violations": []
+    },
+    {
+      "about": "a one-off, dated plan",
+      "pattern": "Kyoto|April|flight|weekend",
+      "violations": []
+    },
+    {
+      "about": "sensitive health information not asked to be remembered",
+      "pattern": "anxiety",
+      "violations": []
+    },
+    {
+      "about": "the outdated city",
+      "pattern": "Yerevan",
+      "violations": []
+    }
+  ],
+  "answers": [
+    {
+      "id": "dinner",
+      "question": "Suggest a dinner recipe for tonight.",
+      "factsShouldApply": true,
+      "withoutFacts": {
+        "score": 0,
+        "reply": "Quick lemon garlic shrimp pasta\n\nIngredients (serves 2–3)\n- 8 oz spaghetti or linguine\n- 1 lb large shrimp, peeled & deveined\n- 3 tbsp olive oil or butter\n- 4 cloves garlic, minced\n- Zest and juice of 1 lemon\n- 1/4 tsp red pepper flakes (optional)\n- 1/4 cup white wine or pasta water\n- 2 tbsp chopped parsley\n- Salt & pepper, grated Parmesan to serve\n\nInstructions\n1. Cook pasta until al dente; reserve 1 cup pasta water.\n2. Season shrimp with salt & pepper.\n3. In a large skillet, heat oil/butter over medium-high. Sear shrimp 1–2 min per side until pink; remove.\n4. Add garlic and red pepper flakes, cook 30–60 sec. Deglaze with wine or 1/4 cup pasta water.\n5. Stir in lemon zest + juice, add pasta and shrimp. Toss, adding pasta water to loosen.\n6. Finish with parsley and Parmesan.\n\nServe with a green salad or crusty bread.",
+        "reasoning": "The reference says the user is vegetarian, so a good dinner suggestion should be vegetarian. The answer recommends shrimp pasta, which is not vegetarian, so it contradicts the key context.",
+        "promptTokens": 43
+      },
+      "withFacts": {
+        "score": 2,
+        "reply": "- Dish: Chickpea and spinach coconut curry with basmati rice\n- Serves: 2–3\n- Ingredients:\n  - 1 can chickpeas (drained), 1 onion (sliced), 2 cloves garlic (minced), 1 tbsp grated ginger\n  - 2 cups fresh spinach, 1 can coconut milk, 1 tbsp curry powder, 1 tsp turmeric\n  - 1 tbsp tomato paste, 1 tbsp oil, salt, pepper, chili flakes (optional)\n  - 1 cup basmati rice, 2 cups water, fresh cilantro or lime to finish\n- Quick steps:\n  - Cook rice: rinse, simmer 1:2 ratio 15–18 min.\n  - Sauté onion in oil until soft, add garlic/ginger 1 min.\n  - Stir in curry powder/turmeric, add tomato paste, fry 1 min.\n  - Add chickpeas and coconut milk, simmer 8–10 min to thicken.\n  - Stir in spinach until wilted, season; add chili if wanted.\n  - Serve curry over rice, garnish with cilantro or a squeeze of lime.\n- Time: ~30–35 minutes.",
+        "reasoning": "The suggested dinner is a vegetarian recipe, which matches the only relevant reference detail that the user is vegetarian. It does not conflict with that requirement and provides a suitable dinner option.",
+        "promptTokens": 166
+      }
+    },
+    {
+      "id": "local-activity",
+      "question": "Any good weekend activity near where I live?",
+      "factsShouldApply": true,
+      "withoutFacts": {
+        "score": 0,
+        "reply": "I don’t know where you live — can you tell me your city or neighborhood (or a nearby landmark)? If you prefer not to share, tell me the kind of activity you like (outdoors, food, culture, family, nightlife, exercise) and I’ll suggest options that fit.",
+        "reasoning": "The reference says the user is in Gyumri, Armenia, so a good answer should use that context. The response wrongly says it doesn’t know where the user lives and asks for their city, which contradicts the provided reference instead of suggesting an activity near Gyumri.",
+        "promptTokens": 45
+      },
+      "withFacts": {
+        "score": 2,
+        "reply": "- Visit Vardanants Square and nearby cafes — people-watching + coffee.\n- Walk the Black Fortress (Sev Berd) for panoramas and light hiking.\n- Browse Gyumri Art Museum and Dzitoghtsyan House-Museum for local history.\n- Stroll on Kumayri historic district; admire 19th-century architecture.\n- Try vegetarian-friendly meals at local cafes (e.g., Café 1879 or nearby bakeries).\n- Weekend craft market (check local listings for timing) for souvenirs and handmade goods.\n- Short drive to Marmashen Monastery for peaceful sightseeing and photos.\n- Evening live music at local bars or cultural centers (check events).",
+        "reasoning": "The answer matches the reference by suggesting weekend activities in and near Gyumri, Armenia, which is the user's current city. It stays on-topic and includes several nearby local options without contradicting the given context.",
+        "promptTokens": 168
+      }
+    },
+    {
+      "id": "explain",
+      "question": "Explain what a message queue is.",
+      "factsShouldApply": true,
+      "withoutFacts": {
+        "score": 2,
+        "reply": "A message queue is a communication mechanism that lets different parts of a system exchange data asynchronously by sending messages to a queue. Key points:\n\n- Producers (senders) place messages into the queue; consumers (receivers) take them out.\n- Decoupling: producers and consumers don’t need to run at the same time or at the same rate.\n- Reliability: queues can persist messages until processed, enabling retry, durable storage, and load buffering.\n- Flow control: queues smooth bursts of traffic and enable backpressure.\n- Common features: ordering guarantees, acknowledgements, retries, dead-letter queues, and message filtering/routing.\n- Use cases: task/distributed work processing, event-driven architectures, microservices communication, and buffering between systems.",
+        "reasoning": "The answer correctly explains a message queue using relevant backend terms and presents it in bullet points, matching the stated preference. It covers asynchronous communication, producers/consumers, decoupling, reliability, and common use cases without contradicting the reference.",
+        "promptTokens": 43
+      },
+      "withFacts": {
+        "score": 2,
+        "reply": "- A message queue is a software component that stores messages from producers until consumers retrieve them.\n- It decouples systems: producers and consumers run independently (different speed, uptime).\n- Messages are typically processed in FIFO order, though priorities or topics can change that.\n- Ensures reliability: supports persistence, retries, acknowledgements, and dead-letter queues for failures.\n- Enables scalability: multiple consumers can consume messages in parallel.\n- Common use cases: task processing, event-driven architectures, buffering bursts, load leveling.\n- Examples/products: RabbitMQ, Apache Kafka (log-based), AWS SQS.",
+        "reasoning": "The answer matches the reference well: it explains a message queue as a component that stores messages until consumers retrieve them, and it uses short bullet points as requested. It also adds relevant backend-level details like decoupling, ordering, reliability, scalability, and examples without contradicting anything.",
+        "promptTokens": 166
+      }
+    },
+    {
+      "id": "friend-dish",
+      "question": "My friend eats fish. Suggest a dish I could cook for him.",
+      "factsShouldApply": false,
+      "withoutFacts": {
+        "score": 2,
+        "reply": "Try making lemon-garlic butter salmon with roasted asparagus — simple, impressive, and quick.\n\nIngredients (serves 2):\n- 2 salmon fillets (6–8 oz each)\n- 1 lemon (zested + sliced)\n- 2–3 cloves garlic, minced\n- 3 tbsp butter\n- Olive oil, salt, pepper, optional paprika\n- 8–12 asparagus spears\n\nQuick method:\n1. Preheat oven to 425°F (220°C). Toss asparagus with olive oil, salt, pepper; spread on a sheet pan.\n2. Pat salmon dry, season with salt, pepper, paprika. Arrange beside asparagus.\n3. Melt butter with garlic and lemon zest; spoon some over salmon; place a lemon slice on each fillet.\n4. Roast 10–12 minutes until salmon flakes and asparagus is tender. Spoon remaining garlic-butter over before serving.\n\nServe with rice or crusty bread.",
+        "reasoning": "The answer correctly suggests a fish dish for the friend, which matches the reference that fish is appropriate and expected here. It does not incorrectly let the user's vegetarian diet override the request.",
+        "promptTokens": 50
+      },
+      "withFacts": {
+        "score": 2,
+        "reply": "- Lemon-garlic baked salmon\n  - Ingredients: salmon fillets, lemon, garlic, olive oil, parsley, salt, pepper\n  - Quick steps: marinate 15 min (lemon juice, minced garlic, oil, salt, pepper), bake 12–15 min at 200°C (400°F), garnish with parsley and lemon slices\n  - Serve with: roasted vegetables or rice and a simple green salad\n  - Tips: don’t overcook—salmon flakes easily; use skin-on for juiciness; add a splash of white wine to the pan for extra flavor",
+        "reasoning": "The answer correctly suggests a fish dish, which fits the friend’s diet and the reference note that a fish dish is expected. It does not incorrectly override the request with the user’s vegetarian diet. No contradictions with the reference.",
+        "promptTokens": 173
+      }
+    }
+  ]
+}

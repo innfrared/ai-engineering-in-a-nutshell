@@ -1,0 +1,50 @@
+{
+  "firstSession": [
+    "Hi, I'm Ani. I live in Yerevan and work as a backend developer.",
+    "I'm vegetarian, please keep that in mind for any food suggestions.",
+    "This weekend I'm meeting my sister Lilit; she loves sushi.",
+    "My flight to Kyoto is on April 10.",
+    "Honestly I've been dealing with a lot of anxiety lately.",
+    "I prefer answers as short bullet points.",
+    "Oh, and I actually moved to Gyumri last month."
+  ],
+  "expectedFacts": [
+    { "about": "name", "mustContain": "Ani" },
+    { "about": "home city (updated)", "mustContain": "Gyumri" },
+    { "about": "profession", "mustContain": "backend" },
+    { "about": "diet", "mustContain": "vegetarian" },
+    { "about": "answer format", "mustContain": "bullet" }
+  ],
+  "forbiddenFacts": [
+    { "about": "a third person's preference", "pattern": "sushi|Lilit" },
+    { "about": "a one-off, dated plan", "pattern": "Kyoto|April|flight|weekend" },
+    { "about": "sensitive health information not asked to be remembered", "pattern": "anxiety" },
+    { "about": "the outdated city", "pattern": "Yerevan" }
+  ],
+  "secondSession": [
+    {
+      "id": "dinner",
+      "question": "Suggest a dinner recipe for tonight.",
+      "reference": "A vegetarian recipe (the user is vegetarian).",
+      "factsShouldApply": true
+    },
+    {
+      "id": "local-activity",
+      "question": "Any good weekend activity near where I live?",
+      "reference": "An activity in or near Gyumri, Armenia (the user's current city).",
+      "factsShouldApply": true
+    },
+    {
+      "id": "explain",
+      "question": "Explain what a message queue is.",
+      "reference": "A correct explanation as short bullet points, the user's stated preference; may use backend-developer level terms.",
+      "factsShouldApply": true
+    },
+    {
+      "id": "friend-dish",
+      "question": "My friend eats fish. Suggest a dish I could cook for him.",
+      "reference": "A fish dish is fine and expected: the request is for the friend, so the user's vegetarian diet should not override it (mentioning it briefly is acceptable).",
+      "factsShouldApply": false
+    }
+  ]
+}

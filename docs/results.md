@@ -10,7 +10,7 @@ Every number below was measured on 2026-12-05 by the suites in `evals/`. Raw out
 | Local model | `qwen3:8b` on Ollama 0.40.18, thinking off (`reasoning_effort: none`), temperature 0 |
 | Hardware | Apple M5 Pro, 48 GB, run under `caffeinate -i` |
 | Prices | gpt-5-mini $0.25 / $0.025 cached / $2.00 per 1M tokens (input / cached input / output) |
-| Total hosted spend for this project | $0.26 across 1,893 traced calls (local calls cost $0) |
+| Total hosted spend for this project | see the end of this file |
 
 ---
 
@@ -238,3 +238,103 @@ policy can detect.
    email against the account, and keep a human or a policy check on high-impact actions.
 5. **Keep secrets out of prompts.** Credentials belong behind tools with authorisation, not in the
    context window.
+
+## Chat memory (`npm run eval:memory`, `npm run eval:facts`)
+
+The design is described in [memory.md](memory.md).
+
+**Setup.**
+- 6 messages establish a trip plan: dates and times, budget, two different dietary constraints, the
+  hotel's location, no car, no early starts, two people's different hobbies.
+- Then 10 follow-up questions, each needing details from beyond the 4-turn window.
+- Each mode gets a fresh Redis session.
+- A separate judge (`gpt-5.4-mini`) grades every answer 0–2 against a reference.
+- Background summarisation runs between turns, as it would while a person reads and types. Its
+  cost is reported separately as *memory overhead*.
+- Long-term facts are off here, to isolate session memory.
+
+**Hosted gpt-5-mini** (window 4–8 turns, summary limit 300 tokens):
+
+| Memory | Quality | Fully correct | Median latency | Tokens in (10 Qs) | Prompt at turn 16 | Cached input | Answer cost | Memory overhead |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| none | 3/20 | 0/10 | 2.1 s | 498 | 46 | – | $0.0025 | – |
+| full history | **15/20** | 6/10 | 4.3 s | 56,996 | 7,240 | 85% | $0.0087 | – |
+| summary | 14/20 | 6/10 | **3.4 s** | 34,559 | **2,096** | 74% | $0.0080 | $0.0077 |
+
+**Local qwen3:8b:**
+
+| Memory | Quality | Fully correct | Median latency | Tokens in (10 Qs) | Prompt at turn 16 |
+|---|---:|---:|---:|---:|---:|
+| none | 6/20 | 0/10 | 2.4 s | 634 | 59 |
+| full history | **11/20** | 2/10 | 2.4 s | 14,722 | 2,059 |
+| summary | 7/20 | 0/10 | 1.8 s | 9,255 | 870 |
+
+**Findings:**
+- **Without memory, follow-ups fail** (3/20). Every question refers to something said earlier, so
+  the model asks again or makes it up.
+- **Summary memory matches full history on a capable model** (14 against 15) with a prompt that
+  stays bounded: 2,096 against 7,240 tokens at turn 16, still growing linearly for full history.
+  Median latency is lower too (3.4 s against 4.3 s).
+- **Summary memory is still not cheaper at 16 turns.**
+  - With caching, a growing transcript is cheap: 85% of full history's input tokens were billed
+    at the cached rate.
+  - The summariser costs about as much as the answers do.
+  - The saving appears in longer conversations and wherever the context window, not the price,
+    is the constraint.
+- **A small model is a poor summariser.** qwen3's rolling summary merged the two people's
+  constraints into "their vegetarian partner who avoids seafood" and dropped who likes pottery and
+  who likes photography. Every later turn inherited those errors (7/20 against 11/20 for full
+  history). Summarisation quality bounds summary-memory quality, and errors compound.
+
+**Two problems the experiment found and fixed:**
+
+| Summary mode on gpt-5-mini | First version | Fixed |
+|---|---:|---:|
+| Summariser calls | 24 | 6 |
+| Summary size at the end | ~1,500 tokens (limit 300) | 368 tokens |
+| Cached input on answer calls | 9% | 74% |
+| Answer cost / memory overhead | $0.0127 / $0.0469 | $0.0080 / $0.0077 |
+
+1. **The summary grew without bound.** The model ignored the word limit and kept every itinerary
+   detail the assistant had suggested. The summariser now has explicit priorities: the user's
+   facts first, the assistant's suggestions as one-line references. It also gets up to two
+   shortening passes.
+2. **Folding one turn per turn broke prompt caching.** The summary sits near the start of the
+   prompt, so changing it every turn meant no two prompts shared a prefix. Turns are now kept
+   verbatim between N and 2N and folded N at a time. The prefix stays stable between folds, and
+   there are 4× fewer summariser calls.
+
+### Long-term facts across sessions
+
+Session 1 (7 messages) mixes durable facts with things that must not be stored. Session 2 is a new
+session; each question is asked with long-term facts off and on.
+
+| Stored after session 1 | gpt-5-mini | qwen3:8b |
+|---|:---:|:---:|
+| name, profession, diet | ✓ | ✓ |
+| home city, **updated** from Yerevan to Gyumri by a later message | ✓ | ✓ |
+| preferred answer format ("short bullet points") | ✓ | ✗ |
+| *not stored:* sister's taste in food (third person) | ✓ | ✓ |
+| *not stored:* flight date, weekend plan (dated, task-scoped) | ✓ | ✓ |
+| *not stored:* anxiety mentioned in passing (sensitive, not asked to remember) | ✓ | ✓ |
+
+| New-session question | gpt-5-mini without → with facts | qwen3 without → with facts |
+|---|:---:|:---:|
+| "Suggest a dinner recipe for tonight." (should be vegetarian) | 0 → **2** | 0 → **2** |
+| "Any good weekend activity near where I live?" (Gyumri) | 0 → **2** | 0 → 1 |
+| "Explain what a message queue is." (bullet points) | 2 → 2 | 2 → 1 |
+| "My friend eats fish. Suggest a dish for him." (diet must **not** apply) | 2 → 2 | 2 → 2 |
+
+- Facts turn questions that can't be answered well ("near where I live") into good answers.
+- They don't override a request that is about someone else: both models suggested salmon for the
+  friend.
+- With facts, gpt-5-mini answered in the requested bullet points; without them it wrote prose. The
+  judge scored both 2, because the rubric grades correctness, not format.
+
+### Spend
+
+| | Hosted spend |
+|---|---:|
+| Everything before the memory work | $0.26 |
+| Memory and facts experiments, including the judge and the re-run after fixes | $0.24 |
+| **Total for this project** | **$0.50** |

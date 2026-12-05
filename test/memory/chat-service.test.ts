@@ -1,0 +1,88 @@
+import { describe, expect, it } from "vitest";
+import { ChatService, type MemoryEvent } from "../../src/memory/chat-service.ts";
+import { InMemoryStore } from "../support/in-memory-store.ts";
+import { fakeProvider, say } from "../support/fake-provider.ts";
+
+/** Answers as the summarizer, the fact extractor or the assistant, depending on the request. */
+function memoryAwareModel(facts: { upsert: { key: string; value: string }[]; remove: string[] } = { upsert: [], remove: [] }) {
+  return fakeProvider((req) => {
+    const system: string = req.messages[0].content;
+    if (system.startsWith("You maintain the running summary")) return say("- summary of earlier turns", { prompt_tokens: 50, completion_tokens: 10 });
+    if (system.startsWith("You maintain a small long-term profile")) return say(JSON.stringify(facts), { prompt_tokens: 40, completion_tokens: 8 });
+    return say(`reply ${req.messages.length}`, { prompt_tokens: 100, completion_tokens: 20 });
+  });
+}
+
+const setup = (model = memoryAwareModel()) => {
+  const store = new InMemoryStore();
+  const events: MemoryEvent[] = [];
+  const service = new ChatService({
+    store,
+    provider: model.provider,
+    limits: { windowTurns: 2, tokenLimit: 4000, summaryTokenLimit: 200 },
+    log: (e) => events.push(e),
+    now: () => new Date("2026-12-06T10:00:00Z"),
+  });
+  return { store, events, service, requests: model.requests };
+};
+
+describe("ChatService", () => {
+  it("stores each turn and logs tokens in and out", async () => {
+    const { store, events, service } = setup();
+    const r = await service.reply({ userId: "u1", sessionId: "s1", message: "hello", useFacts: false });
+
+    expect(r.reply).toBe("reply 2");
+    expect(r.usage).toMatchObject({ promptTokens: 100, completionTokens: 20 });
+    expect((await store.loadSession("u1", "s1")).turns.map((t) => t.content)).toEqual(["hello", "reply 2"]);
+    expect(events[0]).toMatchObject({ event: "chat.turn", tokensIn: 100, tokensOut: 20, mode: "summary", budgetActions: [] });
+  });
+
+  it("folds old turns into a rolling summary in batches, in the background", async () => {
+    const { store, events, service, requests } = setup();
+    for (let i = 0; i < 5; i++) await service.reply({ userId: "u1", sessionId: "s1", message: `message ${i}`, useFacts: false });
+    await service.whenIdle("u1", "s1");
+
+    // Window of 2: nothing is folded until 5 turns are verbatim, then 3 are folded at once.
+    const session = await store.loadSession("u1", "s1");
+    expect(session.turns).toHaveLength(10);
+    expect(session.summarizedCount).toBe(6);
+    expect(session.summary).toBe("- summary of earlier turns");
+    expect(events.filter((e) => e.event === "memory.summary")).toHaveLength(1);
+
+    // The next prompt carries the summary and only the two most recent turns.
+    await service.reply({ userId: "u1", sessionId: "s1", message: "and now?", useFacts: false });
+    const last = requests.at(-1)!.messages;
+    expect(last[0].content).toContain("Summary of the earlier conversation");
+    expect(last).toHaveLength(1 + 4 + 1);
+  });
+
+  it("learns facts in one session and uses them in the next", async () => {
+    const { store, service, requests } = setup(memoryAwareModel({ upsert: [{ key: "diet", value: "vegetarian" }], remove: [] }));
+    await service.reply({ userId: "u1", sessionId: "s1", message: "I'm vegetarian." });
+    await service.whenIdle("u1", "s1");
+    expect(await store.loadFacts("u1")).toEqual([{ key: "diet", value: "vegetarian", updatedAt: "2026-12-06T10:00:00.000Z", sessionId: "s1" }]);
+
+    await service.reply({ userId: "u1", sessionId: "s2", message: "What should I cook?" });
+    expect(requests.at(-1)!.messages[0].content).toContain("- diet: vegetarian (noted 2026-12-06)");
+  });
+
+  it("neither reads nor learns facts when useFacts is off", async () => {
+    const { store, service, requests } = setup(memoryAwareModel({ upsert: [{ key: "diet", value: "vegan" }], remove: [] }));
+    await store.saveFacts("u1", [{ key: "home_city", value: "Yerevan", updatedAt: "2026-01-01T00:00:00Z", sessionId: "s0" }]);
+    await service.reply({ userId: "u1", sessionId: "s1", message: "I'm vegan.", useFacts: false });
+    await service.whenIdle("u1", "s1");
+    expect(requests.every((r) => !r.messages[0].content.includes("Yerevan"))).toBe(true);
+    expect((await store.loadFacts("u1")).map((f) => f.key)).toEqual(["home_city"]);
+  });
+
+  it("logs background failures without failing the turn", async () => {
+    const model = fakeProvider((req) => {
+      if (req.messages[0].content.startsWith("You maintain a small long-term profile")) return say("not json");
+      return say("ok");
+    });
+    const { events, service } = setup(model);
+    await expect(service.reply({ userId: "u1", sessionId: "s1", message: "hi" })).resolves.toMatchObject({ reply: "ok" });
+    await service.whenIdle("u1", "s1");
+    expect(events.find((e) => e.event === "memory.facts")).toMatchObject({ upserted: [], invalid: expect.any(String) });
+  });
+});

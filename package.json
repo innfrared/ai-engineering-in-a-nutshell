@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "LLM application patterns: streaming with cost tracking, structured extraction, tool calling, prompt-injection defence, and the evals that measure them",
   "scripts": {
+    "serve": "node --env-file-if-exists=.env src/server/main.ts",
     "chat": "node --env-file-if-exists=.env src/cli/chat.ts",
     "agent": "node --env-file-if-exists=.env src/cli/agent.ts",
     "eval:models": "node --env-file-if-exists=.env evals/model-comparison/run.ts",
@@ -11,11 +12,17 @@
     "eval:injection": "node --env-file-if-exists=.env evals/injection/run.ts",
     "typecheck": "tsc",
     "test": "vitest run",
-    "check": "tsc && vitest run"
+    "check": "tsc && vitest run",
+    "eval:memory": "node --env-file-if-exists=.env evals/memory/run.ts",
+    "eval:facts": "node --env-file-if-exists=.env evals/memory/facts.ts"
   },
   "type": "module",
   "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "gpt-tokenizer": "^4.1.2",
+    "hono": "^4.13.23",
     "openai": "^7.71.0",
+    "redis": "^6.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

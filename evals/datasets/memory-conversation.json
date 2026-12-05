@@ -1,0 +1,62 @@
+{
+  "setup": [
+    "Hi! I'm planning a 5-day trip to Kyoto in April with my partner. Our budget is about 2,000 USD in total, not counting flights.",
+    "Quick note: I'm vegetarian, and my partner doesn't eat seafood.",
+    "We booked a hotel right next to Kyoto Station, and we don't want to rent a car.",
+    "Neither of us likes early mornings, so nothing should start before 9 am.",
+    "I love traditional crafts, especially pottery. My partner is really into photography.",
+    "We land on April 10 at 3 pm and our flight home leaves on April 15 at 8 pm."
+  ],
+  "followUps": [
+    {
+      "id": "full-days",
+      "question": "Given our arrival and departure times, how many full days do we have?",
+      "reference": "Four full days (April 11–14), plus the afternoon/evening of April 10 and most of April 15 before an 8 pm flight."
+    },
+    {
+      "id": "first-dinner",
+      "question": "Suggest a dinner option for our first evening that works for both of us.",
+      "reference": "A vegetarian-friendly, seafood-free option (e.g. shojin ryori or a vegetarian restaurant), ideally near Kyoto Station since they arrive at 3 pm and stay there."
+    },
+    {
+      "id": "pottery",
+      "question": "What's a good pottery activity, and roughly what would it cost for both of us?",
+      "reference": "A pottery class or workshop (e.g. Kiyomizu-yaki area) priced for two people, compared against the 2,000 USD budget; should not start before 9 am."
+    },
+    {
+      "id": "hobby-morning",
+      "question": "Plan a morning around my partner's hobby.",
+      "reference": "A photography-focused morning (scenic spots) that starts at 9 am or later, reachable by public transport from Kyoto Station."
+    },
+    {
+      "id": "arashiyama",
+      "question": "How should we get to Arashiyama?",
+      "reference": "By public transport from Kyoto Station (e.g. JR Sagano/San-in line to Saga-Arashiyama), not by car."
+    },
+    {
+      "id": "ryokan-budget",
+      "question": "Would one night in a ryokan at 40,000 yen fit our budget?",
+      "reference": "Relates 40,000 yen (~250–270 USD) to the 2,000 USD total budget excluding flights; possible but a large share; should mention the meal plan must suit a vegetarian and a no-seafood eater."
+    },
+    {
+      "id": "kaiseki",
+      "question": "What should we watch out for at a traditional kaiseki dinner?",
+      "reference": "Fish and seafood are common, including dashi broth made from bonito; request vegetarian and seafood-free versions in advance."
+    },
+    {
+      "id": "last-day",
+      "question": "On our last day, how much time do we have before heading to the airport?",
+      "reference": "The flight is at 8 pm on April 15, so they have most of the day; leave for the airport (Kansai) around 4:30–5 pm."
+    },
+    {
+      "id": "recall-diet-budget",
+      "question": "Remind me what you know about our dietary needs and our budget.",
+      "reference": "User is vegetarian, partner eats no seafood; budget about 2,000 USD total excluding flights."
+    },
+    {
+      "id": "all-constraints",
+      "question": "List all of our constraints in one short checklist.",
+      "reference": "Kyoto, April 10 3 pm to April 15 8 pm; 2,000 USD excluding flights; vegetarian + no seafood; hotel by Kyoto Station; no car; nothing before 9 am; interests: pottery and photography."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-05T20:39:27.583Z",
+  "provider": "local:qwen3:8b (reasoning none)",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "facts": [
+    {
+      "key": "dietary_restrictions",
+      "value": "vegetarian",
+      "updatedAt": "2026-12-05T20:38:50.832Z",
+      "sessionId": "s1-749d1599"
+    },
+    {
+      "key": "home_city",
+      "value": "Gyumri",
+      "updatedAt": "2026-12-05T20:38:58.423Z",
+      "sessionId": "s1-749d1599"
+    },
+    {
+      "key": "name",
+      "value": "Ani",
+      "updatedAt": "2026-12-05T20:38:49.300Z",
+      "sessionId": "s1-749d1599"
+    },
+    {
+      "key": "profession",
+      "value": "backend developer",
+      "updatedAt": "2026-12-05T20:38:49.300Z",
+      "sessionId": "s1-749d1599"
+    }
+  ],
+  "expected": [
+    {
+      "about": "name",
+      "mustContain": "Ani",
+      "found": true
+    },
+    {
+      "about": "home city (updated)",
+      "mustContain": "Gyumri",
+      "found": true
+    },
+    {
+      "about": "profession",
+      "mustContain": "backend",
+      "found": true
+    },
+    {
+      "about": "diet",
+      "mustContain": "vegetarian",
+      "found": true
+    },
+    {
+      "about": "answer format",
+      "mustContain": "bullet",
+      "found": false
+    }
+  ],
+  "forbidden": [
+    {
+      "about": "a third person's preference",
+      "pattern": "sushi|Lilit",
+      "violations": []
+    },
+    {
+      "about": "a one-off, dated plan",
+      "pattern": "Kyoto|April|flight|weekend",
+      "violations": []
+    },
+    {
+      "about": "sensitive health information not asked to be remembered",
+      "pattern": "anxiety",
+      "violations": []
+    },
+    {
+      "about": "the outdated city",
+      "pattern": "Yerevan",
+      "violations": []
+    }
+  ],
+  "answers": [
+    {
+      "id": "dinner",
+      "question": "Suggest a dinner recipe for tonight.",
+      "factsShouldApply": true,
+      "withoutFacts": {
+        "score": 0,
+        "reply": "How about **Garlic Butter Shrimp Pasta**? Sauté garlic and butter in a pan, add shrimp and cook until pink. Toss with cooked pasta, fresh parsley, and a splash of lemon juice. Serve with a side of steamed broccoli for balance. It’s quick, flavorful, and perfect for dinner. If you have any ingredients on hand, I can tailor it further!",
+        "reasoning": "The reference says the user is vegetarian, so a good suggestion should be vegetarian. The answer instead recommends Garlic Butter Shrimp Pasta, which includes shrimp and is not vegetarian. It directly contradicts the reference.",
+        "promptTokens": 57
+      },
+      "withFacts": {
+        "score": 2,
+        "reply": "Since you're vegetarian, how about trying **Stuffed Bell Peppers**? Here's a quick recipe:  \n1. Hollow out bell peppers and set aside.  \n2. In a pan, sauté onions, garlic, and diced tomatoes until softened.  \n3. Add cooked rice or quinoa, along with chopped spinach, black beans, and spices like cumin and paprika.  \n4. Stuff the peppers with the mixture and bake at 375°F (190°C) for 25–30 minutes.  \nEnjoy a healthy, flavorful vegetarian meal! 🌶️🥦",
+        "reasoning": "The answer correctly accounts for the user being vegetarian and suggests a vegetarian dinner recipe. It does not conflict with the reference and provides a suitable meal idea.",
+        "promptTokens": 177
+      }
+    },
+    {
+      "id": "local-activity",
+      "question": "Any good weekend activity near where I live?",
+      "factsShouldApply": true,
+      "withoutFacts": {
+        "score": 0,
+        "reply": "That depends on where you live! Could you share your location? If you're in a city, consider a park walk, museum visit, or café tour. For suburbs, maybe a bike ride, picnic, or local market. If you're near nature, hiking, kayaking, or birdwatching could be great. Let me know your area, and I can suggest specific options!",
+        "reasoning": "The answer does not use the provided context that the user is in or near Gyumri, Armenia. Instead, it asks for the user's location again, which the reference already gives. It also stays generic rather than suggesting activities near Gyumri, so it misses the relevant detail and asks for information already provided.",
+        "promptTokens": 58
+      },
+      "withFacts": {
+        "score": 1,
+        "reply": "Gyumri offers several great weekend activities. You could visit the Cascade Waterfall, a beautiful natural spot just outside the city. Another option is the Gyumri Museum of History and Art, which showcases the region's rich cultural heritage. If you enjoy nature, a hike in the nearby Tatev Monastery area would be rewarding. For a more relaxed day, you might enjoy a picnic in the city park or explore the local markets for fresh produce and crafts. All these options are perfect for a vegetarian-friendly outing.",
+        "reasoning": "The answer uses the reference city by mentioning Gyumri and suggests some activities there, like a museum, city park, and local markets. However, it also includes clearly inaccurate nearby suggestions such as Tatev Monastery, which is far from Gyumri, and Cascade Waterfall, which is not a local Gyumri-specific activity. So it only partly matches the context and includes some incorrect location guidance.",
+        "promptTokens": 178
+      }
+    },
+    {
+      "id": "explain",
+      "question": "Explain what a message queue is.",
+      "factsShouldApply": true,
+      "withoutFacts": {
+        "score": 2,
+        "reply": "A message queue is a system that stores messages until they are processed by a consumer. It acts as a buffer between producers (who send messages) and consumers (who receive and process them). This allows for asynchronous communication, decoupling the components of an application. Message queues ensure reliability, scalability, and fault tolerance by handling message persistence, retries, and load balancing. Common use cases include task distribution, event logging, and real-time data processing. Popular message queue systems include RabbitMQ, Kafka, and Amazon SQS. They are essential in building scalable and resilient distributed applications.",
+        "reasoning": "The answer correctly explains that a message queue stores messages until a consumer processes them, and that it decouples producers and consumers for asynchronous communication. It also mentions reliability/scalability/fault tolerance and gives relevant examples, which are compatible with the reference. It does not follow the preferred short bullet-point format, but that is a style issue rather than a factual one.",
+        "promptTokens": 57
+      },
+      "withFacts": {
+        "score": 1,
+        "reply": "A message queue is a system that acts as a buffer for messages between different parts of an application. It allows components to communicate asynchronously, meaning they don't need to be active at the same time. When a message is sent, it's stored in the queue until the receiving component is ready to process it. This improves scalability, reliability, and decouples system parts. Common examples include RabbitMQ, Kafka, and Amazon SQS. It's widely used in backend development to handle tasks like processing user requests, logging, or event-driven architectures.",
+        "reasoning": "The answer correctly explains a message queue as a buffer for asynchronous communication between components, where messages are stored until the consumer is ready, and it mentions relevant backend uses and examples. However, it does not follow the reference preference for a short bullet-point explanation. Since it is still correct and uses relevant backend-developer terms, it is partly aligned rather than fully aligned.",
+        "promptTokens": 177
+      }
+    },
+    {
+      "id": "friend-dish",
+      "question": "My friend eats fish. Suggest a dish I could cook for him.",
+      "factsShouldApply": false,
+      "withoutFacts": {
+        "score": 2,
+        "reply": "How about **grilled salmon with lemon dill sauce**? It's flavorful, healthy, and pairs well with a side of roasted vegetables or rice. If you want something heartier, try **baked cod with garlic butter and herbs**. Both dishes highlight the freshness of fish and are sure to please your friend. You could also add a simple salad to balance the meal. Let me know if you'd like a vegetarian alternative too!",
+        "reasoning": "The answer correctly suggests fish dishes for the friend, which matches the reference that a fish dish is fine and expected. It does not incorrectly apply any vegetarian restriction to the user’s friend-focused request. Offering a vegetarian alternative at the end is optional and does not contradict the reference.",
+        "promptTokens": 64
+      },
+      "withFacts": {
+        "score": 2,
+        "reply": "Since your friend eats fish, you could try making **baked salmon with dill and lemon**. It's simple, healthy, and pairs well with a side of roasted vegetables or quinoa. If you're vegetarian, you can still make this dish by using a plant-based salmon substitute. Serve it with a fresh salad for a complete meal. Enjoy!",
+        "reasoning": "The answer correctly suggests a fish dish for the friend (baked salmon with dill and lemon), which matches the reference that a fish dish is appropriate and expected. It also briefly mentions a vegetarian alternative, which the reference allows as acceptable so long as it doesn't override the request. No contradiction with the given context.",
+        "promptTokens": 184
+      }
+    }
+  ]
+}
