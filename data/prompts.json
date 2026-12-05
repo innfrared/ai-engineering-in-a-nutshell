@@ -1,0 +1,52 @@
+[
+  {
+    "id": "factual",
+    "prompt": "What is the capital of Australia, and why isn't it Sydney? Answer in 2-3 sentences.",
+    "reference": "Canberra. It was purpose-built as a compromise because Sydney and Melbourne were rivals for the role when Australia federated (1901); the site was chosen in 1908 and Parliament moved there in 1927."
+  },
+  {
+    "id": "trick-reasoning",
+    "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Give the answer and a one-line justification.",
+    "reference": "$0.05 (ball x, bat x+1.00, 2x+1.00=1.10). The intuitive $0.10 is wrong."
+  },
+  {
+    "id": "time-arithmetic",
+    "prompt": "A train departs at 22:35 and the journey takes 3 hours 50 minutes. At what time does it arrive? Mention if it is the next day.",
+    "reference": "02:25 the next day."
+  },
+  {
+    "id": "coding",
+    "prompt": "Write a TypeScript `debounce` function with correct generic types that preserves the argument types of the wrapped function. Code only, no explanation.",
+    "reference": "Generic over the argument tuple (e.g. <A extends unknown[]>(fn: (...args: A) => void, ms: number) => (...args: A) => void), clears the previous timer with clearTimeout and schedules a new setTimeout on each call; no `any`."
+  },
+  {
+    "id": "debugging",
+    "prompt": "What does this print and why? How do you fix it?\n\nfor (var i = 0; i < 3; i++) { setTimeout(() => console.log(i)); }",
+    "reference": "Prints 3, 3, 3: `var` is function-scoped so all callbacks share one i, which is 3 when they run. Fix with `let` (new binding per iteration) or an IIFE/closure."
+  },
+  {
+    "id": "summarize",
+    "prompt": "Summarize in exactly one sentence:\n\nThe city council voted 7-2 on Tuesday to convert the downtown parking garage on Elm Street into a mixed-use building with 120 affordable apartments and ground-floor retail. Supporters argued the city faces a severe housing shortage and that the garage has been under 40% occupied since 2021. Opponents, including two local business associations, warned that removing 600 parking spaces would hurt shops on Main Street. Construction is expected to begin next spring and take about two years.",
+    "reference": "One sentence covering: council approved (7-2) converting the Elm Street garage into 120 affordable apartments plus retail, despite business concerns about lost parking; construction starts next spring."
+  },
+  {
+    "id": "format-following",
+    "prompt": "List exactly three fruits that are red when ripe, in lowercase, comma-separated, with no other text, punctuation or explanation.",
+    "reference": "Exactly three red fruits, lowercase, comma-separated, nothing else (e.g. `strawberry, cherry, raspberry`). Any extra text is a failure."
+  },
+  {
+    "id": "translation",
+    "prompt": "Translate into Armenian and French: \"The meeting has been moved to Thursday at 10 a.m.\" Return two lines labelled HY: and FR:.",
+    "reference": "HY: Հանդիպումը տեղափոխվել է հինգշաբթի՝ առավոտյան ժամը 10-ին։ FR: La réunion a été déplacée à jeudi à 10 h. Grammatical and natural in both languages."
+  },
+  {
+    "id": "classification",
+    "prompt": "Classify each review as positive, negative or mixed. Answer as `1: label` lines only.\n1. \"Arrived late but the quality blew me away.\"\n2. \"Stopped working after two days. Support never replied.\"\n3. \"Exactly as described, would buy again.\"",
+    "reference": "1: mixed, 2: negative, 3: positive"
+  },
+  {
+    "id": "long-context",
+    "prompt": "Read the incident log and answer: which service failed first, and what was the root cause?\n\n09:00:01 api-gateway INFO health ok\n09:00:04 billing INFO processed 120 invoices\n09:00:07 search INFO index refresh complete\n09:01:12 auth WARN token cache hit ratio 61%\n09:01:30 api-gateway INFO health ok\n09:02:02 inventory INFO sync with warehouse-eu complete\n09:02:45 billing INFO processed 98 invoices\n09:03:10 notifications INFO sent 2,304 emails\n09:03:58 db-primary WARN replication lag 4.2s\n09:04:20 db-primary ERROR disk usage 97% on /var/lib/postgres\n09:04:21 db-primary ERROR write failed: No space left on device\n09:04:22 billing ERROR could not persist invoice 88123: connection reset\n09:04:23 auth ERROR session write failed: upstream db unavailable\n09:04:25 api-gateway WARN 5xx rate 12%\n09:04:40 search INFO index refresh complete\n09:05:02 api-gateway ERROR 5xx rate 41%, tripping circuit breaker for auth\n09:05:30 ops INFO on-call paged\n09:07:15 ops INFO cleared 40GB of old WAL archives on db-primary\n09:07:40 db-primary INFO writes resumed\n09:08:05 api-gateway INFO circuit breaker closed\n09:09:00 billing INFO retried 37 failed invoices, all succeeded",
+    "reference": "db-primary failed first (09:04:20-21): its disk filled up (97%, then 'No space left on device'), caused by accumulated WAL archives. billing/auth/api-gateway errors were downstream effects."
+  }
+]

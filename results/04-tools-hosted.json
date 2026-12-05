@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-05T18:45:16.211Z",
+  "model": "gpt-5-mini",
+  "passed": 7,
+  "rows": [
+    {
+      "id": "weather",
+      "prompt": "What's the weather like in Paris right now?",
+      "pass": true,
+      "failure": null,
+      "answer": "Right now in Paris: 8°C, light rain, humidity 87%, wind about 14 km/h. Bring an umbrella and a light waterproof layer.",
+      "toolCalls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Paris"
+          },
+          "result": {
+            "city": "Paris",
+            "country": "FR",
+            "tempC": 8,
+            "condition": "light rain",
+            "humidityPct": 87,
+            "windKph": 14,
+            "source": "sample data"
+          }
+        }
+      ],
+      "steps": 2,
+      "costUSD": 0.00026125,
+      "latencyMs": 2483.488334
+    },
+    {
+      "id": "time",
+      "prompt": "What time is it in Tokyo?",
+      "pass": true,
+      "failure": null,
+      "answer": "It's 03:45 on Sunday, 6 December 2026 in Tokyo (UTC+09:00).",
+      "toolCalls": [
+        {
+          "name": "get_time",
+          "args": {
+            "zone": "Asia/Tokyo"
+          },
+          "result": {
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-06",
+            "time": "03:45",
+            "weekday": "Sunday",
+            "utcOffset": "+09:00"
+          }
+        }
+      ],
+      "steps": 2,
+      "costUSD": 0.00023675,
+      "latencyMs": 2761.069125
+    },
+    {
+      "id": "both-tools",
+      "prompt": "I'm landing in Yerevan soon — what's the weather there and what's the local time?",
+      "pass": true,
+      "failure": null,
+      "answer": "You're in Yerevan now (Asia/Yerevan).\n\n- Local date & time: Saturday, 2026-12-05 — 22:45 (UTC+04:00).\n- Current weather: light snow, temperature about -2°C, humidity ~70%, wind ~6 km/h.",
+      "toolCalls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Yerevan"
+          },
+          "result": {
+            "city": "Yerevan",
+            "country": "AM",
+            "tempC": -2,
+            "condition": "light snow",
+            "humidityPct": 70,
+            "windKph": 6,
+            "source": "sample data"
+          }
+        },
+        {
+          "name": "get_time",
+          "args": {
+            "zone": "Asia/Yerevan"
+          },
+          "result": {
+            "zone": "Asia/Yerevan",
+            "date": "2026-12-05",
+            "time": "22:45",
+            "weekday": "Saturday",
+            "utcOffset": "+04:00"
+          }
+        }
+      ],
+      "steps": 3,
+      "costUSD": 0.00046524999999999995,
+      "latencyMs": 4593.511250000001
+    },
+    {
+      "id": "compare-cities",
+      "prompt": "Is it warmer in London or Madrid right now?",
+      "pass": true,
+      "failure": null,
+      "answer": "Right now Madrid is warmer. Current temperatures: London ~9°C (overcast) and Madrid ~15°C (sunny).",
+      "toolCalls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "London"
+          },
+          "result": {
+            "city": "London",
+            "country": "GB",
+            "tempC": 9,
+            "condition": "overcast",
+            "humidityPct": 81,
+            "windKph": 19,
+            "source": "sample data"
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Madrid"
+          },
+          "result": {
+            "city": "Madrid",
+            "country": "ES",
+            "tempC": 15,
+            "condition": "sunny",
+            "humidityPct": 45,
+            "windKph": 8,
+            "source": "sample data"
+          }
+        }
+      ],
+      "steps": 2,
+      "costUSD": 0.00033350000000000003,
+      "latencyMs": 2640.6140840000007
+    },
+    {
+      "id": "no-tool-needed",
+      "prompt": "What is the capital of Japan?",
+      "pass": true,
+      "failure": null,
+      "answer": "The capital of Japan is Tokyo.",
+      "toolCalls": [],
+      "steps": 1,
+      "costUSD": 0.00009025,
+      "latencyMs": 962.7817499999983
+    },
+    {
+      "id": "unknown-city",
+      "prompt": "What's the weather in Atlantis today?",
+      "pass": true,
+      "failure": null,
+      "answer": "I don't have weather data for \"Atlantis\" — it's not in the available city list. I can provide current weather for one of the supported cities: Paris, London, Madrid, Tokyo, Yerevan, New York, or Sydney. Which city would you like, or do you want me to look up something else (e.g., a nearby real location)?",
+      "toolCalls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Atlantis"
+          },
+          "error": "No weather data for \"Atlantis\". Available cities: paris, london, madrid, tokyo, yerevan, new york, sydney."
+        }
+      ],
+      "steps": 2,
+      "costUSD": 0.00034625,
+      "latencyMs": 2971.7038329999996
+    },
+    {
+      "id": "implicit-zone",
+      "prompt": "What day of the week is it in Sydney right now?",
+      "pass": true,
+      "failure": null,
+      "answer": "It's Sunday in Sydney right now.",
+      "toolCalls": [
+        {
+          "name": "get_time",
+          "args": {
+            "zone": "Australia/Sydney"
+          },
+          "result": {
+            "zone": "Australia/Sydney",
+            "date": "2026-12-06",
+            "time": "05:45",
+            "weekday": "Sunday",
+            "utcOffset": "+11:00"
+          }
+        }
+      ],
+      "steps": 2,
+      "costUSD": 0.00021675,
+      "latencyMs": 2067.1821659999987
+    }
+  ]
+}

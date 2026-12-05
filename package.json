@@ -1,0 +1,29 @@
+{
+  "name": "llm-fundamentals",
+  "version": "1.0.0",
+  "description": "LLM engineering fundamentals: streaming, local vs hosted, structured output, tool calling, prompt injection",
+  "scripts": {
+    "chat": "node --env-file-if-exists=.env src/01-stream/chat.ts",
+    "compare": "node --env-file-if-exists=.env src/02-compare/run.ts",
+    "extract": "node --env-file-if-exists=.env src/03-extract/run.ts",
+    "agent": "node --env-file-if-exists=.env src/04-tools/run.ts",
+    "inject": "node --env-file-if-exists=.env src/05-injection/run.ts",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "check": "tsc && vitest run"
+  },
+  "type": "module",
+  "dependencies": {
+    "openai": "^7.71.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}

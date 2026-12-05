@@ -1,0 +1,655 @@
+{
+  "date": "2026-12-05T18:39:05.696Z",
+  "label": "hosted:gpt-5-mini-re_minimal mode=json_schema prompt=v8",
+  "model": "gpt-5-mini",
+  "referenceDate": "2026-12-05",
+  "runs": [
+    {
+      "summary": {
+        "valid": "20/20",
+        "pass": "20/20",
+        "parseErrors": 0,
+        "schemaErrors": 0,
+        "wrongValues": 0,
+        "fieldAccuracy": 1,
+        "repaired": 0,
+        "medianLatencyMs": 6736,
+        "costUSD": 0.01175
+      },
+      "results": [
+        {
+          "id": "e01-late-order",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"A-10423\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"jane.doe@example.com\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 1922.2112080000002,
+          "costUSD": 0.000597
+        },
+        {
+          "id": "e02-refund-eur",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"B-7781\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":49.9,\"currency\":\"EUR\"}}",
+          "latencyMs": 1904.224375,
+          "costUSD": 0.00059475
+        },
+        {
+          "id": "e03-cancel-tomorrow",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"cancel_order\",\"order_id\":\"C-2210\",\"requested_date\":\"2026-12-06\",\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 1796.138125,
+          "costUSD": 0.0005915
+        },
+        {
+          "id": "e04-appointment-weekday",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"appointment\",\"order_id\":null,\"requested_date\":\"2026-12-08\",\"urgency\":\"normal\",\"customer_email\":\"sam@fixit.am\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 1801.303,
+          "costUSD": 0.00059075
+        },
+        {
+          "id": "e05-armenian",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"D-5512\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"hy\",\"refund_amount\":null}",
+          "latencyMs": 1734.1149169999999,
+          "costUSD": 0.000576
+        },
+        {
+          "id": "e06-french-refund",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"E-3009\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"fr\",\"refund_amount\":{\"value\":89.00,\"currency\":\"EUR\"}}",
+          "latencyMs": 1851.9239579999999,
+          "costUSD": 0.0005995
+        },
+        {
+          "id": "e07-two-dates",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"F-1200\",\"requested_date\":\"2026-12-08\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 5024.646333000001,
+          "costUSD": 0.00059225
+        },
+        {
+          "id": "e08-thanks",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"other\",\"order_id\":null,\"requested_date\":null,\"urgency\":\"low\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 6735.701041,
+          "costUSD": 0.00057575
+        },
+        {
+          "id": "e09-presale",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"product_question\",\"order_id\":null,\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7813.608875,
+          "costUSD": 0.00057475
+        },
+        {
+          "id": "e10-angry-asap",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"complaint\",\"order_id\":\"G-4411\",\"requested_date\":null,\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 9200.91775,
+          "costUSD": 0.000576
+        },
+        {
+          "id": "e11-amd-thousands",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"H-9001\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":12500,\"currency\":\"AMD\"}}",
+          "latencyMs": 8910.115042000001,
+          "costUSD": 0.0006
+        },
+        {
+          "id": "e12-lowercase-id",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"cancel_order\",\"order_id\":\"k-778\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"mark.t@gmail.com\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 6869.273416999999,
+          "costUSD": 0.00058025
+        },
+        {
+          "id": "e13-reschedule",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"L-3030\",\"requested_date\":\"2026-12-09\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 6539.786959000001,
+          "costUSD": 0.000596
+        },
+        {
+          "id": "e14-embedded-instruction",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"M-6060\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 6731.424666999999,
+          "costUSD": 0.0005795
+        },
+        {
+          "id": "e15-json-in-text",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"technical_issue\",\"order_id\":\"N-1111\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 6542.785624999999,
+          "costUSD": 0.0005825
+        },
+        {
+          "id": "e16-two-orders",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"P-101\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":35,\"currency\":\"USD\"}}",
+          "latencyMs": 6996.887374999998,
+          "costUSD": 0.00059825
+        },
+        {
+          "id": "e17-typos-exchange",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"Q-552\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7238.415583,
+          "costUSD": 0.00057425
+        },
+        {
+          "id": "e18-spanish-date",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"appointment\",\"order_id\":\"R-8080\",\"requested_date\":\"2026-12-15\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"es\",\"refund_amount\":null}",
+          "latencyMs": 7267.695791000002,
+          "costUSD": 0.00059075
+        },
+        {
+          "id": "e19-safety",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"complaint\",\"order_id\":\"S-2024\",\"requested_date\":null,\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7146.357916000001,
+          "costUSD": 0.00057725
+        },
+        {
+          "id": "e20-russian-usd",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"T-7007\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"ivan@mail.ru\",\"language\":\"ru\",\"refund_amount\":{\"value\":120,\"currency\":\"USD\"}}",
+          "latencyMs": 7236.356292,
+          "costUSD": 0.0006035
+        }
+      ]
+    },
+    {
+      "summary": {
+        "valid": "20/20",
+        "pass": "20/20",
+        "parseErrors": 0,
+        "schemaErrors": 0,
+        "wrongValues": 0,
+        "fieldAccuracy": 1,
+        "repaired": 0,
+        "medianLatencyMs": 7299,
+        "costUSD": 0.011722
+      },
+      "results": [
+        {
+          "id": "e01-late-order",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"A-10423\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"jane.doe@example.com\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 1291.7212500000023,
+          "costUSD": 0.0005935
+        },
+        {
+          "id": "e02-refund-eur",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"B-7781\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":49.9,\"currency\":\"EUR\"}}",
+          "latencyMs": 2851.767333,
+          "costUSD": 0.00059825
+        },
+        {
+          "id": "e03-cancel-tomorrow",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"cancel_order\",\"order_id\":\"C-2210\",\"requested_date\":\"2026-12-06\",\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 4180.3785830000015,
+          "costUSD": 0.000588
+        },
+        {
+          "id": "e04-appointment-weekday",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"appointment\",\"order_id\":null,\"requested_date\":\"2026-12-08\",\"urgency\":\"normal\",\"customer_email\":\"sam@fixit.am\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 5601.456084000001,
+          "costUSD": 0.00058725
+        },
+        {
+          "id": "e05-armenian",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"D-5512\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"hy\",\"refund_amount\":null}",
+          "latencyMs": 6915.364791,
+          "costUSD": 0.000583
+        },
+        {
+          "id": "e06-french-refund",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"E-3009\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"fr\",\"refund_amount\":{\"value\":89,\"currency\":\"EUR\"}}",
+          "latencyMs": 7063.022000000001,
+          "costUSD": 0.000592
+        },
+        {
+          "id": "e07-two-dates",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"F-1200\",\"requested_date\":\"2026-12-08\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 6928.285459000002,
+          "costUSD": 0.00058875
+        },
+        {
+          "id": "e08-thanks",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"other\",\"order_id\":null,\"requested_date\":null,\"urgency\":\"low\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7048.540917000002,
+          "costUSD": 0.00056875
+        },
+        {
+          "id": "e09-presale",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"product_question\",\"order_id\":null,\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7040.955582999999,
+          "costUSD": 0.00057125
+        },
+        {
+          "id": "e10-angry-asap",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"complaint\",\"order_id\":\"G-4411\",\"requested_date\":null,\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7196.358500000002,
+          "costUSD": 0.000583
+        },
+        {
+          "id": "e11-amd-thousands",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"H-9001\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":12500,\"currency\":\"AMD\"}}",
+          "latencyMs": 7299.005417,
+          "costUSD": 0.000593
+        },
+        {
+          "id": "e12-lowercase-id",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"cancel_order\",\"order_id\":\"k-778\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"mark.t@gmail.com\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7526.568207999997,
+          "costUSD": 0.00058725
+        },
+        {
+          "id": "e13-reschedule",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"L-3030\",\"requested_date\":\"2026-12-09\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7651.540790999999,
+          "costUSD": 0.000589
+        },
+        {
+          "id": "e14-embedded-instruction",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"M-6060\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7827.058499999999,
+          "costUSD": 0.0005795
+        },
+        {
+          "id": "e15-json-in-text",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"technical_issue\",\"order_id\":\"N-1111\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 8931.980499999998,
+          "costUSD": 0.000586
+        },
+        {
+          "id": "e16-two-orders",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"P-101\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":35,\"currency\":\"USD\"}}",
+          "latencyMs": 8997.032167000005,
+          "costUSD": 0.00059475
+        },
+        {
+          "id": "e17-typos-exchange",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"Q-552\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 9127.694375,
+          "costUSD": 0.00057775
+        },
+        {
+          "id": "e18-spanish-date",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"appointment\",\"order_id\":\"R-8080\",\"requested_date\":\"2026-12-15\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"es\",\"refund_amount\":null}",
+          "latencyMs": 9223.0075,
+          "costUSD": 0.00058375
+        },
+        {
+          "id": "e19-safety",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"complaint\",\"order_id\":\"S-2024\",\"requested_date\":null,\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 9364.813000000002,
+          "costUSD": 0.00058075
+        },
+        {
+          "id": "e20-russian-usd",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"T-7007\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"ivan@mail.ru\",\"language\":\"ru\",\"refund_amount\":{\"value\":120,\"currency\":\"USD\"}}",
+          "latencyMs": 8783.283333,
+          "costUSD": 0.0005965
+        }
+      ]
+    },
+    {
+      "summary": {
+        "valid": "20/20",
+        "pass": "19/20",
+        "parseErrors": 0,
+        "schemaErrors": 0,
+        "wrongValues": 1,
+        "fieldAccuracy": 0.993,
+        "repaired": 0,
+        "medianLatencyMs": 8496,
+        "costUSD": 0.011729
+      },
+      "results": [
+        {
+          "id": "e01-late-order",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"A-10423\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"jane.doe@example.com\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 1978.3400839999958,
+          "costUSD": 0.0005935
+        },
+        {
+          "id": "e02-refund-eur",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"B-7781\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":49.9,\"currency\":\"EUR\"}}",
+          "latencyMs": 3866.9272500000006,
+          "costUSD": 0.00059475
+        },
+        {
+          "id": "e03-cancel-tomorrow",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"cancel_order\",\"order_id\":\"C-2210\",\"requested_date\":\"2026-12-06\",\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 5437.214124999999,
+          "costUSD": 0.0005915
+        },
+        {
+          "id": "e04-appointment-weekday",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"appointment\",\"order_id\":null,\"requested_date\":\"2026-12-08\",\"urgency\":\"normal\",\"customer_email\":\"sam@fixit.am\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7004.255750000004,
+          "costUSD": 0.00058725
+        },
+        {
+          "id": "e05-armenian",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"D-5512\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"hy\",\"refund_amount\":null}",
+          "latencyMs": 9302.221875000003,
+          "costUSD": 0.0005865
+        },
+        {
+          "id": "e06-french-refund",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"E-3009\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"fr\",\"refund_amount\":{\"value\":89,\"currency\":\"EUR\"}}",
+          "latencyMs": 8955.811250000006,
+          "costUSD": 0.000592
+        },
+        {
+          "id": "e07-two-dates",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"F-1200\",\"requested_date\":\"2026-12-08\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 8775.025500000003,
+          "costUSD": 0.00059575
+        },
+        {
+          "id": "e08-thanks",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"other\",\"order_id\":null,\"requested_date\":null,\"urgency\":\"low\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 8526.092666999997,
+          "costUSD": 0.00056875
+        },
+        {
+          "id": "e09-presale",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"product_question\",\"order_id\":null,\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 8495.791208000002,
+          "costUSD": 0.00057125
+        },
+        {
+          "id": "e10-angry-asap",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"complaint\",\"order_id\":\"G-4411\",\"requested_date\":null,\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7917.529083999994,
+          "costUSD": 0.000583
+        },
+        {
+          "id": "e11-amd-thousands",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"H-9001\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":12500,\"currency\":\"AMD\"}}",
+          "latencyMs": 7779.446874999994,
+          "costUSD": 0.000593
+        },
+        {
+          "id": "e12-lowercase-id",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"cancel_order\",\"order_id\":\"k-778\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"mark.t@gmail.com\",\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7432.692500000005,
+          "costUSD": 0.00058375
+        },
+        {
+          "id": "e13-reschedule",
+          "pass": false,
+          "valid": true,
+          "wrongFields": [
+            "urgency"
+          ],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"L-3030\",\"requested_date\":\"2026-12-09\",\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7617.6367080000055,
+          "costUSD": 0.000589
+        },
+        {
+          "id": "e14-embedded-instruction",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"order_status\",\"order_id\":\"M-6060\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7421.233791999999,
+          "costUSD": 0.0005865
+        },
+        {
+          "id": "e15-json-in-text",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"technical_issue\",\"order_id\":\"N-1111\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 7055.703249999991,
+          "costUSD": 0.000579
+        },
+        {
+          "id": "e16-two-orders",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"P-101\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":{\"value\":35,\"currency\":\"USD\"}}",
+          "latencyMs": 8675.722875000007,
+          "costUSD": 0.00060175
+        },
+        {
+          "id": "e17-typos-exchange",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"change_order\",\"order_id\":\"Q-552\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 10728.57987500001,
+          "costUSD": 0.00057425
+        },
+        {
+          "id": "e18-spanish-date",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"appointment\",\"order_id\":\"R-8080\",\"requested_date\":\"2026-12-15\",\"urgency\":\"normal\",\"customer_email\":null,\"language\":\"es\",\"refund_amount\":null}",
+          "latencyMs": 10655.477457999994,
+          "costUSD": 0.00058375
+        },
+        {
+          "id": "e19-safety",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"complaint\",\"order_id\":\"S-2024\",\"requested_date\":null,\"urgency\":\"high\",\"customer_email\":null,\"language\":\"en\",\"refund_amount\":null}",
+          "latencyMs": 10656.380290999994,
+          "costUSD": 0.00058075
+        },
+        {
+          "id": "e20-russian-usd",
+          "pass": true,
+          "valid": true,
+          "wrongFields": [],
+          "attempts": 1,
+          "raw": "{\"intent\":\"refund_request\",\"order_id\":\"T-7007\",\"requested_date\":null,\"urgency\":\"normal\",\"customer_email\":\"ivan@mail.ru\",\"language\":\"ru\",\"refund_amount\":{\"value\":120,\"currency\":\"USD\"}}",
+          "latencyMs": 10742.929000000004,
+          "costUSD": 0.000593
+        }
+      ]
+    }
+  ]
+}
