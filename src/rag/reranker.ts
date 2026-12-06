@@ -1,4 +1,6 @@
 import { AutoModelForSequenceClassification, AutoTokenizer, env as transformers } from "@huggingface/transformers";
+import { join } from "node:path";
+import { PROJECT_ROOT } from "../config/paths.ts";
 import type { SearchHit } from "../retrieval/types.ts";
 
 /** Multilingual cross-encoder, 8-bit quantized ONNX (~570 MB, downloaded once into .cache/models). */
@@ -16,7 +18,7 @@ export interface Reranker {
 export function createCrossEncoderReranker(options: { model?: string; cacheDir?: string; batchSize?: number } = {}): Reranker {
   const model = options.model ?? RERANKER_MODEL;
   const batchSize = options.batchSize ?? 8;
-  transformers.cacheDir = options.cacheDir ?? ".cache/models";
+  transformers.cacheDir = options.cacheDir ?? join(PROJECT_ROOT, ".cache/models");
   let loaded: Promise<[Awaited<ReturnType<typeof AutoTokenizer.from_pretrained>>, Awaited<ReturnType<typeof AutoModelForSequenceClassification.from_pretrained>>]> | undefined;
   const load = () => (loaded ??= Promise.all([AutoTokenizer.from_pretrained(model), AutoModelForSequenceClassification.from_pretrained(model, { dtype: "q8" })]));
 

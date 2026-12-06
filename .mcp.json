@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "kubernetes-docs": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--env-file-if-exists=.env", "src/mcp/main.ts"]
+    }
+  }
+}

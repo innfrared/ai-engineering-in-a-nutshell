@@ -17,10 +17,15 @@ backed by an evaluation suite with measured results:
 - **Answering from documents** (RAG in `POST /chat`): query rewriting, hybrid retrieval and
   cross-encoder reranking, cited answers streamed over SSE, on top of the chat memory; document
   upload with idempotent replacement
+- **LangChain, LangGraph and MCP**: the RAG chat rebuilt with LangChain and traced in LangSmith;
+  a LangGraph assistant (classify → RAG or tools) with human approval before writes; an MCP
+  server (`search_documents`, `ask_question`) with input/output guards, for Claude Code and Claude
+  Desktop; and an agent that answers multi-part questions through it, capped at N tool calls
 
 Results and analysis: [docs/results.md](docs/results.md). Memory design and the long-term facts
 policy: [docs/memory.md](docs/memory.md). Search design and pgvector vs Qdrant:
-[docs/retrieval.md](docs/retrieval.md). RAG design and evaluation: [docs/rag.md](docs/rag.md).
+[docs/retrieval.md](docs/retrieval.md). RAG design and evaluation: [docs/rag.md](docs/rag.md). LangChain, LangGraph, MCP and the agent:
+[docs/agents.md](docs/agents.md).
 
 ## Layout
 
@@ -45,6 +50,7 @@ src/                      application code
     tools/                get_weather, get_time
   security/
     output-guard.ts       deterministic check of answers before they are shown
+    tool-guard.ts         tool input (length, injection shape) and output (secrets, links, size) guards
   memory/
     chat-service.ts       a chat turn: queue, budget, model call, background upkeep
     context.ts            prompt assembly under a token budget (trim or summarise to fit)
@@ -60,6 +66,18 @@ src/                      application code
     prompt.ts             RAG system prompt; sources placed in the final message
     sources.ts            numbered sources, citation links, citation checking
     knowledge.ts          connects retrieval to the chat service
+  langchain/
+    models.ts             ChatOpenAI from the same provider settings
+    retriever.ts          BaseRetriever over the index; cross-encoder as a document compressor
+    rag-chain.ts          LCEL RAG chain, MultiQuery/ContextualCompression retrievers, usage callback
+    workflow.ts           LangGraph: classify → rag | agent ⇄ tools, approval node before writes
+    assistant.ts          run/resume a workflow thread (Postgres checkpointer in the server)
+    tools.ts              weather/time (read) and add_document (write) as LangChain tools
+  mcp/
+    server.ts             MCP tools search_documents and ask_question behind the tool guard
+    main.ts               stdio entry point (.mcp.json, Claude Desktop)
+  agents/
+    mcp-agent.ts          createAgent over the MCP tools, tool-call cap, grounding check
   embeddings/
     embedder.ts           batched embeddings (Ollama bge-m3 or OpenAI), usage and cost
   retrieval/
@@ -72,7 +90,7 @@ src/                      application code
     qdrant-store.ts       Qdrant: dense + server-side BM25, hybrid RRF via prefetch
     search.ts             embed the query, search the chosen backend
   server/
-    app.ts                HTTP routes (Hono): /chat (JSON or SSE), /search, /documents, sessions, facts, health
+    app.ts                HTTP routes (Hono): /chat (JSON or SSE), /search, /documents, /assistant, sessions, facts, health
     main.ts               wiring and graceful shutdown
   cli/                    chat, agent and ingest command-line entry points
 evals/                    measurement, separate from the application
@@ -84,12 +102,16 @@ evals/                    measurement, separate from the application
   memory/                 none vs full vs summary memory; long-term facts across sessions
   retrieval/              recall@5 by chunk size, backend and mode; pgvector vs Qdrant benchmark
   rag/                    golden-set eval: hit rate, recall, MRR, faithfulness, citations
+  langchain/              hand-written vs LangChain on the golden set
+  mcp-agent/              multi-part questions at two tool-call caps
   results/                committed JSON output of every suite
 test/                     offline unit tests, mirroring src/
 docs/results.md           measured results and analysis
 docs/memory.md            chat memory design and when long-term facts should be used
 docs/retrieval.md         search design and the pgvector vs Qdrant comparison
 docs/rag.md               RAG design, streaming format, idempotent ingestion, evaluation
+docs/agents.md            LangChain rebuild, LangGraph approval workflow, MCP server and agent
+.mcp.json                 registers the MCP server for Claude Code
 docker-compose.yml        Redis 8, Postgres 18 + pgvector 0.8.7, Qdrant 1.20
 scripts/fetch-k8s-docs.sh downloads the test corpus at a pinned commit
 ```
@@ -156,6 +178,13 @@ npm run eval:rag                                                # golden set: re
 npm run eval:rag -- --no-answers                                # retrieval metrics only
 ```
 
-The reranker model (~570 MB) downloads into `.cache/models` on first use.
+```sh
+npm run mcp                                                     # MCP server on stdio
+npm run eval:langchain                                          # hand-written vs LangChain (traced with LangSmith)
+npm run eval:mcp-agent                                          # MCP agent at tool-call caps 4 and 1
+```
+
+The reranker model (~570 MB) downloads into `.cache/models` on first use. LangSmith tracing needs
+`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT` in `.env`.
 
 `--provider local` (the default) costs nothing. Paid calls stop at `BUDGET_USD` per process.

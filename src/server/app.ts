@@ -8,6 +8,8 @@ import { ContextOverflowError } from "../memory/context.ts";
 import type { MemoryStore } from "../memory/store.ts";
 import { MEMORY_MODES } from "../memory/types.ts";
 import type { IngestReport } from "../retrieval/ingest.ts";
+import { isAwaitingApproval, runAssistant } from "../langchain/assistant.ts";
+import type { Workflow } from "../langchain/workflow.ts";
 import { UnknownBackendError, type Search } from "../retrieval/search.ts";
 import { BACKENDS } from "../retrieval/store.ts";
 import { SEARCH_MODES } from "../retrieval/types.ts";
@@ -59,16 +61,39 @@ export interface AppDependencies {
   search?: Search;
   /** Document upload; mounted when given. */
   documents?: DocumentIndex;
+  /** LangGraph assistant (classify → RAG | tools, with approval before writes); mounted when given. */
+  assistant?: Workflow;
   defaultCollection?: string;
   /** Readiness check for /health, e.g. pings to Redis and the databases. */
   ping?: () => Promise<boolean>;
 }
 
-const problem = (c: Context, status: 400 | 404 | 413 | 429 | 500, message: string, details?: unknown) =>
+const problem = (c: Context, status: 400 | 404 | 409 | 413 | 429 | 500, message: string, details?: unknown) =>
   c.json({ error: { message, ...(details !== undefined && { details }) } }, status);
 
-export function createApp({ chat, store, search, documents, defaultCollection = "k8s_512", ping }: AppDependencies) {
+export function createApp({ chat, store, search, documents, assistant, defaultCollection = "k8s_512", ping }: AppDependencies) {
   const app = new Hono();
+
+  if (assistant) {
+    const AssistantRequest = z.object({ threadId: Id.optional(), message: z.string().trim().min(1).max(8000) });
+    const Decision = z.object({ approved: z.boolean(), comment: z.string().max(500).optional() });
+
+    app.post("/assistant", async (c) => {
+      const body = AssistantRequest.safeParse(await c.req.json().catch(() => null));
+      if (!body.success) return problem(c, 400, "Invalid request body", z.flattenError(body.error).fieldErrors);
+      const threadId = body.data.threadId ?? randomUUID();
+      if (await isAwaitingApproval(assistant, threadId)) return problem(c, 409, "This thread is waiting for an approval decision.");
+      return c.json(await runAssistant(assistant, threadId, { message: body.data.message }));
+    });
+
+    app.post("/assistant/:threadId/decision", async (c) => {
+      const threadId = Id.safeParse(c.req.param("threadId"));
+      const body = Decision.safeParse(await c.req.json().catch(() => null));
+      if (!threadId.success || !body.success) return problem(c, 400, "Invalid request");
+      if (!(await isAwaitingApproval(assistant, threadId.data))) return problem(c, 404, "No action is waiting for approval in this thread.");
+      return c.json(await runAssistant(assistant, threadId.data, { decision: body.data }));
+    });
+  }
 
   if (documents) {
     app.put("/documents", async (c) => {

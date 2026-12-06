@@ -19,6 +19,11 @@ import { createKnowledge } from "../rag/knowledge.ts";
 import { RAG_SYSTEM_PROMPT } from "../rag/prompt.ts";
 import { createCrossEncoderReranker } from "../rag/reranker.ts";
 import { createRetriever, DEFAULT_RETRIEVAL } from "../rag/retriever.ts";
+import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
+import { chatModel } from "../langchain/models.ts";
+import { buildRagChain, buildRetriever } from "../langchain/rag-chain.ts";
+import { readTools, writeTools } from "../langchain/tools.ts";
+import { buildWorkflow, workflowModels } from "../langchain/workflow.ts";
 import { createApp } from "./app.ts";
 import { logJson } from "./logger.ts";
 
@@ -28,12 +33,13 @@ const embedder = createEmbedder();
 const pgvector = new PgVectorStore(env.DATABASE_URL);
 const qdrant = new QdrantStore(env.QDRANT_URL);
 
+const reranker = createCrossEncoderReranker();
 const retrieve = createRetriever({
   embedder,
   store: env.RAG_BACKEND === "qdrant" ? qdrant : pgvector,
   collection: env.SEARCH_COLLECTION,
   provider,
-  reranker: createCrossEncoderReranker(),
+  reranker,
   domain: env.CORPUS_NAME,
 });
 const chat = new ChatService({
@@ -47,9 +53,22 @@ const chat = new ChatService({
 
 const search = createSearch(embedder, [pgvector, qdrant]);
 const documents = createDocumentIndex({ stores: [pgvector, qdrant], embedder, collection: env.SEARCH_COLLECTION, chunking: { maxTokens: 512, overlapTokens: 64 } });
+// LangGraph assistant: paused approvals are checkpointed in Postgres, so they survive restarts.
+const checkpointer = PostgresSaver.fromConnString(env.DATABASE_URL);
+await checkpointer.setup();
+const llm = chatModel(provider);
+const assistantTools = { read: readTools(), write: writeTools(documents) };
+const assistant = buildWorkflow({
+  models: workflowModels(llm, [...assistantTools.read, ...assistantTools.write]),
+  rag: buildRagChain(buildRetriever({ embedder, store: pgvector, collection: env.SEARCH_COLLECTION, reranker, llm }, { k: env.RAG_K, rerank: true, multiQuery: false, candidates: 20 }), llm, { baseUrl: env.CORPUS_BASE_URL, topK: env.RAG_K }),
+  readTools: assistantTools.read,
+  writeTools: assistantTools.write,
+  checkpointer,
+});
+
 const ping = async () => (await Promise.all([store.ping(), pgvector.ping(), qdrant.ping()])).every(Boolean);
 
-const app = createApp({ chat, store, search, documents, defaultCollection: env.SEARCH_COLLECTION, ping });
+const app = createApp({ chat, store, search, documents, assistant, defaultCollection: env.SEARCH_COLLECTION, ping });
 const server = serve({ fetch: app.fetch, port: env.PORT, hostname: "127.0.0.1" }, (info) =>
   logJson("info", { event: "server.started", url: `http://127.0.0.1:${info.port}` }),
 );
@@ -58,7 +77,7 @@ const server = serve({ fetch: app.fetch, port: env.PORT, hostname: "127.0.0.1" }
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => {
     server.close(async () => {
-      await Promise.all([store.close(), pgvector.close(), qdrant.close()]);
+      await Promise.all([store.close(), pgvector.close(), qdrant.close(), checkpointer.end()]);
       process.exit(0);
     });
   });

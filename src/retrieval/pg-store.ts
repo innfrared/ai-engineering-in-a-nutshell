@@ -36,16 +36,14 @@ export class PgVectorStore implements VectorStore {
       // filtered HNSW scan continue until enough rows pass the filter (pgvector >= 0.8).
       options: `-c hnsw.ef_search=${HNSW.efSearch} -c hnsw.iterative_scan=relaxed_order`,
     });
-    this.#pool.on("connect", (client) => pgvector.registerTypes(client));
   }
 
   async ensureCollection(collection: string, dimensions: number, { rebuild = false } = {}): Promise<void> {
     const t = table(collection);
     const client = await this.#pool.connect();
     try {
+      // Vectors are only written (as text via pgvector.toSql) and never read back, so no type parser is registered.
       await client.query("CREATE EXTENSION IF NOT EXISTS vector");
-      // Types are registered per connection; the first connection may predate the extension.
-      await pgvector.registerTypes(client);
       if (rebuild) await client.query(`DROP TABLE IF EXISTS ${t}, ${t}_terms`);
       await client.query(`
         CREATE TABLE IF NOT EXISTS ${t} (
