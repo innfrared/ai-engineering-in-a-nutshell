@@ -2,6 +2,7 @@ import { env } from "../config/env.ts";
 import { assertWithinBudget, recordSpend } from "../llm/budget.ts";
 import { embeddingCostUSD } from "../llm/pricing.ts";
 import { createProvider, type Provider } from "../llm/provider.ts";
+import { traceLangfuse } from "../llm/langfuse.ts";
 import { writeTrace } from "../llm/trace.ts";
 
 export interface EmbeddingResult {
@@ -35,10 +36,12 @@ export function createEmbedder(options: { provider?: Provider; model?: string; d
       let costUSD = 0;
       for (let i = 0; i < texts.length; i += batchSize) {
         if (!provider.local) assertWithinBudget();
+        const startTime = new Date();
         const started = performance.now();
+        const input = texts.slice(i, i + batchSize);
         const r = await provider.client.embeddings.create({
           model,
-          input: texts.slice(i, i + batchSize),
+          input,
           // Only OpenAI's text-embedding-3 models accept a dimensions parameter.
           ...(model.startsWith("text-embedding-3") && { dimensions }),
         });
@@ -52,6 +55,8 @@ export function createEmbedder(options: { provider?: Provider; model?: string; d
         costUSD += cost;
         recordSpend(cost);
         writeTrace({ tag, provider: provider.name, model, kind: "embedding", inputs: batch.length, usage: r.usage, costUSD: cost, latencyMs: performance.now() - started });
+        // Vectors are left out of the output: thousands of floats per input are noise in the UI.
+        traceLangfuse({ name: tag, kind: "embedding", startTime, model, input, usageDetails: { input: r.usage.prompt_tokens }, costDetails: { total: cost }, metadata: { provider: provider.name, inputs: batch.length } });
       }
       return { vectors, tokens, costUSD };
     },

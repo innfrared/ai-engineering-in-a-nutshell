@@ -1,4 +1,5 @@
 import { chat } from "../llm/chat.ts";
+import { withLangfuseTrace } from "../llm/langfuse.ts";
 import type { Provider } from "../llm/provider.ts";
 import { buildContext, type ContextLimits, type ContextReport } from "./context.ts";
 import { extractFactUpdate, toFacts } from "./facts.ts";
@@ -97,13 +98,20 @@ export class ChatService {
     const learnFacts = request.learnFacts ?? useFacts;
     const key = `${userId}:${sessionId}`;
 
-    const result = this.#enqueue(key, () => this.#answer({ ...request, mode, useFacts, useKnowledge: request.useKnowledge ?? true }));
-    // Background upkeep: queued right behind the turn (so it runs before the session's next turn)
-    // and skipped if the turn failed. The caller does not wait for it.
-    void this.#enqueue(key, async () => {
-      if (await result.then(() => true, () => false)) await this.#maintain(userId, sessionId, mode, learnFacts ? request.message : null);
+    // One Langfuse trace per turn, ended once the background upkeep is done too.
+    return withLangfuseTrace("chat.turn", { userId, sessionId, input: request.message, metadata: { mode, useFacts } }, (trace) => {
+      const result = this.#enqueue(key, () => this.#answer({ ...request, mode, useFacts, useKnowledge: request.useKnowledge ?? true }));
+      result.then(
+        (turn) => trace.update({ output: turn.reply }),
+        (e: Error) => trace.update({ level: "ERROR", statusMessage: e.message }),
+      );
+      // Background upkeep: queued right behind the turn (so it runs before the session's next turn)
+      // and skipped if the turn failed. The caller does not wait for it.
+      void this.#enqueue(key, async () => {
+        if (await result.then(() => true, () => false)) await this.#maintain(userId, sessionId, mode, learnFacts ? request.message : null);
+      }).finally(() => trace.end());
+      return result;
     });
-    return result;
   }
 
   /** Resolves once all queued work for the session, including background upkeep, has finished. */

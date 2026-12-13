@@ -4,6 +4,7 @@ import type { CompletionUsage } from "openai/resources/completions";
 import { assertWithinBudget, recordSpend } from "./budget.ts";
 import { costUSD } from "./pricing.ts";
 import type { Provider } from "./provider.ts";
+import { traceLangfuse } from "./langfuse.ts";
 import { writeTrace } from "./trace.ts";
 
 /** Request body without the fields owned by the provider or by this module. */
@@ -41,6 +42,7 @@ export interface ChatResult {
 export async function chat(provider: Provider, params: ChatParams, options: ChatOptions = {}): Promise<ChatResult> {
   if (!provider.local) assertWithinBudget();
 
+  const startTime = new Date();
   const started = performance.now();
   let ttftMs: number | null = null;
   let usage: CompletionUsage | undefined;
@@ -84,6 +86,31 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
     costUSD: cost,
     ttftMs,
     latencyMs,
+  });
+  traceLangfuse({
+    name: options.tag ?? "chat",
+    kind: "generation",
+    startTime,
+    ...(ttftMs !== null && { completionStartTime: new Date(startTime.getTime() + ttftMs) }),
+    model: completion.model,
+    modelParameters: {
+      ...(params.max_completion_tokens != null && { max_tokens: params.max_completion_tokens }),
+      ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
+      ...(provider.temperature !== undefined && { temperature: provider.temperature }),
+    },
+    input: params.tools ? { messages: params.messages, tools: params.tools } : params.messages,
+    output: completion.choices[0]?.message,
+    ...(usage && {
+      usageDetails: {
+        input: usage.prompt_tokens,
+        output: usage.completion_tokens,
+        total: usage.total_tokens,
+        ...(usage.prompt_tokens_details?.cached_tokens && { input_cached_tokens: usage.prompt_tokens_details.cached_tokens }),
+        ...(usage.completion_tokens_details?.reasoning_tokens && { output_reasoning_tokens: usage.completion_tokens_details.reasoning_tokens }),
+      },
+    }),
+    ...(cost !== null && { costDetails: { total: cost } }),
+    metadata: { provider: provider.name, id: completion.id, finishReason: completion.choices[0]?.finish_reason },
   });
 
   return {

@@ -18,6 +18,11 @@ const Env = z.object({
   BUDGET_USD: z.coerce.number().positive().default(0.5),
   /** JSONL file receiving one record per model call; empty disables tracing. */
   TRACE_FILE: z.string().default("logs/llm-calls.jsonl"),
+  /** Also send every model call (prompt, answer, usage, cost, latency) to Langfuse. */
+  LANGFUSE_TRACING: z.stringbool().default(false),
+  LANGFUSE_BASE_URL: z.url().default("http://localhost:3100"),
+  LANGFUSE_PUBLIC_KEY: z.string().default("pk-lf-local"),
+  LANGFUSE_SECRET_KEY: z.string().default("sk-lf-local"),
 
   REDIS_URL: z.url().default("redis://127.0.0.1:6380"),
   PORT: z.coerce.number().int().positive().default(8787),

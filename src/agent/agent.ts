@@ -1,6 +1,7 @@
 import type { ChatCompletionMessageParam, ChatCompletionMessageToolCall } from "openai/resources/chat/completions";
 import { z } from "zod";
 import { chat } from "../llm/chat.ts";
+import { traceLangfuse, withLangfuseTrace } from "../llm/langfuse.ts";
 import type { Provider } from "../llm/provider.ts";
 import { checkOutput, DEFAULT_OUTPUT_POLICY, type OutputPolicy } from "../security/output-guard.ts";
 import { toOpenAITool, ToolError, type Tool } from "./tool.ts";
@@ -55,7 +56,27 @@ export interface AgentOptions {
  * (unknown tool, malformed or invalid arguments, tool error) becomes a tool result the model can
  * read and recover from, instead of an exception that ends the conversation.
  */
-export async function runAgent(provider: Provider, userMessage: string, options: AgentOptions): Promise<AgentResult> {
+export function runAgent(provider: Provider, userMessage: string, options: AgentOptions): Promise<AgentResult> {
+  // One Langfuse trace per run: model steps and tool calls nest inside it.
+  return withLangfuseTrace("agent.run", { kind: "agent", input: userMessage, metadata: { tag: options.tag } }, async (trace) => {
+    try {
+      const r = await agentLoop(provider, userMessage, options);
+      trace.update({
+        output: r.answer,
+        metadata: { stopReason: r.stopReason, steps: r.steps, toolCalls: r.toolCalls.length, costUSD: r.costUSD },
+        ...(r.stopReason !== "answer" && { level: "WARNING", statusMessage: r.stopReason }),
+      });
+      return r;
+    } catch (e) {
+      trace.update({ level: "ERROR", statusMessage: (e as Error).message });
+      throw e;
+    } finally {
+      trace.end();
+    }
+  });
+}
+
+async function agentLoop(provider: Provider, userMessage: string, options: AgentOptions): Promise<AgentResult> {
   const { tools, systemPrompt = SYSTEM_PROMPT, outputPolicy = DEFAULT_OUTPUT_POLICY, maxSteps = 5 } = options;
   const toolsByName = new Map(tools.map((t) => [t.name, t]));
   const toolDefinitions = tools.map(toOpenAITool);
@@ -102,7 +123,22 @@ export async function runAgent(provider: Provider, userMessage: string, options:
 
 type FunctionCall = ChatCompletionMessageToolCall & { type: "function" };
 
+/** Runs one tool call and records it in Langfuse with its arguments, result or error. */
 async function executeToolCall(tool: Tool | undefined, call: FunctionCall): Promise<ToolCallRecord> {
+  const startTime = new Date();
+  const record = await runToolCall(tool, call);
+  traceLangfuse({
+    name: `tool/${record.name}`,
+    kind: "tool",
+    startTime,
+    input: record.args,
+    output: record.error ? { error: record.error } : record.result,
+    ...(record.error && { level: "ERROR", statusMessage: record.error }),
+  });
+  return record;
+}
+
+async function runToolCall(tool: Tool | undefined, call: FunctionCall): Promise<ToolCallRecord> {
   const { name, arguments: rawArgs } = call.function;
   let args: unknown;
   try {

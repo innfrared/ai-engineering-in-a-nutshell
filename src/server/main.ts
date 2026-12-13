@@ -7,6 +7,7 @@
  */
 import { serve } from "@hono/node-server";
 import { env } from "../config/env.ts";
+import { flushLangfuse } from "../llm/langfuse.ts";
 import { createProvider } from "../llm/provider.ts";
 import { ChatService } from "../memory/chat-service.ts";
 import { RedisMemoryStore } from "../memory/redis-store.ts";
@@ -77,7 +78,7 @@ const server = serve({ fetch: app.fetch, port: env.PORT, hostname: "127.0.0.1" }
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => {
     server.close(async () => {
-      await Promise.all([store.close(), pgvector.close(), qdrant.close(), checkpointer.end()]);
+      await Promise.all([store.close(), pgvector.close(), qdrant.close(), checkpointer.end(), flushLangfuse()]);
       process.exit(0);
     });
   });

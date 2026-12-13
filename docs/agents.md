@@ -22,7 +22,8 @@ Measured results are in [results.md](results.md#langchain-langgraph-and-mcp).
 
 **Tracing.** With `LANGSMITH_TRACING=true`, LangChain sends every run to LangSmith (project
 `LANGSMITH_PROJECT`) with no code changes. The hand-written pipeline is wrapped in `traceable`, so
-both show up side by side in the same project.
+both show up side by side in the same project. Calls made through `chat()`, outside LangChain,
+go to Langfuse instead ([observability.md](observability.md)).
 
 One detail matters: a step that calls another runnable must forward the `RunnableConfig`
 (`retriever.invoke(question, config)`). Without it, callbacks and tracing stop at that step. The

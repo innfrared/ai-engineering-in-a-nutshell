@@ -7,6 +7,7 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { env } from "../config/env.ts";
 import { createEmbedder } from "../embeddings/embedder.ts";
+import { flushLangfuse } from "../llm/langfuse.ts";
 import { createProvider } from "../llm/provider.ts";
 import { answerQuestion } from "../rag/answer.ts";
 import { createCrossEncoderReranker } from "../rag/reranker.ts";
@@ -35,6 +36,7 @@ log({ event: "mcp.started", transport: "stdio", collection: env.SEARCH_COLLECTIO
 const shutdown = async () => {
   await server.close();
   await store.close();
+  await flushLangfuse();
   process.exit(0);
 };
 process.once("SIGINT", shutdown);

@@ -21,11 +21,13 @@ backed by an evaluation suite with measured results:
   a LangGraph assistant (classify → RAG or tools) with human approval before writes; an MCP
   server (`search_documents`, `ask_question`) with input/output guards, for Claude Code and Claude
   Desktop; and an agent that answers multi-part questions through it, capped at N tool calls
+- **Observability**: every model call can go to a local Langfuse with its prompt, answer, tokens,
+  cost and latency, grouped into one trace per chat turn (with user and session) or agent run
 
 Results and analysis: [docs/results.md](docs/results.md). Memory design and the long-term facts
 policy: [docs/memory.md](docs/memory.md). Search design and pgvector vs Qdrant:
 [docs/retrieval.md](docs/retrieval.md). RAG design and evaluation: [docs/rag.md](docs/rag.md). LangChain, LangGraph, MCP and the agent:
-[docs/agents.md](docs/agents.md).
+[docs/agents.md](docs/agents.md). Tracing with Langfuse: [docs/observability.md](docs/observability.md).
 
 ## Layout
 
@@ -38,6 +40,7 @@ src/                      application code
     pricing.ts            price table → cost per call
     budget.ts             per-process spending limit
     trace.ts              one JSON line per call (usage, cost, latency)
+    langfuse.ts           optional Langfuse tracing: one observation per call, one trace per turn or agent run
   extraction/
     ticket.ts             the Ticket schema (the contract)
     prompt.ts             prompt builder with independent techniques
@@ -112,7 +115,7 @@ docs/retrieval.md         search design and the pgvector vs Qdrant comparison
 docs/rag.md               RAG design, streaming format, idempotent ingestion, evaluation
 docs/agents.md            LangChain rebuild, LangGraph approval workflow, MCP server and agent
 .mcp.json                 registers the MCP server for Claude Code
-docker-compose.yml        Redis 8, Postgres 18 + pgvector 0.8.7, Qdrant 1.20
+docker-compose.yml        Redis 8, Postgres 18 + pgvector 0.8.7, Qdrant 1.20; Langfuse v4 behind a profile
 scripts/fetch-k8s-docs.sh downloads the test corpus at a pinned commit
 ```
 
@@ -124,7 +127,7 @@ scripts/fetch-k8s-docs.sh downloads the test corpus at a pinned commit
   - provider defaults
   - usage and cost from the provider's final usage chunk
   - a budget check
-  - a trace line for each call
+  - a trace line for each call, and a Langfuse observation when tracing is on
 
   It returns text, not parsed objects. Callers validate output themselves, so malformed JSON is a
   result to handle, not an exception from inside the SDK.
@@ -149,6 +152,7 @@ npm install
 cp .env.example .env          # add OPENAI_API_KEY
 ollama pull qwen3:8b
 docker compose up -d          # Redis :6380, Postgres :5433, Qdrant :6335 (localhost only)
+# optional: docker compose --profile langfuse up -d   → Langfuse on :3100 (docs/observability.md)
 ./scripts/fetch-k8s-docs.sh   # search corpus (Kubernetes concept docs, CC BY 4.0)
 npm run check                 # typecheck + unit tests (offline, no API calls)
 ```
@@ -185,6 +189,8 @@ npm run eval:mcp-agent                                          # MCP agent at t
 ```
 
 The reranker model (~570 MB) downloads into `.cache/models` on first use. LangSmith tracing needs
-`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT` in `.env`.
+`LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY` and `LANGSMITH_PROJECT` in `.env`. Langfuse tracing
+needs `docker compose --profile langfuse up -d` and `LANGFUSE_TRACING=true`; see
+[docs/observability.md](docs/observability.md).
 
 `--provider local` (the default) costs nothing. Paid calls stop at `BUDGET_USD` per process.
