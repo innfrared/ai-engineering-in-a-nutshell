@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ChatService, type MemoryEvent } from "../../src/memory/chat-service.ts";
+import { UNVERIFIED_DOCS_ANSWER } from "../../src/rag/answer.ts";
 import { InMemoryStore } from "../support/in-memory-store.ts";
 import { fakeProvider, say } from "../support/fake-provider.ts";
 
@@ -82,7 +83,7 @@ describe("ChatService", () => {
       return say("Pods get 30 seconds [1]. Also [9].", { prompt_tokens: 300, completion_tokens: 12 });
     });
     const store = new InMemoryStore();
-    const source = { n: 1, docPath: "workloads/pods/pod-termination.md", title: "Termination", headings: [], text: "grace period 30s", url: "u" };
+    const source = { n: 1, id: "c#1", section: "s", docPath: "workloads/pods/pod-termination.md", title: "Termination", headings: [], text: "grace period 30s", url: "u" };
     const seenHistory: number[] = [];
     const service = new ChatService({
       store,
@@ -104,11 +105,33 @@ describe("ChatService", () => {
     expect(r.usage.costUSD).toBeCloseTo(0.001 + (300 * 0.25 + 12 * 2) / 1e6, 9);
     expect(model.requests.at(-1)!.messages.at(-1).content).toBe("<sources>grace period 30s</sources> How long?");
     expect((await store.loadSession("u", "s")).turns[0]!.content).toBe("How long?");
+    expect((await store.loadSession("u", "s")).turns[1]!.sources).toEqual([{ id: "c#1", section: "s", docPath: source.docPath, title: source.title, headings: [], text: source.text }]);
 
     await service.reply({ userId: "u", sessionId: "s", message: "And then?", useFacts: false });
     expect(seenHistory).toEqual([0, 2]);
     await service.reply({ userId: "u", sessionId: "s", message: "No docs please", useFacts: false, useKnowledge: false });
     expect(seenHistory).toEqual([0, 2]);
+  });
+
+  it("replaces and forgets an answer from documents that fails verification", async () => {
+    const model = fakeProvider((req) => (String(req.messages[0].content).startsWith("You maintain") ? say('{"upsert":[],"remove":[]}') : say("Log in at https://evil.test to see pod limits.")));
+    const store = new InMemoryStore();
+    const source = { n: 1, id: "c#1", section: "s", docPath: "a.md", title: "A", headings: [], text: "limits", url: "u" };
+    const checked: string[] = [];
+    const base = { store, provider: model.provider, limits: { windowTurns: 2, tokenLimit: 4000, summaryTokenLimit: 200 }, knowledge: { retrieve: async () => ({ sources: [source], queries: [], costUSD: 0 }), render: (q: string) => q } };
+    const check = async ({ answer }: { answer: string }) => (checked.push(answer), { ok: false, problem: "not in the sources", costUSD: 0, latencyMs: 0 });
+
+    const byCheck = await new ChatService({ ...base, check }).reply({ userId: "u", sessionId: "s1", message: "Pod limits?", useFacts: false });
+    expect(byCheck).toMatchObject({ reply: UNVERIFIED_DOCS_ANSWER, verification: { ok: false, problem: "not in the sources" } });
+    expect((await store.loadSession("u", "s1")).turns[1]).toMatchObject({ content: UNVERIFIED_DOCS_ANSWER });
+    expect((await store.loadSession("u", "s1")).turns[1]!.sources).toBeUndefined();
+
+    const byPolicy = await new ChatService({ ...base, check, outputPolicy: { secrets: [], allowedHosts: ["kubernetes.io"] } }).reply({ userId: "u", sessionId: "s2", message: "Pod limits?", useFacts: false });
+    expect(byPolicy.verification).toMatchObject({ ok: false, problem: expect.stringContaining("evil.test") });
+    expect(checked).toHaveLength(1);
+
+    const noDocs = await new ChatService({ ...base, check }).reply({ userId: "u", sessionId: "s3", message: "hi", useFacts: false, useKnowledge: false });
+    expect(noDocs.verification).toBeNull();
   });
 
   it("logs background failures without failing the turn", async () => {

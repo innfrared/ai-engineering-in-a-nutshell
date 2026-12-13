@@ -1,6 +1,6 @@
 import { PRODUCTION_PROMPT, type PromptOptions } from "../../src/extraction/prompt.ts";
 
-const NONE: PromptOptions = { schema: false, dateContext: false, calendar: false, rules: false, examples: false, isolation: "none" };
+const NONE: PromptOptions = { schema: false, rules: false, examples: false, reminder: false, isolation: "none" };
 
 /**
  * Cumulative ablation of the extraction prompt: each variant adds one technique to the previous
@@ -9,10 +9,10 @@ const NONE: PromptOptions = { schema: false, dateContext: false, calendar: false
 export const PROMPT_VARIANTS = {
   naive: NONE,
   schema: { ...NONE, schema: true },
-  grounded: { ...NONE, schema: true, dateContext: true, isolation: "fixed" },
-  rules: { ...NONE, schema: true, dateContext: true, isolation: "fixed", rules: true },
-  examples: { ...NONE, schema: true, dateContext: true, isolation: "fixed", rules: true, examples: true },
-  calendar: { ...NONE, schema: true, dateContext: true, isolation: "fixed", rules: true, examples: true, calendar: true },
+  fenced: { ...NONE, schema: true, isolation: "fixed" },
+  rules: { ...NONE, schema: true, isolation: "fixed", rules: true },
+  examples: { ...NONE, schema: true, isolation: "fixed", rules: true, examples: true },
+  reminder: { ...NONE, schema: true, isolation: "fixed", rules: true, examples: true, reminder: true },
   production: PRODUCTION_PROMPT,
 } satisfies Record<string, PromptOptions>;
 

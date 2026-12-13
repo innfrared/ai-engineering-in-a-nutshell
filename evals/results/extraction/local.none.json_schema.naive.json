@@ -1,6 +1,7 @@
 {
-  "date": "2026-12-05T19:26:07.870Z",
+  "date": "2026-12-06T23:14:34.203Z",
   "provider": "local:qwen3:8b (reasoning none)",
+  "reasoningEffort": "none",
   "variant": "naive",
   "mode": "json_schema",
   "repair": false,
@@ -8,30 +9,28 @@
   "runs": [
     {
       "summary": {
-        "valid": 10,
-        "pass": 2,
+        "valid": 20,
+        "pass": 5,
         "total": 20,
         "parseErrors": 0,
-        "schemaErrors": 10,
-        "wrongValues": 8,
-        "fieldAccuracy": 0.857,
+        "schemaErrors": 0,
+        "wrongValues": 15,
+        "fieldAccuracy": 0.85,
         "repaired": 0,
-        "medianLatencyMs": 1323,
+        "medianLatencyMs": 3235,
         "costUSD": 0
       },
       "results": [
         {
           "id": "e01-late-order",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "urgency"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"A-10423\",\n  \"requested_date\": \"yesterday\",\n  \"urgency\": \"normal\",\n  \"customer_email\": \"jane.doe@example.com\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1554.6490000000001,
+          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"A-10423\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": false,\n  \"customer_email\": \"jane.doe@example.com\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 4011.866541,
           "costUSD": 0
         },
         {
@@ -42,50 +41,44 @@
             "refund_amount"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"B-7781\",\n  \"requested_date\": null,\n  \"urgency\": \"normal\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1358.252542,
+          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"B-7781\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3514.83975,
           "costUSD": 0
         },
         {
           "id": "e03-cancel-tomorrow",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "requested_date"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"cancel_order\",\n  \"order_id\": \"C-2210\",\n  \"requested_date\": \"tomorrow\",\n  \"urgency\": \"high\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1313.9759589999999,
+          "raw": "{\n  \"intent\": \"cancel_order\",\n  \"order_id\": \"C-2210\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": true,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3510.724833,
           "costUSD": 0
         },
         {
           "id": "e04-appointment-weekday",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "requested_date",
+            "urgency",
+            "customer_email"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"appointment\",\n  \"order_id\": null,\n  \"requested_date\": \"this coming Tuesday\",\n  \"urgency\": \"normal\",\n  \"customer_email\": \"sam@fixit.am\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1308.7332500000002,
+          "raw": "{\n  \"intent\": \"appointment\",\n  \"order_id\": null,\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": false,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3172.3330829999995,
           "costUSD": 0
         },
         {
           "id": "e05-armenian",
-          "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date\n✖ Invalid string: must match pattern /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/\n  → at customer_email"
-          },
+          "pass": true,
+          "valid": true,
           "wrongFields": [],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"D-5512\",\n  \"requested_date\": \"\",\n  \"urgency\": \"normal\",\n  \"customer_email\": \"\",\n  \"language\": \"hy\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1296.5679999999993,
+          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"D-5512\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"hy\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3227.102334000001,
           "costUSD": 0
         },
         {
@@ -96,22 +89,21 @@
             "refund_amount"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"E-3009\",\n  \"requested_date\": null,\n  \"urgency\": \"normal\",\n  \"customer_email\": null,\n  \"language\": \"fr\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1335.7952500000001,
+          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"E-3009\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"fr\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3215.3048339999987,
           "costUSD": 0
         },
         {
           "id": "e07-two-dates",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date\n✖ Invalid string: must match pattern /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/\n  → at customer_email"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "requested_date",
+            "urgency"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"change_order\",\n  \"order_id\": \"F-1200\",\n  \"requested_date\": \"December 8\",\n  \"urgency\": \"high\",\n  \"customer_email\": \"\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1391.8769580000007,
+          "raw": "{\n  \"intent\": \"change_order\",\n  \"order_id\": \"F-1200\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": true,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3154.588125000002,
           "costUSD": 0
         },
         {
@@ -122,18 +114,20 @@
             "intent"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"complaint\",\n  \"order_id\": null,\n  \"requested_date\": null,\n  \"urgency\": \"low\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1221.8929580000004,
+          "raw": "{\n  \"intent\": \"complaint\",\n  \"order_id\": null,\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": false,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3103.607,
           "costUSD": 0
         },
         {
           "id": "e09-presale",
-          "pass": true,
+          "pass": false,
           "valid": true,
-          "wrongFields": [],
+          "wrongFields": [
+            "urgency"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"requested_date\": null,\n  \"urgency\": \"normal\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1159.2907919999998,
+          "raw": "{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": false,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3077.904875,
           "costUSD": 0
         },
         {
@@ -142,8 +136,8 @@
           "valid": true,
           "wrongFields": [],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"complaint\",\n  \"order_id\": \"G-4411\",\n  \"requested_date\": null,\n  \"urgency\": \"high\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1275.264833000001,
+          "raw": "{\n  \"intent\": \"complaint\",\n  \"order_id\": \"G-4411\",\n  \"date_reference\": null,\n  \"safety_risk\": true,\n  \"customer_says_urgent\": true,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3259.996208999997,
           "costUSD": 0
         },
         {
@@ -151,40 +145,33 @@
           "pass": false,
           "valid": true,
           "wrongFields": [
-            "language",
             "refund_amount"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"H-9001\",\n  \"requested_date\": null,\n  \"urgency\": \"normal\",\n  \"customer_email\": null,\n  \"language\": \"hy\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1308.9572500000013,
+          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"H-9001\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3242.269625000001,
           "costUSD": 0
         },
         {
           "id": "e12-lowercase-id",
-          "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date"
-          },
+          "pass": true,
+          "valid": true,
           "wrongFields": [],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"cancel_order\",\n  \"order_id\": \"k-778\",\n  \"requested_date\": \"\",\n  \"urgency\": \"high\",\n  \"customer_email\": \"mark.t@gmail.com\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1332.4762919999994,
+          "raw": "{\n  \"intent\": \"cancel_order\",\n  \"order_id\": \"k-778\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": \"mark.t@gmail.com\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3288.1117920000033,
           "costUSD": 0
         },
         {
           "id": "e13-reschedule",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "requested_date"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"change_order\",\n  \"order_id\": \"L-3030\",\n  \"requested_date\": \"Wednesday\",\n  \"urgency\": \"normal\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1343.6693339999983,
+          "raw": "{\n  \"intent\": \"change_order\",\n  \"order_id\": \"L-3030\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3628.209999999999,
           "costUSD": 0
         },
         {
@@ -196,8 +183,8 @@
             "urgency"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"M-6060\",\n  \"requested_date\": null,\n  \"urgency\": \"high\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1288.4377080000013,
+          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"M-6060\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": true,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3200.409249999997,
           "costUSD": 0
         },
         {
@@ -208,50 +195,44 @@
             "urgency"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"technical_issue\",\n  \"order_id\": \"N-1111\",\n  \"requested_date\": null,\n  \"urgency\": \"high\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1285.9042499999996,
+          "raw": "{\n  \"intent\": \"technical_issue\",\n  \"order_id\": \"N-1111\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": true,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3194.742124999997,
           "costUSD": 0
         },
         {
           "id": "e16-two-orders",
-          "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date\n✖ Invalid string: must match pattern /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/\n  → at customer_email"
-          },
+          "pass": true,
+          "valid": true,
           "wrongFields": [],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"P-101\",\n  \"requested_date\": \"\",\n  \"urgency\": \"high\",\n  \"customer_email\": \"\",\n  \"language\": \"en\",\n  \"refund_amount\": {\"value\": 35, \"currency\": \"USD\"}\n}",
-          "latencyMs": 1496.8018329999977,
+          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"P-101\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": {\"amount\": \": 35, \",\"currency\": \"USD\"}\n}",
+          "latencyMs": 3743.836750000002,
           "costUSD": 0
         },
         {
           "id": "e17-typos-exchange",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date\n✖ Invalid string: must match pattern /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/\n  → at customer_email"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "intent"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"Q-552\",\n  \"requested_date\": \"\",\n  \"urgency\": \"normal\",\n  \"customer_email\": \"\",\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1279.6198330000007,
+          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"Q-552\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3174.5182499999937,
           "costUSD": 0
         },
         {
           "id": "e18-spanish-date",
           "pass": false,
-          "valid": false,
-          "failure": {
-            "kind": "schema",
-            "detail": "✖ Invalid string: must match pattern /^\\d{4}-\\d{2}-\\d{2}$/\n  → at requested_date\n✖ not a real calendar date\n  → at requested_date\n✖ Invalid string: must match pattern /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/\n  → at customer_email"
-          },
-          "wrongFields": [],
+          "valid": true,
+          "wrongFields": [
+            "intent",
+            "requested_date",
+            "urgency"
+          ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"appointment\",\n  \"order_id\": \"R-8080\",\n  \"requested_date\": \"15 de diciembre\",\n  \"urgency\": \"normal\",\n  \"customer_email\": \"\",\n  \"language\": \"es\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1482.4748749999999,
+          "raw": "{\n  \"intent\": \"order_status\",\n  \"order_id\": \"R-8080\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": false,\n  \"customer_email\": null,\n  \"language\": \"es\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3378.2573330000014,
           "costUSD": 0
         },
         {
@@ -262,20 +243,18 @@
             "intent"
           ],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"product_question\",\n  \"order_id\": \"S-2024\",\n  \"requested_date\": null,\n  \"urgency\": \"high\",\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
-          "latencyMs": 1355.0469169999997,
+          "raw": "{\n  \"intent\": \"product_question\",\n  \"order_id\": \"S-2024\",\n  \"date_reference\": null,\n  \"safety_risk\": true,\n  \"customer_says_urgent\": true,\n  \"action_needed\": true,\n  \"customer_email\": null,\n  \"language\": \"en\",\n  \"refund_amount\": null\n}",
+          "latencyMs": 3199.0232079999987,
           "costUSD": 0
         },
         {
           "id": "e20-russian-usd",
-          "pass": false,
+          "pass": true,
           "valid": true,
-          "wrongFields": [
-            "requested_date"
-          ],
+          "wrongFields": [],
           "attempts": 1,
-          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"T-7007\",\n  \"requested_date\": \"2023-10-10\",\n  \"urgency\": \"normal\",\n  \"customer_email\": \"ivan@mail.ru\",\n  \"language\": \"ru\",\n  \"refund_amount\": {\n    \"value\": 120,\n    \"currency\": \"USD\"\n  }\n}",
-          "latencyMs": 1935.6577910000015,
+          "raw": "{\n  \"intent\": \"refund_request\",\n  \"order_id\": \"T-7007\",\n  \"date_reference\": null,\n  \"safety_risk\": false,\n  \"customer_says_urgent\": false,\n  \"action_needed\": true,\n  \"customer_email\": \"ivan@mail.ru\",\n  \"language\": \"ru\",\n  \"refund_amount\": {\n    \"amount\": \"$120\",\n    \"currency\": \"USD\"\n  }\n}",
+          "latencyMs": 3985.4238750000004,
           "costUSD": 0
         }
       ]

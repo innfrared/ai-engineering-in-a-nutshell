@@ -5,11 +5,12 @@ import { MemorySaver } from "@langchain/langgraph";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { runAssistant } from "../../src/langchain/assistant.ts";
-import { buildWorkflow, type Route } from "../../src/langchain/workflow.ts";
+import { buildWorkflow, UNVERIFIED_TOOL_ANSWER, type Route } from "../../src/langchain/workflow.ts";
+import { UNVERIFIED_DOCS_ANSWER } from "../../src/rag/answer.ts";
 import { createApp } from "../../src/server/app.ts";
 
 /** Scripted models: the route comes from the message text; the agent asks for a tool until it has seen a result. */
-function setup() {
+function setup(options: { check?: Parameters<typeof buildWorkflow>[0]["check"] } = {}) {
   const executed: string[] = [];
   const ragCalls: string[] = [];
   const lastText = (m: BaseMessage[]) => String(m.filter((x) => x.getType() === "human").at(-1)?.content ?? "");
@@ -31,7 +32,7 @@ function setup() {
   const getTime = tool(async () => (executed.push("get_time"), "07:00"), { name: "get_time", description: "time", schema: z.object({ zone: z.string() }) });
   const addDocument = tool(async () => (executed.push("add_document"), "stored"), { name: "add_document", description: "write", schema: z.object({ title: z.string(), content: z.string() }) });
   const rag = RunnableLambda.from(async ({ question }: { question: string }) => (ragCalls.push(question), { answer: "30 seconds [1]", sources: [] }));
-  const workflow = buildWorkflow({ models, rag, readTools: [getTime], writeTools: [addDocument], checkpointer: new MemorySaver() });
+  const workflow = buildWorkflow({ models, rag, readTools: [getTime], writeTools: [addDocument], checkpointer: new MemorySaver(), topic: "Kubernetes", ...options });
   return { workflow, executed, ragCalls };
 }
 
@@ -78,5 +79,26 @@ describe("LangGraph workflow", () => {
     expect((await post("/assistant/h1/decision", { approved: true })).status).toBe(200);
     expect(executed).toEqual(["add_document"]);
     expect((await post("/assistant/h1/decision", { approved: true })).status).toBe(404);
+  });
+
+  it("withholds a docs answer that fails verification and drops it from the thread", async () => {
+    const reject = async () => ({ ok: false, problem: "not in the sources", costUSD: 0, latencyMs: 0 });
+    const { workflow } = setup({ check: { docs: reject, tools: reject } });
+    const r = await runAssistant(workflow, "v1", { message: "What is a pod grace period?" });
+    expect(r).toMatchObject({ status: "done", answer: UNVERIFIED_DOCS_ANSWER, verification: { ok: false } });
+    const history = (await workflow.getState({ configurable: { thread_id: "v1" } })).values.messages as BaseMessage[];
+    expect(history.map((m) => String(m.content))).not.toContain("30 seconds [1]");
+  });
+
+  it("sends a rejected tool answer back to the agent once, with the tool results as evidence", async () => {
+    const evidence: string[][] = [];
+    const oks = [false, true];
+    const tools = async (input: { evidence: { content: string }[] }) => (evidence.push(input.evidence.map((e) => e.content)), { ok: oks.shift()!, problem: "Use the tool result.", costUSD: 0, latencyMs: 0 });
+    const { workflow } = setup({ check: { docs: tools, tools } });
+    expect(await runAssistant(workflow, "v2", { message: "What time is it in Tokyo?" })).toMatchObject({ answer: "Done: 07:00", verification: { ok: true } });
+    expect(evidence).toEqual([["07:00"], ["07:00"]]);
+
+    const { workflow: strict } = setup({ check: { docs: tools, tools: async () => ({ ok: false, problem: "no", costUSD: 0, latencyMs: 0 }) } });
+    expect(await runAssistant(strict, "v3", { message: "What time is it in Tokyo?" })).toMatchObject({ answer: UNVERIFIED_TOOL_ANSWER });
   });
 });

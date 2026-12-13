@@ -6,62 +6,109 @@
  *   npm run eval:extraction -- --provider local --variant naive --mode instructions
  *   npm run eval:extraction -- --provider hosted --variant production --runs 3
  *   npm run eval:extraction -- --provider local --variant all
+ *   npm run eval:extraction -- --provider local --reasoning none
+ *   npm run eval:extraction -- --report       # re-print the saved results, no model calls
+ *
+ * Each message is shown in full: the message, expected vs extracted per field, and where the date
+ * and amount came from. Repeat runs show only the messages that failed; --brief shows one line
+ * per message throughout.
+ *
+ * The production variant runs at the extractor's own reasoning setting; the other variants run at
+ * the provider's default, so they measure what the prompt alone achieves. --reasoning overrides both.
  */
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { extractTicket, OUTPUT_MODES, type OutputMode } from "../../src/extraction/extractor.ts";
+import { EXTRACTION_REASONING_EFFORT, extractTicket, OUTPUT_MODES, type OutputMode } from "../../src/extraction/extractor.ts";
 import { Ticket } from "../../src/extraction/ticket.ts";
+import { env, ReasoningEffort } from "../../src/config/env.ts";
 import { totalSpend } from "../../src/llm/budget.ts";
 import { createProvider } from "../../src/llm/provider.ts";
-import { describeProvider, loadDataset, mapLimit, median, saveResult } from "../shared.ts";
+import { describeProvider, loadDataset, mapLimit, median, resultPath, saveResult } from "../shared.ts";
+import { createStatus, paint } from "../terminal.ts";
+import { bestProduction, loadAblation, printAblation, printCard, printCards, printHeader, printItem, printReport, printRun, type ItemResult } from "./report.ts";
 import { wrongFields } from "./scoring.ts";
 import { isPromptVariant, PROMPT_VARIANTS, type PromptVariant } from "./variants.ts";
 
 const { values: args } = parseArgs({
   options: {
-    provider: { type: "string", default: "local" },
+    provider: { type: "string", default: env.PROVIDER },
     variant: { type: "string", default: "production" },
     mode: { type: "string", default: "json_schema" },
     runs: { type: "string", default: "1" },
     repair: { type: "boolean", default: false },
     only: { type: "string" },
+    reasoning: { type: "string" },
+    report: { type: "boolean", default: false },
+    brief: { type: "boolean", default: false },
   },
 });
+
+const Dataset = z.object({ referenceDate: z.iso.date(), items: z.array(z.object({ id: z.string(), message: z.string(), gold: Ticket })) });
+const dataset = loadDataset("extraction.json", Dataset);
+
+if (args.report) {
+  const dir = resultPath("extraction/");
+  const rows = loadAblation(dir, args.provider, args.mode);
+  const instructions = args.mode === "instructions" ? [] : loadAblation(dir, args.provider, "instructions");
+  console.log();
+  console.log(paint("bold", "Structured extraction") + paint("dim", `  ·  saved runs for ${args.provider}, ${args.mode}`));
+  const best = bestProduction(rows);
+  if (best && !args.brief) {
+    console.log(paint("dim", `  production prompt, reasoning ${best.reasoning}: every message of run 1, then the failures of later runs`));
+    printCards(best.saved, dataset.items, best.saved.referenceDate ?? dataset.referenceDate);
+  }
+  console.log();
+  printAblation(rows, dir, instructions);
+  printReport(rows, dir, instructions);
+  process.exit(0);
+}
+
 const mode = args.mode as OutputMode;
 if (!OUTPUT_MODES.includes(mode)) throw new Error(`--mode must be one of ${OUTPUT_MODES.join(" | ")}`);
 const variants = args.variant === "all" ? (Object.keys(PROMPT_VARIANTS) as PromptVariant[]) : [args.variant];
 if (!variants.every(isPromptVariant)) throw new Error(`--variant must be "all" or one of ${Object.keys(PROMPT_VARIANTS).join(" | ")}`);
 const provider = createProvider(args.provider);
+const reasoningOverride = args.reasoning ? ReasoningEffort.parse(args.reasoning) : undefined;
 const RUNS = Number(args.runs);
 
-const Dataset = z.object({ referenceDate: z.iso.date(), items: z.array(z.object({ id: z.string(), message: z.string(), gold: Ticket })) });
-const dataset = loadDataset("extraction.json", Dataset);
 const items = args.only ? dataset.items.filter((i) => args.only!.split(",").includes(i.id)) : dataset.items;
 const FIELD_COUNT = Object.keys(Ticket.shape).length;
 
+const status = createStatus();
+
 async function evaluate(variant: PromptVariant) {
-  console.log(`\n${describeProvider(provider)} · variant=${variant} · mode=${mode}${args.repair ? " · repair" : ""} · ${items.length} messages × ${RUNS}`);
+  const reasoningEffort = reasoningOverride ?? (variant === "production" ? EXTRACTION_REASONING_EFFORT : (provider.reasoningEffort ?? "none"));
+  printHeader(describeProvider(provider), variant, mode, reasoningEffort, items.length, RUNS, args.repair);
   const runs = [];
   for (let run = 0; run < RUNS; run++) {
+    let done = 0;
+    status.set(`  run ${run + 1}/${RUNS}  0/${items.length} messages…`);
     // Local inference handles one request at a time; hosted requests can overlap.
     const results = await mapLimit(items, provider.local ? 1 : 5, async (item) => {
       const r = await extractTicket(provider, item.message, {
         today: dataset.referenceDate,
         mode,
         prompt: PROMPT_VARIANTS[variant],
+        reasoningEffort,
         repair: args.repair,
         tag: `eval.extraction/${variant}/${item.id}`,
       });
       const wrong = r.ticket ? wrongFields(r.ticket, item.gold) : [];
       const pass = Boolean(r.ticket) && wrong.length === 0;
-      if (!pass) {
-        const reason = r.failure
+      const reason = pass
+        ? ""
+        : r.failure
           ? `${r.failure.kind}: ${r.failure.detail.split("\n").slice(0, 2).join(" ")}`
           : wrong.map((f) => `${f}=${JSON.stringify(r.ticket![f])} (expected ${JSON.stringify(item.gold[f])})`).join(", ");
-        console.log(`  ✗ ${item.id.padEnd(26)} ${reason}`);
-      }
-      return { id: item.id, pass, valid: Boolean(r.ticket), failure: r.failure, wrongFields: wrong, attempts: r.attempts, raw: r.raw, latencyMs: r.latencyMs, costUSD: r.costUSD };
+      const result: ItemResult & { costUSD: number } = { id: item.id, pass, valid: Boolean(r.ticket), failure: r.failure, wrongFields: wrong, attempts: r.attempts, raw: r.raw, latencyMs: r.latencyMs, costUSD: r.costUSD };
+      status.clear();
+      // The first run shows every message in full; later runs only the failures.
+      if (!args.brief && (run === 0 || !pass)) printCard(++done, items.length, item, result, dataset.referenceDate);
+      else printItem(++done, items.length, item.id, pass, reason, r.latencyMs);
+      status.set(`  run ${run + 1}/${RUNS}  ${done}/${items.length} messages…`);
+      return result;
     });
+    status.clear();
 
     const valid = results.filter((r) => r.valid).length;
     const summary = {
@@ -76,17 +123,15 @@ async function evaluate(variant: PromptVariant) {
       medianLatencyMs: Math.round(median(results.map((r) => r.latencyMs))),
       costUSD: +results.reduce((n, r) => n + r.costUSD, 0).toFixed(6),
     };
-    console.log(
-      `  run ${run + 1}: pass ${summary.pass}/${summary.total} · valid ${summary.valid} · parse ${summary.parseErrors} · schema ${summary.schemaErrors} · ` +
-        `wrong ${summary.wrongValues} · field accuracy ${summary.fieldAccuracy} · ${summary.medianLatencyMs}ms · $${summary.costUSD}`,
-    );
+    if (!args.brief) console.log();
+    printRun(run + 1, summary);
     runs.push({ summary, results });
   }
 
-  const effort = provider.reasoningEffort ?? "default";
   const suffix = `${args.repair ? ".repair" : ""}${args.only ? ".partial" : ""}`;
-  saveResult(`extraction/${provider.name}.${effort}.${mode}.${variant}${suffix}.json`, {
+  return saveResult(`extraction/${provider.name}.${reasoningEffort}.${mode}.${variant}${suffix}.json`, {
     provider: describeProvider(provider),
+    reasoningEffort,
     variant,
     mode,
     repair: args.repair,
@@ -95,5 +140,13 @@ async function evaluate(variant: PromptVariant) {
   });
 }
 
-for (const variant of variants) await evaluate(variant);
-console.log(`\nHosted spend: $${totalSpend().toFixed(4)}`);
+const saved: string[] = [];
+for (const variant of variants) saved.push(await evaluate(variant));
+status.stop();
+console.log(`\nDone in ${status.elapsed()}  ·  hosted spend $${totalSpend().toFixed(4)}`);
+console.log();
+// The ablation table from every saved run for this provider and mode, including the ones just written.
+const dir = resultPath("extraction/");
+const ablation = loadAblation(dir, provider.name, mode);
+printAblation(ablation, dir);
+printReport(ablation, saved.length === 1 ? saved[0] : dir);

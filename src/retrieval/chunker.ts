@@ -1,10 +1,12 @@
 import { countTextTokens } from "../memory/tokens.ts";
 import type { Chunk, SourceDocument } from "./types.ts";
 
+/**
+ * Chunk size settings: `maxTokens` bounds a whole chunk, header line included; up to
+ * `overlapTokens` of the previous chunk's trailing content is repeated at the start of the next.
+ */
 export interface ChunkingOptions {
-  /** Upper bound per chunk, including the "Title › Heading" header line. */
   maxTokens: number;
-  /** Trailing content of the previous chunk repeated at the start of the next, up to this many tokens. */
   overlapTokens: number;
 }
 
@@ -15,8 +17,10 @@ interface Block {
 }
 
 /**
- * Splits a document into blocks: headings and paragraphs, with fenced code kept whole and every
- * block tagged with the heading path it sits under.
+ * Splits a document body into the units chunking packs: headings and paragraphs, with fenced code
+ * kept whole, each tagged with the heading path it sits under. Chunk boundaries can only fall
+ * between blocks, so a paragraph or code sample is never cut in the middle unless it alone
+ * exceeds the chunk size.
  */
 export function toBlocks(body: string): Block[] {
   const blocks: Block[] = [];
@@ -49,7 +53,6 @@ export function toBlocks(body: string): Block[] {
   return blocks;
 }
 
-/** Splits text that is too long for one chunk into token windows on line or word boundaries. */
 function splitOversized(block: Block, maxTokens: number): Block[] {
   const parts: Block[] = [];
   let current: string[] = [];
@@ -65,9 +68,13 @@ function splitOversized(block: Block, maxTokens: number): Block[] {
 }
 
 /**
- * Greedily packs consecutive blocks into chunks of at most `maxTokens`, starting each chunk with a
- * "Title › Heading" line so it carries its context into the embedding and the keyword index, and
- * repeating up to `overlapTokens` of trailing blocks from the previous chunk.
+ * Second step of ingestion: turns a cleaned document into the chunks that are embedded and stored.
+ *
+ * Consecutive blocks are packed greedily up to `maxTokens`; a block too large on its own is split
+ * on line or word boundaries first. Every chunk starts with a "Title › Heading" line, so it carries
+ * its context into the embedding and the keyword index. When a chunk closes, its trailing blocks
+ * (up to `overlapTokens`, never a lone heading) open the next one, so text near a boundary appears
+ * whole in at least one chunk. A run of headings with no content produces no chunk.
  */
 export function chunkDocument(doc: SourceDocument, options: ChunkingOptions): Chunk[] {
   const header = (headings: string[]) => [doc.title, ...headings].join(" › ");
@@ -78,7 +85,7 @@ export function chunkDocument(doc: SourceDocument, options: ChunkingOptions): Ch
   let current: Block[] = [];
 
   const emit = () => {
-    if (!current.some((b) => !b.text.startsWith("#"))) return; // headings alone are not a chunk
+    if (!current.some((b) => !b.text.startsWith("#"))) return;
     const headings = current[0]!.headings;
     const text = `${header(headings)}\n${current.map((b) => b.text).join("\n\n")}`;
     chunks.push({
@@ -98,7 +105,6 @@ export function chunkDocument(doc: SourceDocument, options: ChunkingOptions): Ch
     const used = current.reduce((n, b) => n + b.tokens + 1, 0);
     if (current.length && used + block.tokens > budget(current[0]!.headings)) {
       emit();
-      // Carry trailing blocks forward as overlap, never a heading on its own.
       const carried: Block[] = [];
       let carriedTokens = 0;
       for (let i = current.length - 1; i >= 0; i--) {

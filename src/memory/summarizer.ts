@@ -32,7 +32,8 @@ export async function summarize(provider: Provider, previous: string, turns: Tur
   let calls = 0;
 
   const run = async (system: string, user: string) => {
-    const r = await chat(provider, { messages: [{ role: "system", content: system }, { role: "user", content: user }] }, { tag });
+    // Room for twice the target length, so an overshoot can still be shortened rather than cut off.
+    const r = await chat(provider, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_completion_tokens: 2 * maxTokens + 256 }, { tag });
     costUSD += r.costUSD ?? 0;
     latencyMs += r.latencyMs;
     calls++;

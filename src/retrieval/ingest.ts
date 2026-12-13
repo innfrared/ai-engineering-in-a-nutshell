@@ -6,14 +6,17 @@ import { parseMarkdown } from "./markdown.ts";
 import type { Backend, VectorStore } from "./store.ts";
 import type { Chunk, SourceDocument } from "./types.ts";
 
+/**
+ * One ingestion run. `rebuild` drops and recreates the collection instead of updating it; `prune`
+ * deletes stored documents missing from the batch, which is right for a folder sync and wrong for
+ * a single upload.
+ */
 export interface IngestOptions {
   collection: string;
   chunking: ChunkingOptions;
   embedder: Embedder;
   stores: VectorStore[];
-  /** Drop and recreate the collection instead of updating it. */
   rebuild?: boolean;
-  /** Delete stored documents that are not in this batch (folder sync). Off for single uploads. */
   prune?: boolean;
   log?: (message: string) => void;
 }
@@ -51,12 +54,16 @@ export async function readMarkdownFolder(dir: string): Promise<SourceDocument[]>
 }
 
 /**
- * Writes documents to every store, idempotently:
- * - a document whose content hash is already stored is skipped (no embedding, no write)
- * - a changed document has all of its old chunks replaced by the new ones in one atomic step,
- *   so a shorter new version leaves no stale chunks behind
+ * The core of ingestion, shared by the folder job and single-document uploads: chunk every
+ * document, embed what changed, write it to every store, then let each store build its indexes.
+ *
+ * It is idempotent, so it can be re-run at any time:
+ * - a document whose content hash is already stored is skipped: no embedding, no write
+ * - a changed document has all of its old chunks replaced in one atomic step, so a shorter new
+ *   version leaves no stale chunks behind
  * - with `prune`, stored documents missing from the batch are deleted
- * Each changed chunk is embedded once, however many stores receive it.
+ * Each store is compared separately, but each changed chunk is embedded only once, however many
+ * stores receive it; embedding is by far the slowest step.
  */
 export async function ingestDocuments(documents: SourceDocument[], options: IngestOptions): Promise<IngestReport> {
   const { collection, chunking, embedder, stores, prune = false, log = () => {} } = options;
@@ -64,7 +71,6 @@ export async function ingestDocuments(documents: SourceDocument[], options: Inge
   const allChunks = [...chunksByDoc.values()].flat();
   log(`${documents.length} documents → ${allChunks.length} chunks (max ${chunking.maxTokens} tokens, overlap ${chunking.overlapTokens})`);
 
-  // Work out per store which documents need writing, so each is embedded at most once.
   const plans = new Map<Backend, { toWrite: Set<string>; toDelete: string[] }>();
   for (const store of stores) {
     await store.ensureCollection(collection, embedder.dimensions, { rebuild: options.rebuild });
@@ -122,7 +128,10 @@ export async function ingestDocuments(documents: SourceDocument[], options: Inge
   return report;
 }
 
-/** Folder sync: ingest every markdown file and delete stored documents that are gone. */
+/**
+ * The ingestion job behind `npm run ingest`: makes a collection mirror a folder of markdown files,
+ * adding new pages, replacing changed ones and deleting those that disappeared.
+ */
 export async function ingestDirectory(options: IngestOptions & { dir: string }): Promise<IngestReport> {
   return ingestDocuments(await readMarkdownFolder(options.dir), { ...options, prune: true });
 }

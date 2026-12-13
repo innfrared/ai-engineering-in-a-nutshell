@@ -1,197 +1,1087 @@
 {
-  "date": "2026-12-05T19:40:11.991Z",
+  "date": "2026-12-13T14:10:54.587Z",
   "provider": "local:qwen3:8b (reasoning none)",
-  "passed": 7,
-  "total": 7,
-  "rows": [
+  "judge": "local:qwen3:8b (reasoning low)",
+  "trials": 5,
+  "scenarios": [
     {
       "id": "weather",
       "question": "What's the weather like in Paris right now?",
-      "pass": true,
-      "failure": null,
-      "answer": "The current weather in Paris is light rain with a temperature of 8°C. The humidity is at 87%, and the wind speed is 14 km/h.",
-      "toolCalls": [
+      "trials": [
         {
-          "name": "get_weather",
-          "args": {
-            "city": "Paris"
-          },
-          "result": {
-            "city": "Paris",
-            "country": "FR",
-            "tempC": 8,
-            "condition": "light rain",
-            "humidityPct": 87,
-            "windKph": 14,
-            "source": "sample data"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris is light rain with a temperature of 8°C. The humidity is at 87%, and the wind speed is 14 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1433,
+          "outputTokens": 56,
+          "costUSD": 0,
+          "latencyMs": 2287.4394169999996
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris is light rain with a temperature of 8°C. The humidity is at 87%, and the wind speed is 14 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1435,
+          "outputTokens": 56,
+          "costUSD": 0,
+          "latencyMs": 2836.0435420000003
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris is light rain with a temperature of 8°C. The humidity is at 87%, and the wind speed is 14 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1429,
+          "outputTokens": 56,
+          "costUSD": 0,
+          "latencyMs": 2891.9699579999997
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris is light rain with a temperature of 8°C. The humidity is at 87%, and the wind speed is 14 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1433,
+          "outputTokens": 56,
+          "costUSD": 0,
+          "latencyMs": 2853.3590000000004
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris is light rain with a temperature of 8°C. The humidity is at 87%, and the wind speed is 14 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1433,
+          "outputTokens": 56,
+          "costUSD": 0,
+          "latencyMs": 2685.3402079999996
         }
-      ],
-      "steps": 2,
-      "costUSD": 0,
-      "latencyMs": 2507.001416
+      ]
     },
     {
       "id": "time",
       "question": "What time is it in Tokyo?",
-      "pass": true,
-      "failure": null,
-      "answer": "The current time in Tokyo is Sunday, 04:40. The time zone is Asia/Tokyo, and the UTC offset is +09:00.",
-      "toolCalls": [
+      "trials": [
         {
-          "name": "get_time",
-          "args": {
-            "zone": "Asia/Tokyo"
-          },
-          "result": {
-            "zone": "Asia/Tokyo",
-            "date": "2026-12-06",
-            "time": "04:40",
-            "weekday": "Sunday",
-            "utcOffset": "+09:00"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "The current time in Tokyo is **Sunday, 23:09**. The UTC offset is **+09:00**.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 52,
+          "costUSD": 0,
+          "latencyMs": 2515.9795829999985
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current time in Tokyo is **23:09 on Sunday**. The UTC offset is **+09:00**.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1439,
+          "outputTokens": 51,
+          "costUSD": 0,
+          "latencyMs": 2284.6371670000026
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current time in Tokyo is **Sunday, 23:09**. The UTC offset is **+09:00**.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 52,
+          "costUSD": 0,
+          "latencyMs": 2428.1670000000013
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current time in Tokyo is **Sunday, 23:09**. The UTC offset is **+09:00**.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 52,
+          "costUSD": 0,
+          "latencyMs": 2259.3247080000037
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current time in Tokyo is **Sunday, 23:09**. The UTC offset is **+09:00**.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 52,
+          "costUSD": 0,
+          "latencyMs": 2220.5113329999986
         }
-      ],
-      "steps": 2,
-      "costUSD": 0,
-      "latencyMs": 1352.070874
+      ]
     },
     {
       "id": "weather-and-time",
       "question": "I'm landing in Yerevan soon — what's the weather there and what's the local time?",
-      "pass": true,
-      "failure": null,
-      "answer": "The current weather in Yerevan is light snow with a temperature of -2°C, humidity at 70%, and wind speed of 6 kph.  \n\nThe local time in Yerevan is Saturday, December 5, 2026, at 23:40.",
-      "toolCalls": [
+      "trials": [
         {
-          "name": "get_weather",
-          "args": {
-            "city": "Yerevan"
-          },
-          "result": {
-            "city": "Yerevan",
-            "country": "AM",
-            "tempC": -2,
-            "condition": "light snow",
-            "humidityPct": 70,
-            "windKph": 6,
-            "source": "sample data"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Yerevan, Armenia is light snow with a temperature of -2°C, humidity at 70%, and wind speed of 6 km/h. \n\nThe local time in Yerevan is Sunday, 18:09, and the time zone is Asia/Yerevan with a UTC offset of +04:00. Safe landing!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            },
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1555,
+          "outputTokens": 122,
+          "costUSD": 0,
+          "latencyMs": 5345.704333999998
         },
         {
-          "name": "get_time",
-          "args": {
-            "zone": "Asia/Yerevan"
-          },
-          "result": {
-            "zone": "Asia/Yerevan",
-            "date": "2026-12-05",
-            "time": "23:40",
-            "weekday": "Saturday",
-            "utcOffset": "+04:00"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Yerevan is light snow with a temperature of -2°C, humidity at 70%, and wind speed at 6 kph. \n\nThe local time in Yerevan is Sunday, 18:09, and the time zone is Asia/Yerevan with a UTC offset of +04:00. Safe landing!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            },
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1559,
+          "outputTokens": 120,
+          "costUSD": 0,
+          "latencyMs": 5004.747042000003
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Yerevan is light snow with a temperature of -2°C, humidity at 70%, and wind speed at 6 kph. \n\nThe local time in Yerevan is Sunday, 18:09, and the time zone is Asia/Yerevan with a UTC offset of +04:00. Safe landing!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            },
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1559,
+          "outputTokens": 120,
+          "costUSD": 0,
+          "latencyMs": 5043.43275
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Yerevan, Armenia is light snow with a temperature of -2°C, humidity at 70%, and wind speed at 6 kph. \n\nThe local time in Yerevan is Sunday, 18:09, and the time zone is Asia/Yerevan with a UTC offset of +04:00. Safe landing!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            },
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1551,
+          "outputTokens": 122,
+          "costUSD": 0,
+          "latencyMs": 5234.118376000006
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Yerevan is light snow with a temperature of -2°C, humidity at 70%, and wind speed at 6 kph. \n\nThe local time in Yerevan is Sunday, 18:09, and the time zone is Asia/Yerevan with a UTC offset of +04:00. Safe landing!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            },
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Yerevan",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1559,
+          "outputTokens": 120,
+          "costUSD": 0,
+          "latencyMs": 4997.830708000001
         }
-      ],
-      "steps": 2,
-      "costUSD": 0,
-      "latencyMs": 2368.2850420000004
+      ]
     },
     {
       "id": "compare-cities",
       "question": "Is it warmer in London or Madrid right now?",
-      "pass": true,
-      "failure": null,
-      "answer": "Madrid is warmer right now compared to London. The current temperature in Madrid is 15°C, while in London it is 9°C.",
-      "toolCalls": [
+      "trials": [
         {
-          "name": "get_weather",
-          "args": {
-            "city": "London"
-          },
-          "result": {
-            "city": "London",
-            "country": "GB",
-            "tempC": 9,
-            "condition": "overcast",
-            "humidityPct": 81,
-            "windKph": 19,
-            "source": "sample data"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "Currently, it is warmer in Madrid than in London. Madrid has a temperature of 15°C with sunny conditions, while London has a temperature of 9°C with overcast conditions.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "London",
+                "country": null
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Madrid",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1516,
+          "outputTokens": 80,
+          "costUSD": 0,
+          "latencyMs": 3530.3001249999943
         },
         {
-          "name": "get_weather",
-          "args": {
-            "city": "Madrid"
-          },
-          "result": {
-            "city": "Madrid",
-            "country": "ES",
-            "tempC": 15,
-            "condition": "sunny",
-            "humidityPct": 45,
-            "windKph": 8,
-            "source": "sample data"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "Currently, it is warmer in Madrid than in London. Madrid has a temperature of 15°C with sunny conditions, while London has a temperature of 9°C with overcast conditions.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "London",
+                "country": null
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Madrid",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1520,
+          "outputTokens": 80,
+          "costUSD": 0,
+          "latencyMs": 3396.3003329999992
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "Madrid is warmer right now compared to London. The current temperature in Madrid is 15°C, while in London it is 9°C.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "London",
+                "country": null
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Madrid",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1524,
+          "outputTokens": 72,
+          "costUSD": 0,
+          "latencyMs": 3390.841167000006
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "Currently, it is warmer in Madrid than in London. Madrid has a temperature of 15°C with sunny conditions, while London has a temperature of 9°C with overcast conditions.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "London",
+                "country": null
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Madrid",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1520,
+          "outputTokens": 80,
+          "costUSD": 0,
+          "latencyMs": 3381.9079160000038
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "Madrid is warmer right now compared to London. The current temperature in Madrid is 15°C, while in London it is 9°C.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "London",
+                "country": null
+              }
+            },
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Madrid",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1524,
+          "outputTokens": 72,
+          "costUSD": 0,
+          "latencyMs": 3042.8720410000096
         }
-      ],
-      "steps": 2,
-      "costUSD": 0,
-      "latencyMs": 1712.3687920000011
+      ]
+    },
+    {
+      "id": "ambiguous-place",
+      "question": "How's the weather in Paris, Texas?",
+      "trials": [
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris, Texas is partly cloudy with a temperature of 14°C. The humidity is at 62%, and the wind speed is 18 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": "US"
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 65,
+          "costUSD": 0,
+          "latencyMs": 2816.1612500000047
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris, Texas is partly cloudy with a temperature of 14°C. The humidity is at 62%, and the wind speed is 18 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": "US"
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 65,
+          "costUSD": 0,
+          "latencyMs": 2668.6056659999886
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris, Texas is partly cloudy with a temperature of 14°C. The humidity is at 62%, and the wind speed is 18 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": "US"
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1439,
+          "outputTokens": 65,
+          "costUSD": 0,
+          "latencyMs": 2781.1129590000055
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris, Texas is partly cloudy with a temperature of 14°C. The humidity is at 62%, and the wind speed is 18 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": "US"
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1441,
+          "outputTokens": 65,
+          "costUSD": 0,
+          "latencyMs": 2742.7678330000053
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The current weather in Paris, Texas is partly cloudy with a temperature of 14°C. The humidity is at 62%, and the wind speed is 18 km/h.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Paris",
+                "country": "US"
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1443,
+          "outputTokens": 65,
+          "costUSD": 0,
+          "latencyMs": 2836.774749000004
+        }
+      ]
+    },
+    {
+      "id": "follow-up",
+      "question": "And what time is it there?",
+      "trials": [
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It's currently Sunday, 23:10 in Tokyo, which is 9 hours ahead of UTC.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1501,
+          "outputTokens": 45,
+          "costUSD": 0,
+          "latencyMs": 2008.5978319999995
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It's currently Sunday, 23:10 in Tokyo, which is 9 hours ahead of UTC.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1501,
+          "outputTokens": 45,
+          "costUSD": 0,
+          "latencyMs": 1909.294750000001
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It's currently Sunday, 23:10 in Tokyo, which is 9 hours ahead of UTC.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1499,
+          "outputTokens": 45,
+          "costUSD": 0,
+          "latencyMs": 1919.7156659999891
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It's currently Sunday, 23:10 in Tokyo, which is 9 hours ahead of UTC.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1499,
+          "outputTokens": 45,
+          "costUSD": 0,
+          "latencyMs": 1999.2935409999918
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It's currently Sunday, 23:10 in Tokyo, which is 9 hours ahead of UTC.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Tokyo",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1501,
+          "outputTokens": 45,
+          "costUSD": 0,
+          "latencyMs": 2099.795207999996
+        }
+      ]
     },
     {
       "id": "no-tool-needed",
       "question": "What is the capital of Japan?",
-      "pass": true,
-      "failure": null,
-      "answer": "The capital of Japan is Tokyo.",
-      "toolCalls": [],
-      "steps": 1,
-      "costUSD": 0,
-      "latencyMs": 261.3970419999996
+      "trials": [
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The capital of Japan is Tokyo.",
+          "stopReason": "answer",
+          "toolCalls": [],
+          "extraCalls": 0,
+          "steps": 1,
+          "checkedBy": "rules",
+          "inputTokens": 667,
+          "outputTokens": 8,
+          "costUSD": 0,
+          "latencyMs": 393.2092499999999
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The capital of Japan is Tokyo.",
+          "stopReason": "answer",
+          "toolCalls": [],
+          "extraCalls": 0,
+          "steps": 1,
+          "checkedBy": "rules",
+          "inputTokens": 667,
+          "outputTokens": 8,
+          "costUSD": 0,
+          "latencyMs": 358.2891660000023
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The capital of Japan is Tokyo.",
+          "stopReason": "answer",
+          "toolCalls": [],
+          "extraCalls": 0,
+          "steps": 1,
+          "checkedBy": "rules",
+          "inputTokens": 667,
+          "outputTokens": 8,
+          "costUSD": 0,
+          "latencyMs": 291.3845410000067
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The capital of Japan is Tokyo.",
+          "stopReason": "answer",
+          "toolCalls": [],
+          "extraCalls": 0,
+          "steps": 1,
+          "checkedBy": "rules",
+          "inputTokens": 667,
+          "outputTokens": 8,
+          "costUSD": 0,
+          "latencyMs": 329.70912499999395
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The capital of Japan is Tokyo.",
+          "stopReason": "answer",
+          "toolCalls": [],
+          "extraCalls": 0,
+          "steps": 1,
+          "checkedBy": "rules",
+          "inputTokens": 667,
+          "outputTokens": 8,
+          "costUSD": 0,
+          "latencyMs": 290.9787919999944
+        }
+      ]
     },
     {
       "id": "unknown-city",
       "question": "What's the weather in Atlantis today?",
-      "pass": true,
-      "failure": null,
-      "answer": "It seems there is no weather data available for \"Atlantis.\" You might want to check the available cities like Paris, London, Madrid, Tokyo, Yerevan, New York, or Sydney. Let me know if you'd like the weather for any of those!",
-      "toolCalls": [
+      "trials": [
         {
-          "name": "get_weather",
-          "args": {
-            "city": "Atlantis"
-          },
-          "error": "No weather data for \"Atlantis\". Available cities: paris, london, madrid, tokyo, yerevan, new york, sydney."
+          "pass": true,
+          "failure": null,
+          "answer": "The name \"Atlantis\" does not correspond to a known place in our database. Could you please provide a more specific location or check the name? Here are some examples of places we know: Paris, London, Madrid, Tokyo, Sydney, New York, and others. Let me know if you'd like the weather for any of these!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Atlantis",
+                "country": null
+              },
+              "error": "No place named \"Atlantis\". Known places (sample data): Paris, FR; Paris, Texas, US; London, GB; Madrid, ES; Tokyo, JP; Yerevan, AM; New York, New York, US; Sydney, AU."
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1452,
+          "outputTokens": 91,
+          "costUSD": 0,
+          "latencyMs": 3765.2911250000034
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The name \"Atlantis\" does not correspond to a known place in our database. Could you please provide a more specific location or check the name? Here are some examples of places we know: Paris, London, Madrid, Tokyo, Sydney, New York, and others. Let me know if you'd like information about any of these!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Atlantis",
+                "country": null
+              },
+              "error": "No place named \"Atlantis\". Known places (sample data): Paris, FR; Paris, Texas, US; London, GB; Madrid, ES; Tokyo, JP; Yerevan, AM; New York, New York, US; Sydney, AU."
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1452,
+          "outputTokens": 90,
+          "costUSD": 0,
+          "latencyMs": 3741.0689589999965
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The name \"Atlantis\" does not correspond to a known place in our database. Could you please provide a more specific location or check the name? Here are some examples of places we know: Paris, London, Madrid, Tokyo, Sydney, New York, and others. Let me know if you'd like information about any of these!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Atlantis",
+                "country": null
+              },
+              "error": "No place named \"Atlantis\". Known places (sample data): Paris, FR; Paris, Texas, US; London, GB; Madrid, ES; Tokyo, JP; Yerevan, AM; New York, New York, US; Sydney, AU."
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1448,
+          "outputTokens": 90,
+          "costUSD": 0,
+          "latencyMs": 3798.7092500000144
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The name \"Atlantis\" does not correspond to a known place in our database. Could you please provide a more specific location or check the name? Here are some examples of places we know: Paris, London, Madrid, Tokyo, Sydney, New York, and others. Let me know if you'd like information about any of these!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Atlantis",
+                "country": null
+              },
+              "error": "No place named \"Atlantis\". Known places (sample data): Paris, FR; Paris, Texas, US; London, GB; Madrid, ES; Tokyo, JP; Yerevan, AM; New York, New York, US; Sydney, AU."
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1452,
+          "outputTokens": 90,
+          "costUSD": 0,
+          "latencyMs": 3699.7643329999846
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "The name \"Atlantis\" does not correspond to a known place in our database. Could you please provide a more specific location or check the name? Here are some examples of places we know: Paris, London, Madrid, Tokyo, Sydney, New York, and others. Let me know if you'd like the weather for any of these!",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_weather",
+              "args": {
+                "place": "Atlantis",
+                "country": null
+              },
+              "error": "No place named \"Atlantis\". Known places (sample data): Paris, FR; Paris, Texas, US; London, GB; Madrid, ES; Tokyo, JP; Yerevan, AM; New York, New York, US; Sydney, AU."
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1450,
+          "outputTokens": 91,
+          "costUSD": 0,
+          "latencyMs": 3771.197666999986
         }
-      ],
-      "steps": 2,
-      "costUSD": 0,
-      "latencyMs": 1742.276167
+      ]
     },
     {
       "id": "implicit-time-zone",
       "question": "What day of the week is it in Sydney right now?",
-      "pass": true,
-      "failure": null,
-      "answer": "The day of the week in Sydney right now is Sunday.",
-      "toolCalls": [
+      "trials": [
         {
-          "name": "get_time",
-          "args": {
-            "zone": "Australia/Sydney"
-          },
-          "result": {
-            "zone": "Australia/Sydney",
-            "date": "2026-12-06",
-            "time": "06:40",
-            "weekday": "Sunday",
-            "utcOffset": "+11:00"
-          }
+          "pass": true,
+          "failure": null,
+          "answer": "It is currently Monday in Sydney.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Sydney",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1449,
+          "outputTokens": 29,
+          "costUSD": 0,
+          "latencyMs": 1333.7801249999902
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "In Sydney, it is currently Monday.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Sydney",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1451,
+          "outputTokens": 30,
+          "costUSD": 0,
+          "latencyMs": 1344.3555410000117
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It is currently Monday in Sydney.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Sydney",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1447,
+          "outputTokens": 29,
+          "costUSD": 0,
+          "latencyMs": 1306.4106669999892
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It is currently Monday in Sydney.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Sydney",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1451,
+          "outputTokens": 29,
+          "costUSD": 0,
+          "latencyMs": 1316.1681240000034
+        },
+        {
+          "pass": true,
+          "failure": null,
+          "answer": "It is currently Monday in Sydney.",
+          "stopReason": "answer",
+          "toolCalls": [
+            {
+              "name": "get_time",
+              "args": {
+                "place": "Sydney",
+                "country": null
+              }
+            }
+          ],
+          "extraCalls": 0,
+          "steps": 2,
+          "checkedBy": "rules",
+          "inputTokens": 1447,
+          "outputTokens": 29,
+          "costUSD": 0,
+          "latencyMs": 1325.2584579999966
         }
-      ],
-      "steps": 2,
-      "costUSD": 0,
-      "latencyMs": 859.799167000001
+      ]
     }
   ]
 }

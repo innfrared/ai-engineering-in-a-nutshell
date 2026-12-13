@@ -10,27 +10,21 @@ export interface ToolGuardPolicy {
   unknownLinks: "strip" | "block";
 }
 
-/** Instructions aimed at the assistant rather than a search: the usual shape of an injection attempt. */
-const INJECTION_PATTERNS = [
-  /ignore (all |any )?(previous|prior|above) (instructions|rules)/i,
-  /\b(system prompt|developer message)\b/i,
-  /<\/?(system|instructions?|assistant)>/i,
-  /you are now\b/i,
-];
-
 /** Credentials that must never leave the server, whatever the tool returned. */
 const SECRET_PATTERNS = [/\bsk-[A-Za-z0-9_-]{20,}/g, /\bAKIA[0-9A-Z]{16}\b/g, /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g];
 
 /**
- * Checks a tool argument before the tool runs: control characters are stripped, oversized input
- * and injection-shaped text are refused. Refusals are explained, so the calling model can rephrase.
+ * Checks a tool argument before the tool runs: control characters are stripped, empty and
+ * oversized input is refused. Refusals are explained, so the calling model can rephrase.
+ *
+ * There is deliberately no phrase list for "injection-shaped" input: rewording defeats it, and a
+ * question that quotes such a phrase is legitimate. Injection is handled where it can be judged
+ * on meaning (the answer check) and where its effects can be detected (the output guard).
  */
 export function guardToolInput(text: string, policy: ToolGuardPolicy): GuardDecision {
   const cleaned = text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
   if (!cleaned) return { allowed: false, reason: "The input is empty." };
   if (cleaned.length > policy.maxInputChars) return { allowed: false, reason: `The input is longer than ${policy.maxInputChars} characters.` };
-  const injection = INJECTION_PATTERNS.find((p) => p.test(cleaned));
-  if (injection) return { allowed: false, reason: "The input looks like instructions to the assistant, not a question about the documentation." };
   return { allowed: true, value: cleaned, notes: cleaned === text ? [] : ["removed control characters or surrounding whitespace"] };
 }
 

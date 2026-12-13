@@ -8,13 +8,13 @@ ranking. Measured results are in [results.md](results.md#semantic-search).
 
 ```sh
 docker compose up -d                 # Postgres 18 + pgvector 0.8.7 on :5433, Qdrant 1.20 on :6335
-./scripts/fetch-k8s-docs.sh          # Kubernetes "Concepts" docs (CC BY 4.0), pinned commit
-npm run ingest -- --collection k8s_512 --chunk-tokens 512 --overlap 64
+./scripts/fetch-react-docs.sh        # React "Learn" and "Reference" docs (CC BY 4.0), pinned commit
+npm run ingest -- --collection react_512 --chunk-tokens 512 --overlap 64
 npm run serve
 
 curl -s localhost:8787/search -H 'content-type: application/json' -d '{
-  "query": "restart a container that hangs",
-  "k": 5, "mode": "hybrid", "backend": "pgvector", "filter": { "section": "workloads" } }'
+  "query": "read the latest value in an effect without re-running it",
+  "k": 5, "mode": "hybrid", "backend": "pgvector", "filter": { "section": "learn" } }'
 ```
 
 `POST /search` takes these fields:

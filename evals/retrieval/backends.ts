@@ -4,8 +4,9 @@
  * ingestion and storage figures recorded by eval:prepare.
  *
  *   npm run eval:prepare && npm run eval:backends
+ *   npm run eval:backends -- --report      # re-print the last saved results, no database calls
  */
-import { readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { env } from "../../src/config/env.ts";
@@ -14,18 +15,36 @@ import { PgVectorStore } from "../../src/retrieval/pg-store.ts";
 import { QdrantStore } from "../../src/retrieval/qdrant-store.ts";
 import type { VectorStore } from "../../src/retrieval/store.ts";
 import { SEARCH_MODES, type SearchQuery } from "../../src/retrieval/types.ts";
-import { loadDataset, mapLimit, saveResult } from "../shared.ts";
+import { loadDataset, mapLimit, resultPath, saveResult } from "../shared.ts";
+import { createStatus, loadSaved, paint, printHeader, progressPrefix } from "../terminal.ts";
 import { CHUNKINGS } from "./chunkings.ts";
 import { percentile } from "./metrics.ts";
+import { BACKEND_STYLE, printBackendsReport, type BackendRow, type BackendsResult } from "./report.ts";
 
-const { values: args } = parseArgs({ options: { reps: { type: "string", default: "20" }, concurrency: { type: "string", default: "8" } } });
+const { values: args } = parseArgs({
+  options: { reps: { type: "string", default: "20" }, concurrency: { type: "string", default: "8" }, report: { type: "boolean", default: false }, file: { type: "string" } },
+});
+
+if (args.report) {
+  const file = args.file ?? resultPath("retrieval/backends.json");
+  printHeader("pgvector vs Qdrant", "same chunks and embeddings", []);
+  printBackendsReport(loadSaved<BackendsResult>(file), file);
+  process.exit(0);
+}
 const REPS = Number(args.reps);
 const CONCURRENCY = Number(args.concurrency);
 
 const { queries } = loadDataset("retrieval-queries.json", z.object({ queries: z.array(z.object({ id: z.string(), query: z.string() })) }));
 const embedder = createEmbedder();
-const { vectors } = await embedder.embed(queries.map((q) => q.query), "eval.backends/queries");
 const stores: VectorStore[] = [new PgVectorStore(env.DATABASE_URL), new QdrantStore(env.QDRANT_URL)];
+printHeader("pgvector vs Qdrant", `${CHUNKINGS.length} collections × ${stores.length} backends, ${queries.length} queries`, [
+  ["latency", "dim", `${REPS} sequential passes over the queries, with and without a filter`],
+  ["throughput", "dim", `${REPS * queries.length} queries at concurrency ${CONCURRENCY}`],
+  ["backends", "dim", stores.map((s) => paint(BACKEND_STYLE[s.backend] ?? "reset", s.backend)).join(" · ")],
+]);
+const status = createStatus();
+status.set("Embedding queries…");
+const { vectors } = await embedder.embed(queries.map((q) => q.query), "eval.backends/queries");
 // Query embeddings are computed once above, so timings below are database time only.
 const queryAt = (i: number, over: Partial<SearchQuery>): SearchQuery => ({ vector: vectors[i % queries.length]!, text: queries[i % queries.length]!.query, k: 5, mode: "vector", ...over });
 
@@ -58,26 +77,36 @@ async function annRecall(store: VectorStore, collection: string) {
   return +(overlap / queries.length).toFixed(3);
 }
 
-const rows = [];
+const rows: BackendRow[] = [];
+const total = CHUNKINGS.length * stores.length;
 for (const { collection } of CHUNKINGS) {
   for (const store of stores) {
+    const prefix = progressPrefix(rows.length + 1, total, `${collection} ${store.backend}`, 20);
+    status.set(`${prefix}HNSW recall against an exact scan…`);
     const row: Record<string, unknown> = { collection, backend: store.backend, annRecallAt10: await annRecall(store, collection) };
     for (const mode of SEARCH_MODES) {
+      const name = mode === "vector" ? "cosine" : mode;
+      status.set(`${prefix}${name} latency…`);
       row[mode] = await latency(store, collection, { mode });
-      row[`${mode}Filtered`] = await latency(store, collection, { mode, filter: { section: "workloads" } });
+      status.set(`${prefix}${name} latency, filtered…`);
+      row[`${mode}Filtered`] = await latency(store, collection, { mode, filter: { section: "learn" } });
+      status.set(`${prefix}${name} throughput…`);
       row[`${mode}Qps`] = await throughput(store, collection, { mode });
     }
-    rows.push(row);
-    const v = row.vector as { p50: number; p95: number };
-    const h = row.hybrid as { p50: number; p95: number };
-    const vf = row.vectorFiltered as { p50: number };
-    console.log(
-      `${collection.padEnd(9)} ${store.backend.padEnd(8)} vector p50 ${v.p50}ms p95 ${v.p95}ms · filtered p50 ${vf.p50}ms · hybrid p50 ${h.p50}ms p95 ${h.p95}ms · ` +
-        `QPS@${CONCURRENCY} vector ${row.vectorQps} hybrid ${row.hybridQps} · HNSW recall@10 ${row.annRecallAt10}`,
+    const r = row as unknown as BackendRow;
+    rows.push(r);
+    status.log(
+      `${prefix}cosine p50 ${r.vector.p50} ms · filtered ${r.vectorFiltered.p50} ms · hybrid p50 ${r.hybrid.p50} ms · ` +
+        `QPS ${r.vectorQps} / ${r.hybridQps} · HNSW recall@10 ${r.annRecallAt10}`,
     );
   }
 }
+status.stop();
 await Promise.all(stores.map((s) => s.close()));
 
-const ingest = JSON.parse(readFileSync(new URL("../results/retrieval/ingest.json", import.meta.url), "utf8"));
-console.log(`\n→ ${saveResult("retrieval/backends.json", { reps: REPS, concurrency: CONCURRENCY, rows, ingest: ingest.reports })}`);
+// Write, index and storage figures come from eval:prepare; fall back to the published file on a trial run.
+const ingestFile = [resultPath("retrieval/ingest.json"), new URL("../results/retrieval/ingest.json", import.meta.url).pathname].find((f) => existsSync(f));
+const ingest = ingestFile ? loadSaved<{ reports: BackendsResult["ingest"] }>(ingestFile).reports : undefined;
+const result: BackendsResult = { reps: REPS, concurrency: CONCURRENCY, rows, ingest };
+const file = saveResult("retrieval/backends.json", result);
+printBackendsReport({ ...result, date: new Date().toISOString() }, file);

@@ -4,6 +4,7 @@
  * latency, LLM calls, tokens and cost. With LANGSMITH_TRACING=true both runs are traced.
  *
  *   npm run eval:langchain
+ *   npm run eval:langchain -- --report     # re-print the last saved results, no model calls
  */
 import { parseArgs } from "node:util";
 import { traceable } from "langsmith/traceable";
@@ -11,7 +12,7 @@ import { z } from "zod";
 import { env } from "../../src/config/env.ts";
 import { createEmbedder } from "../../src/embeddings/embedder.ts";
 import { totalSpend } from "../../src/llm/budget.ts";
-import { createProvider } from "../../src/llm/provider.ts";
+import { createJudge, createProvider } from "../../src/llm/provider.ts";
 import { chatModel } from "../../src/langchain/models.ts";
 import { buildRagChain, buildRetriever, UsageCollector } from "../../src/langchain/rag-chain.ts";
 import { answerQuestion } from "../../src/rag/answer.ts";
@@ -21,33 +22,45 @@ import { extractCitations, type Source } from "../../src/rag/sources.ts";
 import { PgVectorStore } from "../../src/retrieval/pg-store.ts";
 import { judgeFaithfulness } from "../rag/faithfulness.ts";
 import { recallAtK } from "../retrieval/metrics.ts";
-import { describeProvider, loadDataset, median, saveResult } from "../shared.ts";
+import { describeProvider, EVAL_CORPUS, loadDataset, median, resultPath, saveResult } from "../shared.ts";
+import { createStatus, loadSaved, paint, progressPrefix } from "../terminal.ts";
+import { printHeader, printReport, printRow, type Report, type Row } from "./report.ts";
 
-const { values: args } = parseArgs({ options: { only: { type: "string" }, provider: { type: "string", default: "hosted" } } });
+const { values: args } = parseArgs({
+  options: { only: { type: "string" }, provider: { type: "string", default: env.PROVIDER }, report: { type: "boolean", default: false }, file: { type: "string" } },
+});
+
+if (args.report) {
+  const file = args.file ?? resultPath("langchain/compare.json");
+  const report = loadSaved<Report>(file);
+  printHeader(report, report.results[0]?.rows.length ?? 0);
+  printReport(report, file);
+  process.exit(0);
+}
 const Golden = z.object({ questions: z.array(z.object({ id: z.string(), question: z.string(), expectedSources: z.array(z.string()) })) });
 const all = loadDataset("rag-golden.json", Golden).questions;
 const questions = args.only ? all.filter((q) => args.only!.split(",").includes(q.id)) : all;
 
 const provider = createProvider(args.provider);
-const judge = createProvider("hosted", { model: env.JUDGE_MODEL, reasoningEffort: "low" });
+const judge = createJudge();
 const embedder = createEmbedder();
 const store = new PgVectorStore(env.DATABASE_URL);
 const reranker = createCrossEncoderReranker();
 const K = 5;
 
-// Hand-written: rewrite (standalone + doc-term queries) → hybrid per query → RRF → cross-encoder.
-const retrieve = createRetriever({ embedder, store, collection: env.SEARCH_COLLECTION, provider, reranker, domain: env.CORPUS_NAME });
+// Hand-written: hybrid search → cross-encoder (single questions, so no conversation context).
+const retrieve = createRetriever({ embedder, store, collection: EVAL_CORPUS.collection, reranker });
 const handWritten = traceable(
   async (question: string) => {
-    const a = await answerQuestion({ retrieve, provider, baseUrl: env.CORPUS_BASE_URL }, question, { ...DEFAULT_RETRIEVAL, k: K });
-    return { answer: a.answer, sources: a.sources, costUSD: a.costUSD, llmCalls: 2 };
+    const a = await answerQuestion({ retrieve, provider, baseUrl: EVAL_CORPUS.baseUrl, topic: EVAL_CORPUS.topic }, question, { ...DEFAULT_RETRIEVAL, k: K });
+    return { answer: a.answer, sources: a.sources, costUSD: a.costUSD, llmCalls: a.modelCalls };
   },
   { name: "hand-written-rag", run_type: "chain" },
 );
 
 // LangChain: MultiQueryRetriever (3 LLM-written variants, union) → ContextualCompressionRetriever (same cross-encoder).
 const llm = chatModel(provider);
-const chain = buildRagChain(buildRetriever({ embedder, store, collection: env.SEARCH_COLLECTION, reranker, llm }, { k: K, rerank: true, multiQuery: true, candidates: 20 }), llm, { baseUrl: env.CORPUS_BASE_URL, topK: K });
+const chain = buildRagChain(buildRetriever({ embedder, store, collection: EVAL_CORPUS.collection, reranker, llm }, { k: K, rerank: true, multiQuery: true, candidates: 20 }), llm, { baseUrl: EVAL_CORPUS.baseUrl, topic: EVAL_CORPUS.topic, topK: K });
 const langChain = async (question: string) => {
   const usage = new UsageCollector(provider.model);
   const r = await chain.invoke({ question }, { callbacks: [usage], runName: "langchain-rag" });
@@ -56,16 +69,23 @@ const langChain = async (question: string) => {
 
 const implementations = { "hand-written": handWritten, langchain: langChain };
 const mean = (xs: number[]) => +(xs.reduce((a, b) => a + b, 0) / Math.max(xs.length, 1)).toFixed(3);
-const results = [];
+const results: Report["results"] = [];
+const tracing = process.env.LANGSMITH_TRACING === "true";
+printHeader({ generator: describeProvider(provider), judge: describeProvider(judge), tracing }, questions.length);
+const status = createStatus();
 
 for (const [name, run] of Object.entries(implementations)) {
-  const rows = [];
-  for (const q of questions) {
+  console.log(paint("bold", name));
+  const rows: Row[] = [];
+  for (const [i, q] of questions.entries()) {
+    const prefix = `${progressPrefix(i + 1, questions.length, q.id, 5)}${name} · `;
+    status.set(`${prefix}retrieving and answering…`);
     const started = performance.now();
     const r = await run(q.question);
     const latencyMs = performance.now() - started;
     const docs = r.sources.map((s) => s.docPath);
     const citations = extractCitations(r.answer, r.sources);
+    status.set(`${prefix}judging faithfulness…`);
     const f = await judgeFaithfulness(judge, q.question, r.answer, r.sources, `eval.langchain/${name}/${q.id}/judge`);
     rows.push({
       id: q.id,
@@ -80,7 +100,8 @@ for (const [name, run] of Object.entries(implementations)) {
       unsupported: f.claims.filter((c) => !c.supported).map((c) => c.claim),
       answer: r.answer,
     });
-    console.log(`  ${name.padEnd(12)} ${q.id} hit ${rows.at(-1)!.hit} faithfulness ${f.score?.toFixed(2) ?? "n/a"} ${Math.round(latencyMs)}ms`);
+    status.clear();
+    printRow(i + 1, questions.length, name, rows.at(-1)!);
   }
   const summary = {
     hitRate: mean(rows.map((r) => r.hit)),
@@ -93,12 +114,12 @@ for (const [name, run] of Object.entries(implementations)) {
     costUSD: +rows.reduce((n, r) => n + r.costUSD, 0).toFixed(5),
   };
   results.push({ implementation: name, summary, rows });
+  console.log();
 }
+status.stop();
 await store.close();
 
-console.log("\nimplementation  hit@5  recall@5  faithfulness  cites expected  invalid  median latency  LLM calls/q  cost (20 q)");
-for (const { implementation, summary: s } of results) {
-  console.log(`${implementation.padEnd(15)} ${String(s.hitRate).padEnd(5)}  ${String(s.recall).padEnd(8)}  ${String(s.faithfulness).padEnd(12)}  ${String(s.citedExpected).padEnd(14)}  ${String(s.invalidCitations).padEnd(7)}  ${String(s.medianLatencyMs).padStart(9)} ms  ${String(s.llmCallsPerQuestion).padEnd(11)}  $${s.costUSD}`);
-}
-const file = saveResult(`langchain/compare${args.only ? ".partial" : ""}.json`, { generator: describeProvider(provider), judge: describeProvider(judge), tracing: process.env.LANGSMITH_TRACING === "true", results });
-console.log(`\nHosted spend: $${totalSpend().toFixed(4)} → ${file}`);
+const report: Report = { generator: describeProvider(provider), judge: describeProvider(judge), tracing, results };
+const file = saveResult(`langchain/compare${args.only ? ".partial" : ""}.json`, report);
+console.log(`Done in ${status.elapsed()}  ·  hosted spend $${totalSpend().toFixed(4)}`);
+printReport({ ...report, date: new Date().toISOString() }, file);

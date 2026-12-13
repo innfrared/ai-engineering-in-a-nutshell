@@ -1,0 +1,26 @@
+{
+  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "note": "Written and frozen before any retrieval improvement was tried. expectedSources are document paths relative to the corpus root.",
+  "questions": [
+    { "id": "g01", "question": "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?", "expectedSources": ["workloads/controllers/deployment.md", "workloads/controllers/replicaset.md"] },
+    { "id": "g02", "question": "How do I run a batch task to completion and have it retried if it fails?", "expectedSources": ["workloads/controllers/job.md"] },
+    { "id": "g03", "question": "How can I schedule a backup to run every night at 2 am?", "expectedSources": ["workloads/controllers/cron-jobs.md"] },
+    { "id": "g04", "question": "What is the difference between liveness, readiness and startup probes?", "expectedSources": ["workloads/pods/probes.md", "workloads/pods/pod-lifecycle.md"] },
+    { "id": "g05", "question": "How are sidecar containers different from init containers?", "expectedSources": ["workloads/pods/sidecar-containers.md", "workloads/pods/init-containers.md"] },
+    { "id": "g06", "question": "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?", "expectedSources": ["workloads/pods/pod-termination.md", "workloads/pods/pod-lifecycle.md"] },
+    { "id": "g07", "question": "Which quality of service class does a pod get if every container's requests equal its limits?", "expectedSources": ["workloads/pods/pod-qos.md"] },
+    { "id": "g08", "question": "How do I cap the total CPU and memory that one team can use in its namespace?", "expectedSources": ["policy/resource-quotas.md"] },
+    { "id": "g09", "question": "How can I give containers default memory requests and limits when they don't specify any?", "expectedSources": ["policy/limit-range.md"] },
+    { "id": "g10", "question": "How can an application inside a pod learn its own pod name and namespace without calling the API server?", "expectedSources": ["workloads/pods/downward-api.md"] },
+    { "id": "g11", "question": "How do I route external HTTP traffic to different services based on the host name?", "expectedSources": ["services-networking/ingress.md", "services-networking/gateway.md"] },
+    { "id": "g12", "question": "What DNS name should a pod use to reach a service in another namespace?", "expectedSources": ["services-networking/dns-pod-service.md"] },
+    { "id": "g13", "question": "How do I keep a database's data when its pod is rescheduled onto a different node?", "expectedSources": ["storage/persistent-volumes.md", "workloads/controllers/statefulset.md"] },
+    { "id": "g14", "question": "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?", "expectedSources": ["storage/dynamic-provisioning.md", "storage/storage-classes.md"] },
+    { "id": "g15", "question": "How do I take a point-in-time copy of a persistent volume?", "expectedSources": ["storage/volume-snapshots.md"] },
+    { "id": "g16", "question": "How do I make sure my replicas are spread evenly across availability zones?", "expectedSources": ["scheduling-eviction/topology-spread-constraints.md"] },
+    { "id": "g17", "question": "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?", "expectedSources": ["scheduling-eviction/pod-priority-preemption.md"] },
+    { "id": "g18", "question": "What are the three Pod Security Standards levels and how are they enforced?", "expectedSources": ["security/pod-security-standards.md", "security/pod-security-admission.md"] },
+    { "id": "g19", "question": "How can I provide configuration files to a container without rebuilding the image?", "expectedSources": ["configuration/configmap.md"] },
+    { "id": "g20", "question": "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?", "expectedSources": ["configuration/manage-resources-containers.md", "scheduling-eviction/kube-scheduler.md"] }
+  ]
+}

@@ -3,17 +3,30 @@ import { join } from "node:path";
 import { PROJECT_ROOT } from "../config/paths.ts";
 import type { SearchHit } from "../retrieval/types.ts";
 
-/** Multilingual cross-encoder, 8-bit quantized ONNX (~570 MB, downloaded once into .cache/models). */
 export const RERANKER_MODEL = "onnx-community/bge-reranker-v2-m3-ONNX";
 
+/** Scores how well each chunk answers the query; higher is more relevant. */
 export interface Reranker {
-  rerank(query: string, hits: SearchHit[], topK: number): Promise<SearchHit[]>;
+  score(query: string, hits: SearchHit[]): Promise<number[]>;
+}
+
+/** Orders hits by their score against the query and keeps the best `topK`. */
+export async function rerank(reranker: Reranker, query: string, hits: SearchHit[], topK: number): Promise<SearchHit[]> {
+  const scores = await reranker.score(query, hits);
+  return hits
+    .map((h, i) => ({ ...h, score: scores[i]! }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, topK);
 }
 
 /**
- * Scores each (query, chunk) pair jointly with a cross-encoder running locally through ONNX
- * Runtime. Slower than vector similarity, so it only reorders a short candidate list, but it reads
- * query and passage together and catches relevance that embeddings and keywords miss.
+ * The last step of retrieval: reorders the candidates from search and keeps the best k.
+ *
+ * Embeddings compare a query and a chunk separately; a cross-encoder reads them together and
+ * scores the pair, so it catches relevance that embeddings and keywords miss. That makes it too
+ * slow to search a whole collection, so it only reranks a short candidate list. The model is a
+ * multilingual cross-encoder, quantized to 8 bits and run locally through ONNX Runtime; it is
+ * downloaded once into the model cache and loaded on first use, then shared by every request.
  */
 export function createCrossEncoderReranker(options: { model?: string; cacheDir?: string; batchSize?: number } = {}): Reranker {
   const model = options.model ?? RERANKER_MODEL;
@@ -23,7 +36,7 @@ export function createCrossEncoderReranker(options: { model?: string; cacheDir?:
   const load = () => (loaded ??= Promise.all([AutoTokenizer.from_pretrained(model), AutoModelForSequenceClassification.from_pretrained(model, { dtype: "q8" })]));
 
   return {
-    async rerank(query, hits, topK) {
+    async score(query, hits) {
       if (hits.length === 0) return [];
       const [tokenizer, classifier] = await load();
       const scores: number[] = [];
@@ -33,10 +46,7 @@ export function createCrossEncoderReranker(options: { model?: string; cacheDir?:
         const { logits } = await classifier(inputs);
         scores.push(...Array.from(logits.data as Float32Array));
       }
-      return hits
-        .map((h, i) => ({ ...h, score: scores[i]! }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, topK);
+      return scores;
     },
   };
 }

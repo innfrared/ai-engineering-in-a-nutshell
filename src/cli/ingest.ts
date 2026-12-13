@@ -1,8 +1,8 @@
 /**
  * Ingests a folder of markdown files into pgvector and/or Qdrant.
  *
- *   ./scripts/fetch-k8s-docs.sh
- *   npm run ingest -- --dir data/k8s-docs --collection k8s_512 --chunk-tokens 512 --overlap 64
+ *   ./scripts/fetch-react-docs.sh
+ *   npm run ingest -- --dir data/react-docs --collection react_512 --chunk-tokens 512 --overlap 64
  */
 import { parseArgs } from "node:util";
 import { env } from "../config/env.ts";
@@ -14,7 +14,7 @@ import { BACKENDS, type Backend, type VectorStore } from "../retrieval/store.ts"
 
 const { values: args } = parseArgs({
   options: {
-    dir: { type: "string", default: "data/k8s-docs" },
+    dir: { type: "string", default: "data/react-docs" },
     collection: { type: "string", default: env.SEARCH_COLLECTION },
     "chunk-tokens": { type: "string", default: "512" },
     overlap: { type: "string", default: "64" },

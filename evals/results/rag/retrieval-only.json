@@ -1,92 +1,92 @@
 {
-  "date": "2026-12-05T21:49:01.395Z",
-  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
-  "collection": "k8s_512",
-  "generator": "hosted:gpt-5-mini (reasoning minimal)",
-  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "date": "2026-12-12T20:15:05.048Z",
+  "corpus": "reactjs/react.dev@3d9862b, src/content/learn and src/content/reference (scripts/fetch-react-docs.sh)",
+  "collection": "react_512",
+  "generator": "local:qwen3:8b (reasoning none)",
+  "judge": "local:qwen3:8b (reasoning low)",
   "results": [
     {
       "variant": "baseline",
       "options": {
         "k": 5,
         "mode": "hybrid",
-        "rewrite": false,
         "rerank": false,
+        "context": false,
         "candidates": 20
       },
       "summary": {
-        "hitRate": 0.75,
-        "recall": 0.675,
-        "mrr": 0.571,
-        "medianRetrievalMs": 22
+        "hitRate": 1,
+        "recall": 0.875,
+        "mrr": 0.722,
+        "medianRetrievalMs": 25
       },
       "rows": [
         {
           "id": "g01",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "rr": 1,
-          "retrievalMs": 72.70579100000003,
+          "retrievalMs": 67.43045900000004,
           "queries": [
-            "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?"
+            "What is the difference between state and a ref, and when should I use a ref instead of state?"
           ],
           "retrieved": [
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/replicaset.md"
+            "learn/referencing-values-with-refs.md",
+            "reference/eslint-plugin-react-hooks/lints/refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md"
           ]
         },
         {
           "id": "g02",
           "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 26.072542,
+          "recall": 0.5,
+          "rr": 0.2,
+          "retrievalMs": 28.18437499999999,
           "queries": [
-            "How do I run a batch task to completion and have it retried if it fails?"
+            "Why does my state variable still show the old value right after I call its setter?"
           ],
           "retrieved": [
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md"
+            "learn/state-a-components-memory.md",
+            "learn/state-a-components-memory.md",
+            "reference/rules/components-and-hooks-must-be-pure.md",
+            "learn/state-a-components-memory.md",
+            "reference/react/useState.md"
           ]
         },
         {
           "id": "g03",
           "hit": 1,
           "recall": 1,
-          "rr": 0.3333333333333333,
-          "retrievalMs": 19.093042000000025,
+          "rr": 0.5,
+          "retrievalMs": 26.68429199999997,
           "queries": [
-            "How can I schedule a backup to run every night at 2 am?"
+            "How do I increment a counter three times in one click handler so it actually goes up by three?"
           ],
           "retrieved": [
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/cron-jobs.md"
+            "learn/separating-events-from-effects.md",
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/responding-to-events.md",
+            "learn/separating-events-from-effects.md",
+            "learn/separating-events-from-effects.md"
           ]
         },
         {
           "id": "g04",
           "hit": 1,
-          "recall": 0.5,
+          "recall": 1,
           "rr": 1,
-          "retrievalMs": 26.445666999999958,
+          "retrievalMs": 23.33974999999998,
           "queries": [
-            "What is the difference between liveness, readiness and startup probes?"
+            "How should I update a nested object in state without mutating it?"
           ],
           "retrieved": [
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
+            "learn/updating-objects-in-state.md",
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md",
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md"
           ]
         },
         {
@@ -94,16 +94,16 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 15.681749999999965,
+          "retrievalMs": 26.137917000000016,
           "queries": [
-            "How are sidecar containers different from init containers?"
+            "Why do list items need keys, and why shouldn't I use the array index as the key?"
           ],
           "retrieved": [
-            "workloads/pods/init-containers.md",
-            "workloads/pods/sidecar-containers.md",
-            "workloads/pods/sidecar-containers.md",
-            "configuration/_index.md",
-            "workloads/pods/sidecar-containers.md"
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/tutorial-tic-tac-toe.md",
+            "learn/rendering-lists.md"
           ]
         },
         {
@@ -111,84 +111,84 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 22.074333000000024,
+          "retrievalMs": 23.958791999999903,
           "queries": [
-            "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?"
+            "Do I need an Effect to compute a value from props or state, like a filtered list?"
           ],
           "retrieved": [
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-lifecycle.md",
-            "overview/working-with-objects/finalizers.md",
-            "workloads/pods/pod-lifecycle.md"
+            "learn/you-might-not-need-an-effect.md",
+            "learn/thinking-in-react.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md"
           ]
         },
         {
           "id": "g07",
           "hit": 1,
           "recall": 1,
-          "rr": 1,
-          "retrievalMs": 24.275792000000024,
+          "rr": 0.5,
+          "retrievalMs": 24.031582999999955,
           "queries": [
-            "Which quality of service class does a pod get if every container's requests equal its limits?"
+            "How do I clean up a connection or subscription that an Effect sets up?"
           ],
           "retrieved": [
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "scheduling-eviction/pod-priority-preemption.md"
+            "reference/react/StrictMode.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/lifecycle-of-reactive-effects.md"
           ]
         },
         {
           "id": "g08",
-          "hit": 0,
-          "recall": 0,
-          "rr": 0,
-          "retrievalMs": 21.840749999999957,
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 24.439208000000008,
           "queries": [
-            "How do I cap the total CPU and memory that one team can use in its namespace?"
+            "Why does my Effect run twice when the component mounts in development?"
           ],
           "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "configuration/windows-resource-management.md",
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "workloads/pods/pod-qos.md"
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md"
           ]
         },
         {
           "id": "g09",
-          "hit": 0,
-          "recall": 0,
-          "rr": 0,
-          "retrievalMs": 23.54499999999996,
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 18.055165999999986,
           "queries": [
-            "How can I give containers default memory requests and limits when they don't specify any?"
+            "When should I use useReducer instead of useState?"
           ],
           "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "workloads/pods/pod-qos.md",
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md"
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useReducer.md",
+            "learn/typescript.md",
+            "reference/react/useReducer.md",
+            "reference/react/useReducer.md"
           ]
         },
         {
           "id": "g10",
           "hit": 1,
           "recall": 1,
-          "rr": 0.25,
-          "retrievalMs": 24.23020800000006,
+          "rr": 0.5,
+          "retrievalMs": 24.10679200000004,
           "queries": [
-            "How can an application inside a pod learn its own pod name and namespace without calling the API server?"
+            "Two sibling components need to show and change the same value. Where should that state live?"
           ],
           "retrieved": [
-            "workloads/pods/_index.md",
-            "services-networking/service.md",
-            "overview/working-with-objects/common-labels.md",
-            "workloads/pods/downward-api.md",
-            "overview/working-with-objects/common-labels.md"
+            "learn/thinking-in-react.md",
+            "learn/sharing-state-between-components.md",
+            "reference/react/ViewTransition.md",
+            "learn/rendering-lists.md",
+            "learn/sharing-state-between-components.md"
           ]
         },
         {
@@ -196,118 +196,118 @@
           "hit": 1,
           "recall": 1,
           "rr": 0.5,
-          "retrievalMs": 21.36479099999997,
+          "retrievalMs": 24.719832999999994,
           "queries": [
-            "How do I route external HTTP traffic to different services based on the host name?"
+            "What are the rules of Hooks, and why can't I call a Hook inside a condition or loop?"
           ],
           "retrieved": [
-            "services-networking/service.md",
-            "services-networking/ingress.md",
-            "services-networking/gateway.md",
-            "services-networking/service.md",
-            "services-networking/ingress.md"
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/index.md",
+            "reference/rules/react-calls-components-and-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md"
           ]
         },
         {
           "id": "g12",
           "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 20.03220900000008,
+          "recall": 0.5,
+          "rr": 0.25,
+          "retrievalMs": 26.068791000000033,
           "queries": [
-            "What DNS name should a pod use to reach a service in another namespace?"
+            "How do I focus a text input when the user clicks a button?"
           ],
           "retrieved": [
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md"
+            "learn/synchronizing-with-effects.md",
+            "reference/react-dom/components/common.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react/Fragment.md"
           ]
         },
         {
           "id": "g13",
-          "hit": 0,
-          "recall": 0,
-          "rr": 0,
-          "retrievalMs": 21.655624999999986,
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 24.542500000000018,
           "queries": [
-            "How do I keep a database's data when its pod is rescheduled onto a different node?"
+            "How do I avoid recalculating an expensive value on every render?"
           ],
           "retrieved": [
-            "configuration/configmap.md",
-            "workloads/pods/_index.md",
-            "storage/volume-populators-and-data-sources.md",
-            "workloads/pods/_index.md",
-            "storage/volume-populators-and-data-sources.md"
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "learn/you-might-not-need-an-effect.md"
           ]
         },
         {
           "id": "g14",
           "hit": 1,
-          "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "retrievalMs": 25.246250000000032,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 26.514792000000057,
           "queries": [
-            "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?"
+            "How can I extract Effect logic that several components repeat into a reusable function of my own?"
           ],
           "retrieved": [
-            "storage/ephemeral-volumes.md",
-            "storage/storage-capacity.md",
-            "storage/dynamic-provisioning.md",
-            "storage/persistent-volumes.md",
-            "storage/windows-storage.md"
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/extracting-state-logic-into-a-reducer.md"
           ]
         },
         {
           "id": "g15",
-          "hit": 0,
-          "recall": 0,
-          "rr": 0,
-          "retrievalMs": 22.52866700000004,
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 32.947250000000054,
           "queries": [
-            "How do I take a point-in-time copy of a persistent volume?"
+            "How do I show fallback UI instead of a blank page when part of the component tree throws while rendering?"
           ],
           "retrieved": [
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md"
+            "reference/react/Suspense.md",
+            "learn/describing-the-ui.md",
+            "learn/understanding-your-ui-as-a-tree.md",
+            "reference/react/Component.md",
+            "learn/understanding-your-ui-as-a-tree.md"
           ]
         },
         {
           "id": "g16",
           "hit": 1,
           "recall": 1,
-          "rr": 0.5,
-          "retrievalMs": 21.549624999999992,
+          "rr": 1,
+          "retrievalMs": 26.234207999999967,
           "queries": [
-            "How do I make sure my replicas are spread evenly across availability zones?"
+            "How do I render a modal into document.body while keeping it as a child of my component?"
           ],
           "retrieved": [
-            "workloads/controllers/deployment.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "services-networking/topology-aware-routing.md",
-            "scheduling-eviction/topology-spread-constraints.md"
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/components/common.md"
           ]
         },
         {
           "id": "g17",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "rr": 0.5,
-          "retrievalMs": 21.18587500000001,
+          "retrievalMs": 31.37987499999997,
           "queries": [
-            "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?"
+            "How do I handle a form submission with an async action and show its pending state and result?"
           ],
           "retrieved": [
-            "workloads/pods/advanced-pod-config.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/pod-priority-preemption.md"
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/components/form.md",
+            "reference/react/useOptimistic.md"
           ]
         },
         {
@@ -315,426 +315,222 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 24.220332999999982,
+          "retrievalMs": 23.057624999999916,
           "queries": [
-            "What are the three Pod Security Standards levels and how are they enforced?"
+            "What is the difference between Server Components and Client Components, and what does 'use client' mark?"
           ],
           "retrieved": [
-            "security/pod-security-admission.md",
-            "security/security-checklist.md",
-            "security/pod-security-standards.md",
-            "security/security-checklist.md",
-            "security/pod-security-admission.md"
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/server-components.md",
+            "reference/rsc/use-server.md"
           ]
         },
         {
           "id": "g19",
-          "hit": 0,
-          "recall": 0,
-          "rr": 0,
-          "retrievalMs": 28.826416999999992,
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 24.712041999999997,
           "queries": [
-            "How can I provide configuration files to a container without rebuilding the image?"
+            "How do I generate IDs for aria attributes that match between the server render and the client?"
           ],
           "retrieved": [
-            "security/security-checklist.md",
-            "containers/images.md",
-            "containers/images.md",
-            "containers/images.md",
-            "workloads/pods/init-containers.md"
+            "reference/react/useId.md",
+            "reference/rsc/use-client.md",
+            "reference/react/useId.md",
+            "reference/rsc/server-components.md",
+            "reference/rsc/server-components.md"
           ]
         },
         {
           "id": "g20",
           "hit": 1,
-          "recall": 0.5,
-          "rr": 1,
-          "retrievalMs": 21.441583000000037,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 25.892791999999986,
           "queries": [
-            "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?"
+            "How do I show a new comment in the list immediately while the request to save it is still in flight?"
           ],
           "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "workloads/pods/_index.md",
-            "configuration/manage-resources-containers.md",
-            "resource-management/resource-managers.md"
+            "reference/react/useDeferredValue.md",
+            "reference/react/Suspense.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useOptimistic.md",
+            "reference/react/useDeferredValue.md"
           ]
         }
-      ]
+      ],
+      "followUps": {
+        "summary": {
+          "hitRate": 0.667,
+          "followUpHitRate": 0.571,
+          "topicSwitchHitRate": 1,
+          "mrr": 0.528
+        },
+        "rows": [
+          {
+            "id": "f01",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Should I add it everywhere?"
+            ],
+            "retrieved": [
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/useCallback.md"
+            ]
+          },
+          {
+            "id": "f02",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How can a nested component change its value?"
+            ],
+            "retrieved": [
+              "learn/updating-objects-in-state.md",
+              "learn/choosing-the-state-structure.md",
+              "reference/react/useState.md",
+              "learn/updating-objects-in-state.md",
+              "learn/choosing-the-state-structure.md"
+            ]
+          },
+          {
+            "id": "f03",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "Can I use it to update a controlled text input?"
+            ],
+            "retrieved": [
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/input.md",
+              "reference/react-dom/components/textarea.md"
+            ]
+          },
+          {
+            "id": "f04",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How do I stop an old response from overwriting a newer one?"
+            ],
+            "retrieved": [
+              "reference/react/useState.md",
+              "learn/referencing-values-with-refs.md",
+              "learn/state-as-a-snapshot.md",
+              "reference/react/Suspense.md",
+              "learn/responding-to-events.md"
+            ]
+          },
+          {
+            "id": "f05",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.25,
+            "queries": [
+              "Why does it still re-render when I pass it a function?"
+            ],
+            "retrieved": [
+              "reference/react/useState.md",
+              "reference/react/cache.md",
+              "reference/react/useState.md",
+              "reference/react/memo.md",
+              "reference/react/useEffect.md"
+            ]
+          },
+          {
+            "id": "f06",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.5,
+            "queries": [
+              "Can I read it during rendering?"
+            ],
+            "retrieved": [
+              "reference/eslint-plugin-react-hooks/lints/refs.md",
+              "reference/react/useRef.md",
+              "learn/referencing-values-with-refs.md",
+              "reference/react/useEffect.md",
+              "reference/react-dom/server/renderToPipeableStream.md"
+            ]
+          },
+          {
+            "id": "f07",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I stop it from hiding content that is already on screen?"
+            ],
+            "retrieved": [
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md"
+            ]
+          },
+          {
+            "id": "f08",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I render a list of items from an array?"
+            ],
+            "retrieved": [
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "learn/updating-arrays-in-state.md",
+              "learn/rendering-lists.md"
+            ]
+          },
+          {
+            "id": "f09",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I add React to an existing website?"
+            ],
+            "retrieved": [
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/installation.md"
+            ]
+          }
+        ]
+      }
     },
     {
       "variant": "rerank",
       "options": {
         "k": 5,
         "mode": "hybrid",
-        "rewrite": false,
         "rerank": true,
-        "candidates": 20
-      },
-      "summary": {
-        "hitRate": 0.95,
-        "recall": 0.9,
-        "mrr": 0.854,
-        "medianRetrievalMs": 3584
-      },
-      "rows": [
-        {
-          "id": "g01",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 5926.5563329999995,
-          "queries": [
-            "What is the difference between a Deployment and a ReplicaSet, and which one should I create directly?"
-          ],
-          "retrieved": [
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md"
-          ]
-        },
-        {
-          "id": "g02",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3533.3234170000005,
-          "queries": [
-            "How do I run a batch task to completion and have it retried if it fails?"
-          ],
-          "retrieved": [
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md"
-          ]
-        },
-        {
-          "id": "g03",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3252.126542,
-          "queries": [
-            "How can I schedule a backup to run every night at 2 am?"
-          ],
-          "retrieved": [
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/deployment.md",
-            "workloads/pods/init-containers.md"
-          ]
-        },
-        {
-          "id": "g04",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3422.9064579999995,
-          "queries": [
-            "What is the difference between liveness, readiness and startup probes?"
-          ],
-          "retrieved": [
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md"
-          ]
-        },
-        {
-          "id": "g05",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3402.548624999996,
-          "queries": [
-            "How are sidecar containers different from init containers?"
-          ],
-          "retrieved": [
-            "workloads/pods/init-containers.md",
-            "workloads/pods/sidecar-containers.md",
-            "workloads/pods/init-containers.md",
-            "workloads/pods/sidecar-containers.md",
-            "workloads/pods/sidecar-containers.md"
-          ]
-        },
-        {
-          "id": "g06",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3429.697165999998,
-          "queries": [
-            "When I delete a pod, how long does Kubernetes wait before forcibly killing its containers, and can I change that?"
-          ],
-          "retrieved": [
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/disruptions.md"
-          ]
-        },
-        {
-          "id": "g07",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 4394.712582999997,
-          "queries": [
-            "Which quality of service class does a pod get if every container's requests equal its limits?"
-          ],
-          "retrieved": [
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md"
-          ]
-        },
-        {
-          "id": "g08",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3377.1007919999975,
-          "queries": [
-            "How do I cap the total CPU and memory that one team can use in its namespace?"
-          ],
-          "retrieved": [
-            "policy/resource-quotas.md",
-            "policy/limit-range.md",
-            "policy/resource-quotas.md",
-            "configuration/windows-resource-management.md",
-            "configuration/manage-resources-containers.md"
-          ]
-        },
-        {
-          "id": "g09",
-          "hit": 1,
-          "recall": 1,
-          "rr": 0.25,
-          "retrievalMs": 3580.870999999999,
-          "queries": [
-            "How can I give containers default memory requests and limits when they don't specify any?"
-          ],
-          "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "workloads/pods/downward-api.md",
-            "policy/limit-range.md",
-            "workloads/pods/pod-qos.md"
-          ]
-        },
-        {
-          "id": "g10",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 4314.360832999999,
-          "queries": [
-            "How can an application inside a pod learn its own pod name and namespace without calling the API server?"
-          ],
-          "retrieved": [
-            "workloads/pods/downward-api.md",
-            "workloads/pods/static-pods.md",
-            "security/security-checklist.md",
-            "configuration/configmap.md",
-            "workloads/pods/_index.md"
-          ]
-        },
-        {
-          "id": "g11",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3692.0189579999933,
-          "queries": [
-            "How do I route external HTTP traffic to different services based on the host name?"
-          ],
-          "retrieved": [
-            "services-networking/ingress.md",
-            "services-networking/gateway.md",
-            "services-networking/service.md",
-            "services-networking/topology-aware-routing.md",
-            "services-networking/service.md"
-          ]
-        },
-        {
-          "id": "g12",
-          "hit": 1,
-          "recall": 1,
-          "rr": 0.5,
-          "retrievalMs": 3678.483248999997,
-          "queries": [
-            "What DNS name should a pod use to reach a service in another namespace?"
-          ],
-          "retrieved": [
-            "services-networking/service.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md",
-            "security/multi-tenancy.md"
-          ]
-        },
-        {
-          "id": "g13",
-          "hit": 1,
-          "recall": 0.5,
-          "rr": 1,
-          "retrievalMs": 3886.049291999996,
-          "queries": [
-            "How do I keep a database's data when its pod is rescheduled onto a different node?"
-          ],
-          "retrieved": [
-            "workloads/controllers/statefulset.md",
-            "workloads/pods/pod-lifecycle.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/pods/_index.md",
-            "scheduling-eviction/pod-scheduling-readiness.md"
-          ]
-        },
-        {
-          "id": "g14",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3590.155249999996,
-          "queries": [
-            "How can storage be created automatically when someone asks for a volume, instead of an admin pre-creating it?"
-          ],
-          "retrieved": [
-            "storage/dynamic-provisioning.md",
-            "storage/storage-classes.md",
-            "storage/persistent-volumes.md",
-            "storage/storage-capacity.md",
-            "storage/volume-snapshots.md"
-          ]
-        },
-        {
-          "id": "g15",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3673.058207999995,
-          "queries": [
-            "How do I take a point-in-time copy of a persistent volume?"
-          ],
-          "retrieved": [
-            "storage/volume-snapshots.md",
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md",
-            "storage/volumes.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "g16",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3586.320458000002,
-          "queries": [
-            "How do I make sure my replicas are spread evenly across availability zones?"
-          ],
-          "retrieved": [
-            "scheduling-eviction/topology-spread-constraints.md",
-            "workloads/controllers/deployment.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md"
-          ]
-        },
-        {
-          "id": "g17",
-          "hit": 1,
-          "recall": 1,
-          "rr": 0.3333333333333333,
-          "retrievalMs": 3626.2305410000045,
-          "queries": [
-            "If a high-priority pod cannot be scheduled, how does Kubernetes make room for it?"
-          ],
-          "retrieved": [
-            "workloads/pods/advanced-pod-config.md",
-            "configuration/manage-resources-containers.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/_index.md",
-            "scheduling-eviction/pod-priority-preemption.md"
-          ]
-        },
-        {
-          "id": "g18",
-          "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 3500.1514580000003,
-          "queries": [
-            "What are the three Pod Security Standards levels and how are they enforced?"
-          ],
-          "retrieved": [
-            "security/pod-security-admission.md",
-            "security/pod-security-standards.md",
-            "security/pod-security-admission.md",
-            "security/security-checklist.md",
-            "security/security-checklist.md"
-          ]
-        },
-        {
-          "id": "g19",
-          "hit": 0,
-          "recall": 0,
-          "rr": 0,
-          "retrievalMs": 3494.6064590000024,
-          "queries": [
-            "How can I provide configuration files to a container without rebuilding the image?"
-          ],
-          "retrieved": [
-            "configuration/_index.md",
-            "workloads/pods/init-containers.md",
-            "security/security-checklist.md",
-            "containers/images.md",
-            "architecture/garbage-collection.md"
-          ]
-        },
-        {
-          "id": "g20",
-          "hit": 1,
-          "recall": 0.5,
-          "rr": 1,
-          "retrievalMs": 3497.3971669999883,
-          "queries": [
-            "Why does a pod stay Pending with an insufficient CPU message, and how do resource requests affect scheduling?"
-          ],
-          "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "scheduling-eviction/pod-scheduling-readiness.md",
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md"
-          ]
-        }
-      ]
-    },
-    {
-      "variant": "rerank+rewrite",
-      "options": {
-        "k": 5,
-        "mode": "hybrid",
-        "rewrite": true,
-        "rerank": true,
+        "context": false,
         "candidates": 20
       },
       "summary": {
         "hitRate": 1,
-        "recall": 0.95,
-        "mrr": 0.925,
-        "medianRetrievalMs": 7279
+        "recall": 0.875,
+        "mrr": 0.867,
+        "medianRetrievalMs": 3540
       },
       "rows": [
         {
@@ -742,37 +538,33 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 6823.530624999985,
+          "retrievalMs": 4761.960417,
           "queries": [
-            "What is the difference between a Deployment and a ReplicaSet in Kubernetes, and which resource should I create directly?",
-            "Deployment vs ReplicaSet differences Kubernetes",
-            "when to create Deployment or ReplicaSet kubernetes.io"
+            "What is the difference between state and a ref, and when should I use a ref instead of state?"
           ],
           "retrieved": [
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/_index.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md"
+            "learn/referencing-values-with-refs.md",
+            "reference/react/useRef.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md"
           ]
         },
         {
           "id": "g02",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "rr": 1,
-          "retrievalMs": 8472.058292000002,
+          "retrievalMs": 3726.9410829999997,
           "queries": [
-            "How do I run a batch task to completion in Kubernetes and have it retried if it fails?",
-            "Kubernetes Job run to completion retry on failure",
-            "batch/v1 Job backoffLimit restartPolicy"
+            "Why does my state variable still show the old value right after I call its setter?"
           ],
           "retrieved": [
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md"
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/rules/components-and-hooks-must-be-pure.md",
+            "learn/state-a-components-memory.md"
           ]
         },
         {
@@ -780,37 +572,33 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 9326.423832999993,
+          "retrievalMs": 3388.775416999999,
           "queries": [
-            "How can I schedule a backup Job to run every night at 2 AM in Kubernetes?",
-            "CronJob schedule nightly 2am cron expression",
-            "batch/v1 CronJob schedule cron expression \"0 2 * * *\""
+            "How do I increment a counter three times in one click handler so it actually goes up by three?"
           ],
           "retrieved": [
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/cron-jobs.md",
-            "workloads/controllers/cron-jobs.md"
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/state-as-a-snapshot.md"
           ]
         },
         {
           "id": "g04",
           "hit": 1,
           "recall": 1,
-          "rr": 1,
-          "retrievalMs": 6654.402000000002,
+          "rr": 0.5,
+          "retrievalMs": 3296.7038749999992,
           "queries": [
-            "What is the difference between livenessProbe, readinessProbe, and startupProbe in Kubernetes Pod containers?",
-            "livenessProbe vs readinessProbe vs startupProbe Kubernetes",
-            "kubelet probe types liveness readiness startup documentation"
+            "How should I update a nested object in state without mutating it?"
           ],
           "retrieved": [
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/init-containers.md"
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md",
+            "reference/react/useState.md",
+            "learn/updating-objects-in-state.md",
+            "learn/updating-objects-in-state.md"
           ]
         },
         {
@@ -818,18 +606,16 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 6420.80562400003,
+          "retrievalMs": 3321.6850830000003,
           "queries": [
-            "How are sidecar containers different from init containers in a Kubernetes Pod?",
-            "sidecar container vs init container Kubernetes differences",
-            "initContainers vs sidecar containers Kubernetes Pod lifecycle"
+            "Why do list items need keys, and why shouldn't I use the array index as the key?"
           ],
           "retrieved": [
-            "workloads/pods/sidecar-containers.md",
-            "workloads/pods/init-containers.md",
-            "workloads/pods/sidecar-containers.md",
-            "workloads/pods/init-containers.md",
-            "workloads/pods/sidecar-containers.md"
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md"
           ]
         },
         {
@@ -837,132 +623,118 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 7856.888416000002,
+          "retrievalMs": 3496.2514169999995,
           "queries": [
-            "When I delete a Pod, how long does Kubernetes wait before forcibly killing the Pod's containers, and can I change that timeout?",
-            "Pod deletion grace period terminationGracePeriodSeconds",
-            "pod deletion timeout SIGTERM SIGKILL kubelet grace period"
+            "Do I need an Effect to compute a value from props or state, like a filtered list?"
           ],
           "retrieved": [
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/pod-termination.md",
-            "workloads/pods/pod-lifecycle.md"
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/thinking-in-react.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md"
           ]
         },
         {
           "id": "g07",
           "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 7219.240124000004,
+          "recall": 0.5,
+          "rr": 0.5,
+          "retrievalMs": 3837.422791000001,
           "queries": [
-            "Which Pod QoS (Quality of Service) class is assigned when every container in the Pod has its resource requests equal to its resource limits?",
-            "Pod QoS class requests equal limits",
-            "kubernetes pod qos Guaranteed Burstable BestEffort requests limits"
+            "How do I clean up a connection or subscription that an Effect sets up?"
           ],
           "retrieved": [
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md",
-            "resource-management/resource-managers.md",
-            "workloads/pods/pod-qos.md",
-            "workloads/pods/pod-qos.md"
+            "learn/escape-hatches.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/StrictMode.md",
+            "reference/react/StrictMode.md",
+            "learn/synchronizing-with-effects.md"
           ]
         },
         {
           "id": "g08",
           "hit": 1,
-          "recall": 1,
-          "rr": 1,
-          "retrievalMs": 6988.263875000004,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 3447.253584000002,
           "queries": [
-            "How do I cap the total CPU and memory that one team can use in a specific Namespace in Kubernetes?",
-            "ResourceQuota CPU memory limit per namespace",
-            "resourcequota.spec.hard kubernetes CPU memory"
+            "Why does my Effect run twice when the component mounts in development?"
           ],
           "retrieved": [
-            "policy/resource-quotas.md",
-            "configuration/manage-resources-containers.md",
-            "policy/resource-quotas.md",
-            "security/multi-tenancy.md",
-            "configuration/manage-resources-containers.md"
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md"
           ]
         },
         {
           "id": "g09",
           "hit": 1,
-          "recall": 1,
-          "rr": 0.5,
-          "retrievalMs": 6990.31150000004,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3908.678666,
           "queries": [
-            "How can I provide default memory requests and limits for containers that do not specify resource requests and limits?",
-            "LimitRange default memory requests and limits",
-            "LimitRange spec.limits request limit memory"
+            "When should I use useReducer instead of useState?"
           ],
           "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "policy/limit-range.md",
-            "policy/limit-range.md",
-            "policy/limit-range.md",
-            "configuration/manage-resources-containers.md"
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useActionState.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/typescript.md"
           ]
         },
         {
           "id": "g10",
           "hit": 1,
           "recall": 1,
-          "rr": 1,
-          "retrievalMs": 10874.237417000026,
+          "rr": 0.5,
+          "retrievalMs": 3567.1123339999976,
           "queries": [
-            "How can an application running inside a Pod learn its own Pod name and namespace without calling the Kubernetes API server?",
-            "Downward API pod name namespace example",
-            "envFrom downward API metadata.name metadata.namespace"
+            "Two sibling components need to show and change the same value. Where should that state live?"
           ],
           "retrieved": [
-            "workloads/pods/downward-api.md",
-            "workloads/pods/_index.md",
-            "containers/container-environment.md",
-            "workloads/controllers/_index.md",
-            "services-networking/_index.md"
+            "learn/thinking-in-react.md",
+            "learn/sharing-state-between-components.md",
+            "learn/thinking-in-react.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/sharing-state-between-components.md"
           ]
         },
         {
           "id": "g11",
           "hit": 1,
-          "recall": 0.5,
+          "recall": 1,
           "rr": 1,
-          "retrievalMs": 9064.70524900005,
+          "retrievalMs": 3590.026625999999,
           "queries": [
-            "How do I route external HTTP traffic to different Kubernetes Services based on the request hostname?",
-            "Ingress host-based routing Kubernetes",
-            "Ingress resource rules host path routing"
+            "What are the rules of Hooks, and why can't I call a Hook inside a condition or loop?"
           ],
           "retrieved": [
-            "services-networking/ingress.md",
-            "services-networking/ingress.md",
-            "services-networking/ingress.md",
-            "services-networking/ingress.md",
-            "services-networking/service.md"
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/index.md",
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/react-calls-components-and-hooks.md"
           ]
         },
         {
           "id": "g12",
           "hit": 1,
           "recall": 1,
-          "rr": 0.5,
-          "retrievalMs": 5794.001958000037,
+          "rr": 1,
+          "retrievalMs": 3394.0805829999954,
           "queries": [
-            "What DNS name should a Pod use to reach a Service in another Namespace?",
-            "Service DNS name cross-namespace fully qualified domain name Kubernetes",
-            "Kubernetes service DNS format <service>.<namespace>.svc.cluster.local"
+            "How do I focus a text input when the user clicks a button?"
           ],
           "retrieved": [
-            "security/multi-tenancy.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/service.md",
-            "services-networking/dns-pod-service.md",
-            "services-networking/dns-pod-service.md"
+            "reference/react/useRef.md",
+            "reference/react/forwardRef.md",
+            "reference/react/forwardRef.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/responding-to-events.md"
           ]
         },
         {
@@ -970,37 +742,33 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 11460.20879199999,
+          "retrievalMs": 3362.9553749999977,
           "queries": [
-            "How do I keep a database's data when its Pod is rescheduled onto a different node?",
-            "PersistentVolume and PersistentVolumeClaim for stateful applications",
-            "StatefulSet vs Deployment persistent storage best practices"
+            "How do I avoid recalculating an expensive value on every render?"
           ],
           "retrieved": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "storage/persistent-volumes.md",
-            "workloads/controllers/statefulset.md",
-            "storage/volumes.md"
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
           ]
         },
         {
           "id": "g14",
           "hit": 1,
           "recall": 1,
-          "rr": 1,
-          "retrievalMs": 7978.250834000006,
+          "rr": 0.5,
+          "retrievalMs": 3407.507915999995,
           "queries": [
-            "How can PersistentVolumes be created automatically when a user requests a volume, instead of an administrator pre-creating PersistentVolumes?",
-            "Dynamic provisioning PersistentVolumeClaim PersistentVolume provisioning",
-            "PersistentVolumeClaim storageClass dynamic provisioning storageclass.kubernetes.io/is-default-class"
+            "How can I extract Effect logic that several components repeat into a reusable function of my own?"
           ],
           "retrieved": [
-            "storage/dynamic-provisioning.md",
-            "storage/dynamic-provisioning.md",
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md",
-            "storage/storage-classes.md"
+            "learn/you-might-not-need-an-effect.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md"
           ]
         },
         {
@@ -1008,18 +776,16 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 7339.686292999977,
+          "retrievalMs": 3694.7097499999945,
           "queries": [
-            "How do I take a point-in-time copy (snapshot) of a PersistentVolume or PVC in Kubernetes?",
-            "VolumeSnapshot CSI snapshot PersistentVolumeClaim snapshotting",
-            "VolumeSnapshotClass VolumeSnapshot API Kubernetes"
+            "How do I show fallback UI instead of a blank page when part of the component tree throws while rendering?"
           ],
           "retrieved": [
-            "storage/volume-snapshots.md",
-            "storage/volume-snapshots.md",
-            "storage/persistent-volumes.md",
-            "storage/volume-pvc-datasource.md",
-            "storage/volume-snapshots.md"
+            "reference/react/Component.md",
+            "reference/react/Component.md",
+            "reference/react/Suspense.md",
+            "reference/react/Suspense.md",
+            "reference/react/Activity.md"
           ]
         },
         {
@@ -1027,37 +793,33 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 7130.078875000036,
+          "retrievalMs": 3513.095208999999,
           "queries": [
-            "How do I make sure my Pod replicas are spread evenly across Kubernetes availability zones (topology.kubernetes.io/zone)?",
-            "Pod topologySpreadConstraints availability zones topology.kubernetes.io/zone",
-            "pod anti-affinity topologySpreadConstraints evenly distribute across zones"
+            "How do I render a modal into document.body while keeping it as a child of my component?"
           ],
           "retrieved": [
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/assign-pod-node.md",
-            "scheduling-eviction/topology-spread-constraints.md"
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react/useEffect.md",
+            "reference/react-dom/createPortal.md"
           ]
         },
         {
           "id": "g17",
           "hit": 1,
-          "recall": 1,
-          "rr": 0.5,
-          "retrievalMs": 6686.869916000025,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3452.3682499999995,
           "queries": [
-            "If a high-priority Pod cannot be scheduled, how does Kubernetes make room for the high-priority Pod?",
-            "Pod Priority and Preemption how preemption works",
-            "scheduling.k8s.io PriorityClass preemption Kubernetes"
+            "How do I handle a form submission with an async action and show its pending state and result?"
           ],
           "retrieved": [
-            "workloads/pods/advanced-pod-config.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/pod-priority-preemption.md"
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react/useOptimistic.md"
           ]
         },
         {
@@ -1065,18 +827,16 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 8999.826417999982,
+          "retrievalMs": 3573.6521670000075,
           "queries": [
-            "What are the three Pod Security Standards levels and how are those Pod Security Standards levels enforced in Kubernetes?",
-            "Pod Security Standards levels privileged baseline restricted",
-            "PodSecurity admission controller enforcement modes audit enforce warn"
+            "What is the difference between Server Components and Client Components, and what does 'use client' mark?"
           ],
           "retrieved": [
-            "security/pod-security-admission.md",
-            "security/pod-security-standards.md",
-            "security/pod-security-admission.md",
-            "security/security-checklist.md",
-            "security/pod-security-standards.md"
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/server-components.md"
           ]
         },
         {
@@ -1084,40 +844,711 @@
           "hit": 1,
           "recall": 1,
           "rr": 1,
-          "retrievalMs": 9960.656792000023,
+          "retrievalMs": 3577.7926660000085,
           "queries": [
-            "How can I provide configuration files to a container without rebuilding the container image in Kubernetes?",
-            "ConfigMap mount files into Pod container",
-            "kubernetes ConfigMap as file volume or environment variables"
+            "How do I generate IDs for aria attributes that match between the server render and the client?"
           ],
           "retrieved": [
-            "configuration/configmap.md",
-            "configuration/configmap.md",
-            "security/security-checklist.md",
-            "configuration/configmap.md",
-            "configuration/_index.md"
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react-dom/server/renderToString.md",
+            "reference/react/useId.md"
           ]
         },
         {
           "id": "g20",
           "hit": 1,
-          "recall": 0.5,
+          "recall": 1,
           "rr": 1,
-          "retrievalMs": 6942.399124999996,
+          "retrievalMs": 3836.8952080000163,
           "queries": [
-            "Why does a Pod remain in Pending with an \"Insufficient cpu\" message, and how do Pod resource requests and limits affect Kubernetes scheduling?",
-            "Pod Pending Insufficient cpu scheduling resource requests Kubernetes",
-            "kubernetes scheduler resourceRequests resourceLimits cpu memory Pod scheduling"
+            "How do I show a new comment in the list immediately while the request to save it is still in flight?"
           ],
           "retrieved": [
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "workloads/pods/_index.md"
+            "reference/react/useOptimistic.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/Suspense.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
           ]
         }
-      ]
+      ],
+      "followUps": {
+        "summary": {
+          "hitRate": 0.889,
+          "followUpHitRate": 0.857,
+          "topicSwitchHitRate": 1,
+          "mrr": 0.731
+        },
+        "rows": [
+          {
+            "id": "f01",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Should I add it everywhere?"
+            ],
+            "retrieved": [
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/useCallback.md",
+              "reference/react/useMemo.md"
+            ]
+          },
+          {
+            "id": "f02",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How can a nested component change its value?"
+            ],
+            "retrieved": [
+              "learn/adding-interactivity.md",
+              "learn/updating-objects-in-state.md",
+              "reference/react/useState.md",
+              "learn/preserving-and-resetting-state.md",
+              "learn/updating-objects-in-state.md"
+            ]
+          },
+          {
+            "id": "f03",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.25,
+            "queries": [
+              "Can I use it to update a controlled text input?"
+            ],
+            "retrieved": [
+              "reference/react-dom/components/input.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react/useTransition.md",
+              "reference/react-dom/components/input.md"
+            ]
+          },
+          {
+            "id": "f04",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.3333333333333333,
+            "queries": [
+              "How do I stop an old response from overwriting a newer one?"
+            ],
+            "retrieved": [
+              "learn/removing-effect-dependencies.md",
+              "reference/react/memo.md",
+              "learn/synchronizing-with-effects.md",
+              "reference/react/useReducer.md",
+              "learn/lifecycle-of-reactive-effects.md"
+            ]
+          },
+          {
+            "id": "f05",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Why does it still re-render when I pass it a function?"
+            ],
+            "retrieved": [
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/useReducer.md",
+              "reference/react/cache.md"
+            ]
+          },
+          {
+            "id": "f06",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Can I read it during rendering?"
+            ],
+            "retrieved": [
+              "reference/react/useRef.md",
+              "reference/eslint-plugin-react-hooks/lints/refs.md",
+              "reference/react/use.md",
+              "reference/react-dom/server/renderToReadableStream.md",
+              "learn/referencing-values-with-refs.md"
+            ]
+          },
+          {
+            "id": "f07",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I stop it from hiding content that is already on screen?"
+            ],
+            "retrieved": [
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md"
+            ]
+          },
+          {
+            "id": "f08",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I render a list of items from an array?"
+            ],
+            "retrieved": [
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "reference/react/cloneElement.md",
+              "learn/rendering-lists.md",
+              "reference/react/Children.md"
+            ]
+          },
+          {
+            "id": "f09",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I add React to an existing website?"
+            ],
+            "retrieved": [
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/react-developer-tools.md"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "variant": "rerank+context",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rerank": true,
+        "context": true,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 1,
+        "recall": 0.875,
+        "mrr": 0.867,
+        "medianRetrievalMs": 3335
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3360.576207999984,
+          "queries": [
+            "What is the difference between state and a ref, and when should I use a ref instead of state?"
+          ],
+          "retrieved": [
+            "learn/referencing-values-with-refs.md",
+            "reference/react/useRef.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md"
+          ]
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3372.771334000019,
+          "queries": [
+            "Why does my state variable still show the old value right after I call its setter?"
+          ],
+          "retrieved": [
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/rules/components-and-hooks-must-be-pure.md",
+            "learn/state-a-components-memory.md"
+          ]
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3364.6615000000165,
+          "queries": [
+            "How do I increment a counter three times in one click handler so it actually goes up by three?"
+          ],
+          "retrieved": [
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/state-as-a-snapshot.md"
+          ]
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3360.2673330000252,
+          "queries": [
+            "How should I update a nested object in state without mutating it?"
+          ],
+          "retrieved": [
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md",
+            "reference/react/useState.md",
+            "learn/updating-objects-in-state.md",
+            "learn/updating-objects-in-state.md"
+          ]
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3480.421666999988,
+          "queries": [
+            "Why do list items need keys, and why shouldn't I use the array index as the key?"
+          ],
+          "retrieved": [
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md"
+          ]
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3291.8932090000308,
+          "queries": [
+            "Do I need an Effect to compute a value from props or state, like a filtered list?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/thinking-in-react.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5,
+          "retrievalMs": 3275.211626000004,
+          "queries": [
+            "How do I clean up a connection or subscription that an Effect sets up?"
+          ],
+          "retrieved": [
+            "learn/escape-hatches.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/StrictMode.md",
+            "reference/react/StrictMode.md",
+            "learn/synchronizing-with-effects.md"
+          ]
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 3269.8110839999863,
+          "queries": [
+            "Why does my Effect run twice when the component mounts in development?"
+          ],
+          "retrieved": [
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md"
+          ]
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3224.8775000000023,
+          "queries": [
+            "When should I use useReducer instead of useState?"
+          ],
+          "retrieved": [
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useActionState.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/typescript.md"
+          ]
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3249.4070000000065,
+          "queries": [
+            "Two sibling components need to show and change the same value. Where should that state live?"
+          ],
+          "retrieved": [
+            "learn/thinking-in-react.md",
+            "learn/sharing-state-between-components.md",
+            "learn/thinking-in-react.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/sharing-state-between-components.md"
+          ]
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3270.4034589999937,
+          "queries": [
+            "What are the rules of Hooks, and why can't I call a Hook inside a condition or loop?"
+          ],
+          "retrieved": [
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/index.md",
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/react-calls-components-and-hooks.md"
+          ]
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3322.5460840000305,
+          "queries": [
+            "How do I focus a text input when the user clicks a button?"
+          ],
+          "retrieved": [
+            "reference/react/useRef.md",
+            "reference/react/forwardRef.md",
+            "reference/react/forwardRef.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/responding-to-events.md"
+          ]
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3261.721291999973,
+          "queries": [
+            "How do I avoid recalculating an expensive value on every render?"
+          ],
+          "retrieved": [
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3277.788292000012,
+          "queries": [
+            "How can I extract Effect logic that several components repeat into a reusable function of my own?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md"
+          ]
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3304.201915999991,
+          "queries": [
+            "How do I show fallback UI instead of a blank page when part of the component tree throws while rendering?"
+          ],
+          "retrieved": [
+            "reference/react/Component.md",
+            "reference/react/Component.md",
+            "reference/react/Suspense.md",
+            "reference/react/Suspense.md",
+            "reference/react/Activity.md"
+          ]
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3457.5377499999886,
+          "queries": [
+            "How do I render a modal into document.body while keeping it as a child of my component?"
+          ],
+          "retrieved": [
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react/useEffect.md",
+            "reference/react-dom/createPortal.md"
+          ]
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3382.9708329999703,
+          "queries": [
+            "How do I handle a form submission with an async action and show its pending state and result?"
+          ],
+          "retrieved": [
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react/useOptimistic.md"
+          ]
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3369.6495820000127,
+          "queries": [
+            "What is the difference between Server Components and Client Components, and what does 'use client' mark?"
+          ],
+          "retrieved": [
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/server-components.md"
+          ]
+        },
+        {
+          "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3356.2024580000143,
+          "queries": [
+            "How do I generate IDs for aria attributes that match between the server render and the client?"
+          ],
+          "retrieved": [
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react-dom/server/renderToString.md",
+            "reference/react/useId.md"
+          ]
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3346.765959000011,
+          "queries": [
+            "How do I show a new comment in the list immediately while the request to save it is still in flight?"
+          ],
+          "retrieved": [
+            "reference/react/useOptimistic.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/Suspense.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
+          ]
+        }
+      ],
+      "followUps": {
+        "summary": {
+          "hitRate": 0.889,
+          "followUpHitRate": 0.857,
+          "topicSwitchHitRate": 1,
+          "mrr": 0.744
+        },
+        "rows": [
+          {
+            "id": "f01",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Should I add it everywhere?",
+              "Should I add it everywhere?\nWhat does useMemo do?\nuseMemo\nuse-memo"
+            ],
+            "retrieved": [
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/useMemo.md",
+              "reference/react/useCallback.md",
+              "reference/react/memo.md"
+            ]
+          },
+          {
+            "id": "f02",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How can a nested component change its value?",
+              "How can a nested component change its value?\nHow do I create a context in React?\nPassing Data Deeply with Context › Context: an alternative to passing props"
+            ],
+            "retrieved": [
+              "learn/passing-data-deeply-with-context.md",
+              "learn/passing-data-deeply-with-context.md",
+              "reference/react/useState.md",
+              "learn/updating-objects-in-state.md",
+              "learn/passing-data-deeply-with-context.md"
+            ]
+          },
+          {
+            "id": "f03",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Can I use it to update a controlled text input?",
+              "Can I use it to update a controlled text input?\nWhat is useTransition for?\nuseTransition\nuseTransition › Reference"
+            ],
+            "retrieved": [
+              "reference/react/useTransition.md",
+              "reference/react/useTransition.md",
+              "reference/react/startTransition.md",
+              "reference/react-dom/components/input.md",
+              "reference/react-dom/components/textarea.md"
+            ]
+          },
+          {
+            "id": "f04",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.2,
+            "queries": [
+              "How do I stop an old response from overwriting a newer one?",
+              "How do I stop an old response from overwriting a newer one?\nHow do I fetch data inside an Effect?\nuseEffect › Usage\nYou Might Not Need an Effect › How to remove unnecessary Effects"
+            ],
+            "retrieved": [
+              "learn/you-might-not-need-an-effect.md",
+              "learn/you-might-not-need-an-effect.md",
+              "learn/you-might-not-need-an-effect.md",
+              "learn/removing-effect-dependencies.md",
+              "learn/synchronizing-with-effects.md"
+            ]
+          },
+          {
+            "id": "f05",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Why does it still re-render when I pass it a function?",
+              "Why does it still re-render when I pass it a function?\nWhat does memo do?\nmemo › Usage\nmemo"
+            ],
+            "retrieved": [
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md"
+            ]
+          },
+          {
+            "id": "f06",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.5,
+            "queries": [
+              "Can I read it during rendering?",
+              "Can I read it during rendering?\nWhat is a ref in React?\nReferencing Values with Refs › Best practices for refs\nEscape Hatches › Referencing values with refs"
+            ],
+            "retrieved": [
+              "reference/eslint-plugin-react-hooks/lints/refs.md",
+              "learn/referencing-values-with-refs.md",
+              "reference/react/useRef.md",
+              "learn/referencing-values-with-refs.md",
+              "learn/referencing-values-with-refs.md"
+            ]
+          },
+          {
+            "id": "f07",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I stop it from hiding content that is already on screen?",
+              "How do I stop it from hiding content that is already on screen?\nWhat does Suspense do?\n<Suspense>\n<Activity> › Usage"
+            ],
+            "retrieved": [
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md"
+            ]
+          },
+          {
+            "id": "f08",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I render a list of items from an array?",
+              "How do I render a list of items from an array?\nWhat does useMemo do?\nuseMemo\nuse-memo"
+            ],
+            "retrieved": [
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "reference/react/useMemo.md",
+              "reference/react/useMemo.md",
+              "reference/react/useMemo.md"
+            ]
+          },
+          {
+            "id": "f09",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I add React to an existing website?",
+              "How do I add React to an existing website?\nHow do I create a context in React?\nPassing Data Deeply with Context › Context: an alternative to passing props"
+            ],
+            "retrieved": [
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/creating-a-react-app.md"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

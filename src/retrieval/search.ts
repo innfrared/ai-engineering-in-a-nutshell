@@ -18,7 +18,12 @@ export interface SearchResult {
 
 export class UnknownBackendError extends Error {}
 
-/** Embeds the query once and runs it against the chosen backend. */
+/**
+ * The query side of retrieval, behind POST /search and the MCP search_documents tool: embeds the
+ * query once with the same model used at ingestion, then runs it on the chosen backend in vector
+ * or hybrid mode. Embedding and database time are reported separately, since embedding usually
+ * dominates.
+ */
 export function createSearch(embedder: Embedder, stores: VectorStore[]) {
   const byBackend = new Map(stores.map((s) => [s.backend, s]));
   return async function search(req: SearchRequest): Promise<SearchResult> {

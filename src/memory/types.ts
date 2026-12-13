@@ -1,7 +1,21 @@
+/**
+ * One message of a conversation. An assistant turn answered from documents keeps the chunks it was
+ * based on, so retrieval for a follow-up question can start from the same material.
+ */
 export interface Turn {
   role: "user" | "assistant";
   content: string;
   at: string;
+  sources?: TurnSource[];
+}
+
+export interface TurnSource {
+  id: string;
+  docPath: string;
+  title: string;
+  section: string;
+  headings: string[];
+  text: string;
 }
 
 /**

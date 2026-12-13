@@ -1,457 +1,1345 @@
 {
-  "date": "2026-12-05T21:07:12.279Z",
-  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "date": "2026-12-12T19:45:33.861Z",
+  "corpus": "reactjs/react.dev@3d9862b, src/content/learn and src/content/reference (scripts/fetch-react-docs.sh)",
   "embeddingModel": "bge-m3",
   "k": 5,
   "repeats": 5,
   "runs": [
     {
-      "collection": "k8s_256",
+      "collection": "react_256",
       "backend": "pgvector",
       "mode": "vector",
       "summary": {
-        "recall": 0.6,
+        "recall": 0.8,
         "recallRange": [
-          0.6,
-          0.6
+          0.8,
+          0.8
         ],
-        "mrr": 0.583,
-        "recallParaphrase": 0.429,
-        "recallIdentifier": 1,
+        "mrr": 0.833,
+        "recallParaphrase": 0.75,
+        "recallIdentifier": 0.875,
         "unstableQueries": 0
       },
       "perQuery": [
         {
-          "id": "q01-drain-replicas",
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/useContext.md",
+            "learn/keeping-components-pure.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "reference/eslint-plugin-react-hooks/lints/immutability.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
           "kind": "paraphrase",
           "recall": 1,
           "rr": 0.5,
           "top": [
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/replicationcontroller.md"
+            "reference/react/Children.md",
+            "reference/react/memo.md",
+            "reference/react/memo.md",
+            "reference/react/memo.md",
+            "reference/react/Suspense.md"
           ]
         },
         {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/statefulset.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/controllers/deployment.md",
-            "workloads/pods/disruptions.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
+          "id": "q05-latest-value-in-effect",
           "kind": "paraphrase",
           "recall": 0.5,
           "rr": 0.3333333333333333,
           "top": [
-            "security/security-checklist.md",
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "configuration/_index.md",
-            "configuration/secret.md"
+            "learn/lifecycle-of-reactive-effects.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffectEvent.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md"
           ]
         },
         {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "security/multi-tenancy.md",
-            "workloads/workload-api/disruption-and-priority.md",
-            "workloads/workload-api/disruption-and-priority.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
+          "id": "q06-flush-sync",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "scheduling-eviction/assign-pod-node.md"
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md"
           ]
         },
         {
-          "id": "q09-dedicated-nodes",
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/lazy.md",
+            "reference/rsc/server-components.md",
+            "reference/react/useCallback.md",
+            "reference/react/StrictMode.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
           "kind": "paraphrase",
           "recall": 0.5,
           "rr": 1,
           "top": [
-            "scheduling-eviction/taint-and-toleration.md",
-            "resource-management/resource-managers.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "configuration/windows-resource-management.md",
-            "security/rbac-good-practices.md"
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
           ]
         },
         {
-          "id": "q10-liveness",
+          "id": "q10-exhaustive-deps",
           "kind": "identifier",
-          "recall": 1,
+          "recall": 0.5,
           "rr": 1,
           "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md"
           ]
         }
       ]
     },
     {
-      "collection": "k8s_256",
+      "collection": "react_256",
       "backend": "pgvector",
       "mode": "hybrid",
+      "summary": {
+        "recall": 0.75,
+        "recallRange": [
+          0.75,
+          0.75
+        ],
+        "mrr": 0.933,
+        "recallParaphrase": 0.583,
+        "recallIdentifier": 1,
+        "unstableQueries": 0
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/preserving-and-resetting-state.md",
+            "learn/preserving-and-resetting-state.md",
+            "reference/react/Suspense.md",
+            "reference/react-dom/components/input.md",
+            "reference/react-dom/components/form.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/choosing-the-state-structure.md",
+            "learn/choosing-the-state-structure.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/memo.md",
+            "learn/passing-props-to-a-component.md",
+            "learn/passing-props-to-a-component.md",
+            "reference/react/Children.md",
+            "learn/passing-props-to-a-component.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "learn/removing-effect-dependencies.md",
+            "learn/lifecycle-of-reactive-effects.md",
+            "learn/separating-events-from-effects.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "reference/react-dom/flushSync.md",
+            "reference/react-dom/flushSync.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/lazy.md",
+            "reference/react/lazy.md",
+            "learn/build-a-react-app-from-scratch.md",
+            "reference/react/lazy.md",
+            "reference/react/lazy.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/eslint-plugin-react-hooks/lints/preserve-manual-memoization.md",
+            "reference/react/useDeferredValue.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_256",
+      "backend": "qdrant",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.8,
+        "recallRange": [
+          0.8,
+          0.8
+        ],
+        "mrr": 0.833,
+        "recallParaphrase": 0.75,
+        "recallIdentifier": 0.875,
+        "unstableQueries": 0
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/useContext.md",
+            "learn/keeping-components-pure.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "reference/eslint-plugin-react-hooks/lints/immutability.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "reference/react/Children.md",
+            "reference/react/memo.md",
+            "reference/react/memo.md",
+            "reference/react/memo.md",
+            "reference/react/Suspense.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "learn/lifecycle-of-reactive-effects.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffectEvent.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/lazy.md",
+            "reference/rsc/server-components.md",
+            "reference/react/useCallback.md",
+            "reference/react/StrictMode.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_256",
+      "backend": "qdrant",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.75,
+        "recallRange": [
+          0.75,
+          0.75
+        ],
+        "mrr": 0.772,
+        "recallParaphrase": 0.75,
+        "recallIdentifier": 0.75,
+        "unstableQueries": 1
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "learn/reacting-to-input-with-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/updating-objects-in-state.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "reference/eslint-plugin-react-hooks/lints/immutability.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/managing-state.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "reference/react/Children.md",
+            "learn/responding-to-events.md",
+            "reference/react/memo.md",
+            "learn/tutorial-tic-tac-toe.md",
+            "learn/your-first-component.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.25,
+          "top": [
+            "reference/react/useEffect.md",
+            "learn/lifecycle-of-reactive-effects.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffectEvent.md",
+            "learn/separating-events-from-effects.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "top": [
+            "learn/reacting-to-input-with-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/lazy.md",
+            "reference/react/lazy.md",
+            "reference/rsc/server-components.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "learn/sharing-state-between-components.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_512",
+      "backend": "pgvector",
+      "mode": "vector",
       "summary": {
         "recall": 0.65,
         "recallRange": [
           0.65,
           0.65
         ],
-        "mrr": 0.508,
+        "mrr": 0.75,
         "recallParaphrase": 0.5,
-        "recallIdentifier": 1,
+        "recallIdentifier": 0.875,
         "unstableQueries": 0
       },
       "perQuery": [
         {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.3333333333333333,
-          "top": [
-            "workloads/controllers/replicationcontroller.md",
-            "scheduling-eviction/assign-pod-node.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "cluster-administration/dra.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 0.5,
-          "top": [
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
+          "id": "q01-reset-on-switch",
           "kind": "paraphrase",
           "recall": 1,
           "rr": 1,
           "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md",
-            "cluster-administration/swap-memory-management.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "workloads/pods/pod-lifecycle.md"
+            "learn/preserving-and-resetting-state.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/Suspense.md",
+            "learn/state-a-components-memory.md"
           ]
         },
         {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "storage/persistent-volumes.md",
-            "storage/persistent-volumes.md",
-            "storage/windows-storage.md",
-            "storage/persistent-volumes.md",
-            "workloads/controllers/replicationcontroller.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "security/security-checklist.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "security/security-checklist.md",
-            "containers/images.md",
-            "security/hardening-guide/authentication-mechanisms.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/network-policies.md",
-            "security/multi-tenancy.md",
-            "services-networking/network-policies.md",
-            "services-networking/network-policies.md",
-            "services-networking/network-policies.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
+          "id": "q02-layout-effect",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md"
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
           ]
         },
         {
-          "id": "q09-dedicated-nodes",
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/choosing-the-state-structure.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "reference/react/Children.md",
+            "reference/react/Suspense.md",
+            "learn/passing-props-to-a-component.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/Children.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
           "kind": "paraphrase",
           "recall": 0.5,
-          "rr": 0.25,
+          "rr": 0.5,
           "top": [
-            "workloads/workload-api/_index.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "scheduling-eviction/taint-and-toleration.md",
-            "workloads/controllers/job.md"
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/lazy.md",
+            "reference/rsc/server-components.md",
+            "learn/index.md",
+            "reference/react/lazy.md"
           ]
         },
         {
-          "id": "q10-liveness",
+          "id": "q08-external-store",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md"
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md"
           ]
         }
       ]
     },
     {
-      "collection": "k8s_256",
+      "collection": "react_512",
+      "backend": "pgvector",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.75,
+        "recallRange": [
+          0.75,
+          0.75
+        ],
+        "mrr": 0.77,
+        "recallParaphrase": 0.583,
+        "recallIdentifier": 1,
+        "unstableQueries": 0
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.5,
+          "top": [
+            "reference/react-dom/components/form.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react-dom/components/form.md",
+            "reference/react/useState.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/choosing-the-state-structure.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/static-components.md",
+            "reference/react/Children.md",
+            "reference/react/Children.md",
+            "reference/react/useRef.md",
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.2,
+          "top": [
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffectEvent.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react-dom/flushSync.md",
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/lazy.md",
+            "reference/react/lazy.md",
+            "reference/react/Suspense.md",
+            "reference/react-dom/server/renderToPipeableStream.md",
+            "reference/react/lazy.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md",
+            "learn/rendering-lists.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_512",
       "backend": "qdrant",
       "mode": "vector",
       "summary": {
-        "recall": 0.6,
+        "recall": 0.65,
         "recallRange": [
-          0.6,
-          0.6
+          0.65,
+          0.65
         ],
-        "mrr": 0.583,
-        "recallParaphrase": 0.429,
-        "recallIdentifier": 1,
+        "mrr": 0.75,
+        "recallParaphrase": 0.5,
+        "recallIdentifier": 0.875,
         "unstableQueries": 0
       },
       "perQuery": [
         {
-          "id": "q01-drain-replicas",
+          "id": "q01-reset-on-switch",
           "kind": "paraphrase",
           "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/preserving-and-resetting-state.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/Suspense.md",
+            "learn/state-a-components-memory.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/choosing-the-state-structure.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "reference/react/Children.md",
+            "reference/react/Suspense.md",
+            "learn/passing-props-to-a-component.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/Children.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 0.5,
           "rr": 0.5,
           "top": [
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/replicationcontroller.md"
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/lazy.md",
+            "reference/rsc/server-components.md",
+            "learn/index.md",
+            "reference/react/lazy.md"
           ]
         },
         {
-          "id": "q02-pdb-keyword",
+          "id": "q08-external-store",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/statefulset.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/controllers/deployment.md",
-            "workloads/pods/disruptions.md"
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
           ]
         },
         {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "top": [
-            "security/security-checklist.md",
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "configuration/_index.md",
-            "configuration/secret.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "security/multi-tenancy.md",
-            "workloads/workload-api/disruption-and-priority.md",
-            "workloads/workload-api/disruption-and-priority.md",
-            "scheduling-eviction/topology-spread-constraints.md",
-            "scheduling-eviction/topology-spread-constraints.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "scheduling-eviction/assign-pod-node.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
+          "id": "q09-responsive-typing",
           "kind": "paraphrase",
           "recall": 0.5,
           "rr": 1,
           "top": [
-            "scheduling-eviction/taint-and-toleration.md",
-            "resource-management/resource-managers.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "configuration/windows-resource-management.md",
-            "security/rbac-good-practices.md"
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md"
           ]
         },
         {
-          "id": "q10-liveness",
+          "id": "q10-exhaustive-deps",
           "kind": "identifier",
-          "recall": 1,
+          "recall": 0.5,
           "rr": 1,
           "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md"
           ]
         }
       ]
     },
     {
-      "collection": "k8s_256",
+      "collection": "react_512",
       "backend": "qdrant",
+      "mode": "hybrid",
+      "summary": {
+        "recall": 0.67,
+        "recallRange": [
+          0.65,
+          0.7
+        ],
+        "mrr": 0.83,
+        "recallParaphrase": 0.533,
+        "recallIdentifier": 0.875,
+        "unstableQueries": 3
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/preserving-and-resetting-state.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/managing-state.md",
+            "reference/react/useContext.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "reference/react/Children.md",
+            "learn/responding-to-events.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react/Suspense.md",
+            "learn/passing-props-to-a-component.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "reference/react/useEffect.md",
+            "reference/react/useEffectEvent.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/lifecycle-of-reactive-effects.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/lazy.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/reacting-to-input-with-state.md",
+            "reference/react-dom/server/renderToReadableStream.md",
+            "reference/rsc/server-components.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_1024",
+      "backend": "pgvector",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.75,
+        "recallRange": [
+          0.75,
+          0.75
+        ],
+        "mrr": 0.758,
+        "recallParaphrase": 0.667,
+        "recallIdentifier": 0.875,
+        "unstableQueries": 0
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/preserving-and-resetting-state.md",
+            "reference/react-dom/components/input.md",
+            "reference/react-dom/components/input.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md",
+            "learn/choosing-the-state-structure.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "reference/react/Children.md",
+            "reference/react/cloneElement.md",
+            "reference/react/memo.md",
+            "reference/eslint-plugin-react-hooks/lints/static-components.md",
+            "learn/synchronizing-with-effects.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "learn/updating-arrays-in-state.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.25,
+          "top": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react-dom/components/script.md",
+            "reference/react/lazy.md",
+            "reference/react/Suspense.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "learn/escape-hatches.md",
+            "reference/react/useEffect.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_1024",
+      "backend": "pgvector",
       "mode": "hybrid",
       "summary": {
         "recall": 0.8,
@@ -459,1324 +1347,436 @@
           0.8,
           0.8
         ],
-        "mrr": 0.572,
-        "recallParaphrase": 0.714,
-        "recallIdentifier": 1,
-        "unstableQueries": 5
+        "mrr": 0.833,
+        "recallParaphrase": 0.75,
+        "recallIdentifier": 0.875,
+        "unstableQueries": 0
       },
       "perQuery": [
         {
-          "id": "q01-drain-replicas",
+          "id": "q01-reset-on-switch",
           "kind": "paraphrase",
-          "recall": 1,
+          "recall": 0.5,
           "rr": 0.3333333333333333,
           "top": [
-            "architecture/nodes.md",
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "cluster-administration/dra.md",
-            "workloads/pods/disruptions.md"
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md",
+            "learn/preserving-and-resetting-state.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/input.md"
           ]
         },
         {
-          "id": "q02-pdb-keyword",
+          "id": "q02-layout-effect",
           "kind": "identifier",
           "recall": 1,
-          "rr": 0.3333333333333333,
+          "rr": 1,
           "top": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/deployment.md",
-            "workloads/pods/disruptions.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/controllers/deployment.md"
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
           ]
         },
         {
-          "id": "q03-node-out-of-memory",
+          "id": "q03-theme-deep",
           "kind": "paraphrase",
           "recall": 1,
           "rr": 1,
           "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md"
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md"
           ]
         },
         {
-          "id": "q04-agent-every-node",
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/memo.md",
+            "reference/eslint-plugin-react-hooks/lints/static-components.md",
+            "reference/react/Children.md",
+            "reference/react/cloneElement.md",
+            "reference/react/Children.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "reference/react/useEffect.md",
+            "reference/react/useEffectEvent.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffectEvent.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/lazy.md",
+            "reference/react/Suspense.md",
+            "reference/react/lazy.md",
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/Suspense.md"
+          ]
+        },
+        {
+          "id": "q08-external-store",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        },
+        {
+          "id": "q09-responsive-typing",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 0.5,
+          "top": [
+            "reference/react/useMemo.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "id": "q10-exhaustive-deps",
+          "kind": "identifier",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/escape-hatches.md",
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "reference/react/hooks.md"
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "react_1024",
+      "backend": "qdrant",
+      "mode": "vector",
+      "summary": {
+        "recall": 0.75,
+        "recallRange": [
+          0.75,
+          0.75
+        ],
+        "mrr": 0.758,
+        "recallParaphrase": 0.667,
+        "recallIdentifier": 0.875,
+        "unstableQueries": 0
+      },
+      "perQuery": [
+        {
+          "id": "q01-reset-on-switch",
+          "kind": "paraphrase",
+          "recall": 0.5,
+          "rr": 1,
+          "top": [
+            "learn/preserving-and-resetting-state.md",
+            "reference/react-dom/components/input.md",
+            "reference/react-dom/components/input.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md"
+          ]
+        },
+        {
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md",
+            "learn/choosing-the-state-structure.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 0.3333333333333333,
+          "top": [
+            "reference/react/Children.md",
+            "reference/react/cloneElement.md",
+            "reference/react/memo.md",
+            "reference/eslint-plugin-react-hooks/lints/static-components.md",
+            "learn/synchronizing-with-effects.md"
+          ]
+        },
+        {
+          "id": "q05-latest-value-in-effect",
+          "kind": "paraphrase",
+          "recall": 0,
+          "rr": 0,
+          "top": [
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md"
+          ]
+        },
+        {
+          "id": "q06-flush-sync",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "learn/updating-arrays-in-state.md"
+          ]
+        },
+        {
+          "id": "q07-code-splitting",
           "kind": "paraphrase",
           "recall": 1,
           "rr": 0.25,
           "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "workloads/controllers/daemonset.md",
-            "cluster-administration/logging.md"
+            "learn/you-might-not-need-an-effect.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react-dom/components/script.md",
+            "reference/react/lazy.md",
+            "reference/react/Suspense.md"
           ]
         },
         {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/pods/_index.md",
-            "workloads/controllers/replicaset.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.5,
-          "top": [
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "configuration/secret.md",
-            "windows/intro.md",
-            "security/security-checklist.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "security/multi-tenancy.md",
-            "services-networking/service.md",
-            "overview/working-with-objects/labels.md",
-            "workloads/workload-api/disruption-and-priority.md",
-            "security/security-checklist.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
+          "id": "q08-external-store",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md"
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "learn/you-might-not-need-an-effect.md"
           ]
         },
         {
-          "id": "q09-dedicated-nodes",
+          "id": "q09-responsive-typing",
           "kind": "paraphrase",
           "recall": 0.5,
-          "rr": 0.5,
+          "rr": 1,
           "top": [
-            "workloads/controllers/job.md",
-            "scheduling-eviction/taint-and-toleration.md",
-            "workloads/controllers/job.md",
-            "resource-management/resource-managers.md",
-            "workloads/controllers/cron-jobs.md"
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
           ]
         },
         {
-          "id": "q10-liveness",
+          "id": "q10-exhaustive-deps",
           "kind": "identifier",
-          "recall": 1,
+          "recall": 0.5,
           "rr": 1,
           "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md"
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "learn/escape-hatches.md",
+            "reference/react/useEffect.md"
           ]
         }
       ]
     },
     {
-      "collection": "k8s_512",
-      "backend": "pgvector",
-      "mode": "vector",
-      "summary": {
-        "recall": 0.65,
-        "recallRange": [
-          0.65,
-          0.65
-        ],
-        "mrr": 0.517,
-        "recallParaphrase": 0.5,
-        "recallIdentifier": 1,
-        "unstableQueries": 0
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.5,
-          "top": [
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/statefulset.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/pods/pod-condition.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.3333333333333333,
-          "top": [
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "top": [
-            "security/security-checklist.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "configuration/secret.md",
-            "configuration/_index.md",
-            "security/hardening-guide/authentication-mechanisms.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "workloads/workload-api/disruption-and-priority.md",
-            "security/multi-tenancy.md",
-            "security/pod-security-standards.md",
-            "security/security-checklist.md",
-            "workloads/workload-api/disruption-and-priority.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "scheduling-eviction/assign-pod-node.md",
-            "services-networking/service.md",
-            "services-networking/windows-networking.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "security/rbac-good-practices.md",
-            "workloads/controllers/job.md",
-            "configuration/windows-resource-management.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "policy/pid-limiting.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_512",
-      "backend": "pgvector",
-      "mode": "hybrid",
-      "summary": {
-        "recall": 0.75,
-        "recallRange": [
-          0.75,
-          0.75
-        ],
-        "mrr": 0.575,
-        "recallParaphrase": 0.643,
-        "recallIdentifier": 1,
-        "unstableQueries": 0
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.5,
-          "top": [
-            "scheduling-eviction/assign-pod-node.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/controllers/replicationcontroller.md",
-            "scheduling-eviction/assign-pod-node.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 0.5,
-          "top": [
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "configuration/manage-resources-containers.md",
-            "configuration/manage-resources-containers.md",
-            "cluster-administration/swap-memory-management.md",
-            "workloads/pods/pod-qos.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.5,
-          "top": [
-            "storage/persistent-volumes.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/deployment.md",
-            "architecture/self-healing.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.25,
-          "top": [
-            "security/hardening-guide/authentication-mechanisms.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "security/security-checklist.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/network-policies.md",
-            "storage/persistent-volumes.md",
-            "workloads/workload-api/disruption-and-priority.md",
-            "security/multi-tenancy.md",
-            "workloads/controllers/replicaset.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "workloads/controllers/job.md",
-            "workloads/controllers/job.md",
-            "workloads/controllers/replicationcontroller.md",
-            "policy/pid-limiting.md",
-            "workloads/controllers/job.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_512",
-      "backend": "qdrant",
-      "mode": "vector",
-      "summary": {
-        "recall": 0.65,
-        "recallRange": [
-          0.65,
-          0.65
-        ],
-        "mrr": 0.517,
-        "recallParaphrase": 0.5,
-        "recallIdentifier": 1,
-        "unstableQueries": 0
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.5,
-          "top": [
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/statefulset.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "workloads/pods/pod-condition.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.3333333333333333,
-          "top": [
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "top": [
-            "security/security-checklist.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "configuration/secret.md",
-            "configuration/_index.md",
-            "security/hardening-guide/authentication-mechanisms.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "workloads/workload-api/disruption-and-priority.md",
-            "security/multi-tenancy.md",
-            "security/pod-security-standards.md",
-            "security/security-checklist.md",
-            "workloads/workload-api/disruption-and-priority.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "scheduling-eviction/assign-pod-node.md",
-            "services-networking/service.md",
-            "services-networking/windows-networking.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "security/rbac-good-practices.md",
-            "workloads/controllers/job.md",
-            "configuration/windows-resource-management.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "policy/pid-limiting.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_512",
+      "collection": "react_1024",
       "backend": "qdrant",
       "mode": "hybrid",
       "summary": {
-        "recall": 0.79,
+        "recall": 0.83,
         "recallRange": [
-          0.75,
+          0.8,
           0.85
         ],
-        "mrr": 0.658,
-        "recallParaphrase": 0.7,
+        "mrr": 0.754,
+        "recallParaphrase": 0.717,
         "recallIdentifier": 1,
-        "unstableQueries": 5
+        "unstableQueries": 4
       },
       "perQuery": [
         {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/autoscaling/horizontal-pod-autoscale.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/replicationcontroller.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/deployment.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/deployment.md",
-            "scheduling-eviction/pod-priority-preemption.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.2,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/logging.md",
-            "workloads/controllers/daemonset.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "cluster-administration/system-metrics.md",
-            "workloads/controllers/statefulset.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
+          "id": "q01-reset-on-switch",
           "kind": "paraphrase",
           "recall": 0.5,
           "rr": 0.5,
           "top": [
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "configuration/_index.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "configuration/secret.md"
+            "learn/reacting-to-input-with-state.md",
+            "learn/preserving-and-resetting-state.md",
+            "reference/react-dom/components/input.md",
+            "reference/react/useDeferredValue.md",
+            "learn/reacting-to-input-with-state.md"
           ]
         },
         {
-          "id": "q07-restrict-traffic",
+          "id": "q02-layout-effect",
+          "kind": "identifier",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "id": "q03-theme-deep",
+          "kind": "paraphrase",
+          "recall": 1,
+          "rr": 1,
+          "top": [
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/Fragment.md",
+            "learn/passing-data-deeply-with-context.md",
+            "learn/passing-data-deeply-with-context.md",
+            "reference/react/useContext.md"
+          ]
+        },
+        {
+          "id": "q04-skip-rerender",
           "kind": "paraphrase",
           "recall": 1,
           "rr": 0.2,
           "top": [
-            "workloads/workload-api/disruption-and-priority.md",
-            "overview/working-with-objects/labels.md",
-            "security/multi-tenancy.md",
-            "services-networking/service.md",
-            "services-networking/network-policies.md"
+            "reference/react/Children.md",
+            "learn/responding-to-events.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react/cloneElement.md",
+            "reference/react/memo.md"
           ]
         },
         {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "workloads/controllers/job.md",
-            "security/rbac-good-practices.md",
-            "workloads/controllers/job.md",
-            "policy/pid-limiting.md",
-            "workloads/controllers/job.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_1024",
-      "backend": "pgvector",
-      "mode": "vector",
-      "summary": {
-        "recall": 0.75,
-        "recallRange": [
-          0.75,
-          0.75
-        ],
-        "mrr": 0.667,
-        "recallParaphrase": 0.643,
-        "recallIdentifier": 1,
-        "unstableQueries": 0
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/controllers/replicationcontroller.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/pod-condition.md",
-            "security/pod-security-standards.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "architecture/nodes.md",
-            "storage/ephemeral-storage.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/system-logs.md",
-            "cluster-administration/logging.md",
-            "architecture/_index.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
+          "id": "q05-latest-value-in-effect",
           "kind": "paraphrase",
           "recall": 0.5,
           "rr": 0.3333333333333333,
           "top": [
-            "security/security-checklist.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "configuration/secret.md",
-            "configuration/secret.md",
-            "security/security-checklist.md"
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md",
+            "reference/react/useEffectEvent.md",
+            "reference/react/useEffect.md",
+            "learn/removing-effect-dependencies.md"
           ]
         },
         {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.3333333333333333,
-          "top": [
-            "scheduling-eviction/topology-spread-constraints.md",
-            "security/pod-security-standards.md",
-            "services-networking/network-policies.md",
-            "security/pod-security-standards.md",
-            "workloads/controllers/daemonset.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
+          "id": "q06-flush-sync",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "services-networking/service.md",
-            "overview/working-with-objects/names.md",
-            "services-networking/ingress.md",
-            "scheduling-eviction/assign-pod-node.md",
-            "storage/persistent-volumes.md"
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react-dom/flushSync.md",
+            "reference/react-dom/flushSync.md"
           ]
         },
         {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "configuration/windows-resource-management.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "cluster-administration/swap-memory-management.md",
-            "resource-management/resource-managers.md",
-            "policy/pid-limiting.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_1024",
-      "backend": "pgvector",
-      "mode": "hybrid",
-      "summary": {
-        "recall": 0.75,
-        "recallRange": [
-          0.75,
-          0.75
-        ],
-        "mrr": 0.683,
-        "recallParaphrase": 0.643,
-        "recallIdentifier": 1,
-        "unstableQueries": 0
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
+          "id": "q07-code-splitting",
           "kind": "paraphrase",
           "recall": 1,
           "rr": 0.5,
           "top": [
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/deployment.md"
+            "learn/you-might-not-need-an-effect.md",
+            "reference/react/Suspense.md",
+            "reference/react/lazy.md",
+            "reference/react-dom/server/renderToPipeableStream.md",
+            "learn/synchronizing-with-effects.md"
           ]
         },
         {
-          "id": "q02-pdb-keyword",
+          "id": "q08-external-store",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/deployment.md"
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "reference/react/useSyncExternalStore.md",
+            "learn/you-might-not-need-an-effect.md"
           ]
         },
         {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "storage/ephemeral-storage.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/system-logs.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/logging.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/controllers/statefulset.md",
-            "storage/persistent-volumes.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicationcontroller.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
+          "id": "q09-responsive-typing",
           "kind": "paraphrase",
           "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "top": [
-            "security/hardening-guide/authentication-mechanisms.md",
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "configuration/secret.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 1,
           "rr": 1,
           "top": [
-            "services-networking/network-policies.md",
-            "services-networking/network-policies.md",
-            "services-networking/network-policies.md",
-            "scheduling-eviction/pod-priority-preemption.md",
-            "scheduling-eviction/topology-spread-constraints.md"
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
           ]
         },
         {
-          "id": "q08-externalname",
+          "id": "q10-exhaustive-deps",
           "kind": "identifier",
           "recall": 1,
           "rr": 1,
           "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/windows-networking.md",
-            "services-networking/service.md",
-            "services-networking/service.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "configuration/windows-resource-management.md",
-            "policy/pid-limiting.md",
-            "workloads/controllers/job.md",
-            "workloads/workload-api/_index.md",
-            "resource-management/resource-managers.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_1024",
-      "backend": "qdrant",
-      "mode": "vector",
-      "summary": {
-        "recall": 0.75,
-        "recallRange": [
-          0.75,
-          0.75
-        ],
-        "mrr": 0.667,
-        "recallParaphrase": 0.643,
-        "recallIdentifier": 1,
-        "unstableQueries": 0
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/management.md",
-            "workloads/controllers/replicationcontroller.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/disruptions.md",
-            "workloads/pods/pod-condition.md",
-            "security/pod-security-standards.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "architecture/nodes.md",
-            "storage/ephemeral-storage.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/system-logs.md",
-            "cluster-administration/logging.md",
-            "architecture/_index.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/replicaset.md",
-            "workloads/controllers/replicationcontroller.md",
-            "workloads/controllers/replicaset.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "top": [
-            "security/security-checklist.md",
-            "security/hardening-guide/authentication-mechanisms.md",
-            "configuration/secret.md",
-            "configuration/secret.md",
-            "security/security-checklist.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.3333333333333333,
-          "top": [
-            "scheduling-eviction/topology-spread-constraints.md",
-            "security/pod-security-standards.md",
-            "services-networking/network-policies.md",
-            "security/pod-security-standards.md",
-            "workloads/controllers/daemonset.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "overview/working-with-objects/names.md",
-            "services-networking/ingress.md",
-            "scheduling-eviction/assign-pod-node.md",
-            "storage/persistent-volumes.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "configuration/windows-resource-management.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "cluster-administration/swap-memory-management.md",
-            "resource-management/resource-managers.md",
-            "policy/pid-limiting.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
-          ]
-        }
-      ]
-    },
-    {
-      "collection": "k8s_1024",
-      "backend": "qdrant",
-      "mode": "hybrid",
-      "summary": {
-        "recall": 0.85,
-        "recallRange": [
-          0.85,
-          0.85
-        ],
-        "mrr": 0.673,
-        "recallParaphrase": 0.786,
-        "recallIdentifier": 1,
-        "unstableQueries": 3
-      },
-      "perQuery": [
-        {
-          "id": "q01-drain-replicas",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/autoscaling/horizontal-pod-autoscale.md",
-            "workloads/management.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/replicationcontroller.md"
-          ]
-        },
-        {
-          "id": "q02-pdb-keyword",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/deployment.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/pods/disruptions.md",
-            "workloads/controllers/deployment.md"
-          ]
-        },
-        {
-          "id": "q03-node-out-of-memory",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "scheduling-eviction/node-pressure-eviction.md",
-            "cluster-administration/swap-memory-management.md",
-            "cluster-administration/swap-memory-management.md",
-            "scheduling-eviction/node-pressure-eviction.md",
-            "scheduling-eviction/node-pressure-eviction.md"
-          ]
-        },
-        {
-          "id": "q04-agent-every-node",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.2,
-          "top": [
-            "cluster-administration/logging.md",
-            "cluster-administration/observability.md",
-            "cluster-administration/logging.md",
-            "cluster-administration/logging.md",
-            "workloads/controllers/daemonset.md"
-          ]
-        },
-        {
-          "id": "q05-stable-identity",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "workloads/controllers/statefulset.md",
-            "architecture/self-healing.md"
-          ]
-        },
-        {
-          "id": "q06-passwords",
-          "kind": "paraphrase",
-          "recall": 0.5,
-          "rr": 0.3333333333333333,
-          "top": [
-            "security/hardening-guide/authentication-mechanisms.md",
-            "security/security-checklist.md",
-            "configuration/secret.md",
-            "configuration/secret.md",
-            "containers/images.md"
-          ]
-        },
-        {
-          "id": "q07-restrict-traffic",
-          "kind": "paraphrase",
-          "recall": 1,
-          "rr": 0.2,
-          "top": [
-            "scheduling-eviction/topology-spread-constraints.md",
-            "overview/working-with-objects/labels.md",
-            "security/pod-security-standards.md",
-            "services-networking/service.md",
-            "services-networking/network-policies.md"
-          ]
-        },
-        {
-          "id": "q08-externalname",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "services-networking/service.md",
-            "overview/working-with-objects/names.md",
-            "services-networking/service.md"
-          ]
-        },
-        {
-          "id": "q09-dedicated-nodes",
-          "kind": "paraphrase",
-          "recall": 0,
-          "rr": 0,
-          "top": [
-            "configuration/windows-resource-management.md",
-            "workloads/controllers/job.md",
-            "scheduling-eviction/workload-aware-preemption.md",
-            "workloads/controllers/job.md",
-            "policy/pid-limiting.md"
-          ]
-        },
-        {
-          "id": "q10-liveness",
-          "kind": "identifier",
-          "recall": 1,
-          "rr": 1,
-          "top": [
-            "workloads/pods/probes.md",
-            "workloads/pods/pod-lifecycle.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md",
-            "workloads/pods/probes.md"
+            "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "learn/separating-events-from-effects.md",
+            "learn/removing-effect-dependencies.md"
           ]
         }
       ]

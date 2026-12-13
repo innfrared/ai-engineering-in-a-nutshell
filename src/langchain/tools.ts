@@ -18,8 +18,8 @@ export function readTools() {
   const weather = createWeatherTool();
   const time = createTimeTool();
   return [
-    tool(({ city }) => run(() => weather.run({ city })), { name: weather.name, description: weather.description, schema: z.object({ city: z.string() }) }),
-    tool(({ zone }) => run(() => time.run({ zone })), { name: time.name, description: time.description, schema: z.object({ zone: z.string() }) }),
+    tool((args) => run(() => weather.run(args, { signal: AbortSignal.timeout(10_000) })), { name: weather.name, description: weather.description, schema: weather.parameters }),
+    tool((args) => run(() => time.run(args, { signal: AbortSignal.timeout(10_000) })), { name: time.name, description: time.description, schema: time.parameters }),
   ];
 }
 

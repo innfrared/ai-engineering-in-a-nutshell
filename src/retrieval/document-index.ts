@@ -5,8 +5,9 @@ import { parseMarkdown } from "./markdown.ts";
 import type { VectorStore } from "./store.ts";
 
 /**
- * Single-document operations on a collection, for uploads. Uses the same idempotent path as the
- * folder job: an unchanged re-upload is a no-op; a changed one replaces every old chunk.
+ * Keeps a collection current one document at a time, behind PUT, GET and DELETE /documents and the
+ * assistant's add-note tool. Uploads go through the same idempotent path as the folder job, so an
+ * unchanged re-upload is a no-op and a changed one replaces every old chunk in every store.
  */
 export function createDocumentIndex(deps: { stores: VectorStore[]; embedder: Embedder; collection: string; chunking: ChunkingOptions }) {
   const [primary] = deps.stores;

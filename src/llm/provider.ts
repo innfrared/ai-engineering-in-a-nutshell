@@ -47,3 +47,13 @@ export function createProvider(name: string, overrides: Partial<Pick<Provider, "
   }
   throw new Error(`Unknown provider "${name}" (expected ${PROVIDER_NAMES.join(" | ")})`);
 }
+
+/**
+ * The model that grades answers in evals: JUDGE_MODEL when hosted, LOCAL_MODEL when local. Either
+ * way it reasons before grading, since a verdict is worth more than its latency.
+ */
+export function createJudge(name: string = env.JUDGE_PROVIDER): Provider {
+  return name === "hosted"
+    ? createProvider("hosted", { model: env.JUDGE_MODEL, reasoningEffort: "low" })
+    : createProvider("local", { reasoningEffort: "low" });
+}

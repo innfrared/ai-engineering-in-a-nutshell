@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import type { SourceDocument } from "./types.ts";
 
 /**
- * Parses a Hugo-style markdown page: YAML front matter for the title, then removes what would
- * only add noise to embeddings and keyword search (HTML comments, template shortcodes) while
- * keeping the text shortcodes wrap.
+ * First step of ingestion: turns a raw markdown file into a SourceDocument. The title comes from
+ * the YAML front matter (or the file name), the section from the top-level folder, and the body is
+ * cleaned before it is hashed, so formatting-only noise never counts as a content change.
  */
 export function parseMarkdown(path: string, raw: string): SourceDocument {
   const frontMatter = raw.match(/^---\n([\s\S]*?)\n---\n?/);
@@ -16,20 +16,45 @@ export function parseMarkdown(path: string, raw: string): SourceDocument {
 const fallbackTitle = (path: string) =>
   (path.split("/").pop() ?? path).replace(/\.md$/, "").replace(/[-_]/g, " ").replace(/^\w/, (c) => c.toUpperCase());
 
+/**
+ * Removes what would only add noise to embeddings and keyword search while keeping the words a
+ * reader sees: HTML comments go; Hugo shortcodes are replaced by the text they display (a glossary
+ * tooltip becomes its label, a heading shortcode becomes the heading) or dropped when they wrap
+ * content, which is kept; trailing spaces and runs of blank lines are collapsed.
+ */
 export function cleanMarkdown(markdown: string): string {
   return (
     markdown
       .replace(/<!--[\s\S]*?-->/g, "")
-      // {{< glossary_tooltip text="Pods" term_id="pod" >}} → Pods
       .replace(/\{\{[<%]\s*glossary_tooltip\b[^}]*?text="([^"]*)"[^}]*[>%]\}\}/g, "$1")
       .replace(/\{\{[<%]\s*glossary_tooltip\b[^}]*?term_id="([^"]*)"[^}]*[>%]\}\}/g, (_, id: string) => id.replace(/-/g, " "))
-      // {{% heading "whatsnext" %}} → What's next
       .replace(/\{\{[<%]\s*heading\s+"whatsnext"\s*[>%]\}\}/g, "What's next")
       .replace(/\{\{[<%]\s*heading\s+"([^"]+)"\s*[>%]\}\}/g, (_, h: string) => h.replace(/^\w/, (c) => c.toUpperCase()))
-      // Any other shortcode tag, opening or closing; the content between tags is kept.
       .replace(/\{\{[<%][\s\S]*?[>%]\}\}/g, "")
+      .split("\n")
+      .reduce(dropMdx, { lines: [] as string[], fence: null as "kept" | "hidden" | null }).lines.join("\n")
       .replace(/[ \t]+$/gm, "")
       .replace(/\n{3,}/g, "\n\n")
       .trim()
   );
+}
+
+/**
+ * MDX (react.dev): component tags alone on a line (<Intro>, <Sandpack>, <Pitfall>…) are layout and
+ * go, keeping the content they wrap; heading anchors {/*id*\/} go; a code fence keeps only its
+ * language, and a block marked `hidden` (sandbox setup files a reader never sees) goes entirely.
+ * Code inside fences is left alone, so JSX in examples survives.
+ */
+function dropMdx(state: { lines: string[]; fence: "kept" | "hidden" | null }, line: string) {
+  const fence = line.match(/^(\s*```)(\w*)(.*)$/);
+  if (state.fence) {
+    if (state.fence === "kept") state.lines.push(line);
+    if (fence && !fence[2] && !fence[3]!.trim()) state.fence = null;
+  } else if (fence) {
+    state.fence = /\bhidden\b/.test(fence[3]!) ? "hidden" : "kept";
+    if (state.fence === "kept") state.lines.push(fence[1]! + fence[2]!);
+  } else if (!/^\s*<\/?[A-Z][\w.]*(\s[^<>]*)?\/?>\s*$/.test(line)) {
+    state.lines.push(line.replace(/\s*\{\/\*.*?\*\/\}/g, ""));
+  }
+  return state;
 }

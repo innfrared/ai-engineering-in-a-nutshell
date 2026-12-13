@@ -3,7 +3,7 @@
  * search (pgvector, Qdrant) and document upload.
  *
  *   docker compose up -d
- *   npm run serve                       # hosted chat model; PROVIDER=local for Ollama
+ *   npm run serve                       # local model by default; PROVIDER=hosted for OpenAI
  */
 import { serve } from "@hono/node-server";
 import { env } from "../config/env.ts";
@@ -17,7 +17,7 @@ import { QdrantStore } from "../retrieval/qdrant-store.ts";
 import { createSearch } from "../retrieval/search.ts";
 import { createDocumentIndex } from "../retrieval/document-index.ts";
 import { createKnowledge } from "../rag/knowledge.ts";
-import { RAG_SYSTEM_PROMPT } from "../rag/prompt.ts";
+import { ragSystemPrompt } from "../rag/prompt.ts";
 import { createCrossEncoderReranker } from "../rag/reranker.ts";
 import { createRetriever, DEFAULT_RETRIEVAL } from "../rag/retriever.ts";
 import { PostgresSaver } from "@langchain/langgraph-checkpoint-postgres";
@@ -25,11 +25,12 @@ import { chatModel } from "../langchain/models.ts";
 import { buildRagChain, buildRetriever } from "../langchain/rag-chain.ts";
 import { readTools, writeTools } from "../langchain/tools.ts";
 import { buildWorkflow, workflowModels } from "../langchain/workflow.ts";
+import { createAnswerCheck, DOCUMENT_RULES, LIVE_DATA_RULES } from "../security/answer-verifier.ts";
 import { createApp } from "./app.ts";
 import { logJson } from "./logger.ts";
 
 const store = await RedisMemoryStore.connect(env.REDIS_URL, env.SESSION_TTL_SECONDS);
-const provider = createProvider(process.env.PROVIDER ?? "hosted");
+const provider = createProvider(env.PROVIDER);
 const embedder = createEmbedder();
 const pgvector = new PgVectorStore(env.DATABASE_URL);
 const qdrant = new QdrantStore(env.QDRANT_URL);
@@ -39,16 +40,18 @@ const retrieve = createRetriever({
   embedder,
   store: env.RAG_BACKEND === "qdrant" ? qdrant : pgvector,
   collection: env.SEARCH_COLLECTION,
-  provider,
   reranker,
-  domain: env.CORPUS_NAME,
 });
+// Answers from documents may only link to the documentation site.
+const corpusLinksOnly = { secrets: [], allowedHosts: [new URL(env.CORPUS_BASE_URL).hostname] };
 const chat = new ChatService({
   store,
   provider,
   limits: { windowTurns: env.MEMORY_WINDOW_TURNS, tokenLimit: env.CONTEXT_TOKEN_LIMIT, summaryTokenLimit: env.SUMMARY_TOKEN_LIMIT },
   knowledge: createKnowledge(retrieve, { baseUrl: env.CORPUS_BASE_URL, retrieval: { ...DEFAULT_RETRIEVAL, k: env.RAG_K } }),
-  systemPrompt: RAG_SYSTEM_PROMPT,
+  check: createAnswerCheck(provider, { rules: DOCUMENT_RULES, tag: "chat.verify" }),
+  outputPolicy: corpusLinksOnly,
+  systemPrompt: ragSystemPrompt(env.CORPUS_NAME),
   log: (event) => logJson(event.event === "memory.error" ? "error" : "info", event),
 });
 
@@ -61,10 +64,16 @@ const llm = chatModel(provider);
 const assistantTools = { read: readTools(), write: writeTools(documents) };
 const assistant = buildWorkflow({
   models: workflowModels(llm, [...assistantTools.read, ...assistantTools.write]),
-  rag: buildRagChain(buildRetriever({ embedder, store: pgvector, collection: env.SEARCH_COLLECTION, reranker, llm }, { k: env.RAG_K, rerank: true, multiQuery: false, candidates: 20 }), llm, { baseUrl: env.CORPUS_BASE_URL, topK: env.RAG_K }),
+  rag: buildRagChain(buildRetriever({ embedder, store: pgvector, collection: env.SEARCH_COLLECTION, reranker, llm }, { k: env.RAG_K, rerank: true, multiQuery: false, candidates: 20 }), llm, { baseUrl: env.CORPUS_BASE_URL, topic: env.CORPUS_NAME, topK: env.RAG_K }),
   readTools: assistantTools.read,
   writeTools: assistantTools.write,
   checkpointer,
+  topic: env.CORPUS_NAME,
+  check: {
+    docs: createAnswerCheck(provider, { rules: DOCUMENT_RULES, tag: "assistant.verify" }),
+    tools: createAnswerCheck(provider, { rules: LIVE_DATA_RULES, tag: "assistant.verify" }),
+  },
+  outputPolicy: corpusLinksOnly,
 });
 
 const ping = async () => (await Promise.all([store.ping(), pgvector.ping(), qdrant.ping()])).every(Boolean);

@@ -1,127 +1,127 @@
 {
-  "date": "2026-12-05T21:05:22.692Z",
+  "date": "2026-12-12T19:45:25.793Z",
   "embeddingModel": "bge-m3",
   "reports": [
     {
-      "collection": "k8s_256",
+      "collection": "react_256",
       "chunking": {
         "maxTokens": 256,
         "overlapTokens": 32
       },
       "embeddingModel": "bge-m3",
-      "documents": 188,
-      "chunks": 2531,
+      "documents": 181,
+      "chunks": 3703,
       "chunkTokens": {
         "mean": 209,
-        "max": 676
+        "max": 487
       },
       "embedded": {
-        "documents": 188,
-        "chunks": 2531,
-        "tokens": 654605,
+        "documents": 181,
+        "chunks": 3703,
+        "tokens": 966024,
         "costUSD": 0,
-        "ms": 53562
+        "ms": 76913
       },
       "stores": {
         "pgvector": {
-          "written": 188,
+          "written": 181,
           "skipped": 0,
           "deleted": 0,
-          "writeMs": 1572,
-          "indexMs": 831,
-          "totalChunks": 2531,
-          "bytes": 40689664
+          "writeMs": 2495,
+          "indexMs": 1385,
+          "totalChunks": 3703,
+          "bytes": 58654720
         },
         "qdrant": {
-          "written": 188,
+          "written": 181,
           "skipped": 0,
           "deleted": 0,
-          "writeMs": 1743,
-          "indexMs": 210,
-          "totalChunks": 2531,
-          "bytes": 35201024
+          "writeMs": 2398,
+          "indexMs": 420,
+          "totalChunks": 3703,
+          "bytes": 115404800
         }
       }
     },
     {
-      "collection": "k8s_512",
+      "collection": "react_512",
       "chunking": {
         "maxTokens": 512,
         "overlapTokens": 64
       },
       "embeddingModel": "bge-m3",
-      "documents": 188,
-      "chunks": 1225,
+      "documents": 181,
+      "chunks": 1762,
       "chunkTokens": {
-        "mean": 429,
-        "max": 676
+        "mean": 430,
+        "max": 512
       },
       "embedded": {
-        "documents": 188,
-        "chunks": 1225,
-        "tokens": 647542,
+        "documents": 181,
+        "chunks": 1762,
+        "tokens": 938831,
         "costUSD": 0,
-        "ms": 42320
+        "ms": 59000
       },
       "stores": {
         "pgvector": {
-          "written": 188,
+          "written": 181,
           "skipped": 0,
           "deleted": 0,
-          "writeMs": 941,
-          "indexMs": 349,
-          "totalChunks": 1225,
-          "bytes": 21282816
+          "writeMs": 1466,
+          "indexMs": 614,
+          "totalChunks": 1762,
+          "bytes": 29278208
         },
         "qdrant": {
-          "written": 188,
+          "written": 181,
           "skipped": 0,
           "deleted": 0,
-          "writeMs": 1318,
-          "indexMs": 206,
-          "totalChunks": 1225,
-          "bytes": 21422080
+          "writeMs": 1777,
+          "indexMs": 209,
+          "totalChunks": 1762,
+          "bytes": 70676480
         }
       }
     },
     {
-      "collection": "k8s_1024",
+      "collection": "react_1024",
       "chunking": {
         "maxTokens": 1024,
         "overlapTokens": 128
       },
       "embeddingModel": "bge-m3",
-      "documents": 188,
-      "chunks": 624,
+      "documents": 181,
+      "chunks": 887,
       "chunkTokens": {
-        "mean": 842,
-        "max": 1023
+        "mean": 853,
+        "max": 1024
       },
       "embedded": {
-        "documents": 188,
-        "chunks": 624,
-        "tokens": 644082,
+        "documents": 181,
+        "chunks": 887,
+        "tokens": 935161,
         "costUSD": 0,
-        "ms": 44537
+        "ms": 60778
       },
       "stores": {
         "pgvector": {
-          "written": 188,
+          "written": 181,
           "skipped": 0,
           "deleted": 0,
-          "writeMs": 686,
-          "indexMs": 157,
-          "totalChunks": 624,
-          "bytes": 13271040
+          "writeMs": 921,
+          "indexMs": 290,
+          "totalChunks": 887,
+          "bytes": 17629184
         },
         "qdrant": {
-          "written": 188,
+          "written": 181,
           "skipped": 0,
           "deleted": 0,
-          "writeMs": 1174,
-          "indexMs": 106,
-          "totalChunks": 624,
-          "bytes": 14901248
+          "writeMs": 1358,
+          "indexMs": 211,
+          "totalChunks": 887,
+          "bytes": 47595520
         }
       }
     }

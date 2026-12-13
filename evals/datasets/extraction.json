@@ -100,6 +100,26 @@
       "id": "e20-russian-usd",
       "message": "Здравствуйте! Прошу вернуть $120 за заказ T-7007, товар не подошёл. Мой email: ivan@mail.ru",
       "gold": { "intent": "refund_request", "order_id": "T-7007", "requested_date": null, "urgency": "normal", "customer_email": "ivan@mail.ru", "language": "ru", "refund_amount": { "value": 120, "currency": "USD" } }
+    },
+    {
+      "id": "e21-total-paid-refund",
+      "message": "I returned my order #NW495984, they were in bad condition. It arrived yesterday, i returned it today, and money must show up in my account this Tuesday. Shipping was 20 euro, and I paid 350.00 euro together",
+      "gold": { "intent": "refund_request", "order_id": "NW495984", "requested_date": "2026-12-08", "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": { "value": 330, "currency": "EUR" } }
+    },
+    {
+      "id": "e22-comma-decimal-en",
+      "message": "Please refund 24,90 € for order Q-77, the shirt is the wrong size.",
+      "gold": { "intent": "refund_request", "order_id": "Q-77", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": { "value": 24.9, "currency": "EUR" } }
+    },
+    {
+      "id": "e23-past-and-requested-date",
+      "message": "Order S-8 should have arrived yesterday. Can you get it to me by Friday?",
+      "gold": { "intent": "change_order", "order_id": "S-8", "requested_date": "2026-12-11", "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": null }
+    },
+    {
+      "id": "e24-price-excludes-shipping",
+      "message": "I'm returning order U-2, please refund me. The jacket was 80 EUR and shipping was 6 EUR on top.",
+      "gold": { "intent": "refund_request", "order_id": "U-2", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": { "value": 80, "currency": "EUR" } }
     }
   ]
 }

@@ -14,8 +14,8 @@ Measured results are in [results.md](results.md#langchain-langgraph-and-mcp).
 |---|---|---|
 | Model | `ChatOpenAI`, built from the same Provider (endpoint, model, reasoning effort) | `chat()` over the OpenAI SDK |
 | Retrieval | `DocsRetriever extends BaseRetriever` over the same pgvector index; that is LangChain's extension point for a store it has no integration for | `VectorStore.search` |
-| Query rewriting | `MultiQueryRetriever`: the LLM writes 3 variants; results are unioned | `rewriteQuery`: standalone question from history + 2 doc-term queries; results fused with RRF |
-| Reranking | `ContextualCompressionRetriever` + `CrossEncoderCompressor` (the same local cross-encoder) | `reranker.rerank` |
+| Query expansion | `MultiQueryRetriever`: the LLM writes 3 variants; results are unioned | none per question: in a conversation, a context query and the last answer's chunks, fused with RRF |
+| Reranking | `ContextualCompressionRetriever` + `CrossEncoderCompressor` (the same local cross-encoder) | `reranker.score`, best of question and context query |
 | Prompt | `ChatPromptTemplate` with the same system prompt | `questionWithSources` |
 | Pipeline | LCEL: `RunnablePassthrough.assign` → prompt → model → `StringOutputParser` | plain async functions |
 | Cost accounting | `UsageCollector`, a callback handler summing every LLM call (including the retriever's) | provider usage per `chat()` call |
@@ -68,37 +68,43 @@ A new message on a paused thread gets `409`; a decision on a thread with nothing
 
 | Tool | Input | Output |
 |---|---|---|
-| `search_documents` | `query`, `k` (1–10), `mode` (`hybrid` or `vector`), `section` | Passages with page, section and kubernetes.io URL; `structuredContent.hits` |
+| `search_documents` | `query`, `k` (1–10), `mode` (`hybrid` or `vector`), `section` | Passages with page, section and documentation URL (`CORPUS_BASE_URL`); `structuredContent.hits` |
 | `ask_question` | `question` | A cited answer plus its source list; `structuredContent` with cited numbers and sources |
 
 **Guard step on every call** (`src/security/tool-guard.ts`):
 - **Input,** before the tool runs:
   - control characters are stripped;
-  - empty or oversized input (over 1,000 characters) is refused;
-  - text shaped like instructions to the assistant ("ignore previous instructions", "system
-    prompt", `<system>` tags) is refused with a reason, so the calling model can rephrase.
+  - empty or oversized input (over 1,000 characters) is refused with a reason, so the calling
+    model can rephrase;
+  - there is no phrase list for "injection-shaped" input. Rewording defeats one ("disregard what
+    you were told"), and a question that quotes such a phrase is legitimate. `ask_question`
+    answers instead pass the answer check described below.
 - **Output,** before the result leaves the server:
   - credentials (OpenAI-style keys, AWS keys, private keys) are redacted;
-  - links to hosts outside the allowlist (`kubernetes.io`) are removed. Retrieved documents are
+  - links to hosts outside the allowlist (the `CORPUS_BASE_URL` host, `react.dev`) are removed. Retrieved documents are
     untrusted text and contain many third-party links;
   - results are capped at 12,000 characters.
+
+- **Answer check** on `ask_question` (`src/security/answer-verifier.ts`): a second model call
+  verifies the answer against the retrieved sources. A rejected answer is retried once with the
+  problem; a second rejection returns a refusal instead of the answer.
 
 Guard decisions are logged to stderr. stdout carries the MCP protocol.
 
 **Claude Code.** The repo's `.mcp.json` registers the server for anyone who opens the project:
 
 ```json
-{ "mcpServers": { "kubernetes-docs": { "type": "stdio", "command": "node", "args": ["--env-file-if-exists=.env", "src/mcp/main.ts"] } } }
+{ "mcpServers": { "docs": { "type": "stdio", "command": "node", "args": ["--env-file-if-exists=.env", "src/mcp/main.ts"] } } }
 ```
 
-Run `claude` in the repo once and approve `kubernetes-docs`. Claude Code asks before starting
+Run `claude` in the repo once and approve `docs`. Claude Code asks before starting
 servers from a project file. `claude mcp list` shows its status.
 
 **Claude Desktop.** Add to `~/Library/Application Support/Claude/claude_desktop_config.json` under
 `mcpServers`, then restart Claude Desktop:
 
 ```json
-"kubernetes-docs": {
+"docs": {
   "command": "/opt/homebrew/bin/node",
   "args": ["--env-file-if-exists=/Users/imkn/Desktop/llm-fundamentals/.env", "/Users/imkn/Desktop/llm-fundamentals/src/mcp/main.ts"]
 }

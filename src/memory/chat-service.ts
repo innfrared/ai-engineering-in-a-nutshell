@@ -5,8 +5,11 @@ import { buildContext, type ContextLimits, type ContextReport } from "./context.
 import { extractFactUpdate, toFacts } from "./facts.ts";
 import type { MemoryStore } from "./store.ts";
 import { summarize } from "./summarizer.ts";
-import type { MemoryMode, Turn } from "./types.ts";
-import { extractCitations, type Citations, type Source } from "../rag/sources.ts";
+import type { MemoryMode, Turn, TurnSource } from "./types.ts";
+import { UNVERIFIED_DOCS_ANSWER } from "../rag/answer.ts";
+import { extractCitations, sourcesAsEvidence, type Citations, type Source } from "../rag/sources.ts";
+import type { AnswerCheck } from "../security/answer-verifier.ts";
+import { checkOutput, type OutputPolicy } from "../security/output-guard.ts";
 
 export const DEFAULT_SYSTEM_PROMPT = "You are a helpful assistant. Answer concisely, in at most about 120 words, unless the user asks for more.";
 
@@ -37,17 +40,24 @@ export interface TurnResult {
   citations: Citations;
   /** The queries retrieval actually ran (after rewriting). */
   searchQueries: string[];
+  /**
+   * Verdict on an answer given from documents; null when none was checked. When it failed, `reply`
+   * is the replacement text, and a streaming client must replace what it has shown.
+   */
+  verification: { ok: boolean; problem: string | null } | null;
 }
 
 /** Retrieval for answering from documents: finds sources for a question and formats the final message. */
 export interface KnowledgeProvider {
+  /** Finds the sources for a question; recent turns help resolve follow-ups such as "and then?". */
   retrieve(question: string, history: Turn[]): Promise<{ sources: Source[]; queries: string[]; costUSD: number }>;
+  /** Builds the final user message from the question and the sources that fit the budget. */
   render(question: string, sources: Source[]): string;
 }
 
 /** Structured events for logs and evals: one per turn, plus one per background memory task. */
 export type MemoryEvent =
-  | ({ event: "chat.turn"; userId: string; sessionId: string; tokensIn: number; tokensOut: number; costUSD: number; latencyMs: number; citedSources?: number; invalidCitations?: number } & ContextReport)
+  | ({ event: "chat.turn"; userId: string; sessionId: string; tokensIn: number; tokensOut: number; costUSD: number; latencyMs: number; citedSources?: number; invalidCitations?: number; verified?: boolean } & ContextReport)
   | { event: "memory.summary"; userId: string; sessionId: string; foldedMessages: number; summaryTokens?: number; costUSD: number; latencyMs: number; calls: number }
   | { event: "memory.facts"; userId: string; sessionId: string; upserted: string[]; removed: string[]; costUSD: number; latencyMs: number; invalid?: string }
   | { event: "memory.error"; userId: string; sessionId: string; task: string; message: string };
@@ -57,12 +67,18 @@ export interface ChatServiceOptions {
   provider: Provider;
   limits: ContextLimits;
   knowledge?: KnowledgeProvider;
+  /** Verifies answers given from documents against their sources. */
+  check?: AnswerCheck;
+  /** Deterministic check of answers given from documents, e.g. allowed link hosts. */
+  outputPolicy?: OutputPolicy;
   systemPrompt?: string;
   log?: (event: MemoryEvent) => void;
   now?: () => Date;
 }
 
 const MESSAGES_PER_TURN = 2;
+/** Replies are asked to stay around 120 words; the cap only stops runaway generation. */
+const MAX_REPLY_TOKENS = 1024;
 
 /**
  * Answers chat turns with short-term memory (recent turns plus a rolling summary) and long-term
@@ -78,21 +94,27 @@ export class ChatService {
   readonly #provider: Provider;
   readonly #limits: ContextLimits;
   readonly #knowledge?: KnowledgeProvider;
+  readonly #check?: AnswerCheck;
+  readonly #outputPolicy?: OutputPolicy;
   readonly #systemPrompt: string;
   readonly #log: (event: MemoryEvent) => void;
   readonly #now: () => Date;
   readonly #queues = new Map<string, Promise<void>>();
 
+  /** Takes the store, model, limits and optional retrieval and checks; applies defaults for the rest. */
   constructor(options: ChatServiceOptions) {
     this.#store = options.store;
     this.#provider = options.provider;
     this.#limits = options.limits;
     this.#knowledge = options.knowledge;
+    this.#check = options.check;
+    this.#outputPolicy = options.outputPolicy;
     this.#systemPrompt = options.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
     this.#log = options.log ?? (() => {});
     this.#now = options.now ?? (() => new Date());
   }
 
+  /** Answers one turn in its session's queue and schedules background upkeep right behind it. */
   async reply(request: TurnRequest): Promise<TurnResult> {
     const { userId, sessionId, mode = "summary", useFacts = true } = request;
     const learnFacts = request.learnFacts ?? useFacts;
@@ -119,6 +141,7 @@ export class ChatService {
     while (this.#queues.has(`${userId}:${sessionId}`)) await this.#queues.get(`${userId}:${sessionId}`);
   }
 
+  /** The turn itself: load memory, retrieve, build a prompt that fits, call the model, verify, store. */
   async #answer(req: TurnRequest & Required<Pick<TurnRequest, "mode" | "useFacts" | "useKnowledge">>): Promise<TurnResult> {
     const { userId, sessionId, message, mode } = req;
     const [session, facts] = await Promise.all([this.#store.loadSession(userId, sessionId), req.useFacts ? this.#store.loadFacts(userId) : []]);
@@ -149,16 +172,25 @@ export class ChatService {
       await this.#store.saveSummary(userId, sessionId, context.session.summary, context.session.summarizedCount);
     }
 
-    const r = await chat(this.#provider, { messages: context.messages }, { tag: `chat/${sessionId}`, onToken: req.onToken });
+    const r = await chat(this.#provider, { messages: context.messages, max_completion_tokens: MAX_REPLY_TOKENS }, { tag: `chat/${sessionId}`, onToken: req.onToken });
+    const verified = await this.#verify(message, context.knowledge, r.text);
+    const rejected = verified?.ok === false;
+    const reply = rejected ? UNVERIFIED_DOCS_ANSWER : r.text;
+    const citations = extractCitations(reply, context.knowledge);
+    // A rejected answer is not remembered, so it cannot steer later turns, their retrieval or the user's facts.
+    const sources = rejected ? [] : rememberedSources(citations.cited, context.knowledge);
     const at = this.#now().toISOString();
     const turns: Turn[] = [
       { role: "user", content: message, at },
-      { role: "assistant", content: r.text, at },
+      { role: "assistant", content: reply, at, ...(sources.length && { sources }) },
     ];
     await this.#store.appendTurns(userId, sessionId, turns);
 
-    const usage = { promptTokens: r.usage?.prompt_tokens ?? 0, completionTokens: r.usage?.completion_tokens ?? 0, costUSD: (r.costUSD ?? 0) + summaryCost + retrieved.costUSD };
-    const citations = extractCitations(r.text, context.knowledge);
+    const usage = {
+      promptTokens: r.usage?.prompt_tokens ?? 0,
+      completionTokens: r.usage?.completion_tokens ?? 0,
+      costUSD: (r.costUSD ?? 0) + summaryCost + retrieved.costUSD + (verified?.costUSD ?? 0),
+    };
     this.#log({
       event: "chat.turn",
       userId,
@@ -169,10 +201,21 @@ export class ChatService {
       latencyMs: r.latencyMs,
       ...context.report,
       ...(knowledge && { citedSources: citations.cited.length, invalidCitations: citations.invalid.length }),
+      ...(verified && { verified: verified.ok }),
     });
-    return { reply: r.text, usage, latencyMs: r.latencyMs, context: context.report, sources: context.knowledge, citations, searchQueries: retrieved.queries };
+    const verification = verified && { ok: verified.ok, problem: verified.problem };
+    return { reply, usage, latencyMs: r.latencyMs, context: context.report, sources: context.knowledge, citations, searchQueries: retrieved.queries, verification };
   }
 
+  /** Output policy, then the answer check, for answers given from documents. Null when there is nothing to check. */
+  async #verify(question: string, sources: Source[], answer: string) {
+    if (sources.length === 0) return null;
+    const blocked = this.#outputPolicy ? checkOutput(answer, this.#outputPolicy) : null;
+    if (blocked) return { ok: false, problem: blocked, costUSD: 0 };
+    return this.#check ? this.#check({ question, evidence: sourcesAsEvidence(sources), answer }) : null;
+  }
+
+  /** Background upkeep after a turn: fold old turns into the summary and learn facts, in parallel. */
   async #maintain(userId: string, sessionId: string, mode: MemoryMode, learnFrom: string | null): Promise<void> {
     const tasks: Promise<void>[] = [];
     if (mode === "summary") tasks.push(this.#guard(userId, sessionId, "summary", () => this.#foldOldTurns(userId, sessionId)));
@@ -192,6 +235,7 @@ export class ChatService {
     this.#log({ event: "memory.summary", userId, sessionId, foldedMessages: overflow, costUSD: s.costUSD, latencyMs: s.latencyMs, calls: s.calls });
   }
 
+  /** Asks the model which facts the message adds or retracts, then saves and deletes them. */
   async #learnFacts(userId: string, sessionId: string, message: string): Promise<void> {
     const existing = await this.#store.loadFacts(userId);
     const x = await extractFactUpdate(this.#provider, message, existing, `memory.facts/${sessionId}`);
@@ -211,6 +255,7 @@ export class ChatService {
     }
   }
 
+  /** Runs `task` after everything already queued for `key`, so a session's work never interleaves. */
   #enqueue<T>(key: string, task: () => Promise<T>): Promise<T> {
     const previous = this.#queues.get(key) ?? Promise.resolve();
     const result = previous.then(task);
@@ -224,4 +269,12 @@ export class ChatService {
     });
     return result;
   }
+}
+
+/**
+ * The chunks a follow-up question should be able to return to: the ones the answer cited, or, when
+ * it cited none, the two best-ranked ones it was shown.
+ */
+function rememberedSources(cited: Source[], shown: Source[]): TurnSource[] {
+  return (cited.length ? cited : shown.slice(0, 2)).map(({ id, docPath, title, section, headings, text }) => ({ id, docPath, title, section, headings, text }));
 }

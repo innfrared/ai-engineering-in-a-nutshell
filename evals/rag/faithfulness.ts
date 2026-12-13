@@ -18,13 +18,18 @@ Split the answer into atomic factual claims. Skip citation markers, hedges, and 
 For each claim decide whether the sources state it or directly imply it. General knowledge that the sources do not contain counts as unsupported, even if it is true.`;
 
 export interface Faithfulness {
-  /** Share of claims supported by the sources; null when the answer makes no claims (e.g. it declines). */
   score: number | null;
   claims: { claim: string; supported: boolean }[];
   costUSD: number;
 }
 
-/** Claim-level faithfulness: what fraction of the answer's factual claims the retrieved sources support. */
+/**
+ * Measures how grounded an answer is: a judge model splits it into atomic factual claims and checks
+ * each against the sources the answer was given. `score` is the share of supported claims, or null
+ * when the answer makes no claims, for example when it says the sources do not cover the question.
+ * True general knowledge the sources do not contain counts as unsupported, because a RAG answer
+ * should come from the documents, not from the model's memory.
+ */
 export async function judgeFaithfulness(judge: Provider, question: string, answer: string, sources: Source[], tag: string): Promise<Faithfulness> {
   const r = await chat(
     judge,

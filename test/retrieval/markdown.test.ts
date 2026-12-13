@@ -26,4 +26,31 @@ describe("cleanMarkdown", () => {
     ].join("\n");
     expect(cleanMarkdown(raw)).toBe("A Pod runs on a node.\n\nDrain nodes carefully.\n\n## What's next");
   });
+
+  it("drops MDX layout tags, heading anchors and hidden code, keeping JSX inside code", () => {
+    const raw = [
+      "<Intro>",
+      "",
+      "State is a component's memory.",
+      "",
+      "</Intro>",
+      "",
+      "## Adding state {/*adding-state*/}",
+      "",
+      "<Sandpack>",
+      "",
+      "```js src/App.js active",
+      "<Suspense>",
+      "  <Gallery />",
+      "</Suspense>",
+      "```",
+      "",
+      "```json package.json hidden",
+      '{ "private": true }',
+      "```",
+      "",
+      "</Sandpack>",
+    ].join("\n");
+    expect(cleanMarkdown(raw)).toBe("State is a component's memory.\n\n## Adding state\n\n```js\n<Suspense>\n  <Gallery />\n</Suspense>\n```");
+  });
 });

@@ -10,6 +10,9 @@ import { writeTrace } from "./trace.ts";
 /** Request body without the fields owned by the provider or by this module. */
 export type ChatParams = Omit<ChatCompletionStreamParams, "model" | "stream_options">;
 
+/** Output cap for calls that set none. Reasoning tokens count towards it, so it leaves room for thinking. */
+export const DEFAULT_MAX_OUTPUT_TOKENS = 4096;
+
 export interface ChatOptions {
   /** Receives each content token as it streams in. */
   onToken?: (token: string) => void;
@@ -47,12 +50,17 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
   let ttftMs: number | null = null;
   let usage: CompletionUsage | undefined;
 
+  // OpenAI's current models take max_completion_tokens and reject max_tokens; Ollama ignores
+  // max_completion_tokens and only honours max_tokens. Callers use the OpenAI name. Every call is
+  // capped, so a model caught in a repetition loop stops instead of generating forever.
+  const { max_completion_tokens: maxOutput = DEFAULT_MAX_OUTPUT_TOKENS, ...rest } = params;
   const response = await provider.client.chat.completions.create(
     {
       model: provider.model,
       ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
       ...(provider.temperature !== undefined && { temperature: provider.temperature }),
-      ...params,
+      ...rest,
+      ...(provider.local ? { max_tokens: maxOutput } : { max_completion_tokens: maxOutput }),
       stream: true,
       // Streamed responses only carry token counts when this is set.
       stream_options: { include_usage: true },
@@ -94,11 +102,11 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
     ...(ttftMs !== null && { completionStartTime: new Date(startTime.getTime() + ttftMs) }),
     model: completion.model,
     modelParameters: {
-      ...(params.max_completion_tokens != null && { max_tokens: params.max_completion_tokens }),
+      ...(maxOutput !== null && { max_tokens: maxOutput }),
       ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
       ...(provider.temperature !== undefined && { temperature: provider.temperature }),
     },
-    input: params.tools ? { messages: params.messages, tools: params.tools } : params.messages,
+    input: rest.tools ? { messages: rest.messages, tools: rest.tools } : rest.messages,
     output: completion.choices[0]?.message,
     ...(usage && {
       usageDetails: {

@@ -2,10 +2,16 @@ import type { CompletionUsage } from "openai/resources/completions";
 
 /**
  * USD per 1M tokens, standard tier.
- * Source: https://developers.openai.com/api/docs/pricing (checked 2026-12-05).
- * Prices change; update this table when they do.
+ * Source: https://developers.openai.com/api/docs/pricing (checked 2026-12-13).
+ * Prices change; update this table when they do. gpt-6 models are priced higher for long-context
+ * requests; these are the short-context rates, which cover every prompt in this project.
+ * gpt-5-mini and gpt-5-nano were shut down on 2026-12-11; they stay here to price the results
+ * recorded with them.
  */
 export const PRICES: Record<string, { input: number; cachedInput: number; output: number }> = {
+  "gpt-6-luna": { input: 0.1, cachedInput: 0.01, output: 0.5 },
+  "gpt-6.1-terra": { input: 1.0, cachedInput: 0.05, output: 5.0 },
+  "gpt-6.2-sol": { input: 2.0, cachedInput: 0.1, output: 10.0 },
   "gpt-5-nano": { input: 0.05, cachedInput: 0.005, output: 0.4 },
   "gpt-5-mini": { input: 0.25, cachedInput: 0.025, output: 2.0 },
   "gpt-5.4-nano": { input: 0.2, cachedInput: 0.02, output: 1.25 },

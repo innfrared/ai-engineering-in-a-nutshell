@@ -1,6 +1,6 @@
 # Answering from documents (RAG)
 
-`POST /chat` answers questions about the indexed Kubernetes documentation. It retrieves chunks
+`POST /chat` answers questions about the indexed React documentation. It retrieves chunks
 with the semantic search from [retrieval.md](retrieval.md), cites them, and streams the answer.
 It keeps the chat memory from [memory.md](memory.md): recent turns, rolling summary and
 long-term facts. Measured results are in [results.md](results.md#answering-from-documents-rag).
@@ -8,43 +8,46 @@ long-term facts. Measured results are in [results.md](results.md#answering-from-
 ## Trying it
 
 ```sh
-docker compose up -d && ./scripts/fetch-k8s-docs.sh && npm run ingest
+docker compose up -d && ./scripts/fetch-react-docs.sh && npm run ingest
 npm run serve
 
 curl -N localhost:8787/chat -H 'content-type: application/json' -d '{
   "userId": "ani", "sessionId": "s1", "stream": true,
-  "message": "When I delete a pod, how long does Kubernetes wait before killing its containers?" }'
+  "message": "Why does my useState initializer run twice?" }'
 ```
 
 With `"stream": true` the response is Server-Sent Events:
 
 ```
 event: session  data: {"sessionId":"s1"}
-event: sources  data: [{"n":1,"docPath":"workloads/pods/pod-termination.md","title":"Termination of Pods","headings":["Pod Termination Flow"],"url":"https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/"}, …]
-event: delta    data: When you delete a Pod, Kubernetes waits for the grace period…
+event: sources  data: [{"n":1,"docPath":"reference/react/useState.md","title":"useState","headings":["Reference","`useState(initialState)`","Returns"],"url":"https://react.dev/reference/react/useState/"}, …]
+event: delta    data: In **Strict Mode**, React calls your `useState` initializer function **twice**…
 event: delta    data: …
 event: done     data: {"citations":{"cited":[1],"invalid":[]},"searchQueries":[…],"usage":{…},"context":{…}}
 ```
 
 The sources arrive before the first token, so a client can render the reference list while the
 answer streams in. Without `stream`, the same fields come back as one JSON object. A follow-up
-such as `"And how do I change that?"` in the same session gets rewritten into a self-contained
-search query using the conversation. Set `"useKnowledge": false` to chat without retrieval.
+such as `"And how do I change that?"` in the same session is searched together with the previous
+question and the topics of the last answer, without any extra model call. Set
+`"useKnowledge": false` to chat without retrieval.
 
 ## How a question is answered
 
 1. **Memory.** The session's recent turns, summary and the user's facts are loaded, exactly as in
    plain chat.
-2. **Rewrite** (`src/rag/query-rewriter.ts`). One small structured call returns:
-   - the question made self-contained ("that" becomes "the pod deletion grace period");
-   - up to two queries in the documentation's own terms ("terminationGracePeriodSeconds").
-
-   If the call fails, retrieval falls back to the question as asked.
-3. **Search.** Hybrid search runs for every query, with 20 candidates each, all queries embedded
-   in one batch. The lists are fused with reciprocal rank fusion.
+2. **Queries, no model call** (`src/rag/retriever.ts`). The question as asked, plus, in a
+   conversation, a context query: the question followed by the last two user messages and the
+   titles of the chunks the last answer cited. The question comes first, so if the text is cut,
+   context goes before the question does.
+3. **Search and carry-over.** Hybrid search runs for each query, with 20 candidates each, both
+   embedded in one batch. The chunks the last answer cited join the candidates, because a
+   follow-up is most often about the same material. Everything is fused with reciprocal rank
+   fusion.
 4. **Rerank** (`src/rag/reranker.ts`). A cross-encoder, `bge-reranker-v2-m3` running locally
-   through ONNX Runtime, scores each (query, chunk) pair together and keeps the top 5. It reads
-   all the queries, so one weak rewrite cannot derail it.
+   through ONNX Runtime, scores each candidate against the question and against the context
+   query, and keeps the higher score; the top 5 go to the model. A standalone question or a change
+   of topic is won by the question alone, a follow-up by its context.
 5. **Prompt.** The system prompt (fixed) tells the model to:
    - use only the sources;
    - cite every statement as `[n]`;
@@ -83,9 +86,10 @@ search query using the conversation. Set `"useKnowledge": false` to chat without
 
 ## Evaluation (`npm run eval:rag`)
 
-The golden set (`evals/datasets/rag-golden.json`) has 20 questions about the Kubernetes concept
-docs, each with one or two expected source documents. It was written and frozen before any
-retrieval improvement was tried.
+The golden set (`evals/datasets/rag-golden.json`) has 20 questions about the React docs, each
+with one or two expected source documents. It was written and frozen before any retrieval change
+was tried on this corpus. The earlier Kubernetes set, and the results measured with it, are in
+`evals/datasets/k8s` and `evals/results/k8s`.
 
 Per question and retrieval variant:
 
@@ -98,16 +102,17 @@ Per question and retrieval variant:
 | cites expected | The answer cites at least one expected source |
 | invalid citations | `[n]` markers that match no source |
 
-`--no-answers` computes only the retrieval metrics (local models and one cheap rewrite call per
-question). The full run answers every question with the real chat pipeline, from that variant's
+`--no-answers` computes only the retrieval metrics, with local models only. Two-turn follow-up
+cases (`evals/datasets/rag-followups.json`) are scored in the same run, including changes of
+topic where the previous turn must not pull retrieval back. The full run answers every question with the real chat pipeline, from that variant's
 retrieval.
 
 ## Costs and limits
 
-- **Latency is the price of quality.** Reranking 20 candidates on the CPU takes about 3.5 s, and
-  rewriting adds about 3.5 s for a gpt-5-mini round trip (3.4–3.7 s across runs). A GPU, a smaller cross-encoder, fewer
-  candidates or a faster rewrite model would cut both.
+- **Latency is the price of quality.** Reranking 20 candidates on the CPU takes about 3.5 s, and a
+  follow-up reranks twice (question and context query). A GPU, a smaller cross-encoder or fewer
+  candidates would cut it. There is no model call before the answer.
 - **The judge is a model.** Faithfulness measures support by the retrieved text, not correctness.
   An answer that refuses scores "n/a", not 1.
-- **Single-turn golden set.** Follow-up resolution through rewriting is covered by a unit test and
-  shown live above, but not scored at scale.
+- **Small follow-up set.** Nine two-turn cases cover follow-ups and changes of topic; enough to
+  catch regressions, not a benchmark.

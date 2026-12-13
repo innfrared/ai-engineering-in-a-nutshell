@@ -8,7 +8,7 @@ describe("POST /chat with stream: true", () => {
   it("sends session, sources, deltas and done as Server-Sent Events", async () => {
     const store = new InMemoryStore();
     const { provider } = fakeProvider((req) => (req.messages[0].content.startsWith("You maintain") ? say('{"upsert":[],"remove":[]}') : say("Thirty seconds [1].")));
-    const source = { n: 1, docPath: "a.md", title: "A", headings: ["H"], text: "t", url: "https://x/a/" };
+    const source = { n: 1, id: "a#0", section: "s", docPath: "a.md", title: "A", headings: ["H"], text: "t", url: "https://x/a/" };
     const chat = new ChatService({
       store,
       provider,

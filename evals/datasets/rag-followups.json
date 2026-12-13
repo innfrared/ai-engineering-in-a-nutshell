@@ -1,0 +1,15 @@
+{
+  "corpus": "React docs (reactjs/react.dev@3d9862b, src/content/learn and src/content/reference)",
+  "note": "Two-turn conversations. The history question is asked first; the expected sources are for the second question. follow-up: only answerable with the previous turn; topic-switch: a new subject, where the previous turn must not pull retrieval back.",
+  "questions": [
+    { "id": "f01", "kind": "follow-up", "history": ["What does useMemo do?"], "question": "Should I add it everywhere?", "expectedSources": ["reference/react/useMemo.md"] },
+    { "id": "f02", "kind": "follow-up", "history": ["How do I create a context in React?"], "question": "How can a nested component change its value?", "expectedSources": ["reference/react/useContext.md"] },
+    { "id": "f03", "kind": "follow-up", "history": ["What is useTransition for?"], "question": "Can I use it to update a controlled text input?", "expectedSources": ["reference/react/useTransition.md"] },
+    { "id": "f04", "kind": "follow-up", "history": ["How do I fetch data inside an Effect?"], "question": "How do I stop an old response from overwriting a newer one?", "expectedSources": ["reference/react/useEffect.md", "learn/synchronizing-with-effects.md"] },
+    { "id": "f05", "kind": "follow-up", "history": ["What does memo do?"], "question": "Why does it still re-render when I pass it a function?", "expectedSources": ["reference/react/memo.md", "reference/react/useCallback.md"] },
+    { "id": "f06", "kind": "follow-up", "history": ["What is a ref in React?"], "question": "Can I read it during rendering?", "expectedSources": ["learn/referencing-values-with-refs.md", "reference/react/useRef.md"] },
+    { "id": "f07", "kind": "follow-up", "history": ["What does Suspense do?"], "question": "How do I stop it from hiding content that is already on screen?", "expectedSources": ["reference/react/Suspense.md"] },
+    { "id": "f08", "kind": "topic-switch", "history": ["What does useMemo do?"], "question": "How do I render a list of items from an array?", "expectedSources": ["learn/rendering-lists.md"] },
+    { "id": "f09", "kind": "topic-switch", "history": ["How do I create a context in React?"], "question": "How do I add React to an existing website?", "expectedSources": ["learn/add-react-to-an-existing-project.md"] }
+  ]
+}

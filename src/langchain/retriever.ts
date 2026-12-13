@@ -2,7 +2,7 @@ import { type BaseDocumentCompressor } from "@langchain/core/retrievers/document
 import { BaseRetriever, type BaseRetrieverInput } from "@langchain/core/retrievers";
 import { Document } from "@langchain/core/documents";
 import type { Embedder } from "../embeddings/embedder.ts";
-import type { Reranker } from "../rag/reranker.ts";
+import { rerank, type Reranker } from "../rag/reranker.ts";
 import type { VectorStore } from "../retrieval/store.ts";
 import type { SearchHit, SearchMode } from "../retrieval/types.ts";
 
@@ -51,6 +51,6 @@ export class CrossEncoderCompressor implements BaseDocumentCompressor {
   async compressDocuments(documents: Document[], query: string): Promise<Document[]> {
     // MultiQueryRetriever may return the same chunk from several queries.
     const unique = [...new Map(documents.map((d) => [d.metadata.id as string, d])).values()];
-    return (await this.#reranker.rerank(query, unique.map(toHit), this.#topK)).map(toDocument);
+    return (await rerank(this.#reranker, query, unique.map(toHit), this.#topK)).map(toDocument);
   }
 }

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { createRetriever, fuseRankings } from "../../src/rag/retriever.ts";
+import type { Turn } from "../../src/memory/types.ts";
 import type { Reranker } from "../../src/rag/reranker.ts";
+import { contextQuery, createRetriever, fuseRankings, type RetrievalOptions } from "../../src/rag/retriever.ts";
 import type { VectorStore } from "../../src/retrieval/store.ts";
 import type { SearchHit, SearchQuery } from "../../src/retrieval/types.ts";
 import { fakeEmbedder } from "../support/fake-embedder.ts";
-import { fakeProvider, say } from "../support/fake-provider.ts";
 
 const hit = (id: string): SearchHit => ({ id, docPath: `${id}.md`, title: id, section: "s", headings: [], text: `text ${id}`, score: 0 });
 
@@ -21,42 +21,76 @@ function scriptedStore(results: Record<string, string[]>): VectorStore & { queri
   } as unknown as VectorStore & { queries: SearchQuery[] };
 }
 
+/** A reranker that scores by a table of query → chunk id → score, recording each query it saw. */
+function scriptedReranker(table: Record<string, Record<string, number>>) {
+  const seen: string[] = [];
+  const reranker: Reranker = { score: async (query, hits) => (seen.push(query), hits.map((h) => table[query]?.[h.id] ?? 0)) };
+  return { reranker, seen };
+}
+
+const options: RetrievalOptions = { k: 2, mode: "hybrid", rerank: true, context: true, candidates: 10 };
+const storageTurn: Turn[] = [
+  { role: "user", content: "What is a StorageClass?", at: "" },
+  { role: "assistant", content: "…", at: "", sources: [{ id: "sc", docPath: "storage-classes.md", title: "Storage Classes", section: "storage", headings: ["Default StorageClass"], text: "…" }] },
+];
+
 describe("fuseRankings", () => {
-  it("ranks chunks found by several queries above chunks found by one", () => {
+  it("ranks chunks found by several lists above chunks found by one", () => {
     const fused = fuseRankings([[hit("a"), hit("b")], [hit("c"), hit("b")]]);
     expect(fused.map((h) => h.id)).toEqual(["b", "a", "c"]);
   });
 });
 
+describe("contextQuery", () => {
+  it("puts the question first, then previous questions and the last answer's topics", () => {
+    expect(contextQuery("Can I make one the default?", storageTurn)).toBe("Can I make one the default?\nWhat is a StorageClass?\nStorage Classes › Default StorageClass");
+  });
+  it("is null without a conversation", () => expect(contextQuery("What is a pod?", [])).toBeNull());
+});
+
 describe("createRetriever", () => {
-  const rewriteAnswer = JSON.stringify({ standalone: "How do I change the grace period?", searchQueries: ["terminationGracePeriodSeconds"] });
-
-  it("searches with the rewritten queries, fuses them and reranks with all queries", async () => {
-    const store = scriptedStore({ "How do I change the grace period?": ["x", "y"], terminationGracePeriodSeconds: ["y", "z"] });
-    const seen: string[] = [];
-    const reranker: Reranker = { rerank: async (q, hits, k) => (seen.push(q), [...hits].reverse().slice(0, k)) };
-    const retrieve = createRetriever({ embedder: fakeEmbedder(), store, collection: "c", provider: fakeProvider([say(rewriteAnswer)]).provider, reranker, domain: "docs" });
-
-    const r = await retrieve("And how do I change that?", [], { k: 2, mode: "hybrid", rewrite: true, rerank: true, candidates: 10 });
-
-    expect(r.queries).toEqual(["How do I change the grace period?", "terminationGracePeriodSeconds"]);
-    expect(store.queries.map((q) => q.k)).toEqual([10, 10]);
-    expect(seen).toEqual(["How do I change the grace period?\nterminationGracePeriodSeconds"]);
-    expect(r.hits.map((h) => h.id)).toEqual(["z", "x"]);
+  it("searches the question alone when there is no conversation", async () => {
+    const store = scriptedStore({ "What is a pod?": ["p", "q"] });
+    const { reranker, seen } = scriptedReranker({});
+    const r = await createRetriever({ embedder: fakeEmbedder(), store, collection: "c", reranker })("What is a pod?", [], options);
+    expect(r.queries).toEqual(["What is a pod?"]);
+    expect(seen).toEqual(["What is a pod?"]);
+    expect(r.hits.map((h) => h.id)).toEqual(["p", "q"]);
   });
 
-  it("falls back to the original question when rewriting fails", async () => {
-    const store = scriptedStore({ "what is a pod?": ["p"] });
-    const retrieve = createRetriever({ embedder: fakeEmbedder(), store, collection: "c", provider: fakeProvider([say("not json")]).provider, domain: "docs" });
-    const r = await retrieve("what is a pod?", [], { k: 3, mode: "vector", rewrite: true, rerank: false, candidates: 10 });
-    expect(r.queries).toEqual(["what is a pod?"]);
-    expect(r.hits.map((h) => h.id)).toEqual(["p"]);
+  it("finds a follow-up through the context query and the last answer's chunks", async () => {
+    const question = "Can I make one the default?";
+    const withContext = contextQuery(question, storageTurn)!;
+    const store = scriptedStore({ [question]: ["noise"], [withContext]: ["sc-intro"] });
+    const { reranker, seen } = scriptedReranker({ [question]: { noise: 1 }, [withContext]: { sc: 9, "sc-intro": 5 } });
+
+    const r = await createRetriever({ embedder: fakeEmbedder(), store, collection: "c", reranker })(question, storageTurn, { ...options, k: 3 });
+
+    expect(store.queries.map((q) => q.text)).toEqual([question, withContext]);
+    expect(seen).toEqual([question, withContext]);
+    expect(r.hits.map((h) => h.id)).toEqual(["sc", "noise", "sc-intro"]);
+  });
+
+  it("keeps the question's best match first after a change of topic", async () => {
+    const question = "How should I store database passwords?";
+    const withContext = contextQuery(question, storageTurn)!;
+    const store = scriptedStore({ [question]: ["secret"], [withContext]: ["sc-intro"] });
+    const { reranker } = scriptedReranker({ [question]: { secret: 8, sc: -2, "sc-intro": -3 }, [withContext]: { secret: 4, sc: 1, "sc-intro": 2 } });
+    const r = await createRetriever({ embedder: fakeEmbedder(), store, collection: "c", reranker })(question, storageTurn, { ...options, k: 1 });
+    expect(r.hits.map((h) => h.id)).toEqual(["secret"]);
+  });
+
+  it("ignores the conversation when context is off", async () => {
+    const store = scriptedStore({ "Can I make one the default?": ["x"] });
+    const { reranker, seen } = scriptedReranker({});
+    const r = await createRetriever({ embedder: fakeEmbedder(), store, collection: "c", reranker })("Can I make one the default?", storageTurn, { ...options, context: false });
+    expect(seen).toEqual(["Can I make one the default?"]);
+    expect(r.hits.map((h) => h.id)).toEqual(["x"]);
   });
 
   it("asks only for k results when there is nothing to fuse or rerank", async () => {
     const store = scriptedStore({ q: ["a", "b", "c", "d"] });
-    const retrieve = createRetriever({ embedder: fakeEmbedder(), store, collection: "c", provider: fakeProvider([]).provider, domain: "docs" });
-    const r = await retrieve("q", [], { k: 2, mode: "hybrid", rewrite: false, rerank: false, candidates: 20 });
+    const r = await createRetriever({ embedder: fakeEmbedder(), store, collection: "c" })("q", [], { k: 2, mode: "hybrid", rerank: false, context: false, candidates: 20 });
     expect(store.queries[0]!.k).toBe(2);
     expect(r.hits).toHaveLength(2);
   });

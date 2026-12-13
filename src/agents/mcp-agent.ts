@@ -5,7 +5,7 @@ import type { ChatOpenAI } from "@langchain/openai";
 import { createAgent, toolCallLimitMiddleware } from "langchain";
 import { PROJECT_ROOT } from "../config/paths.ts";
 
-const SYSTEM_PROMPT = `You answer questions about Kubernetes using the kubernetes-docs tools.
+const SYSTEM_PROMPT = `You answer questions using the documentation tools.
 - Break a multi-part question into focused sub-questions and use one tool call per sub-question; do not repeat a call you have already made.
 - Prefer ask_question for answers and search_documents to locate material.
 - Answer only from what the tools returned, keep the citations' page names, and say which part you could not answer if a tool limit stops you.`;
@@ -38,7 +38,7 @@ export interface AgentAnswer {
 export async function createMcpAgent(options: McpAgentOptions) {
   const client = new MultiServerMCPClient({
     mcpServers: {
-      "kubernetes-docs": {
+      docs: {
         transport: "stdio",
         command: process.execPath,
         args: [`--env-file-if-exists=${join(PROJECT_ROOT, ".env")}`, join(PROJECT_ROOT, "src/mcp/main.ts")],

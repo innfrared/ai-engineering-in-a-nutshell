@@ -30,6 +30,18 @@ describe("chat()", () => {
     expect(requests[1]).not.toHaveProperty("reasoning_effort");
     expect(requests[1]).not.toHaveProperty("temperature");
   });
+
+  it("sends the output limit under the name each provider honours", async () => {
+    const hosted = fakeProvider([say("a")]);
+    await chat(hosted.provider, { messages: [{ role: "user", content: "x" }], max_completion_tokens: 50 });
+    expect(hosted.requests[0]).toMatchObject({ max_completion_tokens: 50 });
+    expect(hosted.requests[0]).not.toHaveProperty("max_tokens");
+
+    const local = fakeProvider([say("a")], { local: true });
+    await chat(local.provider, { messages: [{ role: "user", content: "x" }], max_completion_tokens: 50 });
+    expect(local.requests[0]).toMatchObject({ max_tokens: 50 });
+    expect(local.requests[0]).not.toHaveProperty("max_completion_tokens");
+  });
 });
 
 describe("costUSD()", () => {

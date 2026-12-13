@@ -34,7 +34,7 @@ export const Ticket = z.object({
   customer_email: email.nullable(),
   language: z.string().regex(/^[a-z]{2}$/).describe("ISO 639-1 code of the message language"),
   refund_amount: z
-    .object({ value: z.number(), currency: z.string().regex(/^[A-Z]{3}$/).describe("ISO 4217") })
+    .object({ value: z.number().positive(), currency: z.string().regex(/^[A-Z]{3}$/).describe("ISO 4217") })
     .nullable(),
 });
 

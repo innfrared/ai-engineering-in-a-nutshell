@@ -3,16 +3,9 @@ import pgvector from "pgvector/pg";
 import { candidatesFor, RRF_K, type CollectionStats, type VectorStore } from "./store.ts";
 import type { Chunk, SearchHit, SearchQuery } from "./types.ts";
 
-/** HNSW parameters shared with the Qdrant store, so the two backends are compared like for like. */
 const HNSW = { m: 16, efConstruction: 100, efSearch: 100 };
-
-/**
- * Keyword search ignores query terms found in more than this share of chunks. Postgres ranking
- * (ts_rank_cd) has no inverse document frequency, so without pruning, words like "node" or "run"
- * (in ~45% of Kubernetes chunks) outweigh the rare terms that identify the right document.
- */
 const MAX_DOCUMENT_FREQUENCY = 0.2;
-/** Terms found in at most this many chunks are always kept, so small collections are not pruned empty. */
+const ALWAYS_KEEP_UP_TO = 10;
 
 const table = (collection: string) => {
   if (!/^[a-z0-9_]+$/.test(collection)) throw new Error(`Invalid collection name "${collection}"`);
@@ -20,9 +13,25 @@ const table = (collection: string) => {
 };
 
 /**
- * Postgres with pgvector: one table per collection, holding chunk text, metadata, the embedding
- * and a generated full-text vector. Vector search uses an HNSW index on cosine distance; keyword
- * search uses a GIN index on the tsvector; hybrid search fuses both rankings in one SQL query.
+ * The Postgres + pgvector backend: one table per collection holding each chunk's text, metadata,
+ * embedding and a generated full-text vector in which the title and headings weigh more than the
+ * body. Ingestion fills it through replaceDocument (one transaction per document) and finalize
+ * builds the indexes after the load, which is faster than maintaining them row by row: HNSW for
+ * cosine distance, GIN for full text, B-trees for the document and section filters.
+ *
+ * Search is a single SQL statement per query. Vector mode orders by cosine distance through the
+ * HNSW index. Hybrid mode takes the vector and keyword candidates and fuses them with RRF, breaking
+ * ties by id so results are deterministic. The keyword side matches any query term (requiring all
+ * of them would match almost nothing for natural questions), but leaves out terms that appear in
+ * more than MAX_DOCUMENT_FREQUENCY of the chunks: Postgres ranking has no inverse document
+ * frequency, so without pruning, common words outweigh the rare ones that identify a document.
+ * Term frequencies are recomputed by finalize; terms found in at most ALWAYS_KEEP_UP_TO chunks are
+ * always kept, so small collections are not pruned empty.
+ *
+ * HNSW parameters match the Qdrant store, so the two are compared like for like. Every pooled
+ * connection sets ef_search and iterative scanning up front, so a search is one round trip and a
+ * filtered HNSW scan keeps going until it has k matching rows. Vectors are written as text and
+ * never read back, so no pgvector type parser is registered on the pool.
  */
 export class PgVectorStore implements VectorStore {
   readonly backend = "pgvector" as const;
@@ -32,8 +41,6 @@ export class PgVectorStore implements VectorStore {
     this.#pool = new pg.Pool({
       connectionString,
       max: 10,
-      // Search settings per connection, so a search is one round trip. relaxed_order lets a
-      // filtered HNSW scan continue until enough rows pass the filter (pgvector >= 0.8).
       options: `-c hnsw.ef_search=${HNSW.efSearch} -c hnsw.iterative_scan=relaxed_order`,
     });
   }
@@ -42,7 +49,6 @@ export class PgVectorStore implements VectorStore {
     const t = table(collection);
     const client = await this.#pool.connect();
     try {
-      // Vectors are only written (as text via pgvector.toSql) and never read back, so no type parser is registered.
       await client.query("CREATE EXTENSION IF NOT EXISTS vector");
       if (rebuild) await client.query(`DROP TABLE IF EXISTS ${t}, ${t}_terms`);
       await client.query(`
@@ -58,7 +64,6 @@ export class PgVectorStore implements VectorStore {
           content      text NOT NULL,
           tokens       int  NOT NULL,
           embedding    vector(${dimensions}) NOT NULL,
-          -- Title and headings weigh more than body text in keyword ranking.
           tsv tsvector GENERATED ALWAYS AS (
             setweight(to_tsvector('english', title || ' ' || heading_path), 'A') ||
             setweight(to_tsvector('english', content), 'B')
@@ -107,13 +112,11 @@ export class PgVectorStore implements VectorStore {
     return rows.map((r) => ({ id: r.id as string, docHash: r.doc_hash as string, text: r.content as string }));
   }
 
-  /** Index builds are faster after a bulk load than row by row during it. */
   async finalize(collection: string): Promise<{ indexMs: number }> {
     const t = table(collection);
     const started = performance.now();
     await this.#pool.query(`CREATE INDEX IF NOT EXISTS ${t}_embedding ON ${t} USING hnsw (embedding vector_cosine_ops) WITH (m = ${HNSW.m}, ef_construction = ${HNSW.efConstruction})`);
     await this.#pool.query(`CREATE INDEX IF NOT EXISTS ${t}_tsv ON ${t} USING gin (tsv)`);
-    // Per-term document frequencies for keyword-query pruning, refreshed after every load.
     await this.#pool.query(`DROP TABLE IF EXISTS ${t}_terms`);
     await this.#pool.query(`CREATE TABLE ${t}_terms AS SELECT word, ndoc FROM ts_stat('SELECT tsv FROM ${t}')`);
     await this.#pool.query(`ALTER TABLE ${t}_terms ADD PRIMARY KEY (word)`);
@@ -125,7 +128,6 @@ export class PgVectorStore implements VectorStore {
     const t = table(collection);
     const client = await this.#pool.connect();
     try {
-      // Exact search disables index scans for this query only, which needs a transaction.
       if (q.exact) await client.query("BEGIN; SET LOCAL enable_indexscan = off");
       const params: unknown[] = [pgvector.toSql(q.vector), q.k];
       const where = q.filter?.section ? `WHERE section = $${params.push(q.filter.section)}` : "";
@@ -140,13 +142,11 @@ export class PgVectorStore implements VectorStore {
                SELECT id, row_number() OVER (ORDER BY distance) AS rank
                FROM (SELECT id, embedding <=> $1 AS distance FROM ${t} ${where} ORDER BY distance LIMIT $${params.push(candidatesFor(q.k))}) v
              ),
-             -- Any query term may match (OR), ranked by cover density; AND would match almost nothing
-             -- for natural questions. Terms too common to discriminate are left out (see above).
              keyword_query AS (
                SELECT to_tsquery('simple', coalesce(string_agg(quote_literal(term.word), ' | '), '')) AS query
                FROM unnest(tsvector_to_array(to_tsvector('english', $${params.push(q.text)}))) AS lexeme(word)
                JOIN ${t}_terms term USING (word)
-               WHERE term.ndoc <= greatest(10, ${MAX_DOCUMENT_FREQUENCY} * (SELECT count(*) FROM ${t}))
+               WHERE term.ndoc <= greatest(${ALWAYS_KEEP_UP_TO}, ${MAX_DOCUMENT_FREQUENCY} * (SELECT count(*) FROM ${t}))
              ),
              keyword_hits AS (
                SELECT id, row_number() OVER (ORDER BY ts_rank_cd(tsv, query) DESC) AS rank
@@ -158,7 +158,6 @@ export class PgVectorStore implements VectorStore {
                     coalesce(1.0 / (${RRF_K} + v.rank), 0) + coalesce(1.0 / (${RRF_K} + k.rank), 0) AS score
              FROM vector_hits v FULL OUTER JOIN keyword_hits k USING (id)
              JOIN ${t} c USING (id)
-             -- Equal RRF scores are common; break ties by id so results are deterministic.
              ORDER BY score DESC, c.id LIMIT $2`;
 
       const { rows } = await client.query(sql, params);

@@ -1,65 +1,65 @@
 {
-  "corpus": "kubernetes/website@1ca71da, content/en/docs/concepts (scripts/fetch-k8s-docs.sh)",
+  "corpus": "reactjs/react.dev@3d9862b, src/content/learn and src/content/reference (scripts/fetch-react-docs.sh)",
   "queries": [
     {
-      "id": "q01-drain-replicas",
-      "query": "How can I keep at least a few replicas of my app running while nodes are drained for maintenance?",
+      "id": "q01-reset-on-switch",
+      "query": "My form keeps the old input after the user switches to a different profile; how do I start it fresh for each profile?",
       "kind": "paraphrase",
-      "relevant": ["workloads/pods/disruptions.md"]
+      "relevant": ["learn/preserving-and-resetting-state.md", "learn/you-might-not-need-an-effect.md"]
     },
     {
-      "id": "q02-pdb-keyword",
-      "query": "PodDisruptionBudget maxUnavailable",
+      "id": "q02-layout-effect",
+      "query": "useLayoutEffect measure tooltip height before paint",
       "kind": "identifier",
-      "relevant": ["workloads/pods/disruptions.md"]
+      "relevant": ["reference/react/useLayoutEffect.md"]
     },
     {
-      "id": "q03-node-out-of-memory",
-      "query": "What does the kubelet do when a node runs low on memory or disk space?",
+      "id": "q03-theme-deep",
+      "query": "Give deeply nested components the current theme without passing it through every level in between",
       "kind": "paraphrase",
-      "relevant": ["scheduling-eviction/node-pressure-eviction.md"]
+      "relevant": ["learn/passing-data-deeply-with-context.md", "reference/react/useContext.md"]
     },
     {
-      "id": "q04-agent-every-node",
-      "query": "Run exactly one copy of a log collection agent on every machine in the cluster",
+      "id": "q04-skip-rerender",
+      "query": "Stop a child from rendering again when the parent renders but the child's props are the same",
       "kind": "paraphrase",
-      "relevant": ["workloads/controllers/daemonset.md"]
+      "relevant": ["reference/react/memo.md"]
     },
     {
-      "id": "q05-stable-identity",
-      "query": "Each replica needs a stable hostname and its own persistent disk that survives rescheduling",
+      "id": "q05-latest-value-in-effect",
+      "query": "Read the latest value inside an effect without the effect reconnecting every time that value changes",
       "kind": "paraphrase",
-      "relevant": ["workloads/controllers/statefulset.md"]
+      "relevant": ["learn/separating-events-from-effects.md", "reference/react/useEffectEvent.md"]
     },
     {
-      "id": "q06-passwords",
-      "query": "Where should database passwords and API tokens go instead of being baked into the container image?",
-      "kind": "paraphrase",
-      "relevant": ["configuration/secret.md", "security/secrets-good-practices.md"]
-    },
-    {
-      "id": "q07-restrict-traffic",
-      "query": "Only allow my frontend pods to talk to the backend pods and block everything else",
-      "kind": "paraphrase",
-      "relevant": ["services-networking/network-policies.md"]
-    },
-    {
-      "id": "q08-externalname",
-      "query": "ExternalName CNAME",
+      "id": "q06-flush-sync",
+      "query": "flushSync scroll to the new item after state update",
       "kind": "identifier",
-      "relevant": ["services-networking/service.md"]
+      "relevant": ["reference/react-dom/flushSync.md", "learn/manipulating-the-dom-with-refs.md"]
     },
     {
-      "id": "q09-dedicated-nodes",
-      "query": "Keep ordinary workloads off machines that are reserved for GPU jobs",
+      "id": "q07-code-splitting",
+      "query": "Load a heavy component's code only when it is first shown, with a spinner meanwhile",
       "kind": "paraphrase",
-      "relevant": ["scheduling-eviction/taint-and-toleration.md", "scheduling-eviction/assign-pod-node.md"]
+      "relevant": ["reference/react/lazy.md", "reference/react/Suspense.md"]
     },
     {
-      "id": "q10-liveness",
-      "query": "livenessProbe failureThreshold restart a deadlocked container",
+      "id": "q08-external-store",
+      "query": "useSyncExternalStore subscribe getSnapshot",
       "kind": "identifier",
-      "relevant": ["workloads/pods/probes.md", "workloads/pods/pod-lifecycle.md"]
+      "relevant": ["reference/react/useSyncExternalStore.md"]
+    },
+    {
+      "id": "q09-responsive-typing",
+      "query": "Typing in the search box lags because the filtered list below is slow to render",
+      "kind": "paraphrase",
+      "relevant": ["reference/react/useDeferredValue.md", "reference/react/useTransition.md"]
+    },
+    {
+      "id": "q10-exhaustive-deps",
+      "query": "exhaustive-deps React Hook useEffect has a missing dependency",
+      "kind": "identifier",
+      "relevant": ["reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md", "learn/removing-effect-dependencies.md"]
     }
   ]
 }

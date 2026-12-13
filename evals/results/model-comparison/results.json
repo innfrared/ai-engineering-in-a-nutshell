@@ -1,366 +1,384 @@
 {
-  "date": "2026-12-05T18:54:44.171Z",
+  "date": "2026-12-13T10:44:56.819Z",
   "runs": 3,
   "models": {
     "local": "local:qwen3:8b (reasoning none)",
-    "hosted": "hosted:gpt-5-mini (reasoning minimal)",
+    "hosted": "hosted:gpt-6-luna (reasoning none)",
     "judge": "hosted:gpt-5.4-mini (reasoning low)"
   },
   "rows": [
     {
       "id": "factual",
+      "prompt": "What is the capital of Australia, and why isn't it Sydney? Answer in 2-3 sentences.",
+      "reference": "Canberra. It was purpose-built as a compromise because Sydney and Melbourne were rivals for the role when Australia federated (1901); the site was chosen in 1908 and Parliament moved there in 1927.",
       "summary": {
         "local": {
-          "ttftMs": 46.36779099999967,
-          "latencyMs": 2405.859708000001,
+          "ttftMs": 48.91883400000006,
+          "latencyMs": 2495.8940000000002,
           "latencyRangeMs": [
-            1933.381792,
-            2406.176125
+            1357.875709,
+            2670.2955420000017
           ],
-          "tokensPerSecond": 23.73392322157295,
+          "tokensPerSecond": 22.844551164324436,
           "outputTokens": 56,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 1057.2062079999996,
-          "latencyMs": 1681.2998329999991,
+          "ttftMs": 1092.814457999999,
+          "latencyMs": 1318.8193329999995,
           "latencyRangeMs": [
-            1568.422541,
-            1928.3747500000009
+            1248.2633330000008,
+            2689.7554169999985
           ],
-          "tokensPerSecond": 90.14973466072907,
-          "outputTokens": 54,
-          "costUSD": 0.00011925
-        }
-      },
-      "verdict": {
-        "winner": "hosted",
-        "consistent": true,
-        "reasons": [
-          "Both answers correctly identify Canberra and explain that it was chosen as a compromise between Sydney and Melbourne rather than Sydney itself. B is slightly closer to the reference because it includes the 1908 selection and the purpose-built neutral-site explanation in a concise 2-sentence form, matching the prompt better.",
-          "Both answers correctly identify Canberra and explain that Sydney was not chosen because Canberra was a compromise/neutral site between Sydney and Melbourne. Answer A is slightly closer to the reference because it includes the 1908 selection detail and the purpose-built inland neutral-site rationale, while still staying within the 2-3 sentence limit."
-        ],
-        "costUSD": 0.0017475
-      },
-      "answers": {
-        "local": "The capital of Australia is Canberra. It wasn't Sydney because a compromise was reached between the cities of Sydney and Melbourne, which were both strong contenders. Canberra was chosen as a neutral location to serve as the capital, and it was specifically designed and built for this purpose.",
-        "hosted": "The capital of Australia is Canberra. It was chosen as a compromise location in 1908 to resolve rivalry between Sydney and Melbourne, and was purpose-built inland to be a neutral site and avoid favoring either major city."
-      }
-    },
-    {
-      "id": "trick-reasoning",
-      "summary": {
-        "local": {
-          "ttftMs": 70.43987500000003,
-          "latencyMs": 3764.383708000001,
-          "latencyRangeMs": [
-            3586.039458000003,
-            3876.2936670000017
-          ],
-          "tokensPerSecond": 23.28135020129852,
-          "outputTokens": 86,
-          "costUSD": 0
-        },
-        "hosted": {
-          "ttftMs": 978.4948750000003,
-          "latencyMs": 1434.1387920000016,
-          "latencyRangeMs": [
-            1339.4832500000011,
-            1459.1519169999992
-          ],
-          "tokensPerSecond": 120.70829423582506,
-          "outputTokens": 66,
-          "costUSD": 0.00014825
-        }
-      },
-      "verdict": {
-        "winner": "hosted",
-        "consistent": true,
-        "reasons": [
-          "Both answers give the correct cost of $0.05. Answer B better matches the prompt’s request for an answer and a one-line justification, while Answer A is correct but split into two lines and slightly less aligned with the format request.",
-          "Both answers get the correct value $0.05. Answer A better matches the prompt’s instruction for a one-line justification and is clear and concise; Answer B is also correct but is formatted as multiple lines and is slightly less aligned with the requested format."
-        ],
-        "costUSD": 0.001869
-      },
-      "answers": {
-        "local": "The ball costs $0.05.  \nJustification: Let the ball's cost be $x$. Then the bat costs $x + 1.00$. The equation $x + (x + 1.00) = 1.10$ simplifies to $2x + 1.00 = 1.10$, so $x = 0.05$.",
-        "hosted": "The ball costs $0.05. Reason: If the ball is $0.05 and the bat $1.05, their total is $1.10 and the bat is $1.00 more than the ball."
-      }
-    },
-    {
-      "id": "time-arithmetic",
-      "summary": {
-        "local": {
-          "ttftMs": 62.35399999999936,
-          "latencyMs": 3323.1639580000046,
-          "latencyRangeMs": [
-            3229.1222500000003,
-            3382.790166999999
-          ],
-          "tokensPerSecond": 24.73038065055324,
-          "outputTokens": 81,
-          "costUSD": 0
-        },
-        "hosted": {
-          "ttftMs": 1121.856166999998,
-          "latencyMs": 1297.0657920000012,
-          "latencyRangeMs": [
-            1032.9536660000012,
-            3169.1487080000006
-          ],
-          "tokensPerSecond": 123.99823486741207,
-          "outputTokens": 28,
-          "costUSD": 0.00007075
+          "tokensPerSecond": 154.86391609915455,
+          "outputTokens": 41,
+          "costUSD": 0.000025
         }
       },
       "verdict": {
         "winner": "tie",
         "consistent": false,
         "reasons": [
-          "Both answers give the correct arrival time of 02:25 the next day. Answer B matches the reference exactly and is clear and concise. Answer A is also correct, but its step breakdown is unnecessary and slightly less direct.",
-          "Both answers arrive at the correct time, 02:25 the next day, and both explicitly mention that it is the next day. Answer B is more explanatory, but Answer A is equally correct and fully satisfies the prompt. There is no meaningful difference in adherence or correctness."
+          "Both answers identify Canberra as the capital and correctly explain that it was chosen as a compromise between Sydney and Melbourne rather than Sydney itself. Answer B is slightly closer to the reference in being concise and accurately describing Canberra as a purpose-built seat of government, while staying within the 2–3 sentence limit. Answer A is also correct, but B is a bit clearer and tighter.",
+          "Both answers are factually correct and follow the 2-3 sentence limit. Answer B more directly explains why it wasn't Sydney by stating the compromise between Sydney and Melbourne and that Canberra was chosen as a neutral purpose-built capital, matching the reference slightly better."
         ],
-        "costUSD": 0.002127
+        "costUSD": 0.0021795
+      },
+      "answers": {
+        "local": "The capital of Australia is Canberra. It wasn't Sydney because a compromise was reached between the cities of Sydney and Melbourne, which were both strong contenders. Canberra was chosen as a neutral location to serve as the capital, and it was specifically designed and built for this purpose.",
+        "hosted": "The capital of Australia is Canberra. It was chosen as a compromise between Sydney and Melbourne, which both competed to be the national capital, and was established as a purpose-built seat of government."
+      }
+    },
+    {
+      "id": "trick-reasoning",
+      "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Give the answer and a one-line justification.",
+      "reference": "$0.05 (ball x, bat x+1.00, 2x+1.00=1.10). The intuitive $0.10 is wrong.",
+      "summary": {
+        "local": {
+          "ttftMs": 72.47970799999894,
+          "latencyMs": 3945.776582999999,
+          "latencyRangeMs": [
+            3867.0097080000014,
+            4134.094458
+          ],
+          "tokensPerSecond": 22.203307098684505,
+          "outputTokens": 86,
+          "costUSD": 0
+        },
+        "hosted": {
+          "ttftMs": 721.7157079999961,
+          "latencyMs": 1111.6502919999984,
+          "latencyRangeMs": [
+            808.8872080000001,
+            1174.266125000002
+          ],
+          "tokensPerSecond": 110.95326688025078,
+          "outputTokens": 30,
+          "costUSD": 0.0000215
+        }
+      },
+      "verdict": {
+        "winner": "tie",
+        "consistent": false,
+        "reasons": [
+          "Both answers are mathematically correct and match the reference $0.05. However, the prompt asked for the answer and a one-line justification; Answer B fits that format more closely with a single-line explanation, while Answer A uses two lines. Clarity is comparable, though B’s formatting is a bit awkward.",
+          "Both answers give the correct value, $0.05, matching the reference. B is slightly better because it includes a clear one-line mathematical justification that directly shows why the intuitive $0.10 is wrong, while A is correct but less explicit."
+        ],
+        "costUSD": 0.00216
+      },
+      "answers": {
+        "local": "The ball costs $0.05.  \nJustification: Let the ball's cost be $x$. Then the bat costs $x + 1.00$. The equation $x + (x + 1.00) = 1.10$ simplifies to $2x + 1.00 = 1.10$, so $x = 0.05$.",
+        "hosted": "The ball costs **$0.05**. Together, the ball and bat cost $0.05 + $1.05 = $1.10, and the bat costs $1.00 more."
+      }
+    },
+    {
+      "id": "time-arithmetic",
+      "prompt": "A train departs at 22:35 and the journey takes 3 hours 50 minutes. At what time does it arrive? Mention if it is the next day.",
+      "reference": "02:25 the next day.",
+      "summary": {
+        "local": {
+          "ttftMs": 51.16070800000307,
+          "latencyMs": 3568.5371670000022,
+          "latencyRangeMs": [
+            3560.4158330000064,
+            3643.4480829999957
+          ],
+          "tokensPerSecond": 23.02001875795038,
+          "outputTokens": 81,
+          "costUSD": 0
+        },
+        "hosted": {
+          "ttftMs": 556.5816670000058,
+          "latencyMs": 636.5512090000047,
+          "latencyRangeMs": [
+            629.4021670000002,
+            812.4581250000047
+          ],
+          "tokensPerSecond": 165.83793763940793,
+          "outputTokens": 15,
+          "costUSD": 0.0000134
+        }
+      },
+      "verdict": {
+        "winner": "tie",
+        "consistent": false,
+        "reasons": [
+          "Both answers are correct, but B matches the reference exactly and is more concise. A is also correct, but adds unnecessary step-by-step working.",
+          "Both answers correctly compute the arrival time as 02:25 the next day, matching the reference. Answer A is concise and directly states the result; Answer B is also correct and adds a brief step-by-step explanation. Since both are equally correct and satisfy the prompt, neither is clearly better."
+        ],
+        "costUSD": 0.0015225
       },
       "answers": {
         "local": "The train departs at **22:35** and the journey takes **3 hours 50 minutes**.\n\n- **22:35 + 3 hours = 1:35 (next day)**  \n- **1:35 + 50 minutes = 2:25**\n\n**Arrival time: 2:25 (next day)**.",
-        "hosted": "22:35 + 3 h 50 min = 02:25 the next day."
+        "hosted": "It arrives at **02:25 the next day**."
       }
     },
     {
       "id": "coding",
+      "prompt": "Write a TypeScript `debounce` function with correct generic types that preserves the argument types of the wrapped function. Code only, no explanation.",
+      "reference": "Generic over the argument tuple (e.g. <A extends unknown[]>(fn: (...args: A) => void, ms: number) => (...args: A) => void), clears the previous timer with clearTimeout and schedules a new setTimeout on each call; no `any`.",
       "summary": {
         "local": {
-          "ttftMs": 50.58320800000365,
-          "latencyMs": 3522.288332999997,
+          "ttftMs": 52.060459000000264,
+          "latencyMs": 3583.881334000005,
           "latencyRangeMs": [
-            3274.5655000000042,
-            3704.5223750000005
+            3539.287040999996,
+            3634.603833000001
           ],
-          "tokensPerSecond": 23.907560409526475,
+          "tokensPerSecond": 23.50062558028226,
           "outputTokens": 83,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 1043.7799579999992,
-          "latencyMs": 4471.5854999999865,
+          "ttftMs": 716.7737909999996,
+          "latencyMs": 1258.7151659999945,
           "latencyRangeMs": [
-            2228.5678329999937,
-            6171.745999999999
+            1219.907290999996,
+            1889.0783749999973
           ],
-          "tokensPerSecond": 124.79211954166385,
-          "outputTokens": 336,
-          "costUSD": 0.00068525
+          "tokensPerSecond": 143.8513026794702,
+          "outputTokens": 78,
+          "costUSD": 0.0000443
         }
       },
       "verdict": {
         "winner": "hosted",
         "consistent": true,
         "reasons": [
-          "Both answers violate the reference’s “no any” requirement. However, A is less correct because it gives the debounced function a non-void return type even though the wrapper never returns the wrapped function’s result, and it uses a browser-specific timer type. B better preserves the argument types, correctly clears and reschedules the timeout, and has a more accurate debounced signature, despite still using any and adding extra methods not requested.",
-          "Answer A is closer to the reference: it clears the previous timer, schedules a new timeout, and preserves the wrapped function’s argument tuple via Parameters<F>. However, it still violates the reference by using any and adds extra cancel/flush behavior not requested. Answer B is less correct because its declared return type is wrong for a debounced function, and it also uses any and window-specific timing APIs."
+          "B matches the reference more closely: it is generic over the wrapped function's argument tuple via `Parameters<T>`, uses `clearTimeout`/`setTimeout` correctly, and avoids `any`. A violates the reference by using `any` and has an incorrect return type annotation for the debounced wrapper. B also follows the prompt's code-only requirement sufficiently.",
+          "Answer A is closer to the reference: it clears the previous timeout and schedules a new one, and it preserves the wrapped function’s argument tuple via Parameters<T>. However, it still uses `any` in the generic constraint, which violates the reference’s “no any” requirement. Answer B also uses `any`, but it is less correct because it gives the debounced wrapper an incorrect `ReturnType<T>` return type instead of `void`, so it does not match the intended debounce signature."
         ],
-        "costUSD": 0.00378
+        "costUSD": 0.0025320000000000004
       },
       "answers": {
         "local": "```ts\nfunction debounce<T extends (...args: any[]) => any>(func: T, delay: number): (...args: Parameters<T>) => ReturnType<T> {\n  let timeoutId: number | null = null;\n  return (...args: Parameters<T>) => {\n    clearTimeout(timeoutId);\n    timeoutId = window.setTimeout(() => {\n      func(...args);\n    }, delay);\n  };\n}\n```",
-        "hosted": "type DebouncedFunction<F extends (...args: any[]) => any> = {\n  (...args: Parameters<F>): void;\n  cancel(): void;\n  flush(): ReturnType<F> | undefined;\n};\n\nexport function debounce<F extends (...args: any[]) => any>(\n  func: F,\n  wait: number\n): DebouncedFunction<F> {\n  let timer: ReturnType<typeof setTimeout> | undefined;\n  let lastArgs: Parameters<F> | undefined;\n  let lastThis: any;\n  let result: ReturnType<F> | undefined;\n\n  const debounced = function (this: any, ...args: Parameters<F>): void {\n    lastArgs = args;\n    lastThis = this;\n    if (timer !== undefined) {\n      clearTimeout(timer);\n    }\n    timer = setTimeout(() => {\n      timer = undefined;\n      result = func.apply(lastThis, lastArgs as Parameters<F>);\n      lastArgs = undefined;\n      lastThis = undefined;\n    }, wait);\n  } as DebouncedFunction<F>;\n\n  debounced.cancel = () => {\n    if (timer !== undefined) {\n      clearTimeout(timer);\n      timer = undefined;\n    }\n    lastArgs = undefined;\n    lastThis = undefined;\n  };\n\n  debounced.flush = () => {\n    if (timer !== undefined && lastArgs !== undefined) {\n      clearTimeout(timer);\n      timer = undefined;\n      result = func.apply(lastThis, lastArgs as Parameters<F>);\n      lastArgs = undefined;\n      lastThis = undefined;\n      return result;\n    }\n    return result;\n  };\n\n  return debounced;\n}"
+        "hosted": "function debounce<T extends (...args: any[]) => void>(\n  fn: T,\n  delay: number\n): (...args: Parameters<T>) => void {\n  let timeout: ReturnType<typeof setTimeout>;\n\n  return (...args: Parameters<T>): void => {\n    clearTimeout(timeout);\n    timeout = setTimeout(() => fn(...args), delay);\n  };\n}"
       }
     },
     {
       "id": "debugging",
+      "prompt": "What does this print and why? How do you fix it?\n\nfor (var i = 0; i < 3; i++) { setTimeout(() => console.log(i)); }",
+      "reference": "Prints 3, 3, 3: `var` is function-scoped so all callbacks share one i, which is 3 when they run. Fix with `let` (new binding per iteration) or an IIFE/closure.",
       "summary": {
         "local": {
-          "ttftMs": 76.19449999999779,
-          "latencyMs": 20908.55579099999,
+          "ttftMs": 86.13779099998646,
+          "latencyMs": 21054.177083000002,
           "latencyRangeMs": [
-            20838.925583000004,
-            20990.34554200001
+            21004.407999999996,
+            21736.660500000013
           ],
-          "tokensPerSecond": 24.721153440368305,
+          "tokensPerSecond": 24.60543992671959,
           "outputTokens": 515,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 1369.239042000001,
-          "latencyMs": 5002.88608299999,
+          "ttftMs": 756.0264589999861,
+          "latencyMs": 1296.6649169999873,
           "latencyRangeMs": [
-            3612.1753749999916,
-            21409.282041999977
+            1107.52354200001,
+            1310.953165999992
           ],
-          "tokensPerSecond": 90.24336749723551,
-          "outputTokens": 319,
-          "costUSD": 0.0006535
+          "tokensPerSecond": 226.87520699890666,
+          "outputTokens": 110,
+          "costUSD": 0.0000612
         }
       },
       "verdict": {
         "winner": "hosted",
         "consistent": true,
         "reasons": [
-          "Both answers correctly explain that the code prints 3, 3, 3 because `var` is function-scoped and the callbacks all read the same `i` after the loop finishes. Both also give a correct `let`-based fix and a closure/IIFE fix. However, Answer A includes an incorrect fix using `const` in a `for` loop (`for (const i = 0; i < 3; i++)`), which is invalid because `const` cannot be incremented. Answer B stays correct throughout and adds an extra valid way to pass arguments to `setTimeout`.",
-          "Answer A matches the reference: it says the code prints 3, 3, 3 because `var` is function-scoped and all callbacks share the same `i`, and it gives valid fixes with `let` or an IIFE/closure. Answer B is mostly right, but it includes an incorrect fix using `for (const i = 0; i < 3; i++)`, which is invalid because `const` cannot be incremented in a `for` loop like that. So A is more correct and aligned with the prompt."
+          "B matches the reference exactly: it says the code prints 3, 3, 3 because var is function-scoped and all callbacks share the same i, and it fixes it with let. A is mostly correct but includes an incorrect fix using `const` in a standard `for` loop, which would not work because `i` is incremented.",
+          "Answer A matches the reference: it says the code prints 3, 3, 3 because `var` is function-scoped and all callbacks share the same `i`, and it fixes it with `let` or a closure. Answer B is mostly right but includes an incorrect fix using `const` in a `for` loop, which is invalid because `i` is incremented, so that makes it less correct than A."
         ],
-        "costUSD": 0.003411
+        "costUSD": 0.002784
       },
       "answers": {
         "local": "**What does this print and why?**\n\nThis code will print:\n\n```\n3\n3\n3\n```\n\n**Why?**\n\nBecause of how JavaScript handles **closures** and **asynchronous execution**.\n\n- The `for` loop runs synchronously, and `i` is incremented from `0` to `2`.\n- However, the `setTimeout` is asynchronous, and the `console.log(i)` inside the `setTimeout` is executed **after** the loop completes.\n- By the time the `setTimeout` callbacks are executed, the loop has already finished, and `i` is now `3`.\n- All three `setTimeout` callbacks reference the same `i` variable, which has the final value of `3`.\n\n**How do you fix it?**\n\nTo capture the current value of `i` in each iteration, you need to create a **new closure** for each iteration. You can do this by using an **IIFE (Immediately Invoked Function Expression)** or by using `let` instead of `var` in the loop.\n\n### ✅ Fix 1: Use `let` instead of `var`\n```javascript\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n```\n\n**Why it works:**  \n`let` creates a new binding for `i` in each iteration of the loop, so each `setTimeout` captures the correct value of `i`.\n\n### ✅ Fix 2: Use an IIFE (Immediately Invoked Function Expression)\n```javascript\nfor (var i = 0; i < 3; i++) {\n  (function(i) {\n    setTimeout(() => console.log(i));\n  })(i);\n}\n```\n\n**Why it works:**  \nEach iteration creates a new function scope with its own `i`, so each `setTimeout` captures the correct value.\n\n### ✅ Fix 3: Use `const` with a closure\n```javascript\nfor (const i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n```\n\n**Why it works:**  \n`const` also creates a new binding for `i` in each iteration, similar to `let`.\n\n---\n\n**Summary:**\n- The original code prints `3` three times because of **late binding** of the `i` variable.\n- Use `let` or an IIFE to fix the issue and get the expected output of `0`, `1`, `2`.",
-        "hosted": "What it prints\n- It prints the number 3 three times (each on its own line).\n\nWhy that happens\n- var is function-scoped, not block-scoped. The loop runs and increments the same i variable from 0 up to 3. The setTimeout callbacks are scheduled but run later (after the synchronous loop finishes). By the time they execute, the loop has completed and i === 3, so each callback logs 3.\n\nHow to fix it\nYou have several options to capture the loop value for each callback:\n\n1) Use let (block-scoped)\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n- Output: 0, 1, 2 (each printed by its own callback)\n\n2) Create a closure (IIFE) to capture current i\nfor (var i = 0; i < 3; i++) {\n  (function (j) {\n    setTimeout(() => console.log(j));\n  })(i);\n}\n- Output: 0, 1, 2\n\n3) Pass i as an argument to setTimeout (supported by browsers/node)\nfor (var i = 0; i < 3; i++) {\n  setTimeout((j) => console.log(j), 0, i);\n}\n- Output: 0, 1, 2\n\nPick the approach that fits your environment; using let is the simplest and most idiomatic in modern JavaScript."
+        "hosted": "It prints:\n\n```text\n3\n3\n3\n```\n\n`var` is function-scoped, so all three callbacks close over the same `i`. The loop finishes and sets `i` to `3` before the scheduled callbacks run; each then reads that same value.\n\nUse `let` to create a new loop variable for each iteration:\n\n```js\nfor (let i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i));\n}\n```\n\nThis prints `0`, `1`, and `2` (in that order)."
       }
     },
     {
       "id": "summarize",
+      "prompt": "Summarize in exactly one sentence:\n\nThe city council voted 7-2 on Tuesday to convert the downtown parking garage on Elm Street into a mixed-use building with 120 affordable apartments and ground-floor retail. Supporters argued the city faces a severe housing shortage and that the garage has been under 40% occupied since 2021. Opponents, including two local business associations, warned that removing 600 parking spaces would hurt shops on Main Street. Construction is expected to begin next spring and take about two years.",
+      "reference": "One sentence covering: council approved (7-2) converting the Elm Street garage into 120 affordable apartments plus retail, despite business concerns about lost parking; construction starts next spring.",
       "summary": {
         "local": {
-          "ttftMs": 52.83858300000429,
-          "latencyMs": 2217.450374999986,
+          "ttftMs": 80.28812499999185,
+          "latencyMs": 2125.029957999999,
           "latencyRangeMs": [
-            1405.7048339999747,
-            2320.9318330000096
+            2065.3868750000256,
+            2267.715999999986
           ],
-          "tokensPerSecond": 21.222999983502163,
+          "tokensPerSecond": 22.74895720412151,
           "outputTokens": 46,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 1582.1401250000054,
-          "latencyMs": 2049.8453330000048,
+          "ttftMs": 512.0337080000027,
+          "latencyMs": 791.8313330000092,
           "latencyRangeMs": [
-            1638.2839159999858,
-            2294.415666999994
+            718.6416250000184,
+            1000.8775000000023
           ],
-          "tokensPerSecond": 137.3634042197884,
-          "outputTokens": 72,
-          "costUSD": 0.00017625
+          "tokensPerSecond": 175.12657585995896,
+          "outputTokens": 49,
+          "costUSD": 0.0000374
         }
       },
       "verdict": {
         "winner": "hosted",
         "consistent": true,
         "reasons": [
-          "Answer B includes all of the reference’s key points: the 7-2 approval, the Elm Street garage conversion into 120 affordable apartments with retail, the business concern about lost parking, and the construction timeline. Answer A is accurate but omits the construction start next spring, which is explicitly part of the reference. Both are one sentence, so B is more complete and closer to the target summary.",
-          "Answer A matches the reference more closely: it includes the 7-2 approval, the Elm Street garage conversion, 120 affordable apartments plus retail, the parking-loss concern, and the construction timeline. Answer B is a correct but much less complete summary and omits the construction start next spring, which is part of the reference. Both are one sentence, so correctness is the main differentiator."
+          "Both answers are one sentence and capture the core council vote and redevelopment plan, but B is closer to the reference because it also includes the construction timeline starting next spring. A omits that key detail, so B is more correct and complete.",
+          "Answer A captures the council vote, the Elm Street garage conversion into 120 affordable apartments with retail, the parking/business concern, and the construction timeline, matching the reference more completely. Answer B is accurate but omits the expected start date and duration, so it is less faithful to the source despite being one sentence."
         ],
-        "costUSD": 0.0021314999999999997
+        "costUSD": 0.0018614999999999999
       },
       "answers": {
         "local": "The city council voted 7-2 to convert the Elm Street parking garage into a mixed-use building with 120 affordable apartments and retail space, despite opposition concerns about reduced parking and its impact on Main Street businesses.",
-        "hosted": "The city council voted 7-2 to convert the underused Elm Street parking garage into a mixed-use building with 120 affordable apartments and ground-floor retail, prompting supporters to cite a housing shortage and low garage occupancy while opponents warned the loss of 600 parking spaces would harm Main Street businesses, with construction set to start next spring and take about two years."
+        "hosted": "The city council voted 7-2 to replace an underused downtown garage with 120 affordable apartments and ground-floor retail, despite concerns that removing 600 parking spaces could hurt local businesses, with construction expected to begin next spring and last about two years."
       }
     },
     {
       "id": "format-following",
+      "prompt": "List exactly three fruits that are red when ripe, in lowercase, comma-separated, with no other text, punctuation or explanation.",
+      "reference": "Exactly three red fruits, lowercase, comma-separated, nothing else (e.g. `strawberry, cherry, raspberry`). Any extra text is a failure.",
       "summary": {
         "local": {
-          "ttftMs": 26.221292000001995,
-          "latencyMs": 165.8217500000028,
+          "ttftMs": 43.40404200000921,
+          "latencyMs": 268.49620900000446,
           "latencyRangeMs": [
-            165.29099999999744,
-            260.82091699997545
+            227.26008299997193,
+            281.56058299998404
           ],
-          "tokensPerSecond": 57.30640224690348,
+          "tokensPerSecond": 42.40774398059075,
           "outputTokens": 8,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 837.6739159999997,
-          "latencyMs": 917.875,
+          "ttftMs": 595.1892499999958,
+          "latencyMs": 632.4376659999834,
           "latencyRangeMs": [
-            864.5323749999807,
-            1052.095250000013
+            569.4916249999951,
+            644.1799579999933
           ],
-          "tokensPerSecond": 241.58099663490827,
-          "outputTokens": 16,
-          "costUSD": 0.00004425
+          "tokensPerSecond": 193.47797827604424,
+          "outputTokens": 8,
+          "costUSD": 0.000008900000000000001
         }
       },
       "verdict": {
-        "winner": "local",
+        "winner": "tie",
         "consistent": true,
         "reasons": [
-          "Answer A matches the required format and gives three clearly red fruits in lowercase with only commas separating them. Answer B also has the right general format, but 'apple' is less clearly a fruit that is red when ripe, making it weaker against the reference.",
-          "Both answers have exactly three lowercase fruit names and are comma-separated. However, B matches the reference examples directly with three clearly red fruits, while A includes \"apple,\" which is less clearly a red fruit in the generic sense and is a weaker fit to the prompt."
+          "Both answers follow the required format exactly: three lowercase fruit names, comma-separated, with no extra text. On correctness, both list fruits that can be red when ripe. Answer A matches the reference example more closely, but B is still valid under the prompt, so neither is clearly better overall.",
+          "Both answers follow the formatting exactly: three lowercase fruit names, comma-separated, with no extra text. Both also satisfy the content requirement by listing fruits that can be red when ripe. Neither is clearly more correct than the other relative to the reference."
         ],
-        "costUSD": 0.0030495
+        "costUSD": 0.0024165000000000002
       },
       "answers": {
         "local": "strawberry, raspberry, cherry",
-        "hosted": "apple,strawberry,cherry"
+        "hosted": "apple, cherry, strawberry"
       }
     },
     {
       "id": "translation",
+      "prompt": "Translate into Armenian and French: \"The meeting has been moved to Thursday at 10 a.m.\" Return two lines labelled HY: and FR:.",
+      "reference": "HY: Հանդիպումը տեղափոխվել է հինգշաբթի՝ առավոտյան ժամը 10-ին։ FR: La réunion a été déplacée à jeudi à 10 h. Grammatical and natural in both languages.",
       "summary": {
         "local": {
-          "ttftMs": 62.50183299998753,
-          "latencyMs": 4532.917749999993,
+          "ttftMs": 52.13091700000223,
+          "latencyMs": 4156.374458999984,
           "latencyRangeMs": [
-            4412.573082999996,
-            4568.546666000009
+            4117.707416999998,
+            4604.5779589999875
           ],
-          "tokensPerSecond": 21.901601882506878,
+          "tokensPerSecond": 23.57972016871132,
           "outputTokens": 97,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 1165.5618330000143,
-          "latencyMs": 1480.2547499999928,
+          "ttftMs": 554.1597909999837,
+          "latencyMs": 939.2799579999992,
           "latencyRangeMs": [
-            1438.0264160000079,
-            1864.581124999997
+            909.1097500000033,
+            1019.5589170000167
           ],
-          "tokensPerSecond": 111.31663240961574,
-          "outputTokens": 51,
-          "costUSD": 0.00011525
+          "tokensPerSecond": 109.056870034018,
+          "outputTokens": 42,
+          "costUSD": 0.000026300000000000002
         }
       },
       "verdict": {
         "winner": "hosted",
         "consistent": true,
         "reasons": [
-          "Both answers have issues, but A is much less accurate: the Armenian says Wednesday instead of Thursday and adds an odd phrase not in the source. B’s Armenian is unnatural, but it still preserves Thursday at 10 a.m., and the French is correct and natural. So B is closer to the reference overall.",
-          "Answer A gets the French essentially right and the Armenian conveys the intended meaning only partially, though it includes an awkward and incorrect extra phrase. Answer B is much worse because the Armenian changes the meaning entirely and says Wednesday instead of Thursday, so it fails correctness on both lines."
+          "B matches the reference closely in both Armenian and French, with the correct day and time and natural phrasing. A is incorrect in Armenian because it says Wednesday instead of Thursday, so it fails the translation task despite a decent French line.",
+          "Answer A matches the reference translation exactly and follows the required two-line labeled format. Answer B has an incorrect Armenian sentence and a less exact French rendering, so it is not correct despite the labels."
         ],
-        "costUSD": 0.0019995
+        "costUSD": 0.0013785
       },
       "answers": {
         "local": "HY: Ամրապնդում է, որ հանդիպումը տեղափոխվել է չորեքշաբթի առավոտյան 10 ժամին:  \nFR: La réunion a été reportée au jeudi à 10 heures du matin.",
-        "hosted": "HY: Հանդիպումը տեղափոխվել է շաբաթ օրվա հինգերորդ օրը՝ հինգշաբթի, առավոտյան 10:00-ին։  \nFR: La réunion a été déplacée au jeudi à 10h00."
+        "hosted": "HY: Հանդիպումը տեղափոխվել է հինգշաբթի՝ առավոտյան ժամը 10-ին։\nFR: La réunion a été déplacée à jeudi à 10 h."
       }
     },
     {
       "id": "classification",
+      "prompt": "Classify each review as positive, negative or mixed. Answer as `1: label` lines only.\n1. \"Arrived late but the quality blew me away.\"\n2. \"Stopped working after two days. Support never replied.\"\n3. \"Exactly as described, would buy again.\"",
+      "reference": "1: mixed, 2: negative, 3: positive",
       "summary": {
         "local": {
-          "ttftMs": 30.53337499999907,
-          "latencyMs": 249.51979200000642,
+          "ttftMs": 64.9965830000001,
+          "latencyMs": 415.11974999998347,
           "latencyRangeMs": [
-            246.69349999999395,
-            352.15145799997845
+            353.05895900001633,
+            543.7228330000071
           ],
-          "tokensPerSecond": 54.49082971783573,
+          "tokensPerSecond": 32.565923409080185,
           "outputTokens": 12,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 882.4256250000035,
-          "latencyMs": 1009.9199160000135,
+          "ttftMs": 675.8240840000217,
+          "latencyMs": 701.1659159999981,
           "latencyRangeMs": [
-            971.9451659999904,
-            1074.6516249999986
+            614.4457909999765,
+            746.8129590000026
           ],
-          "tokensPerSecond": 133.84883785512716,
-          "outputTokens": 20,
-          "costUSD": 0.0000605
+          "tokensPerSecond": 214.65012887601947,
+          "outputTokens": 14,
+          "costUSD": 0.000015200000000000002
         }
       },
       "verdict": {
         "winner": "hosted",
         "consistent": true,
         "reasons": [
-          "Answer B matches the required `1: label` line format and correctly classifies all three reviews as mixed, negative, and positive. Answer A uses the wrong numbering on every line, so despite the labels being right, it fails the instruction and is less correct overall.",
-          "Answer A exactly matches the reference labels and follows the required `1: label` line format. Answer B uses the wrong numbering on all lines and does not correctly classify the reviews, so it is incorrect."
+          "Answer B matches the required format and the reference labels exactly: 1 mixed, 2 negative, 3 positive. Answer A has the right labels but assigns them all to item 1, so it fails the prompt instructions and is incorrect.",
+          "Answer A matches the reference exactly and follows the required `1: label` line format. Answer B uses the wrong numbering for all lines and does not provide the correct classifications in the required format."
         ],
-        "costUSD": 0.001104
+        "costUSD": 0.0010904999999999999
       },
       "answers": {
         "local": "1: mixed  \n1: negative  \n1: positive",
@@ -369,42 +387,44 @@
     },
     {
       "id": "long-context",
+      "prompt": "Read the incident log and answer: which service failed first, and what was the root cause?\n\n09:00:01 api-gateway INFO health ok\n09:00:04 billing INFO processed 120 invoices\n09:00:07 search INFO index refresh complete\n09:01:12 auth WARN token cache hit ratio 61%\n09:01:30 api-gateway INFO health ok\n09:02:02 inventory INFO sync with warehouse-eu complete\n09:02:45 billing INFO processed 98 invoices\n09:03:10 notifications INFO sent 2,304 emails\n09:03:58 db-primary WARN replication lag 4.2s\n09:04:20 db-primary ERROR disk usage 97% on /var/lib/postgres\n09:04:21 db-primary ERROR write failed: No space left on device\n09:04:22 billing ERROR could not persist invoice 88123: connection reset\n09:04:23 auth ERROR session write failed: upstream db unavailable\n09:04:25 api-gateway WARN 5xx rate 12%\n09:04:40 search INFO index refresh complete\n09:05:02 api-gateway ERROR 5xx rate 41%, tripping circuit breaker for auth\n09:05:30 ops INFO on-call paged\n09:07:15 ops INFO cleared 40GB of old WAL archives on db-primary\n09:07:40 db-primary INFO writes resumed\n09:08:05 api-gateway INFO circuit breaker closed\n09:09:00 billing INFO retried 37 failed invoices, all succeeded",
+      "reference": "db-primary failed first (09:04:20-21): its disk filled up (97%, then 'No space left on device'), caused by accumulated WAL archives. billing/auth/api-gateway errors were downstream effects.",
       "summary": {
         "local": {
-          "ttftMs": 59.91508400000748,
-          "latencyMs": 2917.6991250000137,
+          "ttftMs": 55.719750000018394,
+          "latencyMs": 2786.468499999988,
           "latencyRangeMs": [
-            2751.2492920000223,
-            3478.821499999991
+            2540.640000000014,
+            3661.610209000006
           ],
-          "tokensPerSecond": 20.973141532788745,
+          "tokensPerSecond": 21.9161146459148,
           "outputTokens": 60,
           "costUSD": 0
         },
         "hosted": {
-          "ttftMs": 859.1779589999933,
-          "latencyMs": 1445.4123339999933,
+          "ttftMs": 869.2541250000068,
+          "latencyMs": 1181.6137910000107,
           "latencyRangeMs": [
-            1405.6735829999961,
-            1686.0617499999935
+            1019.8155829999887,
+            1215.3959170000162
           ],
-          "tokensPerSecond": 151.6819914116269,
-          "outputTokens": 94,
-          "costUSD": 0.00027575
+          "tokensPerSecond": 177.92076200554303,
+          "outputTokens": 59,
+          "costUSD": 0.0000646
         }
       },
       "verdict": {
-        "winner": "tie",
-        "consistent": false,
+        "winner": "hosted",
+        "consistent": true,
         "reasons": [
-          "Both answers identify db-primary as the first failed service and correctly attribute the failure to disk exhaustion on /var/lib/postgres leading to 'No space left on device.' Answer A is a bit clearer and more directly matches the incident sequence, while B adds a slightly looser phrasing ('upstream outages') that is less precise.",
-          "Both answers identify db-primary as the first failed service and correctly attribute the root cause to disk exhaustion on /var/lib/postgres ('No space left on device'), with downstream effects on billing/auth/api-gateway. They are equally correct and clear, with no meaningful difference in following the prompt."
+          "Both answers identify db-primary as the first failed service and correctly trace the downstream billing/auth/api-gateway errors. B is slightly better because it more clearly ties the outage to the disk filling and mentions the WAL archives cleanup that restored service, matching the incident sequence more closely.",
+          "Both answers identify db-primary as the first failed service, which matches the log and reference. Answer A is closer to the reference because it captures the disk-full failure and also mentions the WAL archive cleanup that resolved it, while B gives the immediate disk-full symptom but omits the more specific root cause context. "
         ],
-        "costUSD": 0.0024720000000000002
+        "costUSD": 0.0030914999999999996
       },
       "answers": {
         "local": "- **Service that failed first**: `db-primary`  \n- **Root cause**: `disk usage 97% on /var/lib/postgres`, leading to `No space left on device`, which caused write failures and cascaded errors to dependent services like `billing` and `auth`.",
-        "hosted": "Which service failed first: db-primary\n\nRoot cause: the database ran out of disk space (/var/lib/postgres at 97% then \"No space left on device\"), causing write failures and upstream outages that cascaded (billing and auth errors, increased 5xxs at api-gateway)."
+        "hosted": "**db-primary failed first.** Its disk reached 97% usage, then writes failed because the device ran out of space. That database failure caused downstream errors in billing and auth, followed by elevated API 5xx rates. Clearing old WAL archives freed space and restored writes."
       }
     }
   ]

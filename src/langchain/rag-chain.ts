@@ -11,7 +11,7 @@ import type { LLMResult } from "@langchain/core/outputs";
 import type { ChatOpenAI } from "@langchain/openai";
 import type { Embedder } from "../embeddings/embedder.ts";
 import { costUSD } from "../llm/pricing.ts";
-import { RAG_SYSTEM_PROMPT } from "../rag/prompt.ts";
+import { ragSystemPrompt } from "../rag/prompt.ts";
 import type { Reranker } from "../rag/reranker.ts";
 import { documentUrl, type Source } from "../rag/sources.ts";
 import type { VectorStore } from "../retrieval/store.ts";
@@ -39,19 +39,20 @@ export function buildRetriever(
 }
 
 const toSources = (documents: Document[], baseUrl: string): Source[] =>
-  documents.slice(0, 50).map((d, i) => ({ n: i + 1, docPath: d.metadata.docPath, title: d.metadata.title, headings: d.metadata.headings, text: d.pageContent, url: documentUrl(d.metadata.docPath, baseUrl) }));
+  documents.slice(0, 50).map((d, i) => ({ n: i + 1, id: d.metadata.id, section: d.metadata.section, docPath: d.metadata.docPath, title: d.metadata.title, headings: d.metadata.headings, text: d.pageContent, url: documentUrl(d.metadata.docPath, baseUrl) }));
 
-const prompt = ChatPromptTemplate.fromMessages([
-  ["system", RAG_SYSTEM_PROMPT],
-  ["human", "<sources>\n{sources}\n</sources>\n\nQuestion: {question}"],
-]);
+const ragPrompt = (topic: string) =>
+  ChatPromptTemplate.fromMessages([
+    ["system", ragSystemPrompt(topic)],
+    ["human", "<sources>\n{sources}\n</sources>\n\nQuestion: {question}"],
+  ]);
 
 /**
  * question → { sources, answer } as an LCEL pipeline: retrieve, number the sources, prompt, model,
  * parse to text. The prompt is the same as the hand-written pipeline's, so differences in results
  * come from retrieval and orchestration.
  */
-export function buildRagChain(retriever: BaseRetrieverInterface, llm: ChatOpenAI, options: { baseUrl: string; topK?: number }) {
+export function buildRagChain(retriever: BaseRetrieverInterface, llm: ChatOpenAI, options: { baseUrl: string; topic: string; topK?: number }) {
   return RunnableSequence.from([
     // Forward the run config so callbacks and tracing reach the retriever's own LLM calls.
     RunnablePassthrough.assign({
@@ -61,7 +62,7 @@ export function buildRagChain(retriever: BaseRetrieverInterface, llm: ChatOpenAI
     RunnablePassthrough.assign({
       answer: RunnableSequence.from([
         ({ question, sources }: { question: string; sources: Source[] }) => ({ question, sources: sources.map((s) => `[${s.n}] ${s.text}`).join("\n\n") }),
-        prompt,
+        ragPrompt(options.topic),
         llm,
         new StringOutputParser(),
       ]),

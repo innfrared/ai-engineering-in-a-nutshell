@@ -16,6 +16,7 @@ describe("sources", () => {
       [2, "https://kubernetes.io/docs/concepts/storage/"],
     ]);
     expect(documentUrl("_index.md", "https://x/")).toBe("https://x/");
+    expect(documentUrl("reference/react/index.md", "https://react.dev/")).toBe("https://react.dev/reference/react/");
   });
 
   it("extracts single and grouped citations and flags numbers with no source", () => {

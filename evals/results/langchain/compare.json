@@ -1,20 +1,20 @@
 {
-  "date": "2026-12-06T11:51:30.922Z",
-  "generator": "hosted:gpt-5-mini (reasoning minimal)",
-  "judge": "hosted:gpt-5.4-mini (reasoning low)",
-  "tracing": true,
+  "date": "2026-12-12T20:51:40.951Z",
+  "generator": "local:qwen3:8b (reasoning none)",
+  "judge": "local:qwen3:8b (reasoning low)",
+  "tracing": false,
   "results": [
     {
       "implementation": "hand-written",
       "summary": {
         "hitRate": 1,
-        "recall": 0.95,
-        "faithfulness": 0.983,
-        "citedExpected": 1,
+        "recall": 0.875,
+        "faithfulness": 1,
+        "citedExpected": 0.95,
         "invalidCitations": 0,
-        "medianLatencyMs": 15151,
-        "llmCallsPerQuestion": 2,
-        "costUSD": 0.0226
+        "medianLatencyMs": 9857,
+        "llmCallsPerQuestion": 1,
+        "costUSD": 0
       },
       "rows": [
         {
@@ -24,40 +24,37 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 12880.959791000001,
-          "llmCalls": 2,
-          "costUSD": 0.001169,
+          "latencyMs": 8048.911333000001,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "A ReplicaSet's purpose is to maintain a stable set of identical Pods by creating and deleting Pods to reach a specified replica count; it is linked to its Pods via ownerReferences and selects Pods by its selector, using a Pod template to create new Pods as needed [1]. A Deployment is a higher‑level controller that provides declarative updates for Pods and ReplicaSets: you declare desired state in a Deployment and the Deployment controller creates/updates ReplicaSets and performs controlled rollouts, rollbacks, scaling, pausing/resuming, and cleanup of older ReplicaSets [2, 3, 5].\n\nRecommendation: prefer creating a Deployment rather than managing ReplicaSets directly, because Deployments provide rolling updates and other useful features; only use a ReplicaSet directly if you need custom update orchestration or do not require updates at all [1, 2, 4]."
+          "answer": "State and refs are both used to store information in React components, but they behave differently. State triggers re-renders when updated, making it suitable for values that affect the UI [1]. Refs do not trigger re-renders, so they are ideal for values that are only used in event handlers or for accessing external APIs like DOM elements or intervals [2]. Use state for values that need to be displayed or influence rendering, and use refs for data that doesn't impact the UI but is needed for side effects or external interactions [3]. Refs are an \"escape hatch\" and should be used sparingly [4]."
         },
         {
           "id": "g02",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 13656.522207999998,
-          "llmCalls": 2,
-          "costUSD": 0.0010945,
+          "latencyMs": 8209.854958,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Create a Job. A Job creates one or more Pods and will retry Pod execution until the specified number of successful completions is reached; when a Pod fails the Job controller starts a replacement Pod (with exponential backoff) until the Job's .spec.backoffLimit is reached [2]. For a simple single-run task, create one Job object (parallelism: 1, completions: 1) so the Job will start a new Pod if the first Pod fails or is deleted [2]. The Job controller uses exponential back-off delays (10s, 20s, 40s … capped at 10 minutes) for recreating failed Pods; if the number of failed Pods reaches .spec.backoffLimit the Job is marked Failed [1]."
+          "answer": "When you call the `set` function (setter) for a state variable, it **does not immediately update the state variable in the running code**. Instead, it schedules a re-render with the new state value. This means that any logging or reading of the state variable right after calling the setter will still show the old value [1]. \n\nTo access the new state value, you should save it in a variable before calling the setter. For example:\n\n```js\nconst nextCount = count + 1;\nsetCount(nextCount);\nconsole.log(nextCount); // This will show the new value\n```\n\nThis behavior is because React treats state as a snapshot, and updates are applied after the current render completes [1]."
         },
         {
           "id": "g03",
           "hit": 1,
           "recall": 1,
-          "faithfulness": 0.6666666666666666,
+          "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 16610.884791,
-          "llmCalls": 2,
-          "costUSD": 0.0011177499999999998,
-          "unsupported": [
-            "To run a backup every night at 02:00, create a CronJob whose .spec.schedule expresses \"2am daily\" in cron format.",
-            "The standard crontab expression \"0 2 * * *\" schedules a job at 02:00 every day."
-          ],
-          "answer": "To run a backup every night at 02:00, create a CronJob whose .spec.schedule expresses \"2am daily\" in cron format; for example the standard crontab expression \"0 2 * * *\" (minute hour day-of-month month day-of-week) schedules a job at 02:00 every day [4]. The CronJob creates a Job approximately once per execution time of its schedule; Jobs must be idempotent because duplicate or missed Jobs are possible in some circumstances [4, 2]. If you need a specific time zone, set the CronJob time zone using the CronJob time zone field rather than CRON_TZ/TZ variables, which are unsupported [2]."
+          "latencyMs": 7137.087332999996,
+          "llmCalls": 1,
+          "costUSD": 0,
+          "unsupported": [],
+          "answer": "To increment a counter three times in one click handler so it actually goes up by three, you should use a single state update that adds 3 to the current value. React batches state updates, so multiple calls to `setNumber` in the same event handler will not immediately update the state. Instead, you can use a function to calculate the new value based on the current state:\n\n```js\nsetNumber(prevNumber => prevNumber + 3);\n```\n\nThis approach ensures that the state is updated correctly in one render [1]."
         },
         {
           "id": "g04",
@@ -66,11 +63,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14336.725459000001,
-          "llmCalls": 2,
-          "costUSD": 0.0012537499999999999,
+          "latencyMs": 8330.477625,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "- Startup probe: verifies whether the application inside a container has finished starting. If a startup probe is configured, kubelet does not run liveness or readiness probes until the startup probe succeeds. The startup probe runs only at startup; if it fails (after its failureThreshold), the kubelet kills the container and the container is subjected to its restart policy [1, 3].\n\n- Liveness probe: determines when to restart a container (for example to recover from a deadlock). Liveness probes run periodically during the container’s lifetime; if a liveness probe fails enough times, the kubelet restarts that container. Liveness probes do not wait for readiness probes to succeed (you can delay them with initialDelaySeconds or use a startup probe) [1, 2, 3].\n\n- Readiness probe: determines whether a container is ready to accept traffic. Readiness probes run for the container during its whole lifecycle; when they fail the Pod is marked NotReady and its IP is removed from Services’ EndpointSlices (but the container is not restarted) [1, 2, 4]."
+          "answer": "To update a nested object in state without mutating it, you should create copies of the objects at each level of nesting. This ensures immutability and triggers re-renders correctly. For deeply nested objects, using Immer can simplify the process by allowing you to write mutating code that still produces immutable updates [5]. With Immer, you can mutate the draft object, and it will handle creating the necessary copies for you [5]. If you prefer not to use Immer, you must manually spread the parent objects and update the nested one, ensuring you copy each level of the object hierarchy [3]."
         },
         {
           "id": "g05",
@@ -79,11 +76,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 15415.094500000007,
-          "llmCalls": 2,
-          "costUSD": 0.00125125,
+          "latencyMs": 9776.931582999998,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "- Sidecar containers run alongside the main application containers throughout the Pod’s lifetime; init containers run only during Pod startup and must run to completion before app containers start [1, 2, 4].  \n- Sidecars can be started, stopped, and restarted independently of app containers (they have independent lifecycles); init containers run sequentially and must succeed before the next one or the app containers start [1, 2, 4].  \n- Sidecars support probes (liveness/readiness/startup) to control their lifecycle; regular init containers do not support lifecycle, livenessProbe, readinessProbe, or startupProbe [1, 2].  \n- Sidecars can interact directly with app containers (share network and optionally volumes) while running concurrently; init containers cannot exchange messages with the app container during startup (they can only pass data via shared volumes) [1, 2].  \n- Sidecar containers may be implemented by defining restartable initContainers (restartPolicy: Always) and will remain running after startup; regular init containers always run to completion and stop [3, 5]."
+          "answer": "List items need keys so React can efficiently track and update them, even if their order or data changes. Keys help React identify which items have been added, removed, or reordered, preventing bugs and ensuring correct rendering [1]. \n\nYou shouldn't use the array index as the key because the order of items can change over time (e.g., due to insertions, deletions, or reordering). Using the index as a key can lead to subtle and confusing bugs since React may incorrectly associate items with their previous positions [1]. Additionally, generating keys on the fly (e.g., with `Math.random()`) is also discouraged because it can cause components and DOM to be recreated unnecessarily, leading to performance issues and loss of user input [1]. Instead, use a stable ID based on the data."
         },
         {
           "id": "g06",
@@ -92,50 +89,50 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14582.483334000004,
-          "llmCalls": 2,
-          "costUSD": 0.0012125,
+          "latencyMs": 8273.172833000004,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "By default Kubernetes gives a Pod 30 seconds to terminate gracefully before forcibly killing remaining container processes [4, 1]. You can change that grace period by setting terminationGracePeriodSeconds in the Pod spec (defaults to 30s) or by passing a different value to kubectl delete via --grace-period=<seconds>. To force immediate deletion you can use --grace-period=0 together with --force; forced deletions skip waiting for kubelet confirmation and the API server removes the Pod immediately (the node may still kill containers locally) [3, 1, 4]. Probe-level and container-level overrides also exist: probe-level terminationGracePeriodSeconds (kubelet uses it if set) and container lifecycle stop-signal settings can affect shutdown behavior [5, 3]."
+          "answer": "No, you don't need an Effect to compute a value from props or state, like a filtered list. Instead, calculate it during rendering. This approach is more efficient, simpler, and less error-prone [2]. If the computation is expensive, you can use `useMemo` to cache the result, but it's often unnecessary as the React Compiler can automatically memoize such calculations [2]. For example, in the `TodoList` component, computing `visibleTodos` directly during rendering is sufficient and avoids the need for an Effect [2]."
         },
         {
           "id": "g07",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 16951.929124999995,
-          "llmCalls": 2,
-          "costUSD": 0.00092925,
+          "latencyMs": 9579.049165999983,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "If every container in the Pod has CPU and memory requests and limits, and each request equals its corresponding limit, the Pod is classified as Guaranteed [1, 2]."
+          "answer": "To clean up a connection or subscription that an Effect sets up, you should return a **cleanup function** from the `useEffect` hook. This cleanup function will be called when the component unmounts or when the dependencies change, ensuring that any resources are properly released.\n\nFor example:\n\n```js\nuseEffect(() => {\n  const connection = createConnection();\n  connection.connect();\n  return () => {\n    connection.disconnect();\n  };\n}, []);\n```\n\nIn this example, the cleanup function `connection.disconnect()` is returned and will be executed when the component unmounts or when the dependencies change [2]. This ensures that the connection is properly closed and prevents resource leaks [3]."
         },
         {
           "id": "g08",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "faithfulness": 1,
-          "citedExpected": 1,
+          "citedExpected": 0,
           "invalidCitations": 0,
-          "latencyMs": 14886.718957999998,
-          "llmCalls": 2,
-          "costUSD": 0.0010855,
+          "latencyMs": 8602.098415999993,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Create a ResourceQuota in that team's namespace that sets limits for the summed CPU and memory usage (requests and/or limits). ResourceQuota can limit: limits.cpu, limits.memory, requests.cpu (or cpu), and requests.memory (or memory) — e.g. set requests.cpu/requests.memory (or cpu/memory) and/or limits.cpu/limits.memory to cap the namespace total [3]. Kubernetes enforces the quota when a ResourceQuota object exists in the namespace [3]. You can also add a LimitRange in the namespace to set defaults or enforce per-Pod/container min/max so Pods without explicit requests/limits get sensible values [1, 4]."
+          "answer": "When Strict Mode is enabled in development, React runs the setup and cleanup of your Effect an extra time before the actual mount. This is a stress-test to ensure your Effect's logic is correct and that your cleanup function properly stops or undoes whatever the setup function was doing. The user shouldn't notice any difference between the setup being called once (as in production) and a setup → cleanup → setup sequence (as in development) [1]. This behavior helps identify potential bugs in your Effect logic."
         },
         {
           "id": "g09",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14295.076166999992,
-          "llmCalls": 2,
-          "costUSD": 0.00102075,
+          "latencyMs": 9107.347042000009,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You can create a LimitRange in the Pod's namespace that sets default memory requests and limits; the LimitRange admission controller will inject those defaults into Pods/containers that do not set compute resource requirements [2, 5]. LimitRange can also enforce min/max and request:limit ratio for memory in that namespace [2]. Note that LimitRange defaults are applied at Pod admission time and do not affect already-running Pods; if multiple LimitRanges exist, which default is applied is not deterministic [5]."
+          "answer": "You should use `useReducer` instead of `useState` when managing complex state logic that involves multiple sub-values or when the state updates are not straightforward. `useReducer` is particularly beneficial if you often encounter bugs due to incorrect state updates, as it provides better structure and debugging capabilities [1]. Additionally, `useReducer` is useful for scenarios where you need to handle a series of actions that update the state in a predictable way, making it easier to test and maintain [1]. If your state logic is simple and doesn't involve many interdependent updates, `useState` might be more appropriate [1]."
         },
         {
           "id": "g10",
@@ -144,24 +141,24 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 19404.565833,
-          "llmCalls": 2,
-          "costUSD": 0.0009745000000000001,
+          "latencyMs": 10661.600458,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "An application can get the Pod name and namespace via the Downward API by injecting them as environment variables or files in a downwardAPI volume; specifically the Pod fields metadata.name and metadata.namespace can be exposed this way [1]. The Container environment also notes the Pod name and namespace are available as environment variables through the Downward API [3]."
+          "answer": "For two sibling components that need to show and change the same value, the state should live in their closest common parent component. This ensures a single source of truth for the state, allowing both components to access and update it through props and event handlers [2]. By lifting the state up to the common parent, you can pass the state down as props and provide event handlers for the children to modify the state, making the components \"controlled\" [5]. This approach maintains consistency and avoids duplication of state across components."
         },
         {
           "id": "g11",
           "hit": 1,
-          "recall": 0.5,
+          "recall": 1,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 15785.172041999991,
-          "llmCalls": 2,
-          "costUSD": 0.00114875,
+          "latencyMs": 9937.158208000008,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Use an Ingress with hostname-based rules: create an Ingress resource that defines HTTP rules with the host values you want, and for each host specify the backend Service (service.name and service.port) to receive matching requests [4]. An Ingress controller will provision a load balancer (or configure your edge) to satisfy the Ingress and expose an external address you can use [2, 3]. Name-based virtual hosting lets the load balancer route requests for different Host headers (e.g., first.bar.com → service1, second.bar.com → service2) to different Services on the same IP [2]. If you omit hosts, rules apply to all traffic on the Ingress IP [4]."
+          "answer": "The Rules of Hooks in React state that Hooks must be called at the top level of a React function component or a custom Hook, before any early returns. You cannot call a Hook inside conditions, loops, nested functions, or `try`/`catch` blocks [1]. \n\nThis restriction exists because React relies on the order in which Hooks are called to correctly preserve state between renders. If Hooks are called conditionally or in loops, React loses track of which state corresponds to which Hook call, leading to bugs like state mismatches and \"Rendered fewer/more hooks than expected\" errors [3]. Therefore, calling a Hook inside a condition or loop violates these rules and can cause unexpected behavior."
         },
         {
           "id": "g12",
@@ -170,11 +167,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 10192.06925,
-          "llmCalls": 2,
-          "costUSD": 0.00094475,
+          "latencyMs": 10092.329957999988,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "A Pod must use the service’s name qualified with the service’s namespace (for example, my-service.my-ns) to reach a Service in another namespace [1, 2, 3]."
+          "answer": "To focus a text input when the user clicks a button, you can use the `useRef` Hook to create a reference to the input element and then call the `focus()` method on it. Here's how you can do it:\n\n1. Declare a `useRef` Hook to hold the reference to the input element.\n2. Attach the reference to the input element using the `ref` attribute.\n3. Define a function that calls `focus()` on the input element via the reference.\n4. Attach this function to the button's `onClick` event handler.\n\nThis approach allows you to directly manipulate the DOM element and focus it when the button is clicked [1]."
         },
         {
           "id": "g13",
@@ -183,11 +180,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 19276.751292,
-          "llmCalls": 2,
-          "costUSD": 0.0011205,
+          "latencyMs": 10928.204499999993,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You keep the database data by using PersistentVolumes requested via PersistentVolumeClaims so the Pod mounts durable storage that persists after the Pod is removed or rescheduled. PVCs bind to PVs (which are provisioned by an admin or dynamically via a StorageClass), and Pods can use persistentVolumeClaim volumes to mount that storage; the data persists across Pod rescheduling to different nodes [5, 4]. StatefulSets can help by creating one PVC per Pod from a volumeClaimTemplate so each Pod gets stable, persistent storage that is retained when the Pod is (re)scheduled [1, 2]."
+          "answer": "To avoid recalculating an expensive value on every render, use `useMemo` from React. `useMemo` caches the result of a calculation between re-renders, so it only recalculates when its dependencies change. \n\nHere's how to use it:\n\n1. **Provide a calculation function**: This is a function that returns the value you want to memoize. For example, `() => filterTodos(todos, tab)`.\n2. **Specify dependencies**: Pass an array of values that your calculation depends on. React will re-calculate the value only if any of these dependencies change. For example, `[todos, tab]`.\n\nBy wrapping your expensive calculation in `useMemo`, React will skip the recalculation if the dependencies haven't changed, improving performance [2]."
         },
         {
           "id": "g14",
@@ -196,11 +193,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 17032.263124999998,
-          "llmCalls": 2,
-          "costUSD": 0.00108525,
+          "latencyMs": 12017.613750000019,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Use dynamic volume provisioning: define one or more StorageClass objects that specify a provisioner and parameters, and have users request storage by creating a PersistentVolumeClaim that references the StorageClass (via storageClassName). When a matching static PV is not available, Kubernetes will automatically invoke the StorageClass's provisioner to create a PersistentVolume for the PVC [1, 3]. Administrators can also mark a StorageClass as default and enable the DefaultStorageClass admission controller so claims without a storageClassName are dynamically provisioned [1]. The volumeBindingMode (Immediate or WaitForFirstConsumer) controls when binding/provisioning happens [4]."
+          "answer": "To extract repeated Effect logic into a reusable function, you can create a **custom Hook**. Custom Hooks are functions that start with `use` and encapsulate reusable logic, such as state and Effects. For example, if multiple components need to track online status, you can create a `useOnlineStatus` Hook that manages the state and Effect for detecting network changes. This Hook can then be imported and used in any component that requires this logic, reducing duplication and improving maintainability [2]. \n\nHere’s how you can do it:\n\n1. Define a custom Hook, e.g., `useOnlineStatus`, that includes the state and Effect logic.\n2. Export the Hook so it can be imported into other components.\n3. Use the custom Hook in your components by calling it, e.g., `const isOnline = useOnlineStatus();`.\n\nThis approach hides implementation details and lets components focus on their purpose, making the code more readable and maintainable [2]."
         },
         {
           "id": "g15",
@@ -209,11 +206,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 15880.902207999985,
-          "llmCalls": 2,
-          "costUSD": 0.0011365,
+          "latencyMs": 12385.952917000046,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You can create a VolumeSnapshot, which is a point-in-time copy of a PersistentVolume’s contents [1]. For a dynamically provisioned snapshot, create a VolumeSnapshot that names the source PersistentVolumeClaim and (optionally) the VolumeSnapshotClass to use; e.g.:\n\n- Define a VolumeSnapshot with spec.source.persistentVolumeClaimName set to the PVC you want snapshotted and (optionally) spec.volumeSnapshotClassName [5, 1].\n\nFor pre-provisioned snapshots, create a VolumeSnapshot that references an existing VolumeSnapshotContent by setting spec.source.volumeSnapshotContentName to that content object [5, 2, 1].\n\nThe snapshot controller will bind the VolumeSnapshot to a VolumeSnapshotContent; deletion follows the VolumeSnapshotContent’s DeletionPolicy [2]."
+          "answer": "To show fallback UI instead of a blank page when part of the component tree throws while rendering, you can use an **Error Boundary**. An Error Boundary is a special React component that catches JavaScript errors during rendering, in lifecycle methods, or in constructors of child components. When an error occurs, the Error Boundary displays a fallback UI instead of the crashed component.\n\nTo implement an Error Boundary, you need to define a class component with `static getDerivedStateFromError()` to update the state and display the fallback UI, and optionally `componentDidCatch()` to log the error. For example:\n\n```jsx\nclass ErrorBoundary extends React.Component {\n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    logErrorToMyService(error, info.componentStack);\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return this.props.fallback;\n    }\n    return this.props.children;\n  }\n}\n```\n\nWrap the part of your component tree that might throw an error with the Error Boundary, like `<ErrorBoundary fallback={<p>Something went wrong</p>}>...</ErrorBoundary>` [1]."
         },
         {
           "id": "g16",
@@ -222,24 +219,24 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14647.071166999987,
-          "llmCalls": 2,
-          "costUSD": 0.00121675,
+          "latencyMs": 12982.742417000001,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Use Pod topology spread constraints targeting the zone topology label so the scheduler balances replicas across zones. For example, add a topologySpreadConstraint with topologyKey set to a zone label (e.g. topology.kubernetes.io/zone), maxSkew (how many more pods one zone may have than another, e.g. 1), and whenUnsatisfiable (DoNotSchedule to block scheduling if constraint would be violated, or ScheduleAnyway to allow but prefer better spreading) in the Pod spec [1, 2, 3]. You can also set cluster-level default constraints for Pods that don’t define their own (applies to Pods in a Service/ReplicaSet/StatefulSet/RC) by configuring the PodTopologySpread plugin in the scheduler profile; the built-in defaults (if you don’t configure anything) include a zone constraint using topology.kubernetes.io/zone [5]."
+          "answer": "To render a modal into `document.body` while keeping it as a child of your component, you can use `createPortal` from `react-dom`. This allows you to render some children into a different part of the DOM, effectively \"teleporting\" them. Here's how you can do it:\n\n```js\nimport { createPortal } from 'react-dom';\nimport ModalContent from './ModalContent.js';\n\nexport default function PortalExample() {\n  const [showModal, setShowModal] = useState(false);\n  return (\n    <>\n      <button onClick={() => setShowModal(true)}>\n        Show modal using a portal\n      </button>\n      {showModal && createPortal(\n        <ModalContent onClose={() => setShowModal(false)} />,\n        document.body\n      )}\n    </>\n  );\n}\n```\n\nIn this example, the `ModalContent` component is rendered into `document.body` using `createPortal`, but it remains a child of the `PortalExample` component in the React tree [5]. This ensures that the modal behaves as a child of your component in terms of context and event handling, while being physically placed in the `document.body`."
         },
         {
           "id": "g17",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 12307.782042000035,
-          "llmCalls": 2,
-          "costUSD": 0.0012245,
+          "latencyMs": 15628.844582999998,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "When a higher-priority Pod (the \"preemptor\") cannot be scheduled due to lack of resources, the scheduler invokes preemption: it looks for a node where removing one or more lower-priority Pods would free enough resources to schedule the pending Pod, and evicts those lower-priority Pods so the preemptor can be scheduled [5]. If PodGroups are involved and the GenericWorkload feature is enabled, workload-aware preemption can treat an entire PodGroup as the preemptor unit and select victims cluster-wide (including other PodGroups) according to a victim importance hierarchy (priority, workload type, group size, start time) to make room [2, 5]. The preemptor’s status field nominatedNodeName records the node reserved for it while victims terminate [5]."
+          "answer": "To handle form submission with an async action and show its pending state and result, you can use the `useFormStatus` Hook to track the pending state and update the UI accordingly. Here's how you can do it:\n\n1. **Define the form action**: Create an async function that handles the form submission. This function will be passed to the `action` prop of the `<form>` component [1].\n\n2. **Use `useFormStatus` to track the pending state**: Inside a component that is rendered within the `<form>`, use the `useFormStatus` Hook to access the `pending` property, which indicates whether the form is being submitted [1].\n\n3. **Display the pending state**: Use the `pending` property to disable the submit button and show a \"Submitting...\" message while the form is being processed [1].\n\n4. **Handle the result**: After the form submission is complete, you can update the UI based on the result of the action. This can be done by resetting the form or updating the state accordingly [1].\n\nHere is an example:\n\n```jsx\nimport { useFormStatus } from 'react-dom';\nimport { submitForm } from './actions.js';\n\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n  return (\n    <button type=\"submit\" disabled={pending}>\n      {pending ? 'Submitting...' : 'Submit'}\n    </button>\n  );\n}\n\nfunction Form({ action }) {\n  return (\n    <form action={action}>\n      <SubmitButton />\n    </form>\n  );\n}\n\nexport default function App() {\n  return <Form action={submitForm} />;\n}\n```\n\nThis approach ensures that the pending state is displayed while the form is being submitted and the result is handled appropriately."
         },
         {
           "id": "g18",
@@ -248,11 +245,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 16433.199125000043,
-          "llmCalls": 2,
-          "costUSD": 0.001102,
+          "latencyMs": 9720.026541,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "The three Pod Security Standards levels are: Privileged, Baseline, and Restricted [2]. Pod Security admission enforces these at namespace level using labels that specify a mode (enforce, audit, or warn) and a level (privileged, baseline, or restricted) — e.g. pod-security.kubernetes.io/<MODE>: <LEVEL> [1, 4]. Mode behavior: enforce rejects pods that violate the policy; audit records an audit annotation for violations but allows the pod; warn emits a user-facing warning but allows the pod [1]. Audit and warn modes are also applied to workload resources (pod templates) to catch violations early; enforce mode is only applied to created Pod objects (not to workload resources) [4]."
+          "answer": "Server Components are rendered on the server, while Client Components are rendered on the client. Server Components can access the server's resources and have lower latency for data fetches, but they cannot support interactivity or use most React Hooks. Client Components can handle events and use Hooks but are bundled and evaluated on the client. The `'use client'` directive marks a module and its transitive dependencies as client code, indicating that they should be rendered on the client [4]. This directive defines the boundary between server and client code on the module dependency tree, not the render tree [3]."
         },
         {
           "id": "g19",
@@ -261,38 +258,38 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 18044.71974999999,
-          "llmCalls": 2,
-          "costUSD": 0.0012525,
+          "latencyMs": 11438.889292000036,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You can supply configuration files to a container without rebuilding its image in several ways:\n\n- Mount a ConfigMap as a volume: create a ConfigMap with the files (each key becomes a filename), add a volume of type configMap to the Pod spec, and mount it into the container (readOnly) at the desired path so the container reads the files from that directory [2, 3].  \n- Use a sidecar container that fetches configuration (e.g., from the network) and writes it into a shared volume mounted into the application container; each Pod gets its own sidecar [1].  \n- Use an init container that fetches configuration and writes files to a Pod-local volume before the main container starts (init containers complete before application containers) [1].  \n\nIf you need environment-variable-style configuration via an init container, the kubelet can read env files written to a local volume by the init container before starting the app container [1]."
+          "answer": "To generate IDs for `aria` attributes that match between the server render and the client, use the `useId` Hook in React. `useId` ensures that the generated IDs are consistent across both server and client rendering, which is essential for proper hydration and accessibility [1]. \n\nWhen using `useId`, React generates unique IDs based on the \"parent path\" of the calling component. This ensures that if the component trees on the server and client are identical, the IDs will match, allowing for correct hydration and accessibility attribute matching [1]. \n\nFor example, you can use `useId` to generate a shared prefix for multiple related elements, ensuring that IDs are unique and consistent across the page [2]. This approach avoids conflicts and guarantees that `aria` attributes like `aria-describedby` correctly reference the intended elements on both server and client sides."
         },
         {
           "id": "g20",
           "hit": 1,
-          "recall": 0.5,
+          "recall": 1,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 13443.692749999987,
-          "llmCalls": 2,
-          "costUSD": 0.00126325,
+          "latencyMs": 10849.942540999968,
+          "llmCalls": 1,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "A Pod stays Pending with an \"insufficient cpu\" FailedScheduling event when the scheduler cannot find any node whose available capacity can satisfy the Pod's CPU request — i.e., the sum of requests on every node would exceed that node's CPU capacity so no node is eligible to place the Pod [1]. The scheduler emits an event like \"0/42 nodes available: insufficient cpu\" in that case [1].\n\nResource requests affect scheduling because the scheduler uses each container's CPU (and memory) requests when choosing a node: it ensures, for each resource type, that the sum of requests of already-scheduled containers plus the new Pod's requests is less than the node's capacity before placing the Pod [3]. Requests are also what the kubelet reserves for containers on the node; a container can use more than its request if the node has free capacity, but scheduling decisions are based on the requested amounts, not actual usage [5, 3]."
+          "answer": "To show a new comment immediately while the request to save it is in flight, you can use `useOptimistic` to update the UI with optimistic state. This allows you to display the new comment before the server responds. Here's how you can do it:\n\n1. Use `useOptimistic` to manage the optimistic state. This hook lets you show immediate feedback by updating the UI before the server request completes [1].\n2. When the user submits the comment, update the optimistic state to reflect the new comment immediately. This will show the comment in the list without waiting for the server response.\n3. Once the server request completes, update the actual state with the response data, which will replace the optimistic state [1].\n\nThis approach ensures that the user sees the new comment right away, improving the user experience while the server processes the request."
         }
       ]
     },
     {
       "implementation": "langchain",
       "summary": {
-        "hitRate": 0.9,
-        "recall": 0.875,
-        "faithfulness": 0.973,
-        "citedExpected": 0.9,
+        "hitRate": 0.95,
+        "recall": 0.85,
+        "faithfulness": 0.983,
+        "citedExpected": 0.95,
         "invalidCitations": 0,
-        "medianLatencyMs": 14549,
+        "medianLatencyMs": 29613,
         "llmCallsPerQuestion": 2,
-        "costUSD": 0.02187
+        "costUSD": 0
       },
       "rows": [
         {
@@ -302,24 +299,24 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 15604.138666999992,
+          "latencyMs": 28850.708667,
           "llmCalls": 2,
-          "costUSD": 0.00084355,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "A ReplicaSet's purpose is to maintain a stable set of replica Pods (create/delete Pods to reach a desired replicas count) and is linked to its Pods via ownerReferences; it identifies Pods to adopt using its selector and uses a Pod template when creating Pods [1].  \nA Deployment is a higher-level controller that provides declarative updates for Pods and ReplicaSets: you declare desired state in a Deployment and the Deployment controller creates/upgrades ReplicaSets and rolls out updates at a controlled rate (creating new ReplicaSets, scaling old ones down, supporting rollbacks, pauses, scaling, and cleanup) [2, 3, 5].\n\nRecommendation: use a Deployment instead of directly creating ReplicaSets unless you need custom update orchestration or do not require updates at all; Deployments are the recommended, higher-level object for typical rolling updates and lifecycle management [1, 4]."
+          "answer": "State and refs differ in re-render behavior and usage:  \n- **State** triggers re-renders when updated, ensuring UI reflects changes [1]. It is immutable, requiring state setters (e.g., `setCount`) to update values [1].  \n- **Refs** do not trigger re-renders; changes to `ref.current` are immediate but invisible to the UI [1]. They are mutable, allowing direct modification of the `current` value [1].  \n\n**Use refs instead of state when**:  \n1. The value is **not used for rendering** (e.g., storing interval IDs, DOM elements, or temporary data) [2, 3].  \n2. You need to **mutate values outside rendering** (e.g., tracking click counts in event handlers) [2].  \n3. Interacting with **external APIs or browser features** (e.g., timeouts, DOM manipulation) [5].  \n\n**Avoid refs for rendering values** (e.g., counters, displays), as they won’t update the UI [1, 4]. Prioritize state for UI-related data and use refs as an \"escape hatch\" for non-rendering logic [5]."
         },
         {
           "id": "g02",
           "hit": 1,
-          "recall": 1,
+          "recall": 0.5,
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 15867.392958000011,
+          "latencyMs": 27937.802167000016,
           "llmCalls": 2,
-          "costUSD": 0.00115775,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Create a Job object: a Job creates one or more Pods and will continue to retry execution of the Pods until a specified number of them successfully terminate [1]. A simple case is one Job to reliably run one Pod to completion; the Job controller will start a new Pod if the Pod fails or is deleted [1]. Configure retries using .spec.backoffLimit (defaults to 6) to set how many retries before the Job is considered failed; failed Pods are recreated with exponential backoff (10s, 20s, 40s ... capped at 10 minutes) [5, 2]. For parallel work use .spec.completions and .spec.parallelism or leave .spec.completions unset to implement a work-queue pattern [4]. Deleting the Job cleans up its Pods; suspending deletes active Pods until resumed [1]."
+          "answer": "The state variable retains its old value immediately after calling the setter because `setState` (like `setCount`) **schedules a future update** but does not mutate the current state variable synchronously. React batches state updates for performance, and the new value only becomes available in the **next render cycle** [1]. \n\nFor example, in:\n```js\nsetCount(count + 1);\nconsole.log(count); // Still old value\n```\nThe `count` variable is not updated in the same execution context. To capture the new value, store it in a separate variable before calling the setter:\n```js\nconst nextCount = count + 1;\nsetCount(nextCount);\nconsole.log(nextCount); // 1\n```\nThis behavior ensures React optimizes re-renders and avoids unnecessary updates [1]."
         },
         {
           "id": "g03",
@@ -328,11 +325,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 19031.408041000017,
+          "latencyMs": 39361.226333,
           "llmCalls": 2,
-          "costUSD": 0.000921,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Set the CronJob’s .spec.schedule to the cron expression for 2:00 AM daily: \"0 2 * * *\" [3]. A CronJob runs Jobs on the schedule given in .spec.schedule using cron format [1, 3]."
+          "answer": "To increment a counter by three in a single click, avoid multiple `setNumber` calls using the same state value. Instead, calculate the total increment once and update the state in a single call. For example:\n\n```js\nsetNumber(prev => prev + 3);\n```\n\nThis works because `setNumber` with a function argument accesses the latest state value from the render [1]. Each `setNumber` call in the example in the sources uses the initial state (e.g., `0`), leading to only a single increment [4]. By using a function, you ensure the state is read before the update, allowing the full increment [1]. \n\nAlternatively, if you must queue multiple updates, use `useEffect` or a ref to track the current value, but the simplest solution is a single state update with the total increment [1]."
         },
         {
           "id": "g04",
@@ -341,27 +338,24 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 11891.58612500003,
+          "latencyMs": 23744.055708000087,
           "llmCalls": 2,
-          "costUSD": 0.001191,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "- Startup probes verify whether the application in a container has finished starting; if configured, liveness and readiness probes are not run until the startup probe succeeds. Startup probes run only during startup; if a startup probe fails, the kubelet kills the container and applies the Pod’s restart policy [1].  \n- Liveness probes determine when to restart a container (for example to recover from a deadlock). They run periodically for the container’s lifetime and, when failing repeatedly beyond configured tolerance, cause the kubelet to restart the container. Liveness probes do not wait for readiness probes; you can delay them with initialDelaySeconds or a startup probe [1, 2].  \n- Readiness probes determine whether a container is ready to accept traffic. They run for the container’s whole lifecycle; when they fail, the Pod is marked not ready and its IP is removed from Service EndpointSlices so it stops receiving traffic [1, 3]."
+          "answer": "To update a nested object in React state without mutating it, you must create copies at each level of the nesting. For example, if updating a nested property like `user.profile.name`, you would spread the parent object (`user`) and then the nested object (`profile`), finally specifying the updated property:  \n```js\nsetUser({ ...user, profile: { ...user.profile, name: 'New Name' } });\n```  \nThis ensures immutability by replacing the entire object path [1, 4].  \n\nFor deeply nested structures, using **Immer** simplifies this process. With Immer, you can mutate the \"draft\" object as if it were mutable, and it will handle creating copies for you:  \n```js\nuseImmer((draft) => {\n  draft.nestedObject.subProperty = 'newValue';\n});\n```  \nImmer avoids repetitive spreading and ensures immutability while maintaining readability [4, 5]. Always treat state as read-only and avoid direct mutations to prevent unexpected side effects [1]."
         },
         {
           "id": "g05",
           "hit": 1,
           "recall": 1,
-          "faithfulness": 0.8461538461538461,
+          "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 11878.39508300001,
+          "latencyMs": 22786.878833000083,
           "llmCalls": 2,
-          "costUSD": 0.00120175,
-          "unsupported": [
-            "Sidecar containers start before the Pod starts or as the Pod starts.",
-            "Init containers only share data via volumes."
-          ],
-          "answer": "- Init containers run during Pod startup and always run to completion; sidecar containers start before (or as) the Pod starts but continue running for the Pod’s lifetime rather than stopping after initialization [3, 4].  \n- Init containers run sequentially and each must finish successfully before the next (and before app containers) starts; sidecars run concurrently with app containers and have independent lifecycles (can be started, stopped, restarted independently) [1, 2, 4].  \n- Init containers do not support lifecycle/liveness/readiness/startup probes; sidecar containers do support probes to control their lifecycle [1, 2].  \n- Init containers cannot exchange messages with app containers while running (they stop before app containers start) and only share data via volumes; sidecars can interact directly with app containers (shared network and optional volumes) during the Pod’s lifetime [2].  \n- Changing a sidecar image triggers a container restart without restarting the Pod; init containers are for one-time startup tasks and are not continuously running sidecars [2]."
+          "costUSD": 0,
+          "unsupported": [],
+          "answer": "List items need keys so React can efficiently track and reconcile changes in the UI, even if the order or data of items shifts [1]. Keys provide a stable identifier for each item, ensuring React correctly updates or removes elements without causing bugs.  \n\nUsing the array index as a key is discouraged because it can lead to subtle errors. If the list reorders, items are inserted, or elements are deleted, the index changes, causing React to misidentify components and potentially lose user input or render incorrect data [1]. Additionally, relying on indexes may break when lists are filtered or sorted, making stable IDs (like database IDs) a better choice [1]."
         },
         {
           "id": "g06",
@@ -370,11 +364,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14373.69420899998,
+          "latencyMs": 27409.061749999993,
           "llmCalls": 2,
-          "costUSD": 0.00118725,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Kubernetes gives a Pod a default graceful termination period of 30 seconds before forcible shutdown [5]. You can change that grace period by setting terminationGracePeriodSeconds in the Pod spec, or when deleting with kubectl by using --grace-period=<seconds>; setting it to 0 requests immediate forcible deletion (with kubectl you must also pass --force) [5, 1]. The kubelet may give a 2‑second one‑off extension if a preStop hook is still running when the grace period expires [5]. By default deletes are graceful within 30 seconds; force-delete removes the Pod from the API immediately and triggers immediate cleanup on the node [1]."
+          "answer": "No, you don't need an Effect to compute a value from props or state, like a filtered list. Instead, calculate it directly during rendering. For example, in the `TodoList` component, `visibleTodos` can be computed by filtering `todos` with `filter` props without using state or an Effect [2]. This approach is more efficient and avoids unnecessary re-renders. If the computation is expensive, use `useMemo` to memoize it, but React's compiler may automatically handle this in many cases [2]. Effects are only needed for external system interactions, not for deriving values from props/state [1]."
         },
         {
           "id": "g07",
@@ -383,39 +377,39 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 13678.868374999962,
+          "latencyMs": 33224.46975000005,
           "llmCalls": 2,
-          "costUSD": 0.00095225,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "If every Container in the Pod has a memory request equal to its memory limit and a CPU request equal to its CPU limit (and all those values are > 0), the Pod is classified as Guaranteed [1, 2]."
+          "answer": "To clean up a connection or subscription in an Effect, return a **cleanup function** from the `useEffect` hook. This function will be called automatically by React when the component unmounts or when the Effect runs again (especially in development with Strict Mode). \n\nFor example, if your Effect creates a connection via `createConnection().connect()`, the cleanup function should call `connection.disconnect()` to terminate it [1]. This ensures resources are released properly, preventing leaks like multiple active connections [3]. \n\nReact will invoke the cleanup function before re-running the Effect, ensuring your code handles setup and teardown correctly. Always structure the cleanup to \"undo\" the setup, mirroring the logic (e.g., `clearInterval` for timers, `removeEventListener` for subscriptions) [5]. \n\nIn production, cleanup runs once; in development, it runs during remounts to verify correctness. Always implement cleanup for external systems (e.g., APIs, subscriptions) to avoid bugs [4]."
         },
         {
           "id": "g08",
           "hit": 1,
-          "recall": 1,
-          "faithfulness": 0.875,
+          "recall": 0.5,
+          "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14633.315375000006,
+          "latencyMs": 26127.930208000005,
           "llmCalls": 2,
-          "costUSD": 0.0010835,
-          "unsupported": [
-            "Requiring users to set requests/limits or using a LimitRange ensures quota accounting works correctly."
-          ],
-          "answer": "Use a ResourceQuota in that team's namespace to set hard limits on aggregate CPU and memory usage [2]. ResourceQuotas constrain the total amount of compute resources API objects in a namespace can consume and will cause creation/update requests that would exceed the quota to be rejected with HTTP 403 [2]. \n\nTo ensure pods specify measurable values, enable quotas for cpu and memory and require that users set requests/limits (or provide a LimitRange to inject defaults) so quota accounting works correctly [2, 3]. Also restrict who can delete or update the ResourceQuota (via RBAC) so teams cannot remove it [2, 5]."
+          "costUSD": 0,
+          "unsupported": [],
+          "answer": "In development mode, React runs setup and cleanup logic **twice** when an Effect mounts if **Strict Mode** is enabled. This is a deliberate behavior to stress-test your Effect's logic and ensure cleanup functions properly undo setup actions [1]. The extra run occurs immediately after the initial mount, simulating a remount. This helps catch bugs where cleanup isn't implemented correctly (e.g., resources aren't properly released). In production, this behavior doesn't happen, so the Effect runs once. To fix issues caused by this, ensure your cleanup function fully reverses the setup's effects, making the behavior indistinguishable from production [3]."
         },
         {
           "id": "g09",
           "hit": 1,
-          "recall": 1,
-          "faithfulness": 1,
+          "recall": 0.5,
+          "faithfulness": 0.8,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 12567.979290999996,
+          "latencyMs": 27129.47970799997,
           "llmCalls": 2,
-          "costUSD": 0.000989,
-          "unsupported": [],
-          "answer": "You can use a LimitRange to supply defaults for containers that don't specify memory requests or limits: LimitRange objects can define default memory requests and default memory limits for containers in a namespace, so containers started with no memory requests/limits receive those defaults [4]. Additionally, the kubelet treats a specified limit without a request by copying the limit into the request (unless an admission mechanism already applied a default) [2]."
+          "costUSD": 0,
+          "unsupported": [
+            "You should use `useReducer` instead of `useState` when managing complex state logic that involves multiple sub-values or when state updates depend on previous state in non-trivial ways."
+          ],
+          "answer": "You should use `useReducer` instead of `useState` when managing complex state logic that involves multiple sub-values or when state updates depend on previous state in non-trivial ways. `useReducer` helps structure code by separating state update logic (the reducer) from event handlers, improving readability and maintainability [1]. It also aids debugging by allowing you to log state transitions tied to specific actions, making it easier to trace why a state change occurred [1]. Additionally, reducers are pure functions, enabling isolated testing of state logic without relying on component-specific context [1]. For simple state updates, `useState` is more concise, but `useReducer` becomes advantageous when you need to handle many event handlers modifying state similarly or debug complex state bugs [1]."
         },
         {
           "id": "g10",
@@ -424,11 +418,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 18109.146540999995,
+          "latencyMs": 29937.892458000104,
           "llmCalls": 2,
-          "costUSD": 0.00102825,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "An application in a Pod can get its Pod name and namespace via the Downward API: inject them as environment variables or expose them as files in a downwardAPI volume (Pod name and namespace are available via fieldRef) [1]. The Container environment section also states the Pod name and namespace are available as environment variables through the Downward API [3]."
+          "answer": "When two sibling components need to share and modify the same state, the state should live in their **closest common parent component**. This is known as \"lifting state up\" [2]. By moving the state to the parent, you ensure both siblings receive the same data via props and can synchronize changes through the parent's state updates. \n\nFor example, in the `SyncedInputs` component, the `Input` siblings initially manage their own state, but to sync them, their state is lifted to a parent component that holds the shared value and passes it down [2]. Similarly, in the `Accordion` example, panels (siblings) share state via their parent `Accordion` component [4]. \n\nThis approach ensures a single source of truth for the state and avoids duplication or inconsistency. The parent component manages the state and provides handlers for updates, making siblings \"controlled\" components [2]."
         },
         {
           "id": "g11",
@@ -437,11 +431,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 16418.466874999984,
+          "latencyMs": 27453.29462499998,
           "llmCalls": 2,
-          "costUSD": 0.00112525,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "Use an Ingress with host-based rules (name‑based virtual hosting): create an Ingress resource that lists host rules mapping each hostname to the desired Service; the Ingress controller provisions a load balancer address and routes requests by the Host header to the matching Service [1, 4]. If you don’t specify any hosts, traffic to the controller IP can still be matched without name‑based virtual hosting [1]. Cite: Ingress name‑based virtual hosting and example fanout routing to multiple Services by host/path [1, 4]."
+          "answer": "The **Rules of Hooks** in React require Hooks (functions starting with `use`) to be called **only at the top level** of a React function component or custom Hook [1]. This ensures React can correctly track state and side effects across renders. \n\nCalling Hooks inside **conditions, loops, or nested functions** is prohibited because React relies on the **order of hook calls** to preserve state between renders [3]. If hooks are called conditionally or in loops, the order may vary between renders, causing React to lose track of which state corresponds to which hook. This leads to bugs like \"Rendered fewer/more hooks than expected\" or state mismatches [3]. \n\nFor example, placing a Hook inside an `if` statement or loop disrupts the predictable call order, making it impossible for React to manage state correctly [1]. Similarly, calling Hooks in event handlers or async functions violates these rules [1]. \n\nThe `use` hook (a special case) can be called conditionally or in loops, but it still must follow restrictions like not being in `try/catch` blocks [3]."
         },
         {
           "id": "g12",
@@ -450,24 +444,24 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 11227.079167000076,
+          "latencyMs": 31296.790083000087,
           "llmCalls": 2,
-          "costUSD": 0.0009185,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "A Pod must qualify the Service name with the target namespace, e.g. use service-name.namespace (or the full FQDN like service-name.namespace.svc.cluster.local) to reach a Service in another namespace [1]."
+          "answer": "To focus a text input when a button is clicked, use `useRef` to create a reference to the input element and call the DOM `focus()` method via the ref.  \n\n1. Declare a `useRef` hook to hold the input's DOM node:  \n   ```js\n   const inputRef = useRef(null);\n   ```  \n2. Attach the ref to the input element:  \n   ```js\n   <input ref={inputRef} />\n   ```  \n3. In the button's `onClick` handler, access the DOM node via `inputRef.current` and call `focus()`:  \n   ```js\n   function handleClick() {\n     inputRef.current.focus();\n   }\n   ```  \nThis approach works because React sets `current` to the DOM node when it mounts. If the node is removed, `current` is reset to `null` [1].  \n\nExample code is shown in [1] and explained in [3]."
         },
         {
           "id": "g13",
-          "hit": 0,
-          "recall": 0,
+          "hit": 1,
+          "recall": 1,
           "faithfulness": 1,
-          "citedExpected": 0,
+          "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 20383.974167000037,
+          "latencyMs": 32592.764208999928,
           "llmCalls": 2,
-          "costUSD": 0.001185,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You must use persistent storage (PersistentVolumes) so the volume can be detached from the old node and re-attached to the replacement Pod on the new node [2]. Kubernetes’ PersistentVolume controller manages volume attachment/detachment so when a Pod with a PV is rescheduled to another node the volume can be reattached to the new Pod [2]. Note storage recovery can require attention: if a node shuts down non‑gracefully volumes/VolumeAttachments may remain on the old node and prevent attach; manual recovery (or marking the node out-of-service with the taint node.kubernetes.io/out-of-service to force delete and trigger detach) may be required to allow the volume to move [5]. Also there are storage-scheduling considerations: scheduler may consult CSIStorageCapacity and some volume binding modes affect when/where volumes are created and scheduled [4]."
+          "answer": "To avoid recalculating an expensive value on every render, use `useMemo` to cache the result between re-renders. Wrap the calculation in a function and specify dependencies that trigger recomputation. For example:\n\n```js\nconst visibleTodos = useMemo(() => filterTodos(todos, tab), [todos, tab]);\n```\n\nThis ensures `filterTodos` only runs when `todos` or `tab` change. If dependencies remain the same, React returns the cached value [1]. \n\n**Key principles**:  \n1. **Only memoize expensive calculations** (e.g., filtering large arrays) where dependencies rarely change [5].  \n2. **Avoid over-memoizing** by keeping components pure and minimizing unnecessary dependencies [4].  \n3. React’s compiler may automatically memoize some calculations, reducing manual `useMemo` usage in certain cases [3].  \n\nUse `useMemo` when the calculation is slow and dependencies are stable. Otherwise, re-rendering overhead may outweigh benefits [2]."
         },
         {
           "id": "g14",
@@ -476,11 +470,11 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 13155.114957999904,
+          "latencyMs": 29851.32958300016,
           "llmCalls": 2,
-          "costUSD": 0.0010635,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You can enable dynamic volume provisioning: define one or more StorageClass objects that specify a provisioner and parameters, and users request storage by naming a StorageClass in their PersistentVolumeClaim (via the storageClassName field). When a PVC matches a StorageClass, Kubernetes will automatically provision a volume for that claim instead of requiring an admin to pre-create a PersistentVolume [1]. The administrator must create the StorageClass(es) beforehand; marking one as default plus enabling the DefaultStorageClass admission controller makes provisioning the default when no class is specified [1, 4]."
+          "answer": "To extract repeated Effect logic into a reusable custom Hook, follow these steps:  \n\n1. **Identify the shared logic**: For example, tracking online status across components [2].  \n2. **Create a custom Hook** (e.g., `useOnlineStatus`) starting with `use` to follow naming conventions [3].  \n3. **Encapsulate state and Effects**: Use `useState` and `useEffect` within the Hook to manage logic like event listeners for network status [2].  \n4. **Return necessary values**: Ensure the Hook returns values (e.g., `isOnline`) that components can use [2].  \n5. **Reuse the Hook**: Replace duplicated logic in components with calls to the custom Hook, keeping components focused on their purpose [4].  \n\nThis approach hides implementation details, making components cleaner and promoting code reuse [5]. For instance, `StatusBar` and `SaveButton` reuse `useOnlineStatus` to avoid duplicating event handler logic."
         },
         {
           "id": "g15",
@@ -489,39 +483,39 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 15407.038834000006,
+          "latencyMs": 41951.19583300012,
           "llmCalls": 2,
-          "costUSD": 0.0011005,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You take a point-in-time copy of a PersistentVolume by creating a VolumeSnapshot for the PVC (PersistentVolumeClaim) that backs the volume. A VolumeSnapshot is a user request for a snapshot of a volume; the snapshot is represented by a VolumeSnapshotContent which either is pre-provisioned or dynamically created by the snapshot controller using a VolumeSnapshotClass [1, 3]. While a snapshot is being taken, the source PVC is treated as in-use and its deletion is postponed until the snapshot is readyToUse or aborted [3]. Deleting the VolumeSnapshot follows its DeletionPolicy: Delete removes the underlying storage snapshot and the VolumeSnapshotContent, while Retain leaves them intact [3]."
+          "answer": "To show fallback UI when a part of the component tree throws an error during rendering, use an **Error Boundary**. Implement it as a class component with `static getDerivedStateFromError` to handle errors and update state for fallback UI, and `componentDidCatch` to log errors [1]. For example:\n\n```jsx\nclass ErrorBoundary extends React.Component {\n  state = { hasError: false };\n\n  static getDerivedStateFromError() {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    logErrorToMyService(error, info.componentStack);\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return this.props.fallback; // Custom fallback UI\n    }\n    return this.props.children;\n  }\n}\n```\n\nWrap the component tree segment that might throw an error with `<ErrorBoundary>` and provide a fallback UI (e.g., `<p>Something went wrong</p>`). This ensures React displays the fallback instead of a blank page [1]. Note: Error Boundaries cannot be written as function components, but libraries like `react-error-boundary` can simplify this [1]."
         },
         {
           "id": "g16",
           "hit": 1,
           "recall": 1,
-          "faithfulness": 0.8571428571428571,
+          "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14464.84608399996,
+          "latencyMs": 34715.301833000034,
           "llmCalls": 2,
-          "costUSD": 0.00105625,
-          "unsupported": [
-            "Set topologyKey to the node label that denotes the availability zone."
-          ],
-          "answer": "Use a Pod topology spread constraint that spreads Pods by a zone label: set spec.topologySpreadConstraints with topologyKey equal to the node label that denotes availability zone (for example zone), a maxSkew that enforces how balanced you want counts to be, and whenUnsatisfiable set to DoNotSchedule so Pods are prevented from placing in a way that violates the skew [1, 4]. This will make the scheduler place incoming Pods onto zones with fewer matching Pods (nodes without the zone label are skipped) and prevent placement that would violate maxSkew [4, 5]."
+          "costUSD": 0,
+          "unsupported": [],
+          "answer": "To render a modal into `document.body` while keeping it as a child of your component, use `createPortal` from `react-dom`. Render the modal JSX and specify `document.body` as the target DOM node. The modal will appear in the DOM under `body`, but React will treat it as a child of the component that calls `createPortal` [1]. \n\nExample:\n```jsx\nimport { createPortal } from 'react-dom';\n\nfunction MyComponent() {\n  return (\n    <div>\n      {/* Other content */}\n      {createPortal(\n        <ModalContent />,\n        document.body\n      )}\n    </div>\n  );\n}\n```\nHere, `ModalContent` is a child of `MyComponent` in React's tree, but its DOM node is placed directly in `body` [2]. Events and context still behave as if it were a regular child [3]. Ensure accessibility by managing focus and ARIA attributes [4]."
         },
         {
           "id": "g17",
           "hit": 1,
-          "recall": 1,
-          "faithfulness": 1,
+          "recall": 0.5,
+          "faithfulness": 0.8571428571428571,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 13859.990040999954,
+          "latencyMs": 38199.41354200011,
           "llmCalls": 2,
-          "costUSD": 0.00115475,
-          "unsupported": [],
-          "answer": "If a higher-priority Pod cannot be scheduled due to lack of resources, the kube-scheduler will try to preempt (evict) lower-priority Pods to free resources so the higher-priority Pod can be scheduled [1]. The scheduler removes lower-priority Pods (respecting PodDisruptionBudgets when possible) and chooses nodes with the lowest-priority sets of Pods to preempt; victims must have lower priority than the preemptor [3]. Preemption also applies to deferred in-place resize requests when the appropriate feature gate is enabled, where the scheduler attempts to preempt lower-priority Pods on the node to free capacity for the resize [2, 3]."
+          "costUSD": 0,
+          "unsupported": [
+            "Handle results by updating the UI based on the action's outcome (e.g., success or error)."
+          ],
+          "answer": "To handle form submission with an async action and show its pending state and result, use the `action` prop with an async function and the `useFormStatus` hook.  \n\n1. **Define the async action function** in the component, which runs in a Transition [2]. For example:  \n   ```jsx\n   async function handleSubmit(formData) {  \n     await updateCart(productId, formData);  \n   }\n   ```  \n   This function is passed to the form's `action` prop [1].  \n\n2. **Use `useFormStatus`** in a child component of the form to access the `pending` state. For instance:  \n   ```jsx\n   function SubmitButton() {  \n     const { pending } = useFormStatus();  \n     return (  \n       <button type=\"submit\" disabled={pending}>  \n         {pending ? 'Submitting...' : 'Submit'}  \n       </button>  \n     );  \n   }\n   ```  \n   This displays a pending state while the action is processing [1, 3].  \n\n3. **Handle results** by updating the UI based on the action's outcome (e.g., success or error). The action function can modify state or trigger side effects, which the component can reflect [2].  \n\nFor Server Functions, React passes `FormData` to the server, and you can include additional data via hidden fields or binding [5]. Errors are propagated to Error Boundaries [2]."
         },
         {
           "id": "g18",
@@ -530,39 +524,37 @@
           "faithfulness": 1,
           "citedExpected": 1,
           "invalidCitations": 0,
-          "latencyMs": 14370.782665999955,
+          "latencyMs": 35590.24225000013,
           "llmCalls": 2,
-          "costUSD": 0.00116525,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "The three Pod Security Standards levels are: privileged, baseline, and restricted [2]. Pod Security admission enforces these at the namespace level by applying policies in one of three modes: enforce (reject pods that violate the selected level), audit (record an audit annotation for violations but allow the pod), and warn (show a user-facing warning but allow the pod) [1]. Namespaces are configured with labels pod-security.kubernetes.io/<MODE>: <LEVEL> (and optional per-mode version labels) to select which level is applied for each mode [3]. Audit and warn are also applied to workload resources (pod templates) to surface issues early; enforce is applied only to the resulting Pod objects [3]."
+          "answer": "Server Components render on the server, while Client Components render on the client. Server Components cannot handle interactivity (e.g., `onClick` events) or use most React Hooks, as they are executed server-side [1]. Client Components, marked with `'use client'`, enable interactivity and state management [5]. \n\nThe directive `'use client'` marks a module and its transitive dependencies as client code, creating a boundary between server-run and client-run code [3]. This tells bundlers to treat the module as client-side, even if it’s imported by a Server Component [2]. \n\nA component’s usage can be Server or Client based on context. For example, `FancyText` is a Server Component when used in `App` (no `'use client'`), but a Client Component when used inside `InspirationGenerator` (marked with `'use client'`) [4]. Thus, `'use client'` defines boundaries in the **module dependency tree**, not the render tree [4]. \n\nSerializable data is required when passing props from Server to Client Components [1]."
         },
         {
           "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "faithfulness": 1,
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "latencyMs": 29373.6891249998,
+          "llmCalls": 2,
+          "costUSD": 0,
+          "unsupported": [],
+          "answer": "To generate IDs for `aria` attributes that match between server and client renders, use React's `useId` Hook. `useId` ensures IDs are consistent across both environments **if the component trees match exactly** [1]. This is critical for hydration to work properly. \n\nFor example, when using `aria-describedby`, generate a unique ID with `useId()` and assign it to both the `aria-describedby` attribute and the corresponding element's `id` [2]. This avoids hardcoded IDs and ensures uniqueness even if the component is rendered multiple times.\n\nIf multiple independent React apps are rendered on the same page, specify a shared `identifierPrefix` in `createRoot` or `hydrateRoot` to prevent ID clashes between apps [3]. Always call `useId` at the top level of your component, as it relies on the component's \"parent path\" to generate stable IDs [4]. Avoid using `useId` for list keys or cache keys, as IDs may change during rendering [1]."
+        },
+        {
+          "id": "g20",
           "hit": 0,
           "recall": 0,
           "faithfulness": 1,
           "citedExpected": 0,
           "invalidCitations": 0,
-          "latencyMs": 18184.048792000045,
+          "latencyMs": 29241.23966600001,
           "llmCalls": 2,
-          "costUSD": 0.00124025,
+          "costUSD": 0,
           "unsupported": [],
-          "answer": "You can provide configuration files to a container without rebuilding its image by delivering configuration from outside the image and mounting it into the Pod. Options include:\n\n- Use a sidecar container that fetches configuration (e.g., from the network) and writes it into a volume that is mounted into both the sidecar and the app container [1].  \n- Use an init container that runs before the app, writes configuration files into a shared Pod volume, and then exits before the app starts [1, 4].  \n- Store configuration in a ConfigMap or Secret and populate files in the Pod filesystem via a volume (ConfigMap/Secret-backed volume) so the app reads the files at runtime [3, 5].  \n\nAll of these let you change/configure files independently of the app image [1, 3, 5]."
-        },
-        {
-          "id": "g20",
-          "hit": 1,
-          "recall": 0.5,
-          "faithfulness": 0.875,
-          "citedExpected": 1,
-          "invalidCitations": 0,
-          "latencyMs": 16534.13474999997,
-          "llmCalls": 2,
-          "costUSD": 0.0013059999999999999,
-          "unsupported": [
-            "Reducing the Pod’s resource requests can help it get scheduled."
-          ],
-          "answer": "A Pod stays Pending with an \"insufficient cpu\" FailedScheduling event because the scheduler cannot find any node whose allocatable resources can satisfy the Pod's resource requests — i.e., no node has enough available CPU to fit the Pod's requested CPU [1]. The scheduler emits an event like \"0/42 nodes available: insufficient cpu\" when this happens [1].\n\nResource requests determine scheduling: the scheduler treats each Pod's requested amount of each resource (CPU, memory) against node capacity/allocatable and only places the Pod on a node if the sum of requests of already-scheduled containers plus the new Pod's requests is less than the node's capacity/allocatable for that resource. Thus a Pod that requests more CPU than any node (or than the node's allocatable) will never be scheduled until capacity is increased, other Pods removed, or the Pod's requests are reduced [3, 2]. The scheduler reserves node resources based on requests even if actual usage is lower, to avoid future shortages [3]."
+          "answer": "To show a new comment immediately while saving, use the `useOptimistic` Hook. This allows you to update the UI optimistically before the server responds. For example, when a user submits a comment, immediately add it to the list with a \"Sending...\" indicator, then send the request in the background. Once the server confirms, update the UI to reflect the actual state.  \n\nHere’s how it works:  \n1. Use `useOptimistic` to simulate the updated state (e.g., the new comment with a \"Sending...\" label) before the server responds [2].  \n2. Send the comment to the server asynchronously.  \n3. Once the server confirms receipt, update the UI to remove the \"Sending...\" indicator.  \n\nThis approach makes the app feel faster and more responsive, as the user sees immediate feedback without waiting for the server. The `useOptimistic` Hook is ideal for form submissions or actions where the UI can reflect the expected outcome before the actual result is known."
         }
       ]
     }

@@ -1,10 +1,10 @@
 {
   "note": "Multi-part questions: each needs two or three separate lookups.",
   "questions": [
-    { "id": "m1", "question": "Three things: what is the default pod termination grace period, which probe restarts a container that hangs, and how do I take a point-in-time copy of a volume?", "parts": 3, "keyPoints": ["30 seconds by default", "liveness probe", "VolumeSnapshot"] },
-    { "id": "m2", "question": "Between a Deployment and a StatefulSet, which one gives each replica a stable network identity and its own storage, and which one should I use for a stateless web app?", "parts": 2, "keyPoints": ["StatefulSet gives stable identity and per-replica storage", "Deployment for stateless apps"] },
-    { "id": "m3", "question": "How do I cap the total CPU a namespace can use, and how do I give containers default memory limits when they don't set any?", "parts": 2, "keyPoints": ["ResourceQuota", "LimitRange"] },
-    { "id": "m4", "question": "Which QoS class does a pod get when every container's requests equal its limits, and which pods does the kubelet evict first when a node runs out of memory?", "parts": 2, "keyPoints": ["Guaranteed", "BestEffort pods (and pods exceeding their requests) are evicted first"] },
-    { "id": "m5", "question": "How do I run a backup job every night, and what happens if the previous run is still going when the next one is due?", "parts": 2, "keyPoints": ["CronJob with a schedule", "concurrencyPolicy: Allow (default), Forbid or Replace"] }
+    { "id": "m1", "question": "Three things: what does useState return, which Hook reads a context value, and how do I keep a mutable value that does not cause a re-render?", "parts": 3, "keyPoints": ["an array of the current state and a set function", "useContext", "useRef"] },
+    { "id": "m2", "question": "Which Effect Hook runs before the browser repaints the screen, and which one should I use for side effects by default?", "parts": 2, "keyPoints": ["useLayoutEffect runs before the browser repaints", "useEffect is the default; prefer it"] },
+    { "id": "m3", "question": "How do I load a component's code only when it is first rendered, and how do I show a loading indicator while it loads?", "parts": 2, "keyPoints": ["lazy with a dynamic import()", "wrap it in Suspense with a fallback"] },
+    { "id": "m4", "question": "What does Strict Mode do to my components, and does it change anything in production?", "parts": 2, "keyPoints": ["re-runs rendering and Effects (double invocation) to find bugs", "development only; no effect in production"] },
+    { "id": "m5", "question": "How do I skip re-rendering a component when its props have not changed, and how do I keep a callback prop the same between renders?", "parts": 2, "keyPoints": ["memo", "useCallback"] }
   ]
 }

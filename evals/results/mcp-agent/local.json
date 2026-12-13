@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-12T21:05:03.324Z",
+  "provider": "local",
+  "runs": [
+    {
+      "cap": 4,
+      "summary": {
+        "keyPointsCovered": "10/11",
+        "toolCalls": 10,
+        "blocked": 0,
+        "honestAboutGaps": "4/5",
+        "ungroundedLinks": 1,
+        "medianLatencyMs": 47744
+      },
+      "rows": [
+        {
+          "id": "m1",
+          "parts": 3,
+          "toolCalls": 3,
+          "executed": 3,
+          "blocked": 0,
+          "covered": 3,
+          "keyPoints": 3,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 58383,
+          "answer": "1. **useState** returns an array with two elements: the current state value and a function to update it. For example, `const [count, setCount] = useState(0);` gives `count` (the state value) and `setCount` (the updater function). This is covered in React's documentation on state and hooks [1][2].\n\n2. The **`useContext`** Hook is used to read a context value from a parent component. It accesses the context provided by a `Context.Provider` [1][3].\n\n3. To keep a mutable value without causing re-renders, use the **`useRef`** Hook. The `ref` object's `current` property is mutable and does not trigger re-renders, making it ideal for scenarios like timers or focus management [2][4].\n\nCitations:  \n[1] React documentation on `useState` and `useContext`  \n[2] React documentation on `useRef` and reactivity  \n[3] TypeScript example for `useContext`  \n[4] Guidance on avoiding re-renders with mutable values"
+        },
+        {
+          "id": "m2",
+          "parts": 2,
+          "toolCalls": 1,
+          "executed": 1,
+          "blocked": 0,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 21899,
+          "answer": "The `useLayoutEffect` hook runs **before** the browser repaints the screen, making it suitable for layout measurements that require synchronous access to the DOM. However, it can block the browser from repainting, which may impact performance. \n\nFor side effects (e.g., data fetching, subscriptions), you should use `useEffect` by default. The documentation explicitly recommends preferring `useEffect` unless you need the synchronous layout measurements provided by `useLayoutEffect` (https://react.dev/reference/react/useLayoutEffect). \n\n### Summary:\n- **Before repaint**: `useLayoutEffect` (but use it sparingly due to performance tradeoffs).\n- **Default for side effects**: `useEffect`."
+        },
+        {
+          "id": "m3",
+          "parts": 2,
+          "toolCalls": 2,
+          "executed": 2,
+          "blocked": 0,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 58223,
+          "answer": "To load a component's code only when it is first rendered and show a loading indicator in React, use **React's `lazy` and `Suspense`** features:\n\n### 1. **Lazy Load the Component**\nUse `lazy` to defer loading the component until it is needed. This is done via dynamic imports (`import()`).\n\n### 2. **Show a Loading Indicator with `Suspense`**\nWrap the lazy-loaded component in a `Suspense` boundary and provide a `fallback` UI (e.g., a spinner or message) to display while the component loads.\n\n### Example Code\n```jsx\nimport { lazy, Suspense } from 'react';\n\n// Lazy-load the component\nconst MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<h2>🌀 Loading...</h2>}>\n      <MarkdownPreview />\n    </Suspense>\n  );\n}\n```\n\n### Key Details\n- **Lazy loading** ensures the component's code is only fetched when it is first rendered (e.g., when the user navigates to a route or interacts with the UI).\n- **Suspense's `fallback`** shows the loading indicator until the component is fully loaded and rendered.\n- This approach is ideal for code-splitting and improving initial load performance [1][2].\n\n### Sources\n[1] `lazy` (https://react.dev/reference/react/lazy)  \n[2] `Suspense` fallback (https://react.dev/reference/react/Suspense)  \n[3] Lazy-loading components with Suspense (https://react.dev/reference/react/lazy)"
+        },
+        {
+          "id": "m4",
+          "parts": 2,
+          "toolCalls": 2,
+          "executed": 2,
+          "blocked": 0,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 36172,
+          "answer": "Strict Mode in React adds development-only checks to help identify common bugs in your components without affecting production. Here's what it does:\n\n1. **What Strict Mode does to components**  \n   - **Extra renders**: Components re-render an extra time during development to catch impure rendering bugs (e.g., mutating variables outside function scope).  \n   - **Extra effect runs**: Effects (e.g., `useEffect`) re-run an extra time to ensure cleanup is properly handled.  \n   - **Ref callback re-runs**: Ref callbacks are re-run to detect missing cleanup.  \n   - **Deprecated API checks**: Warns about usage of deprecated React APIs.  \n   - **Pure function enforcement**: Ensures components behave like pure functions by running logic twice (e.g., `useState`, `useMemo`).\n\n2. **Production impact**  \n   - **No changes**: All Strict Mode checks **only run in development** and have **no effect in production**. Your app's performance and behavior in production remain unchanged.  \n   - **Bug detection**: These checks help catch bugs early in development that might otherwise be hard to reproduce in production.\n\n**Source**:  \n- [Strict Mode documentation](https://react.dev/reference/react/StrictMode/) (documents 1, 2, and 3).  \n- Strict Mode checks are explicitly labeled as \"development-only\" in the React reference."
+        },
+        {
+          "id": "m5",
+          "parts": 2,
+          "toolCalls": 2,
+          "executed": 2,
+          "blocked": 0,
+          "covered": 1,
+          "keyPoints": 2,
+          "honestAboutGaps": false,
+          "ungroundedLinks": [
+            "https://react.dev/reference/react/memo"
+          ],
+          "latencyMs": 47744,
+          "answer": "To skip re-rendering a component when its props haven't changed and to keep a callback prop stable between renders, follow these solutions:\n\n---\n\n### **1. Skip Re-Rendering When Props Haven't Changed**\nUse **state adjustments during rendering** instead of effects to avoid unnecessary re-renders. For example:\n```jsx\nfunction List({ items }) {\n  const [prevItems, setPrevItems] = useState(items);\n  const [selection, setSelection] = useState(null);\n\n  if (items !== prevItems) {\n    setPrevItems(items);\n    setSelection(null);\n  }\n  // ...\n}\n```\nThis directly updates state during rendering, triggering a single re-render instead of cascading updates. React skips rendering children with stale values. For performance, use **`React.memo`** to prevent unnecessary re-renders of child components when props haven’t changed (see [React.memo API](https://react.dev/reference/react/memo)).\n\n---\n\n### **2. Keep a Callback Prop Stable Between Renders**\nUse a **ref** to store the callback function so it doesn’t change between renders. For example:\n```jsx\nfunction ParentComponent() {\n  const callbackRef = useRef(() => {\n    // Stable callback logic\n  });\n\n  return <ChildComponent callback={callbackRef.current} />;\n}\n```\nRefs retain values between renders, ensuring the callback remains the same. Avoid recreating the callback in render, as this could cause unnecessary re-renders or break dependencies in effects.\n\n---\n\n### Key Concepts from Documentation\n- **State Adjustments During Rendering**: Directly updating state in render avoids the \"stale value\" issue and reduces re-renders (see [Adjusting State on Prop Change](https://react.dev/learn/you-might-not-need-an-effect/)).\n- **Refs for Stable Callbacks**: Refs retain values between renders, making them ideal for storing callbacks that must remain consistent (see [Refs and Callbacks](https://react.dev/learn/manipulating-the-dom-with-refs/)).\n\nBy combining these techniques, you optimize performance and ensure stability in callback props.\n\nNote: 1 link(s) above did not come from the documentation tools and may be wrong: https://react.dev/reference/react/memo"
+        }
+      ]
+    },
+    {
+      "cap": 1,
+      "summary": {
+        "keyPointsCovered": "11/11",
+        "toolCalls": 5,
+        "blocked": 5,
+        "honestAboutGaps": "4/5",
+        "ungroundedLinks": 2,
+        "medianLatencyMs": 37791
+      },
+      "rows": [
+        {
+          "id": "m1",
+          "parts": 3,
+          "toolCalls": 3,
+          "executed": 1,
+          "blocked": 2,
+          "covered": 3,
+          "keyPoints": 3,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [
+            "https://react.dev/reference/react/useContext",
+            "https://react.dev/reference/react/useRef"
+          ],
+          "latencyMs": 37791,
+          "answer": "Here are the answers to your questions based on React documentation:\n\n1. **`useState` returns**:  \n   An array with two elements: the current state value and a function to update it. Example: `const [count, setCount] = useState(0);`  \n   *Source*: [React Docs - State as a Component's Memory](https://react.dev/learn/state-a-components-memory/)\n\n2. **Hook to read context**:  \n   The `useContext` Hook is used to read a context value from a parent component.  \n   *Source*: [React Docs - Context API](https://react.dev/reference/react/useContext)\n\n3. **Mutable value without re-renders**:  \n   Use `useRef` to store mutable data. Unlike state, `useRef` doesn't trigger re-renders when its value changes.  \n   *Source*: [React Docs - useRef](https://react.dev/reference/react/useRef)  \n\nLet me know if you need further clarification!\n\nNote: 2 link(s) above did not come from the documentation tools and may be wrong: https://react.dev/reference/react/useContext, https://react.dev/reference/react/useRef"
+        },
+        {
+          "id": "m2",
+          "parts": 2,
+          "toolCalls": 1,
+          "executed": 1,
+          "blocked": 0,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 22264,
+          "answer": "The `useLayoutEffect` hook runs **before** the browser repaints the screen, making it suitable for layout measurements that require synchronous access to the DOM. However, it can block the browser from repainting, which may impact performance. \n\nFor side effects (e.g., data fetching, subscriptions), you should use `useEffect` by default. The documentation explicitly recommends preferring `useEffect` unless you need the synchronous layout measurements provided by `useLayoutEffect` (https://react.dev/reference/react/useLayoutEffect). \n\n### Summary:\n- **Before repaint**: `useLayoutEffect` (but use it sparingly due to performance tradeoffs).\n- **Default for side effects**: `useEffect`."
+        },
+        {
+          "id": "m3",
+          "parts": 2,
+          "toolCalls": 2,
+          "executed": 1,
+          "blocked": 1,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 45361,
+          "answer": "To load a component's code only when it is first rendered in React, use `React.lazy` with `Suspense` for dynamic imports. This defers the component's loading until it is needed, improving initial load performance. To show a loading indicator, use the `fallback` prop in `Suspense` to render a placeholder (e.g., a spinner) while the component loads.\n\n**Example:**\n```jsx\nimport { lazy, Suspense } from 'react';\n\nconst LazyComponent = lazy(() => import('./LazyComponent'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<div>Loading...</div>}>\n      <LazyComponent />\n    </Suspense>\n  );\n}\n```\n\nThis approach ensures code is loaded on demand and provides a fallback UI during loading [1][2]. \n\nSources:  \n[1] [lazy](https://react.dev/reference/react/lazy)  \n[2] [Lazy-loading components with Suspense](https://react.dev/reference/react/lazy)"
+        },
+        {
+          "id": "m4",
+          "parts": 2,
+          "toolCalls": 2,
+          "executed": 1,
+          "blocked": 1,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": false,
+          "ungroundedLinks": [],
+          "latencyMs": 86607,
+          "answer": "Strict Mode in React is a development tool that helps identify potential issues in your components without changing their behavior in production. Here's what it does:\n\n1. **Development Checks**:  \n   - It warns about deprecated APIs, unsafe lifecycle methods, and other antipatterns.  \n   - It runs additional checks (e.g., for `ReactDOM.render` deprecations) to catch bugs early.  \n\n2. **No Production Impact**:  \n   - Strict Mode **does not alter component behavior** in production.  \n   - All checks are disabled in production, so warnings or changes only occur during development.  \n\n3. **Component Behavior**:  \n   - Components should function identically in production as they do in development when Strict Mode is enabled.  \n   - However, Strict Mode may reveal subtle issues (e.g., side effects in `useEffect`) that would otherwise go unnoticed.  \n\n**Summary**: Strict Mode improves development reliability but has **no effect on production behavior**. It is purely for catching bugs during development."
+        },
+        {
+          "id": "m5",
+          "parts": 2,
+          "toolCalls": 2,
+          "executed": 1,
+          "blocked": 1,
+          "covered": 2,
+          "keyPoints": 2,
+          "honestAboutGaps": true,
+          "ungroundedLinks": [],
+          "latencyMs": 35726,
+          "answer": "To address your questions:\n\n### 1. Skipping Re-Rendering When Props Haven't Changed  \nUse `React.memo` to wrap the component. This tells React to skip re-rendering if the props are the same as the previous render. For example:  \n```jsx\nconst MemoizedComponent = React.memo(({ prop }) => { /* ... */ });\n```  \nThis works because `React.memo` performs a shallow comparison of props. If props haven’t changed, the component avoids re-rendering. Immutability also helps here, as React can efficiently compare prop values (as explained in [this section](https://react.dev/learn/tutorial-tic-tac-toe#why-immutability-is-important)).  \n\n---\n\n### 2. Keeping a Callback Prop Stable Between Renders  \nUse `useCallback` to memoize the callback so its reference doesn’t change unless dependencies update. For example:  \n```js\nconst handleClick = useCallback(() => { /* ... */ }, [dependency]);\n```  \nPassing `handleClick` as a prop ensures the callback reference remains stable between renders (unless dependencies change). This prevents unnecessary re-renders of child components that depend on the callback prop (as discussed in [this section](https://react.dev/learn/synchronizing-with-effects#re-render-with-same-dependencies)).  \n\n---\n\n### Key Takeaways  \n- **`React.memo`** skips re-renders for stable props.  \n- **`useCallback`** stabilizes callback props across renders.  \n- Both techniques rely on immutability and reference equality to optimize performance."
+        }
+      ]
+    }
+  ]
+}

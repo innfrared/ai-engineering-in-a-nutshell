@@ -4,7 +4,7 @@ import type { Source } from "../rag/sources.ts";
 import type { ApprovalDecision, PendingAction, Route, Workflow } from "./workflow.ts";
 
 export type AssistantResult =
-  | { status: "done"; threadId: string; route: Route | undefined; answer: string; sources: Source[] }
+  | { status: "done"; threadId: string; route: Route | undefined; answer: string; sources: Source[]; verification: { ok: boolean; problem: string | null } | null }
   | { status: "awaiting_approval"; threadId: string; route: Route | undefined; actions: PendingAction[] };
 
 /** Bounds the agent loop: classify, a few agent/tool rounds, answer. */
@@ -22,12 +22,12 @@ export async function runAssistant(workflow: Workflow, threadId: string, input: 
 
   const snapshot = await workflow.getState(config);
   const interrupts = snapshot.tasks.flatMap((t) => t.interrupts ?? []);
-  const values = snapshot.values as { route?: Route; answer?: string; sources?: Source[] };
+  const values = snapshot.values as { route?: Route; answer?: string; sources?: Source[]; verification?: { ok: boolean; problem: string | null } | null };
   if (interrupts.length > 0) {
     const actions = interrupts.flatMap((i) => (i.value as { actions: PendingAction[] }).actions);
     return { status: "awaiting_approval", threadId, route: values.route, actions };
   }
-  return { status: "done", threadId, route: values.route, answer: values.answer ?? "", sources: values.sources ?? [] };
+  return { status: "done", threadId, route: values.route, answer: values.answer ?? "", sources: values.sources ?? [], verification: values.verification ?? null };
 }
 
 /** True when the thread is paused waiting for a human decision. */

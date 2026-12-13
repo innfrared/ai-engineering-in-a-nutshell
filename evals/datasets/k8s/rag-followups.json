@@ -1,0 +1,15 @@
+{
+  "corpus": "Kubernetes concept docs (kubernetes/website@1ca71da, content/en/docs/concepts)",
+  "note": "Two-turn conversations. The history question is asked first; the expected sources are for the second question. follow-up: only answerable with the previous turn; topic-switch: a new subject, where the previous turn must not pull retrieval back.",
+  "questions": [
+    { "id": "f01", "kind": "follow-up", "history": ["What is a StorageClass in Kubernetes?"], "question": "Can I make one the default?", "expectedSources": ["storage/storage-classes.md"] },
+    { "id": "f02", "kind": "follow-up", "history": ["What does a Deployment manage?"], "question": "How do I go back to the previous version?", "expectedSources": ["workloads/controllers/deployment.md"] },
+    { "id": "f03", "kind": "follow-up", "history": ["What is a PodDisruptionBudget?"], "question": "Does it still apply when I drain a node?", "expectedSources": ["workloads/pods/disruptions.md"] },
+    { "id": "f04", "kind": "follow-up", "history": ["How do I run a task on a schedule?"], "question": "What if the previous run is still going when the next one starts?", "expectedSources": ["workloads/controllers/cron-jobs.md"] },
+    { "id": "f05", "kind": "follow-up", "history": ["How does a Job handle a container that keeps crashing?"], "question": "How many times does it retry?", "expectedSources": ["workloads/controllers/job.md"] },
+    { "id": "f06", "kind": "follow-up", "history": ["What are taints?"], "question": "What happens to pods already running there?", "expectedSources": ["scheduling-eviction/taint-and-toleration.md"] },
+    { "id": "f07", "kind": "follow-up", "history": ["Can I stop a ConfigMap from being changed after it is created?"], "question": "And the same for Secrets?", "expectedSources": ["configuration/secret.md"] },
+    { "id": "f08", "kind": "topic-switch", "history": ["What is a StorageClass in Kubernetes?"], "question": "How should I store database passwords for my app?", "expectedSources": ["configuration/secret.md"] },
+    { "id": "f09", "kind": "topic-switch", "history": ["How do I go back to an older Deployment version?"], "question": "What runs one copy of a pod on every node?", "expectedSources": ["workloads/controllers/daemonset.md"] }
+  ]
+}

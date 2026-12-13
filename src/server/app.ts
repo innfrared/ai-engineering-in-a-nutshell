@@ -71,7 +71,7 @@ export interface AppDependencies {
 const problem = (c: Context, status: 400 | 404 | 409 | 413 | 429 | 500, message: string, details?: unknown) =>
   c.json({ error: { message, ...(details !== undefined && { details }) } }, status);
 
-export function createApp({ chat, store, search, documents, assistant, defaultCollection = "k8s_512", ping }: AppDependencies) {
+export function createApp({ chat, store, search, documents, assistant, defaultCollection = "react_512", ping }: AppDependencies) {
   const app = new Hono();
 
   if (assistant) {
@@ -167,13 +167,15 @@ function mountChat(app: Hono, chat: ChatService, store: MemoryStore) {
         sources: turn.sources.map(citation),
         citations: { cited: turn.citations.cited.map((s) => s.n), invalid: turn.citations.invalid },
         searchQueries: turn.searchQueries,
+        verification: turn.verification,
         usage: turn.usage,
         latencyMs: Math.round(turn.latencyMs),
         context: turn.context,
       });
     }
 
-    // Server-Sent Events: "sources" before the first token, "delta" per token, then "done".
+    // Server-Sent Events: "sources" before the first token, "delta" per token, then "done". If the
+    // answer fails verification after streaming, "retract" carries the text to show instead.
     return streamSSE(c, async (sse) => {
       let writes = Promise.resolve();
       const send = (event: string, data: unknown) => {
@@ -182,6 +184,7 @@ function mountChat(app: Hono, chat: ChatService, store: MemoryStore) {
       send("session", { sessionId });
       try {
         const turn = await chat.reply({ ...request, onSources: (sources) => send("sources", sources.map(citation)), onToken: (t) => send("delta", t) });
+        if (turn.verification?.ok === false) send("retract", { reply: turn.reply, problem: turn.verification.problem });
         send("done", { citations: { cited: turn.citations.cited.map((s) => s.n), invalid: turn.citations.invalid }, searchQueries: turn.searchQueries, usage: turn.usage, context: turn.context });
       } catch (e) {
         send("error", { message: e instanceof ContextOverflowError || e instanceof BudgetExceededError ? e.message : "Internal error" });

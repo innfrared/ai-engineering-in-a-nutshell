@@ -4,10 +4,8 @@ import { QdrantClient } from "@qdrant/js-client-rest";
 import { candidatesFor, type CollectionStats, type VectorStore } from "./store.ts";
 import type { Chunk, SearchHit, SearchQuery } from "./types.ts";
 
-/** Same graph parameters as the pgvector store. */
 const HNSW = { m: 16, efConstruct: 100, efSearch: 100 };
 
-/** Qdrant point ids must be unsigned integers or UUIDs; derive a stable UUID from the chunk id. */
 export function pointId(chunkId: string): string {
   const h = createHash("sha256").update(chunkId).digest("hex");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20, 32)}`;
@@ -24,9 +22,18 @@ interface Payload {
 }
 
 /**
- * Qdrant: one collection per name with two named vectors per point. "dense" holds the embedding
- * (HNSW, cosine); "bm25" is a sparse vector Qdrant computes server-side from the chunk text, with
- * IDF weighting. Hybrid search runs both as prefetches and fuses them with RRF on the server.
+ * The Qdrant backend, holding the same chunks and vectors as the pgvector store for comparison.
+ * Each chunk is a point with two named vectors: "dense", the embedding in an HNSW graph with the
+ * same parameters as pgvector, and "bm25", a sparse vector Qdrant computes from the chunk text
+ * with inverse document frequency built in, so keyword ranking needs no manual pruning. Point ids
+ * must be integers or UUIDs, so pointId derives a stable UUID from the chunk id.
+ *
+ * Qdrant would scan small segments instead of using the graph, so indexing is forced from the
+ * first point to measure the same kind of index as pgvector. Indexing runs in the background:
+ * finalize waits until every vector is in the graph before the load counts as done. Section and
+ * document filters use payload indexes, which Qdrant applies during graph traversal, so filtered
+ * search keeps its recall. Hybrid search is one call: the dense and BM25 searches run as
+ * prefetches and are fused with RRF on the server.
  */
 export class QdrantStore implements VectorStore {
   readonly backend = "qdrant" as const;
@@ -43,8 +50,6 @@ export class QdrantStore implements VectorStore {
     await this.#client.createCollection(collection, {
       vectors: { dense: { size: dimensions, distance: "Cosine", hnsw_config: { m: HNSW.m, ef_construct: HNSW.efConstruct } } },
       sparse_vectors: { bm25: { modifier: "idf" } },
-      // By default Qdrant skips the HNSW graph for small segments and scans them; force indexing so
-      // the comparison with pgvector measures the same kind of index.
       optimizers_config: { indexing_threshold: 1 },
     });
     await this.#client.createPayloadIndex(collection, { field_name: "section", field_schema: "keyword", wait: true });
@@ -90,7 +95,6 @@ export class QdrantStore implements VectorStore {
       .map((p) => ({ id: p.chunk_id, docHash: p.doc_hash, text: p.content }));
   }
 
-  /** Qdrant indexes in the background; wait until every vector is in the graph. */
   async finalize(collection: string): Promise<{ indexMs: number }> {
     const started = performance.now();
     for (;;) {

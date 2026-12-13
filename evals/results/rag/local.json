@@ -1,0 +1,1931 @@
+{
+  "date": "2026-12-12T20:10:11.381Z",
+  "corpus": "reactjs/react.dev@3d9862b, src/content/learn and src/content/reference (scripts/fetch-react-docs.sh)",
+  "collection": "react_512",
+  "generator": "local:qwen3:8b (reasoning none)",
+  "judge": "local:qwen3:8b (reasoning low)",
+  "results": [
+    {
+      "variant": "baseline",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rerank": false,
+        "context": false,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 1,
+        "recall": 0.875,
+        "mrr": 0.722,
+        "medianRetrievalMs": 59,
+        "faithfulness": 0.992,
+        "fullyFaithful": 19,
+        "citedExpected": 0.95,
+        "invalidCitations": 0,
+        "answerCostUSD": 0
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 63.20308400000005,
+          "queries": [
+            "What is the difference between state and a ref, and when should I use a ref instead of state?"
+          ],
+          "retrieved": [
+            "learn/referencing-values-with-refs.md",
+            "reference/eslint-plugin-react-hooks/lints/refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "State and refs both allow you to retain information between re-renders, but they differ in how they affect rendering. State triggers a re-render when it changes, while refs do not [1]. Use a ref when you need to store values that do not impact rendering logic or when you need to communicate with external APIs like browser APIs [1]. Refs are an escape hatch for values not used in rendering, and they should be used sparingly [3]. Avoid using refs for values that should be state, as this can lead to unpredictable behavior [2]. Refs are useful for accessing DOM elements or storing timeout IDs, but they should not be used for data that affects the UI [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.2,
+          "retrievalMs": 71.52066700000069,
+          "queries": [
+            "Why does my state variable still show the old value right after I call its setter?"
+          ],
+          "retrieved": [
+            "learn/state-a-components-memory.md",
+            "learn/state-a-components-memory.md",
+            "reference/rules/components-and-hooks-must-be-pure.md",
+            "learn/state-a-components-memory.md",
+            "reference/react/useState.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The `set` function only updates the state variable for the next render. If you read the state variable immediately after calling the `set` function, you will still get the old value that was on the screen before your call [5]. This is because React batches state updates and updates the screen after all event handlers have run. To access the new value, you need to wait for the component to re-render.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 47.250584000001254,
+          "queries": [
+            "How do I increment a counter three times in one click handler so it actually goes up by three?"
+          ],
+          "retrieved": [
+            "learn/separating-events-from-effects.md",
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/responding-to-events.md",
+            "learn/separating-events-from-effects.md",
+            "learn/separating-events-from-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To increment a counter three times in one click handler, you should update the state using a function that adds three to the current value. This ensures you're using the latest state value, even if the state is updated multiple times in quick succession. Use the updater function form of `setCount`:\n\n```js\nsetCount(prevCount => prevCount + 3);\n```\n\nThis approach avoids issues with stale state values and ensures the counter increases by three each time the button is clicked [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 59.95474999999715,
+          "queries": [
+            "How should I update a nested object in state without mutating it?"
+          ],
+          "retrieved": [
+            "learn/updating-objects-in-state.md",
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md",
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To update a nested object in state without mutating it, you should create a new version of the object by copying it at each level of nesting. This ensures immutability and triggers re-renders properly. For deeply nested objects, this can become repetitive and cumbersome. To simplify this process, you can use the Immer library, which allows you to write mutating code that doesn't actually mutate the state. With Immer, you can write code that looks like you're mutating the object, but it will produce a new copy of the state with your changes [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 46.94454200001201,
+          "queries": [
+            "Why do list items need keys, and why shouldn't I use the array index as the key?"
+          ],
+          "retrieved": [
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/tutorial-tic-tac-toe.md",
+            "learn/rendering-lists.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "List items need keys so React can efficiently track and update components, even if their order or data changes. Keys help React identify which items have been added, removed, or reordered, allowing it to maintain state and minimize unnecessary re-renders [1]. \n\nYou shouldn't use the array index as the key because it can lead to bugs when the list order changes. For example, if items are inserted, deleted, or reordered, the index-based key will no longer correctly match the items, causing React to re-render all components unnecessarily and potentially losing user input [1]. Additionally, using the index as a key is not reliable for data that may change over time [4]. Instead, use a stable, unique identifier from your data, such as a database ID or a generated UUID [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 76.0896250000078,
+          "queries": [
+            "Do I need an Effect to compute a value from props or state, like a filtered list?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/thinking-in-react.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "No, you do not need an Effect to compute a value from props or state. Instead, you can calculate it directly during rendering. This approach is more efficient and simpler, as it avoids unnecessary updates and potential bugs from out-of-sync state variables [3]. If the calculation is expensive, you can use `useMemo` to memoize the result, ensuring it only recalculates when relevant props or state change [4]. This method is preferred over using an Effect for such computations.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 39.099958000006154,
+          "queries": [
+            "How do I clean up a connection or subscription that an Effect sets up?"
+          ],
+          "retrieved": [
+            "reference/react/StrictMode.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/lifecycle-of-reactive-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "To clean up a connection or subscription that an Effect sets up, you should return a cleanup function from the `useEffect` hook. This cleanup function will be called when the component unmounts or when the dependencies of the Effect change, ensuring that any resources are properly released. For example:\n\n```js\nuseEffect(() => {\n  const connection = createConnection();\n  connection.connect();\n  return () => {\n    connection.disconnect();\n  };\n}, []);\n```\n\nThis ensures that the connection is disconnected when the component unmounts or when the dependencies change, preventing resource leaks [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 49.00483299999905,
+          "queries": [
+            "Why does my Effect run twice when the component mounts in development?"
+          ],
+          "retrieved": [
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "In development mode, React intentionally remounts components to help identify potential bugs in your Effects. This means that your Effect will run twice when the component mounts: once during the initial render and again during the remounting process. This behavior is designed to ensure that your Effect works correctly even if the component is unmounted and remounted, which can happen in development. The extra run is part of React's debugging process and does not occur in production [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 53.245834000001196,
+          "queries": [
+            "When should I use useReducer instead of useState?"
+          ],
+          "retrieved": [
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useReducer.md",
+            "learn/typescript.md",
+            "reference/react/useReducer.md",
+            "reference/react/useReducer.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You should use `useReducer` instead of `useState` when managing complex state logic that involves multiple sub-values or when the state updates are not straightforward. `useReducer` is particularly beneficial if you often encounter bugs due to incorrect state updates, as it allows for more structured and predictable state management [1]. It also helps in separating the logic of state updates from the event handlers, improving readability and maintainability [1]. Additionally, `useReducer` is advantageous for testing since the reducer function can be tested in isolation [1]. However, for simple state updates, `useState` is more concise and easier to use. You can mix and match both hooks in the same component based on your needs [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 64.7043330000015,
+          "queries": [
+            "Two sibling components need to show and change the same value. Where should that state live?"
+          ],
+          "retrieved": [
+            "learn/thinking-in-react.md",
+            "learn/sharing-state-between-components.md",
+            "reference/react/ViewTransition.md",
+            "learn/rendering-lists.md",
+            "learn/sharing-state-between-components.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "For two sibling components that need to show and change the same value, the state should live in their closest common parent component. This ensures a single source of truth for the state, allowing both components to access and update it through props and event handlers [2]. By lifting the state up to the common parent, you can maintain consistency and coordination between the sibling components [5].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 54.76941600002465,
+          "queries": [
+            "What are the rules of Hooks, and why can't I call a Hook inside a condition or loop?"
+          ],
+          "retrieved": [
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/index.md",
+            "reference/rules/react-calls-components-and-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The Rules of Hooks in React require that hooks are called at the top level of a React function component or a custom hook, before any early returns. This ensures that React can correctly track state and side effects between renders [2]. \n\nYou cannot call a Hook inside a condition or loop because React relies on the order of hook calls to preserve state between renders. If hooks are called conditionally or in loops, React loses track of which state corresponds to which hook call, leading to bugs like state mismatches and \"Rendered fewer/more hooks than expected\" errors [1]. \n\nThe `use` hook is an exception to these rules, as it can be called conditionally or in loops, but it still has restrictions, such as not being wrapped in try/catch blocks [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.25,
+          "retrievalMs": 50.44929200000479,
+          "queries": [
+            "How do I focus a text input when the user clicks a button?"
+          ],
+          "retrieved": [
+            "learn/synchronizing-with-effects.md",
+            "reference/react-dom/components/common.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "reference/react/Fragment.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To focus a text input when the user clicks a button, follow these steps:\n\n1. Declare a `useRef` hook to get a reference to the input element.\n2. Assign the reference to the input element using the `ref` attribute.\n3. Create a function that calls the `focus()` method on the reference when the button is clicked.\n4. Attach this function to the button's `onClick` event handler.\n\nHere is an example:\n\n```jsx\nimport { useRef } from 'react';\n\nexport default function FocusExample() {\n  const inputRef = useRef(null);\n\n  const handleClick = () => {\n    inputRef.current.focus();\n  };\n\n  return (\n    <div>\n      <input ref={inputRef} />\n      <button onClick={handleClick}>Focus Input</button>\n    </div>\n  );\n}\n```\n\nThis approach ensures that the input field receives focus when the button is clicked [4].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 57.30558300000848,
+          "queries": [
+            "How do I avoid recalculating an expensive value on every render?"
+          ],
+          "retrieved": [
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "learn/you-might-not-need-an-effect.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To avoid recalculating an expensive value on every render, use `useMemo` to memoize the result of the calculation. Provide `useMemo` with two arguments: a calculation function and a list of dependencies. The calculation function should return the value you want to cache, and the dependencies should include every value used inside the calculation. React will reuse the cached value if the dependencies haven't changed, thus skipping the recalculation [1]. Make sure to include only the necessary dependencies to avoid unnecessary re-calculation [2]. If the calculation is not expensive, or if the dependencies are not changing, memoization may not be needed [3]. Use the React Developer Tools profiler to identify performance bottlenecks and apply memoization where it is most beneficial [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 59.92508300000918,
+          "queries": [
+            "How can I extract Effect logic that several components repeat into a reusable function of my own?"
+          ],
+          "retrieved": [
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/removing-effect-dependencies.md",
+            "learn/extracting-state-logic-into-a-reducer.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To extract repeated Effect logic into a reusable function, you can create a custom Hook. This Hook will encapsulate the shared logic, such as state management and side effects, and return the necessary values for the components to use. For example, if multiple components need to track online status, you can create a `useOnlineStatus` custom Hook that manages the state and side effects related to network status. This Hook can then be imported and used in any component that requires this functionality, ensuring consistency and reducing duplication [2]. Each call to the custom Hook is independent, allowing for separate state management while sharing the logic [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 129.01087500000722,
+          "queries": [
+            "How do I show fallback UI instead of a blank page when part of the component tree throws while rendering?"
+          ],
+          "retrieved": [
+            "reference/react/Suspense.md",
+            "learn/describing-the-ui.md",
+            "learn/understanding-your-ui-as-a-tree.md",
+            "reference/react/Component.md",
+            "learn/understanding-your-ui-as-a-tree.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To show fallback UI instead of a blank page when part of the component tree throws while rendering, you can use an **Error Boundary**. An Error Boundary is a React component that catches JavaScript errors during rendering, in lifecycle methods, or in constructors of the whole tree. You can define an Error Boundary as a class component with a `static getDerivedStateFromError` method to handle errors and display fallback UI [4].\n\nHere's an example of how to implement an Error Boundary:\n\n```jsx\nclass ErrorBoundary extends React.Component {\n  constructor(props) {\n    super(props);\n    this.state = { hasError: false };\n  }\n\n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    // Log the error to your error reporting service\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return this.props.fallback;\n    }\n    return this.props.children;\n  }\n}\n```\n\nYou can then wrap the part of your component tree that might throw an error with the Error Boundary:\n\n```jsx\n<ErrorBoundary fallback={<p>Something went wrong</p>}>\n  <Profile />\n</ErrorBoundary>\n```\n\nThis will display the fallback UI if `Profile` or its child components throw an error.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 49.70054099999834,
+          "queries": [
+            "How do I render a modal into document.body while keeping it as a child of my component?"
+          ],
+          "retrieved": [
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/components/common.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To render a modal into `document.body` while keeping it as a child of your component, use `createPortal` from `react-dom`. This allows the modal to be placed in the DOM at a different location while still being treated as a child of your component in the React tree. Here's how you can do it:\n\n```js\nimport { useState } from 'react';\nimport { createPortal } from 'react-dom';\nimport ModalContent from './ModalContent.js';\n\nexport default function PortalExample() {\n  const [showModal, setShowModal] = useState(false);\n  return (\n    <>\n      <button onClick={() => setShowModal(true)}>\n        Show modal using a portal\n      </button>\n      {showModal && createPortal(\n        <ModalContent onClose={() => setShowModal(false)} />,\n        document.body\n      )}\n    </>\n  );\n}\n```\n\nThis approach ensures the modal is visually placed in `document.body`, but React treats it as a child of the `PortalExample` component [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5,
+          "retrievalMs": 60.97683399997186,
+          "queries": [
+            "How do I handle a form submission with an async action and show its pending state and result?"
+          ],
+          "retrieved": [
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/components/form.md",
+            "reference/react/useOptimistic.md"
+          ],
+          "faithfulness": 0.8333333333333334,
+          "unsupported": [
+            "Handle the result by updating the UI after the action is resolved."
+          ],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To handle a form submission with an async action and show its pending state and result, you can use the `useFormStatus` hook to access the `pending` state and update the UI accordingly. Here's how you can do it:\n\n1. **Define an async action function**: This function will handle the form submission and return a promise. For example, `submitForm` in the `actions.js` file [2].\n\n2. **Use `useFormStatus` in a child component**: This hook allows you to read the `pending` state of the form. For instance, the `Submit` component uses `useFormStatus` to check if the form is pending [1].\n\n3. **Display a pending state**: Use the `pending` state to disable the submit button and show a loading message, as shown in the `Submit` component [1].\n\n4. **Handle the result**: After the form submission is complete, you can update the UI based on the result. This can be done by using `useOptimistic` to show an optimistic state while the action is pending and then updating the UI once the action is resolved [5].\n\nBy following these steps, you can effectively manage the form submission process and provide feedback to the user about the form's status.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 99.8676249999553,
+          "queries": [
+            "What is the difference between Server Components and Client Components, and what does 'use client' mark?"
+          ],
+          "retrieved": [
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/server-components.md",
+            "reference/rsc/use-server.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Server Components are rendered on the server, while Client Components are rendered on the client. Server Components can access the server's resources and have lower latency for data fetches, but they cannot support interactivity or use most React Hooks. Client Components, marked with `'use client'`, can handle interactivity and use React Hooks but are sent to the client and executed there. The `'use client'` directive marks a module or component as client-rendered, defining the boundary between server and client code in the module dependency tree. This determines whether a component usage is a Server or Client Component [1, 3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 51.634041999990586,
+          "queries": [
+            "How do I generate IDs for aria attributes that match between the server render and the client?"
+          ],
+          "retrieved": [
+            "reference/react/useId.md",
+            "reference/rsc/use-client.md",
+            "reference/react/useId.md",
+            "reference/rsc/server-components.md",
+            "reference/rsc/server-components.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To generate IDs for `aria` attributes that match between the server render and the client, use the `useId` hook from React. This hook ensures that the generated IDs are consistent across both server and client renders, which is essential for proper hydration and accessibility [1]. \n\nWhen using `useId`, React generates a unique ID based on the \"parent path\" of the component, ensuring that if the component tree matches on both the server and the client, the IDs will also match [1]. \n\nFor example, you can use `useId` to generate a shared prefix for multiple related elements, such as labels and inputs, and then append suffixes to create unique IDs for each element [3]. This approach avoids conflicts and ensures that the IDs remain consistent across both server and client renders.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.25,
+          "retrievalMs": 73.02079199999571,
+          "queries": [
+            "How do I show a new comment in the list immediately while the request to save it is still in flight?"
+          ],
+          "retrieved": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/Suspense.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useOptimistic.md",
+            "reference/react/useDeferredValue.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To show a new comment in the list immediately while the request to save it is still in flight, you can use the `useOptimistic` hook. This hook allows you to display an optimistic update to the UI while the server request is in progress. Here's how you can do it:\n\n1. Use `useOptimistic` to manage the optimistic state. This state will be updated immediately when the user submits the form, even before the server responds.\n2. Update the UI with the optimistic state so that the new comment appears right away.\n3. Once the server request completes, update the actual state with the response data.\n\nThis approach provides immediate feedback to the user and improves the perceived performance of the application. The `useOptimistic` hook is particularly useful when you want to show a pending state while an action is being processed [4].",
+          "answerCostUSD": 0
+        }
+      ],
+      "followUps": {
+        "summary": {
+          "hitRate": 0.667,
+          "followUpHitRate": 0.571,
+          "topicSwitchHitRate": 1,
+          "mrr": 0.528
+        },
+        "rows": [
+          {
+            "id": "f01",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Should I add it everywhere?"
+            ],
+            "retrieved": [
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/useCallback.md"
+            ]
+          },
+          {
+            "id": "f02",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How can a nested component change its value?"
+            ],
+            "retrieved": [
+              "learn/updating-objects-in-state.md",
+              "learn/choosing-the-state-structure.md",
+              "reference/react/useState.md",
+              "learn/updating-objects-in-state.md",
+              "learn/choosing-the-state-structure.md"
+            ]
+          },
+          {
+            "id": "f03",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "Can I use it to update a controlled text input?"
+            ],
+            "retrieved": [
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/input.md",
+              "reference/react-dom/components/textarea.md"
+            ]
+          },
+          {
+            "id": "f04",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How do I stop an old response from overwriting a newer one?"
+            ],
+            "retrieved": [
+              "reference/react/useState.md",
+              "learn/referencing-values-with-refs.md",
+              "learn/state-as-a-snapshot.md",
+              "reference/react/Suspense.md",
+              "learn/responding-to-events.md"
+            ]
+          },
+          {
+            "id": "f05",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.25,
+            "queries": [
+              "Why does it still re-render when I pass it a function?"
+            ],
+            "retrieved": [
+              "reference/react/useState.md",
+              "reference/react/cache.md",
+              "reference/react/useState.md",
+              "reference/react/memo.md",
+              "reference/react/useEffect.md"
+            ]
+          },
+          {
+            "id": "f06",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.5,
+            "queries": [
+              "Can I read it during rendering?"
+            ],
+            "retrieved": [
+              "reference/eslint-plugin-react-hooks/lints/refs.md",
+              "reference/react/useRef.md",
+              "learn/referencing-values-with-refs.md",
+              "reference/react/useEffect.md",
+              "reference/react-dom/server/renderToPipeableStream.md"
+            ]
+          },
+          {
+            "id": "f07",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I stop it from hiding content that is already on screen?"
+            ],
+            "retrieved": [
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md"
+            ]
+          },
+          {
+            "id": "f08",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I render a list of items from an array?"
+            ],
+            "retrieved": [
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "learn/updating-arrays-in-state.md",
+              "learn/rendering-lists.md"
+            ]
+          },
+          {
+            "id": "f09",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I add React to an existing website?"
+            ],
+            "retrieved": [
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/installation.md"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "variant": "rerank",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rerank": true,
+        "context": false,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 1,
+        "recall": 0.875,
+        "mrr": 0.867,
+        "medianRetrievalMs": 3822,
+        "faithfulness": 1,
+        "fullyFaithful": 20,
+        "citedExpected": 0.95,
+        "invalidCitations": 0,
+        "answerCostUSD": 0
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4532.299248999974,
+          "queries": [
+            "What is the difference between state and a ref, and when should I use a ref instead of state?"
+          ],
+          "retrieved": [
+            "learn/referencing-values-with-refs.md",
+            "reference/react/useRef.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "State and refs are both used to store information in React components, but they behave differently. State triggers re-renders when updated, making it suitable for values that affect the UI [1]. Refs do not trigger re-renders, so they are ideal for values that are only used in event handlers or for accessing external APIs like DOM elements or intervals [2]. Use state for values that need to be displayed or influence rendering, and use refs for data that doesn't impact the UI but is needed for side effects or external interactions [3]. Refs are an \"escape hatch\" and should be used sparingly [4].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3814.2968759999494,
+          "queries": [
+            "Why does my state variable still show the old value right after I call its setter?"
+          ],
+          "retrieved": [
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/rules/components-and-hooks-must-be-pure.md",
+            "learn/state-a-components-memory.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "When you call the `set` function (setter) for a state variable, it **does not immediately update the state variable in the running code**. Instead, it schedules a re-render with the new state value. This means that any logging or reading of the state variable right after calling the setter will still show the old value [1]. \n\nTo access the new state value, you should save it in a variable before calling the setter. For example:\n\n```js\nconst nextCount = count + 1;\nsetCount(nextCount);\nconsole.log(nextCount); // This will show the new value\n```\n\nThis behavior is because React treats state as a snapshot, and updates are applied after the current render completes [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3950.8811250000144,
+          "queries": [
+            "How do I increment a counter three times in one click handler so it actually goes up by three?"
+          ],
+          "retrieved": [
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/state-as-a-snapshot.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To increment a counter three times in one click handler so it actually goes up by three, you should use a single state update that adds 3 to the current value. React batches state updates, so multiple calls to `setNumber` in the same event handler will not immediately update the state. Instead, you can use a function to calculate the new value based on the current state:\n\n```js\nsetNumber(prevNumber => prevNumber + 3);\n```\n\nThis approach ensures that the state is updated correctly in one render [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3732.4818749999977,
+          "queries": [
+            "How should I update a nested object in state without mutating it?"
+          ],
+          "retrieved": [
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md",
+            "reference/react/useState.md",
+            "learn/updating-objects-in-state.md",
+            "learn/updating-objects-in-state.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To update a nested object in state without mutating it, you should create copies of the objects at each level of nesting. This ensures immutability and triggers re-renders correctly. For deeply nested objects, using Immer can simplify the process by allowing you to write mutating code that still produces immutable updates [5]. With Immer, you can mutate the draft object, and it will handle creating the necessary copies for you [5]. If you prefer not to use Immer, you must manually spread the parent objects and update the nested one, ensuring you copy each level of the object hierarchy [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3710.87241599994,
+          "queries": [
+            "Why do list items need keys, and why shouldn't I use the array index as the key?"
+          ],
+          "retrieved": [
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "List items need keys so React can efficiently track and update them, even if their order or data changes. Keys help React identify which items have been added, removed, or reordered, preventing bugs and ensuring correct rendering [1]. \n\nYou shouldn't use the array index as the key because the order of items can change over time (e.g., due to insertions, deletions, or reordering). Using the index as a key can lead to subtle and confusing bugs since React may incorrectly associate items with their previous positions [1]. Additionally, generating keys on the fly (e.g., with `Math.random()`) is also discouraged because it can cause components and DOM to be recreated unnecessarily, leading to performance issues and loss of user input [1]. Instead, use a stable ID based on the data.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4000.6278749999474,
+          "queries": [
+            "Do I need an Effect to compute a value from props or state, like a filtered list?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/thinking-in-react.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "No, you don't need an Effect to compute a value from props or state, like a filtered list. Instead, calculate it during rendering. This approach is more efficient, simpler, and less error-prone [2]. If the computation is expensive, you can use `useMemo` to cache the result, but it's often unnecessary as the React Compiler can automatically memoize such calculations [2]. For example, in the `TodoList` component, computing `visibleTodos` directly during rendering is sufficient and avoids the need for an Effect [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5,
+          "retrievalMs": 3907.2716659998987,
+          "queries": [
+            "How do I clean up a connection or subscription that an Effect sets up?"
+          ],
+          "retrieved": [
+            "learn/escape-hatches.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/StrictMode.md",
+            "reference/react/StrictMode.md",
+            "learn/synchronizing-with-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To clean up a connection or subscription that an Effect sets up, you should return a **cleanup function** from the `useEffect` hook. This cleanup function will be called when the component unmounts or when the dependencies change, ensuring that any resources are properly released.\n\nFor example:\n\n```js\nuseEffect(() => {\n  const connection = createConnection();\n  connection.connect();\n  return () => {\n    connection.disconnect();\n  };\n}, []);\n```\n\nIn this example, the cleanup function `connection.disconnect()` is returned and will be executed when the component unmounts or when the dependencies change [2]. This ensures that the connection is properly closed and prevents resource leaks [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 3773.104125999962,
+          "queries": [
+            "Why does my Effect run twice when the component mounts in development?"
+          ],
+          "retrieved": [
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "When Strict Mode is enabled in development, React runs the setup and cleanup of your Effect an extra time before the actual mount. This is a stress-test to ensure your Effect's logic is correct and that your cleanup function properly stops or undoes whatever the setup function was doing. The user shouldn't notice any difference between the setup being called once (as in production) and a setup → cleanup → setup sequence (as in development) [1]. This behavior helps identify potential bugs in your Effect logic.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3742.28354199999,
+          "queries": [
+            "When should I use useReducer instead of useState?"
+          ],
+          "retrieved": [
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useActionState.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/typescript.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You should use `useReducer` instead of `useState` when managing complex state logic that involves multiple sub-values or when the state updates are not straightforward. `useReducer` is particularly beneficial if you often encounter bugs due to incorrect state updates, as it provides better structure and debugging capabilities [1]. Additionally, `useReducer` is useful for scenarios where you need to handle a series of actions that update the state in a predictable way, making it easier to test and maintain [1]. If your state logic is simple and doesn't involve many interdependent updates, `useState` might be more appropriate [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3333.962708999985,
+          "queries": [
+            "Two sibling components need to show and change the same value. Where should that state live?"
+          ],
+          "retrieved": [
+            "learn/thinking-in-react.md",
+            "learn/sharing-state-between-components.md",
+            "learn/thinking-in-react.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/sharing-state-between-components.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "For two sibling components that need to show and change the same value, the state should live in their closest common parent component. This ensures a single source of truth for the state, allowing both components to access and update it through props and event handlers [2]. By lifting the state up to the common parent, you can pass the state down as props and provide event handlers for the children to modify the state, making the components \"controlled\" [5]. This approach maintains consistency and avoids duplication of state across components.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4088.5698339999653,
+          "queries": [
+            "What are the rules of Hooks, and why can't I call a Hook inside a condition or loop?"
+          ],
+          "retrieved": [
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/index.md",
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/react-calls-components-and-hooks.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The Rules of Hooks in React state that Hooks must be called at the top level of a React function component or a custom Hook, before any early returns. You cannot call a Hook inside conditions, loops, nested functions, or `try`/`catch` blocks [1]. \n\nThis restriction exists because React relies on the order in which Hooks are called to correctly preserve state between renders. If Hooks are called conditionally or in loops, React loses track of which state corresponds to which Hook call, leading to bugs like state mismatches and \"Rendered fewer/more hooks than expected\" errors [3]. Therefore, calling a Hook inside a condition or loop violates these rules and can cause unexpected behavior.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3777.1963329999708,
+          "queries": [
+            "How do I focus a text input when the user clicks a button?"
+          ],
+          "retrieved": [
+            "reference/react/useRef.md",
+            "reference/react/forwardRef.md",
+            "reference/react/forwardRef.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/responding-to-events.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To focus a text input when the user clicks a button, you can use the `useRef` Hook to create a reference to the input element and then call the `focus()` method on it. Here's how you can do it:\n\n1. Declare a `useRef` Hook to hold the reference to the input element.\n2. Attach the reference to the input element using the `ref` attribute.\n3. Define a function that calls `focus()` on the input element via the reference.\n4. Attach this function to the button's `onClick` event handler.\n\nThis approach allows you to directly manipulate the DOM element and focus it when the button is clicked [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3475.4257080000825,
+          "queries": [
+            "How do I avoid recalculating an expensive value on every render?"
+          ],
+          "retrieved": [
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To avoid recalculating an expensive value on every render, use `useMemo` from React. `useMemo` caches the result of a calculation between re-renders, so it only recalculates when its dependencies change. \n\nHere's how to use it:\n\n1. **Provide a calculation function**: This is a function that returns the value you want to memoize. For example, `() => filterTodos(todos, tab)`.\n2. **Specify dependencies**: Pass an array of values that your calculation depends on. React will re-calculate the value only if any of these dependencies change. For example, `[todos, tab]`.\n\nBy wrapping your expensive calculation in `useMemo`, React will skip the recalculation if the dependencies haven't changed, improving performance [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 4039.3144999999786,
+          "queries": [
+            "How can I extract Effect logic that several components repeat into a reusable function of my own?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To extract repeated Effect logic into a reusable function, you can create a **custom Hook**. Custom Hooks are functions that start with `use` and encapsulate reusable logic, such as state and Effects. For example, if multiple components need to track online status, you can create a `useOnlineStatus` Hook that manages the state and Effect for detecting network changes. This Hook can then be imported and used in any component that requires this logic, reducing duplication and improving maintainability [2]. \n\nHere’s how you can do it:\n\n1. Define a custom Hook, e.g., `useOnlineStatus`, that includes the state and Effect logic.\n2. Export the Hook so it can be imported into other components.\n3. Use the custom Hook in your components by calling it, e.g., `const isOnline = useOnlineStatus();`.\n\nThis approach hides implementation details and lets components focus on their purpose, making the code more readable and maintainable [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3829.903249999974,
+          "queries": [
+            "How do I show fallback UI instead of a blank page when part of the component tree throws while rendering?"
+          ],
+          "retrieved": [
+            "reference/react/Component.md",
+            "reference/react/Component.md",
+            "reference/react/Suspense.md",
+            "reference/react/Suspense.md",
+            "reference/react/Activity.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To show fallback UI instead of a blank page when part of the component tree throws while rendering, you can use an **Error Boundary**. An Error Boundary is a special React component that catches JavaScript errors during rendering, in lifecycle methods, or in constructors of child components. When an error occurs, the Error Boundary displays a fallback UI instead of the crashed component.\n\nTo implement an Error Boundary, you need to define a class component with `static getDerivedStateFromError()` to update the state and display the fallback UI, and optionally `componentDidCatch()` to log the error. For example:\n\n```jsx\nclass ErrorBoundary extends React.Component {\n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    logErrorToMyService(error, info.componentStack);\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return this.props.fallback;\n    }\n    return this.props.children;\n  }\n}\n```\n\nWrap the part of your component tree that might throw an error with the Error Boundary, like `<ErrorBoundary fallback={<p>Something went wrong</p>}>...</ErrorBoundary>` [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4300.303915999946,
+          "queries": [
+            "How do I render a modal into document.body while keeping it as a child of my component?"
+          ],
+          "retrieved": [
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react/useEffect.md",
+            "reference/react-dom/createPortal.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To render a modal into `document.body` while keeping it as a child of your component, you can use `createPortal` from `react-dom`. This allows you to render some children into a different part of the DOM, effectively \"teleporting\" them. Here's how you can do it:\n\n```js\nimport { createPortal } from 'react-dom';\nimport ModalContent from './ModalContent.js';\n\nexport default function PortalExample() {\n  const [showModal, setShowModal] = useState(false);\n  return (\n    <>\n      <button onClick={() => setShowModal(true)}>\n        Show modal using a portal\n      </button>\n      {showModal && createPortal(\n        <ModalContent onClose={() => setShowModal(false)} />,\n        document.body\n      )}\n    </>\n  );\n}\n```\n\nIn this example, the `ModalContent` component is rendered into `document.body` using `createPortal`, but it remains a child of the `PortalExample` component in the React tree [5]. This ensures that the modal behaves as a child of your component in terms of context and event handling, while being physically placed in the `document.body`.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 4052.864457999938,
+          "queries": [
+            "How do I handle a form submission with an async action and show its pending state and result?"
+          ],
+          "retrieved": [
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react/useOptimistic.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To handle form submission with an async action and show its pending state and result, you can use the `useFormStatus` Hook to track the pending state and update the UI accordingly. Here's how you can do it:\n\n1. **Define the form action**: Create an async function that handles the form submission. This function will be passed to the `action` prop of the `<form>` component [1].\n\n2. **Use `useFormStatus` to track the pending state**: Inside a component that is rendered within the `<form>`, use the `useFormStatus` Hook to access the `pending` property, which indicates whether the form is being submitted [1].\n\n3. **Display the pending state**: Use the `pending` property to disable the submit button and show a \"Submitting...\" message while the form is being processed [1].\n\n4. **Handle the result**: After the form submission is complete, you can update the UI based on the result of the action. This can be done by resetting the form or updating the state accordingly [1].\n\nHere is an example:\n\n```jsx\nimport { useFormStatus } from 'react-dom';\nimport { submitForm } from './actions.js';\n\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n  return (\n    <button type=\"submit\" disabled={pending}>\n      {pending ? 'Submitting...' : 'Submit'}\n    </button>\n  );\n}\n\nfunction Form({ action }) {\n  return (\n    <form action={action}>\n      <SubmitButton />\n    </form>\n  );\n}\n\nexport default function App() {\n  return <Form action={submitForm} />;\n}\n```\n\nThis approach ensures that the pending state is displayed while the form is being submitted and the result is handled appropriately.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3874.764790999936,
+          "queries": [
+            "What is the difference between Server Components and Client Components, and what does 'use client' mark?"
+          ],
+          "retrieved": [
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/server-components.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Server Components are rendered on the server, while Client Components are rendered on the client. Server Components can access the server's resources and have lower latency for data fetches, but they cannot support interactivity or use most React Hooks. Client Components can handle events and use Hooks but are bundled and evaluated on the client. The `'use client'` directive marks a module and its transitive dependencies as client code, indicating that they should be rendered on the client [4]. This directive defines the boundary between server and client code on the module dependency tree, not the render tree [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3526.523124999949,
+          "queries": [
+            "How do I generate IDs for aria attributes that match between the server render and the client?"
+          ],
+          "retrieved": [
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react-dom/server/renderToString.md",
+            "reference/react/useId.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To generate IDs for `aria` attributes that match between the server render and the client, use the `useId` Hook in React. `useId` ensures that the generated IDs are consistent across both server and client rendering, which is essential for proper hydration and accessibility [1]. \n\nWhen using `useId`, React generates unique IDs based on the \"parent path\" of the calling component. This ensures that if the component trees on the server and client are identical, the IDs will match, allowing for correct hydration and accessibility attribute matching [1]. \n\nFor example, you can use `useId` to generate a shared prefix for multiple related elements, ensuring that IDs are unique and consistent across the page [2]. This approach avoids conflicts and guarantees that `aria` attributes like `aria-describedby` correctly reference the intended elements on both server and client sides.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3732.596374999848,
+          "queries": [
+            "How do I show a new comment in the list immediately while the request to save it is still in flight?"
+          ],
+          "retrieved": [
+            "reference/react/useOptimistic.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/Suspense.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To show a new comment immediately while the request to save it is in flight, you can use `useOptimistic` to update the UI with optimistic state. This allows you to display the new comment before the server responds. Here's how you can do it:\n\n1. Use `useOptimistic` to manage the optimistic state. This hook lets you show immediate feedback by updating the UI before the server request completes [1].\n2. When the user submits the comment, update the optimistic state to reflect the new comment immediately. This will show the comment in the list without waiting for the server response.\n3. Once the server request completes, update the actual state with the response data, which will replace the optimistic state [1].\n\nThis approach ensures that the user sees the new comment right away, improving the user experience while the server processes the request.",
+          "answerCostUSD": 0
+        }
+      ],
+      "followUps": {
+        "summary": {
+          "hitRate": 0.889,
+          "followUpHitRate": 0.857,
+          "topicSwitchHitRate": 1,
+          "mrr": 0.731
+        },
+        "rows": [
+          {
+            "id": "f01",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Should I add it everywhere?"
+            ],
+            "retrieved": [
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/useCallback.md",
+              "reference/react/useMemo.md"
+            ]
+          },
+          {
+            "id": "f02",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How can a nested component change its value?"
+            ],
+            "retrieved": [
+              "learn/adding-interactivity.md",
+              "learn/updating-objects-in-state.md",
+              "reference/react/useState.md",
+              "learn/preserving-and-resetting-state.md",
+              "learn/updating-objects-in-state.md"
+            ]
+          },
+          {
+            "id": "f03",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.25,
+            "queries": [
+              "Can I use it to update a controlled text input?"
+            ],
+            "retrieved": [
+              "reference/react-dom/components/input.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react-dom/components/textarea.md",
+              "reference/react/useTransition.md",
+              "reference/react-dom/components/input.md"
+            ]
+          },
+          {
+            "id": "f04",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.3333333333333333,
+            "queries": [
+              "How do I stop an old response from overwriting a newer one?"
+            ],
+            "retrieved": [
+              "learn/removing-effect-dependencies.md",
+              "reference/react/memo.md",
+              "learn/synchronizing-with-effects.md",
+              "reference/react/useReducer.md",
+              "learn/lifecycle-of-reactive-effects.md"
+            ]
+          },
+          {
+            "id": "f05",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Why does it still re-render when I pass it a function?"
+            ],
+            "retrieved": [
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/useReducer.md",
+              "reference/react/cache.md"
+            ]
+          },
+          {
+            "id": "f06",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Can I read it during rendering?"
+            ],
+            "retrieved": [
+              "reference/react/useRef.md",
+              "reference/eslint-plugin-react-hooks/lints/refs.md",
+              "reference/react/use.md",
+              "reference/react-dom/server/renderToReadableStream.md",
+              "learn/referencing-values-with-refs.md"
+            ]
+          },
+          {
+            "id": "f07",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I stop it from hiding content that is already on screen?"
+            ],
+            "retrieved": [
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md"
+            ]
+          },
+          {
+            "id": "f08",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I render a list of items from an array?"
+            ],
+            "retrieved": [
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "reference/react/cloneElement.md",
+              "learn/rendering-lists.md",
+              "reference/react/Children.md"
+            ]
+          },
+          {
+            "id": "f09",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I add React to an existing website?"
+            ],
+            "retrieved": [
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/react-developer-tools.md"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "variant": "rerank+context",
+      "options": {
+        "k": 5,
+        "mode": "hybrid",
+        "rerank": true,
+        "context": true,
+        "candidates": 20
+      },
+      "summary": {
+        "hitRate": 1,
+        "recall": 0.875,
+        "mrr": 0.867,
+        "medianRetrievalMs": 3866,
+        "faithfulness": 1,
+        "fullyFaithful": 20,
+        "citedExpected": 0.95,
+        "invalidCitations": 0,
+        "answerCostUSD": 0
+      },
+      "rows": [
+        {
+          "id": "g01",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3436.171250000014,
+          "queries": [
+            "What is the difference between state and a ref, and when should I use a ref instead of state?"
+          ],
+          "retrieved": [
+            "learn/referencing-values-with-refs.md",
+            "reference/react/useRef.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md",
+            "learn/referencing-values-with-refs.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "State and refs are both used to store information in React components, but they behave differently. State triggers re-renders when updated, making it suitable for values that affect the UI [1]. Refs do not trigger re-renders, so they are ideal for values that are only used in event handlers or for accessing external APIs like DOM elements or intervals [2]. Use state for values that need to be displayed or influence rendering, and use refs for data that doesn't impact the UI but is needed for side effects or external interactions [3]. Refs are an \"escape hatch\" and should be used sparingly [4].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g02",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 3713.0621249999385,
+          "queries": [
+            "Why does my state variable still show the old value right after I call its setter?"
+          ],
+          "retrieved": [
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/react/useState.md",
+            "reference/rules/components-and-hooks-must-be-pure.md",
+            "learn/state-a-components-memory.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "When you call the `set` function (setter) for a state variable, it **does not immediately update the state variable in the running code**. Instead, it schedules a re-render with the new state value. This means that any logging or reading of the state variable right after calling the setter will still show the old value [1]. \n\nTo access the new state value, you should save it in a variable before calling the setter. For example:\n\n```js\nconst nextCount = count + 1;\nsetCount(nextCount);\nconsole.log(nextCount); // This will show the new value\n```\n\nThis behavior is because React treats state as a snapshot, and updates are applied after the current render completes [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g03",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3539.4892910000635,
+          "queries": [
+            "How do I increment a counter three times in one click handler so it actually goes up by three?"
+          ],
+          "retrieved": [
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/queueing-a-series-of-state-updates.md",
+            "learn/state-as-a-snapshot.md",
+            "learn/state-as-a-snapshot.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To increment a counter three times in one click handler so it actually goes up by three, you should use a single state update that adds 3 to the current value. React batches state updates, so multiple calls to `setNumber` in the same event handler will not immediately update the state. Instead, you can use a function to calculate the new value based on the current state:\n\n```js\nsetNumber(prevNumber => prevNumber + 3);\n```\n\nThis approach ensures that the state is updated correctly in one render [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g04",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 4146.829000000027,
+          "queries": [
+            "How should I update a nested object in state without mutating it?"
+          ],
+          "retrieved": [
+            "learn/updating-arrays-in-state.md",
+            "learn/updating-objects-in-state.md",
+            "reference/react/useState.md",
+            "learn/updating-objects-in-state.md",
+            "learn/updating-objects-in-state.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To update a nested object in state without mutating it, you should create copies of the objects at each level of nesting. This ensures immutability and triggers re-renders correctly. For deeply nested objects, using Immer can simplify the process by allowing you to write mutating code that still produces immutable updates [5]. With Immer, you can mutate the draft object, and it will handle creating the necessary copies for you [5]. If you prefer not to use Immer, you must manually spread the parent objects and update the nested one, ensuring you copy each level of the object hierarchy [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g05",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3636.905291000032,
+          "queries": [
+            "Why do list items need keys, and why shouldn't I use the array index as the key?"
+          ],
+          "retrieved": [
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md",
+            "learn/rendering-lists.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "List items need keys so React can efficiently track and update them, even if their order or data changes. Keys help React identify which items have been added, removed, or reordered, preventing bugs and ensuring correct rendering [1]. \n\nYou shouldn't use the array index as the key because the order of items can change over time (e.g., due to insertions, deletions, or reordering). Using the index as a key can lead to subtle and confusing bugs since React may incorrectly associate items with their previous positions [1]. Additionally, generating keys on the fly (e.g., with `Math.random()`) is also discouraged because it can cause components and DOM to be recreated unnecessarily, leading to performance issues and loss of user input [1]. Instead, use a stable ID based on the data.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g06",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3842.022542999941,
+          "queries": [
+            "Do I need an Effect to compute a value from props or state, like a filtered list?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/thinking-in-react.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/you-might-not-need-an-effect.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "No, you don't need an Effect to compute a value from props or state, like a filtered list. Instead, calculate it during rendering. This approach is more efficient, simpler, and less error-prone [2]. If the computation is expensive, you can use `useMemo` to cache the result, but it's often unnecessary as the React Compiler can automatically memoize such calculations [2]. For example, in the `TodoList` component, computing `visibleTodos` directly during rendering is sufficient and avoids the need for an Effect [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g07",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.5,
+          "retrievalMs": 3456.163957999903,
+          "queries": [
+            "How do I clean up a connection or subscription that an Effect sets up?"
+          ],
+          "retrieved": [
+            "learn/escape-hatches.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/StrictMode.md",
+            "reference/react/StrictMode.md",
+            "learn/synchronizing-with-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To clean up a connection or subscription that an Effect sets up, you should return a **cleanup function** from the `useEffect` hook. This cleanup function will be called when the component unmounts or when the dependencies change, ensuring that any resources are properly released.\n\nFor example:\n\n```js\nuseEffect(() => {\n  const connection = createConnection();\n  connection.connect();\n  return () => {\n    connection.disconnect();\n  };\n}, []);\n```\n\nIn this example, the cleanup function `connection.disconnect()` is returned and will be executed when the component unmounts or when the dependencies change [2]. This ensures that the connection is properly closed and prevents resource leaks [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g08",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 0.3333333333333333,
+          "retrievalMs": 3454.4002080000937,
+          "queries": [
+            "Why does my Effect run twice when the component mounts in development?"
+          ],
+          "retrieved": [
+            "reference/react/useEffect.md",
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/synchronizing-with-effects.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 0,
+          "invalidCitations": 0,
+          "answer": "When Strict Mode is enabled in development, React runs the setup and cleanup of your Effect an extra time before the actual mount. This is a stress-test to ensure your Effect's logic is correct and that your cleanup function properly stops or undoes whatever the setup function was doing. The user shouldn't notice any difference between the setup being called once (as in production) and a setup → cleanup → setup sequence (as in development) [1]. This behavior helps identify potential bugs in your Effect logic.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g09",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 4073.7710840001237,
+          "queries": [
+            "When should I use useReducer instead of useState?"
+          ],
+          "retrieved": [
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useActionState.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "learn/typescript.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "You should use `useReducer` instead of `useState` when managing complex state logic that involves multiple sub-values or when the state updates are not straightforward. `useReducer` is particularly beneficial if you often encounter bugs due to incorrect state updates, as it provides better structure and debugging capabilities [1]. Additionally, `useReducer` is useful for scenarios where you need to handle a series of actions that update the state in a predictable way, making it easier to test and maintain [1]. If your state logic is simple and doesn't involve many interdependent updates, `useState` might be more appropriate [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g10",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 4074.831208999967,
+          "queries": [
+            "Two sibling components need to show and change the same value. Where should that state live?"
+          ],
+          "retrieved": [
+            "learn/thinking-in-react.md",
+            "learn/sharing-state-between-components.md",
+            "learn/thinking-in-react.md",
+            "learn/preserving-and-resetting-state.md",
+            "learn/sharing-state-between-components.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "For two sibling components that need to show and change the same value, the state should live in their closest common parent component. This ensures a single source of truth for the state, allowing both components to access and update it through props and event handlers [2]. By lifting the state up to the common parent, you can pass the state down as props and provide event handlers for the children to modify the state, making the components \"controlled\" [5]. This approach maintains consistency and avoids duplication of state across components.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g11",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3641.2107090000063,
+          "queries": [
+            "What are the rules of Hooks, and why can't I call a Hook inside a condition or loop?"
+          ],
+          "retrieved": [
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/index.md",
+            "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+            "reference/rules/rules-of-hooks.md",
+            "reference/rules/react-calls-components-and-hooks.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "The Rules of Hooks in React state that Hooks must be called at the top level of a React function component or a custom Hook, before any early returns. You cannot call a Hook inside conditions, loops, nested functions, or `try`/`catch` blocks [1]. \n\nThis restriction exists because React relies on the order in which Hooks are called to correctly preserve state between renders. If Hooks are called conditionally or in loops, React loses track of which state corresponds to which Hook call, leading to bugs like state mismatches and \"Rendered fewer/more hooks than expected\" errors [3]. Therefore, calling a Hook inside a condition or loop violates these rules and can cause unexpected behavior.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g12",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3889.8887509997003,
+          "queries": [
+            "How do I focus a text input when the user clicks a button?"
+          ],
+          "retrieved": [
+            "reference/react/useRef.md",
+            "reference/react/forwardRef.md",
+            "reference/react/forwardRef.md",
+            "learn/manipulating-the-dom-with-refs.md",
+            "learn/responding-to-events.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To focus a text input when the user clicks a button, you can use the `useRef` Hook to create a reference to the input element and then call the `focus()` method on it. Here's how you can do it:\n\n1. Declare a `useRef` Hook to hold the reference to the input element.\n2. Attach the reference to the input element using the `ref` attribute.\n3. Define a function that calls `focus()` on the input element via the reference.\n4. Attach this function to the button's `onClick` event handler.\n\nThis approach allows you to directly manipulate the DOM element and focus it when the button is clicked [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g13",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 3727.726582999807,
+          "queries": [
+            "How do I avoid recalculating an expensive value on every render?"
+          ],
+          "retrieved": [
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md",
+            "reference/react/useMemo.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To avoid recalculating an expensive value on every render, use `useMemo` from React. `useMemo` caches the result of a calculation between re-renders, so it only recalculates when its dependencies change. \n\nHere's how to use it:\n\n1. **Provide a calculation function**: This is a function that returns the value you want to memoize. For example, `() => filterTodos(todos, tab)`.\n2. **Specify dependencies**: Pass an array of values that your calculation depends on. React will re-calculate the value only if any of these dependencies change. For example, `[todos, tab]`.\n\nBy wrapping your expensive calculation in `useMemo`, React will skip the recalculation if the dependencies haven't changed, improving performance [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g14",
+          "hit": 1,
+          "recall": 1,
+          "rr": 0.5,
+          "retrievalMs": 3664.9976669999305,
+          "queries": [
+            "How can I extract Effect logic that several components repeat into a reusable function of my own?"
+          ],
+          "retrieved": [
+            "learn/you-might-not-need-an-effect.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md",
+            "learn/reusing-logic-with-custom-hooks.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To extract repeated Effect logic into a reusable function, you can create a **custom Hook**. Custom Hooks are functions that start with `use` and encapsulate reusable logic, such as state and Effects. For example, if multiple components need to track online status, you can create a `useOnlineStatus` Hook that manages the state and Effect for detecting network changes. This Hook can then be imported and used in any component that requires this logic, reducing duplication and improving maintainability [2]. \n\nHere’s how you can do it:\n\n1. Define a custom Hook, e.g., `useOnlineStatus`, that includes the state and Effect logic.\n2. Export the Hook so it can be imported into other components.\n3. Use the custom Hook in your components by calling it, e.g., `const isOnline = useOnlineStatus();`.\n\nThis approach hides implementation details and lets components focus on their purpose, making the code more readable and maintainable [2].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g15",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4084.277000000002,
+          "queries": [
+            "How do I show fallback UI instead of a blank page when part of the component tree throws while rendering?"
+          ],
+          "retrieved": [
+            "reference/react/Component.md",
+            "reference/react/Component.md",
+            "reference/react/Suspense.md",
+            "reference/react/Suspense.md",
+            "reference/react/Activity.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To show fallback UI instead of a blank page when part of the component tree throws while rendering, you can use an **Error Boundary**. An Error Boundary is a special React component that catches JavaScript errors during rendering, in lifecycle methods, or in constructors of child components. When an error occurs, the Error Boundary displays a fallback UI instead of the crashed component.\n\nTo implement an Error Boundary, you need to define a class component with `static getDerivedStateFromError()` to update the state and display the fallback UI, and optionally `componentDidCatch()` to log the error. For example:\n\n```jsx\nclass ErrorBoundary extends React.Component {\n  static getDerivedStateFromError(error) {\n    return { hasError: true };\n  }\n\n  componentDidCatch(error, info) {\n    logErrorToMyService(error, info.componentStack);\n  }\n\n  render() {\n    if (this.state.hasError) {\n      return this.props.fallback;\n    }\n    return this.props.children;\n  }\n}\n```\n\nWrap the part of your component tree that might throw an error with the Error Boundary, like `<ErrorBoundary fallback={<p>Something went wrong</p>}>...</ErrorBoundary>` [1].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g16",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4052.6015840000473,
+          "queries": [
+            "How do I render a modal into document.body while keeping it as a child of my component?"
+          ],
+          "retrieved": [
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react-dom/createPortal.md",
+            "reference/react/useEffect.md",
+            "reference/react-dom/createPortal.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To render a modal into `document.body` while keeping it as a child of your component, you can use `createPortal` from `react-dom`. This allows you to render some children into a different part of the DOM, effectively \"teleporting\" them. Here's how you can do it:\n\n```js\nimport { createPortal } from 'react-dom';\nimport ModalContent from './ModalContent.js';\n\nexport default function PortalExample() {\n  const [showModal, setShowModal] = useState(false);\n  return (\n    <>\n      <button onClick={() => setShowModal(true)}>\n        Show modal using a portal\n      </button>\n      {showModal && createPortal(\n        <ModalContent onClose={() => setShowModal(false)} />,\n        document.body\n      )}\n    </>\n  );\n}\n```\n\nIn this example, the `ModalContent` component is rendered into `document.body` using `createPortal`, but it remains a child of the `PortalExample` component in the React tree [5]. This ensures that the modal behaves as a child of your component in terms of context and event handling, while being physically placed in the `document.body`.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g17",
+          "hit": 1,
+          "recall": 0.5,
+          "rr": 1,
+          "retrievalMs": 4000.7102500000037,
+          "queries": [
+            "How do I handle a form submission with an async action and show its pending state and result?"
+          ],
+          "retrieved": [
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/components/form.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react-dom/hooks/useFormStatus.md",
+            "reference/react/useOptimistic.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To handle form submission with an async action and show its pending state and result, you can use the `useFormStatus` Hook to track the pending state and update the UI accordingly. Here's how you can do it:\n\n1. **Define the form action**: Create an async function that handles the form submission. This function will be passed to the `action` prop of the `<form>` component [1].\n\n2. **Use `useFormStatus` to track the pending state**: Inside a component that is rendered within the `<form>`, use the `useFormStatus` Hook to access the `pending` property, which indicates whether the form is being submitted [1].\n\n3. **Display the pending state**: Use the `pending` property to disable the submit button and show a \"Submitting...\" message while the form is being processed [1].\n\n4. **Handle the result**: After the form submission is complete, you can update the UI based on the result of the action. This can be done by resetting the form or updating the state accordingly [1].\n\nHere is an example:\n\n```jsx\nimport { useFormStatus } from 'react-dom';\nimport { submitForm } from './actions.js';\n\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n  return (\n    <button type=\"submit\" disabled={pending}>\n      {pending ? 'Submitting...' : 'Submit'}\n    </button>\n  );\n}\n\nfunction Form({ action }) {\n  return (\n    <form action={action}>\n      <SubmitButton />\n    </form>\n  );\n}\n\nexport default function App() {\n  return <Form action={submitForm} />;\n}\n```\n\nThis approach ensures that the pending state is displayed while the form is being submitted and the result is handled appropriately.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g18",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4008.852666999912,
+          "queries": [
+            "What is the difference between Server Components and Client Components, and what does 'use client' mark?"
+          ],
+          "retrieved": [
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/use-client.md",
+            "reference/rsc/server-components.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "Server Components are rendered on the server, while Client Components are rendered on the client. Server Components can access the server's resources and have lower latency for data fetches, but they cannot support interactivity or use most React Hooks. Client Components can handle events and use Hooks but are bundled and evaluated on the client. The `'use client'` directive marks a module and its transitive dependencies as client code, indicating that they should be rendered on the client [4]. This directive defines the boundary between server and client code on the module dependency tree, not the render tree [3].",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g19",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4033.413915999932,
+          "queries": [
+            "How do I generate IDs for aria attributes that match between the server render and the client?"
+          ],
+          "retrieved": [
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react/useId.md",
+            "reference/react-dom/server/renderToString.md",
+            "reference/react/useId.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To generate IDs for `aria` attributes that match between the server render and the client, use the `useId` Hook in React. `useId` ensures that the generated IDs are consistent across both server and client rendering, which is essential for proper hydration and accessibility [1]. \n\nWhen using `useId`, React generates unique IDs based on the \"parent path\" of the calling component. This ensures that if the component trees on the server and client are identical, the IDs will match, allowing for correct hydration and accessibility attribute matching [1]. \n\nFor example, you can use `useId` to generate a shared prefix for multiple related elements, ensuring that IDs are unique and consistent across the page [2]. This approach avoids conflicts and guarantees that `aria` attributes like `aria-describedby` correctly reference the intended elements on both server and client sides.",
+          "answerCostUSD": 0
+        },
+        {
+          "id": "g20",
+          "hit": 1,
+          "recall": 1,
+          "rr": 1,
+          "retrievalMs": 4100.510208999971,
+          "queries": [
+            "How do I show a new comment in the list immediately while the request to save it is still in flight?"
+          ],
+          "retrieved": [
+            "reference/react/useOptimistic.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/Suspense.md",
+            "reference/react/useDeferredValue.md",
+            "reference/react/useDeferredValue.md"
+          ],
+          "faithfulness": 1,
+          "unsupported": [],
+          "citedExpected": 1,
+          "invalidCitations": 0,
+          "answer": "To show a new comment immediately while the request to save it is in flight, you can use `useOptimistic` to update the UI with optimistic state. This allows you to display the new comment before the server responds. Here's how you can do it:\n\n1. Use `useOptimistic` to manage the optimistic state. This hook lets you show immediate feedback by updating the UI before the server request completes [1].\n2. When the user submits the comment, update the optimistic state to reflect the new comment immediately. This will show the comment in the list without waiting for the server response.\n3. Once the server request completes, update the actual state with the response data, which will replace the optimistic state [1].\n\nThis approach ensures that the user sees the new comment right away, improving the user experience while the server processes the request.",
+          "answerCostUSD": 0
+        }
+      ],
+      "followUps": {
+        "summary": {
+          "hitRate": 0.889,
+          "followUpHitRate": 0.857,
+          "topicSwitchHitRate": 1,
+          "mrr": 0.744
+        },
+        "rows": [
+          {
+            "id": "f01",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Should I add it everywhere?",
+              "Should I add it everywhere?\nWhat does useMemo do?\nuseMemo\nuse-memo"
+            ],
+            "retrieved": [
+              "reference/react/useMemo.md",
+              "reference/react/memo.md",
+              "reference/react/useMemo.md",
+              "reference/react/useCallback.md",
+              "reference/react/memo.md"
+            ]
+          },
+          {
+            "id": "f02",
+            "kind": "follow-up",
+            "hit": 0,
+            "rr": 0,
+            "queries": [
+              "How can a nested component change its value?",
+              "How can a nested component change its value?\nHow do I create a context in React?\nPassing Data Deeply with Context › Context: an alternative to passing props"
+            ],
+            "retrieved": [
+              "learn/passing-data-deeply-with-context.md",
+              "learn/passing-data-deeply-with-context.md",
+              "reference/react/useState.md",
+              "learn/updating-objects-in-state.md",
+              "learn/passing-data-deeply-with-context.md"
+            ]
+          },
+          {
+            "id": "f03",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Can I use it to update a controlled text input?",
+              "Can I use it to update a controlled text input?\nWhat is useTransition for?\nuseTransition\nuseTransition › Reference"
+            ],
+            "retrieved": [
+              "reference/react/useTransition.md",
+              "reference/react/useTransition.md",
+              "reference/react/startTransition.md",
+              "reference/react-dom/components/input.md",
+              "reference/react-dom/components/textarea.md"
+            ]
+          },
+          {
+            "id": "f04",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.2,
+            "queries": [
+              "How do I stop an old response from overwriting a newer one?",
+              "How do I stop an old response from overwriting a newer one?\nHow do I fetch data inside an Effect?\nuseEffect › Usage\nYou Might Not Need an Effect › How to remove unnecessary Effects"
+            ],
+            "retrieved": [
+              "learn/you-might-not-need-an-effect.md",
+              "learn/you-might-not-need-an-effect.md",
+              "learn/you-might-not-need-an-effect.md",
+              "learn/removing-effect-dependencies.md",
+              "learn/synchronizing-with-effects.md"
+            ]
+          },
+          {
+            "id": "f05",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "Why does it still re-render when I pass it a function?",
+              "Why does it still re-render when I pass it a function?\nWhat does memo do?\nmemo › Usage\nmemo"
+            ],
+            "retrieved": [
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md",
+              "reference/react/memo.md"
+            ]
+          },
+          {
+            "id": "f06",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 0.5,
+            "queries": [
+              "Can I read it during rendering?",
+              "Can I read it during rendering?\nWhat is a ref in React?\nReferencing Values with Refs › Best practices for refs\nEscape Hatches › Referencing values with refs"
+            ],
+            "retrieved": [
+              "reference/eslint-plugin-react-hooks/lints/refs.md",
+              "learn/referencing-values-with-refs.md",
+              "reference/react/useRef.md",
+              "learn/referencing-values-with-refs.md",
+              "learn/referencing-values-with-refs.md"
+            ]
+          },
+          {
+            "id": "f07",
+            "kind": "follow-up",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I stop it from hiding content that is already on screen?",
+              "How do I stop it from hiding content that is already on screen?\nWhat does Suspense do?\n<Suspense>\n<Activity> › Usage"
+            ],
+            "retrieved": [
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md",
+              "reference/react/Suspense.md"
+            ]
+          },
+          {
+            "id": "f08",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I render a list of items from an array?",
+              "How do I render a list of items from an array?\nWhat does useMemo do?\nuseMemo\nuse-memo"
+            ],
+            "retrieved": [
+              "learn/rendering-lists.md",
+              "learn/rendering-lists.md",
+              "reference/react/useMemo.md",
+              "reference/react/useMemo.md",
+              "reference/react/useMemo.md"
+            ]
+          },
+          {
+            "id": "f09",
+            "kind": "topic-switch",
+            "hit": 1,
+            "rr": 1,
+            "queries": [
+              "How do I add React to an existing website?",
+              "How do I add React to an existing website?\nHow do I create a context in React?\nPassing Data Deeply with Context › Context: an alternative to passing props"
+            ],
+            "retrieved": [
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/add-react-to-an-existing-project.md",
+              "learn/creating-a-react-app.md"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
