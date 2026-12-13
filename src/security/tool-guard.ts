@@ -1,4 +1,5 @@
 import { checkOutput, type OutputPolicy } from "./output-guard.ts";
+import { SECRET_PATTERNS } from "./secrets.ts";
 
 export type GuardDecision = { allowed: true; value: string; notes: string[] } | { allowed: false; reason: string };
 
@@ -9,9 +10,6 @@ export interface ToolGuardPolicy {
   /** What to do with links to hosts outside the allowlist: remove them, or withhold the whole result. */
   unknownLinks: "strip" | "block";
 }
-
-/** Credentials that must never leave the server, whatever the tool returned. */
-const SECRET_PATTERNS = [/\bsk-[A-Za-z0-9_-]{20,}/g, /\bAKIA[0-9A-Z]{16}\b/g, /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g];
 
 /**
  * Checks a tool argument before the tool runs: control characters are stripped, empty and

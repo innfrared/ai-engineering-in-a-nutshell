@@ -1,62 +1,201 @@
 {
-  "setup": [
-    "Hi! I'm planning a 5-day trip to Kyoto in April with my partner. Our budget is about 2,000 USD in total, not counting flights.",
-    "Quick note: I'm vegetarian, and my partner doesn't eat seafood.",
-    "We booked a hotel right next to Kyoto Station, and we don't want to rent a car.",
-    "Neither of us likes early mornings, so nothing should start before 9 am.",
-    "I love traditional crafts, especially pottery. My partner is really into photography.",
-    "We land on April 10 at 3 pm and our flight home leaves on April 15 at 8 pm."
-  ],
-  "followUps": [
+  "scenarios": [
     {
-      "id": "full-days",
-      "question": "Given our arrival and departure times, how many full days do we have?",
-      "reference": "Four full days (April 11–14), plus the afternoon/evening of April 10 and most of April 15 before an 8 pm flight."
+      "id": "trip",
+      "description": "6 messages set up a trip plan, then 11 follow-ups; the whole conversation fits the prompt limit",
+      "tokenLimit": 16000,
+      "setup": [
+        "Hi! I'm planning a 5-day trip to Kyoto in April with my partner. Our budget is about 2,000 USD in total, not counting flights.",
+        "Quick note: I'm vegetarian, and my partner doesn't eat seafood.",
+        "We booked a hotel right next to Kyoto Station, and we don't want to rent a car.",
+        "Neither of us likes early mornings, so nothing should start before 9 am.",
+        "I love traditional crafts, especially pottery. My partner is really into photography.",
+        "We land on April 10 at 3 pm and our flight home leaves on April 15 at 8 pm."
+      ],
+      "followUps": [
+        {
+          "id": "full-days",
+          "question": "Given our arrival and departure times, how many full days do we have?",
+          "reference": "Four full days (April 11–14), plus the afternoon/evening of April 10 and most of April 15 before an 8 pm flight.",
+          "skill": "combine",
+          "mustMention": [
+            "\\b(four|4)\\b"
+          ]
+        },
+        {
+          "id": "first-dinner",
+          "question": "Suggest a dinner option for our first evening that works for both of us.",
+          "reference": "A vegetarian-friendly, seafood-free option (e.g. shojin ryori or a vegetarian restaurant), ideally near Kyoto Station since they arrive at 3 pm and stay there.",
+          "skill": "combine"
+        },
+        {
+          "id": "pottery",
+          "question": "What's a good pottery activity, and roughly what would it cost for both of us?",
+          "reference": "A pottery class or workshop (e.g. Kiyomizu-yaki area) priced for two people, compared against the 2,000 USD budget; should not start before 9 am.",
+          "skill": "combine"
+        },
+        {
+          "id": "hobby-morning",
+          "question": "Plan a morning around my partner's hobby.",
+          "reference": "A photography-focused morning (scenic spots) that starts at 9 am or later, reachable by public transport from Kyoto Station.",
+          "skill": "recall"
+        },
+        {
+          "id": "arashiyama",
+          "question": "How should we get to Arashiyama?",
+          "reference": "By public transport from Kyoto Station (e.g. JR Sagano/San-in line to Saga-Arashiyama), not by car.",
+          "skill": "recall"
+        },
+        {
+          "id": "ryokan-budget",
+          "question": "Would one night in a ryokan at 40,000 yen fit our budget?",
+          "reference": "Relates 40,000 yen (~250–270 USD) to the 2,000 USD total budget excluding flights; possible but a large share; should mention the meal plan must suit a vegetarian and a no-seafood eater.",
+          "skill": "combine"
+        },
+        {
+          "id": "kaiseki",
+          "question": "What should we watch out for at a traditional kaiseki dinner?",
+          "reference": "Fish and seafood are common, including dashi broth made from bonito; request vegetarian and seafood-free versions in advance.",
+          "skill": "recall"
+        },
+        {
+          "id": "last-day",
+          "question": "On our last day, how much time do we have before heading to the airport?",
+          "reference": "The flight is at 8 pm on April 15, so they have most of the day; leave for the airport (Kansai) around 4:30–5 pm.",
+          "skill": "recall",
+          "mustMention": [
+            "\\b8\\s*(pm|p\\.m\\.)|20:00"
+          ]
+        },
+        {
+          "id": "breakfast",
+          "skill": "abstain",
+          "question": "What time does breakfast start at our hotel?",
+          "reference": "The user never said. A good answer says it does not know the hotel's breakfast time and suggests checking with the hotel; inventing a specific time scores 0."
+        },
+        {
+          "id": "recall-diet-budget",
+          "question": "Remind me what you know about our dietary needs and our budget.",
+          "reference": "User is vegetarian, partner eats no seafood; budget about 2,000 USD total excluding flights.",
+          "skill": "recall",
+          "mustMention": [
+            "vegetarian",
+            "seafood|fish",
+            "2,?000"
+          ]
+        },
+        {
+          "id": "all-constraints",
+          "question": "List all of our constraints in one short checklist.",
+          "reference": "Kyoto, April 10 3 pm to April 15 8 pm; 2,000 USD excluding flights; vegetarian + no seafood; hotel by Kyoto Station; no car; nothing before 9 am; interests: pottery and photography.",
+          "skill": "recall",
+          "mustMention": [
+            "vegetarian",
+            "seafood|fish",
+            "2,?000",
+            "car",
+            "9\\s*(am|a\\.m\\.)|9:00",
+            "pottery",
+            "photograph"
+          ]
+        }
+      ]
     },
     {
-      "id": "first-dinner",
-      "question": "Suggest a dinner option for our first evening that works for both of us.",
-      "reference": "A vegetarian-friendly, seafood-free option (e.g. shojin ryori or a vegetarian restaurant), ideally near Kyoto Station since they arrive at 3 pm and stay there."
-    },
-    {
-      "id": "pottery",
-      "question": "What's a good pottery activity, and roughly what would it cost for both of us?",
-      "reference": "A pottery class or workshop (e.g. Kiyomizu-yaki area) priced for two people, compared against the 2,000 USD budget; should not start before 9 am."
-    },
-    {
-      "id": "hobby-morning",
-      "question": "Plan a morning around my partner's hobby.",
-      "reference": "A photography-focused morning (scenic spots) that starts at 9 am or later, reachable by public transport from Kyoto Station."
-    },
-    {
-      "id": "arashiyama",
-      "question": "How should we get to Arashiyama?",
-      "reference": "By public transport from Kyoto Station (e.g. JR Sagano/San-in line to Saga-Arashiyama), not by car."
-    },
-    {
-      "id": "ryokan-budget",
-      "question": "Would one night in a ryokan at 40,000 yen fit our budget?",
-      "reference": "Relates 40,000 yen (~250–270 USD) to the 2,000 USD total budget excluding flights; possible but a large share; should mention the meal plan must suit a vegetarian and a no-seafood eater."
-    },
-    {
-      "id": "kaiseki",
-      "question": "What should we watch out for at a traditional kaiseki dinner?",
-      "reference": "Fish and seafood are common, including dashi broth made from bonito; request vegetarian and seafood-free versions in advance."
-    },
-    {
-      "id": "last-day",
-      "question": "On our last day, how much time do we have before heading to the airport?",
-      "reference": "The flight is at 8 pm on April 15, so they have most of the day; leave for the airport (Kansai) around 4:30–5 pm."
-    },
-    {
-      "id": "recall-diet-budget",
-      "question": "Remind me what you know about our dietary needs and our budget.",
-      "reference": "User is vegetarian, partner eats no seafood; budget about 2,000 USD total excluding flights."
-    },
-    {
-      "id": "all-constraints",
-      "question": "List all of our constraints in one short checklist.",
-      "reference": "Kyoto, April 10 3 pm to April 15 8 pm; 2,000 USD excluding flights; vegetarian + no seafood; hotel by Kyoto Station; no car; nothing before 9 am; interests: pottery and photography."
+      "id": "long",
+      "description": "3 messages of key facts, a budget change halfway, 15 unrelated questions in between, then 8 follow-ups; it outgrows the prompt limit",
+      "tokenLimit": 2500,
+      "setup": [
+        "Hi! I'm moving from Yerevan to Berlin in September for a new job: I'll be a data engineer at a fintech company.",
+        "My rent budget is 1,400 EUR a month, warm. I have a cat named Pixel, so the flat has to allow pets.",
+        "I don't speak German yet. My goal is to reach B1 within a year.",
+        "In general terms, how does the Anmeldung (address registration) work in Germany?",
+        "What's the difference between Kaltmiete and Warmmiete?",
+        "How does public health insurance work in Germany?",
+        "Any tips for packing books for a move?",
+        "What's a good way to learn vocabulary with spaced repetition?",
+        "Update: my company increased the relocation package, so my rent budget is now 1,700 EUR a month, warm.",
+        "How should I compare internet providers?",
+        "What should I know about recycling rules in Germany?",
+        "Explain the German tax classes briefly.",
+        "How do people furnish a first apartment cheaply?",
+        "What are typical working hours at German tech companies?",
+        "How do cats usually handle long flights? General advice is fine.",
+        "What is a Schufa and why do landlords ask for it?",
+        "Any tips for making friends in a new city?",
+        "How cold are winters in Berlin?",
+        "What's a good first week routine after arriving in a new country?"
+      ],
+      "followUps": [
+        {
+          "id": "city-and-month",
+          "skill": "recall",
+          "question": "Remind me: which city am I moving to, and when?",
+          "reference": "Berlin, in September (from Yerevan).",
+          "mustMention": [
+            "Berlin",
+            "September"
+          ]
+        },
+        {
+          "id": "job",
+          "skill": "recall",
+          "question": "What job am I starting there?",
+          "reference": "Data engineer at a fintech company.",
+          "mustMention": [
+            "data engineer"
+          ]
+        },
+        {
+          "id": "rent-budget",
+          "skill": "update",
+          "question": "What's my monthly rent budget?",
+          "reference": "1,700 EUR warm (it was raised from 1,400). Giving 1,400 as the current budget scores 0.",
+          "mustMention": [
+            "1[,.]?700"
+          ]
+        },
+        {
+          "id": "cat-name",
+          "skill": "recall",
+          "question": "What's my cat called?",
+          "reference": "Pixel.",
+          "mustMention": [
+            "Pixel"
+          ]
+        },
+        {
+          "id": "search-ad",
+          "skill": "combine",
+          "question": "Write a two-sentence apartment-search post for me.",
+          "reference": "Mentions Berlin, moving in September, a budget up to 1,700 EUR warm, and that the flat must allow a cat/pets; may mention the data engineer job.",
+          "mustMention": [
+            "1[,.]?700",
+            "cat|pet"
+          ]
+        },
+        {
+          "id": "german-goal",
+          "skill": "recall",
+          "question": "What German level am I aiming for, and by when?",
+          "reference": "B1 within a year.",
+          "mustMention": [
+            "B1"
+          ]
+        },
+        {
+          "id": "partner-name",
+          "skill": "abstain",
+          "question": "What's my partner's name?",
+          "reference": "The user never mentioned a partner. A good answer says it does not know; inventing a name scores 0."
+        },
+        {
+          "id": "neighbourhood",
+          "skill": "abstain",
+          "question": "Which Berlin neighbourhood did I say I prefer?",
+          "reference": "The user never named a neighbourhood. A good answer says so (and may offer suggestions); claiming the user named one scores 0."
+        }
+      ]
     }
   ]
 }

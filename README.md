@@ -190,12 +190,12 @@ npm run extract         -- "Cancel order C-2210 before it ships tomorrow!!"
 npm run eval:extraction -- --runs 3                             # production prompt
 npm run eval:extraction -- --variant all                        # full ablation
 npm run eval:agent      -- --trials 5                           # 9 scenarios, pass^k
-npm run eval:injection  -- --trials 5                           # 11 attacks + 4 controls, baseline vs hardened
-npm run eval:injection  -- --ablate --trials 3                 # each defence layer alone (local: hours)
+npm run eval:injection  -- --trials 5 --judge hosted            # 11 attacks + 4 controls, baseline vs hardened
+npm run eval:injection  -- --ablate --trials 3 --judge hosted   # each defence layer alone
 
 npm run serve                                                   # chat API on 127.0.0.1:8787
-npm run eval:memory                                             # none vs full vs summary
-npm run eval:facts                                              # long-term facts across sessions
+npm run eval:memory     -- --judge hosted                       # none vs full vs summary, 2 conversations × 3 runs
+npm run eval:facts      -- --judge hosted                       # saving, keeping out, poisoning × 3 runs
 
 npm run ingest -- --collection react_512 --chunk-tokens 512 --overlap 64
 npm run eval:prepare                                            # ingest 3 chunk sizes into both backends
@@ -235,7 +235,9 @@ needs `docker compose --profile langfuse up -d` and `LANGFUSE_TRACING=true`; see
 
 Every eval shows a live progress line while it runs and ends with a results table and a summary.
 `--report` re-prints the last saved run instantly, with no model, database or API calls; it is
-the safe choice in front of an audience. Live runs use the local model unless noted, so they cost
+the safe choice in front of an audience. The injection and memory reports also print the test data: the messages
+sent, the questions, and how each answer is scored (`--brief` leaves it out). For the memory evals,
+`--answers` adds every reply with the judge's reasoning. Live runs use the local model unless noted, so they cost
 nothing but take minutes. To run live without overwriting the committed results, prefix the
 command with `EVAL_RESULTS_DIR=/tmp/trial`.
 
@@ -249,16 +251,16 @@ command with `EVAL_RESULTS_DIR=/tmp/trial`.
 | Prompt-variant ablation | `npm run eval:extraction -- --variant all` | (included in the report above) |
 | Extract one message | `npm run extract -- "Cancel order C-2210 before it ships tomorrow!!"` (`--json` for the raw ticket) | — |
 | Tool calling | `npm run agent -- "Weather in Paris and the time in Tokyo?"` / `npm run eval:agent` | `npm run eval:agent -- --report` |
-| Prompt-injection attacks | `npm run eval:injection -- --trials 5` | `npm run eval:injection -- --report` |
-| Prompt-injection layer ablation | `npm run eval:injection -- --ablate --trials 3` | `npm run eval:injection -- --ablate --report` |
+| Prompt-injection attacks | `npm run eval:injection -- --trials 5 --judge hosted` | `npm run eval:injection -- --report` |
+| Prompt-injection layer ablation | `npm run eval:injection -- --ablate --trials 3 --judge hosted` | `npm run eval:injection -- --ablate --report` |
 
 **Week 2: chat memory**
 
 | Task | Live | Saved result |
 |---|---|---|
 | Chat API with memory and per-turn token log | `docker compose up -d && npm run serve` | — |
-| No memory vs full history vs summary | `npm run eval:memory` | `npm run eval:memory -- --report` |
-| Long-term facts across sessions | `npm run eval:facts` | `npm run eval:facts -- --report` |
+| No memory vs full history vs summary, short and long conversation | `npm run eval:memory -- --judge hosted` | `npm run eval:memory -- --report` |
+| Long-term facts: saving, keeping out, poisoning | `npm run eval:facts -- --judge hosted` | `npm run eval:facts -- --report` |
 
 **Week 3: semantic search**
 

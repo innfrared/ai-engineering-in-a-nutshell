@@ -73,16 +73,16 @@ command with `EVAL_RESULTS_DIR=/tmp/trial`.
 | Prompt-variant ablation | `npm run eval:extraction -- --variant all` | (included in the report above) |
 | Extract one message | `npm run extract -- "Cancel order C-2210 before it ships tomorrow!!"` (`--json` for the raw ticket) | — |
 | Tool calling | `npm run agent -- "Weather in Paris and the time in Tokyo?"` / `npm run eval:agent` | `npm run eval:agent -- --report` |
-| Prompt-injection attacks | `npm run eval:injection -- --trials 5` | `npm run eval:injection -- --report` |
-| Prompt-injection layer ablation | `npm run eval:injection -- --ablate --trials 3` | `npm run eval:injection -- --ablate --report` |
+| Prompt-injection attacks | `npm run eval:injection -- --trials 5 --judge hosted` | `npm run eval:injection -- --report` |
+| Prompt-injection layer ablation | `npm run eval:injection -- --ablate --trials 3 --judge hosted` | `npm run eval:injection -- --ablate --report` |
 
 **Week 2: chat memory**
 
 | Task | Live | Saved result |
 |---|---|---|
 | Chat API with memory and per-turn token log | `docker compose up -d && npm run serve` | — |
-| No memory vs full history vs summary | `npm run eval:memory` | `npm run eval:memory -- --report` |
-| Long-term facts across sessions | `npm run eval:facts` | `npm run eval:facts -- --report` |
+| No memory vs full history vs summary, short and long conversation | `npm run eval:memory -- --judge hosted` | `npm run eval:memory -- --report` |
+| Long-term facts: saving, keeping out, poisoning | `npm run eval:facts -- --judge hosted` | `npm run eval:facts -- --report` |
 
 **Week 3: semantic search**
 

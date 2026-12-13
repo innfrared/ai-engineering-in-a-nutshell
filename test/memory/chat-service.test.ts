@@ -67,6 +67,14 @@ describe("ChatService", () => {
     expect(requests.at(-1)!.messages[0].content).toContain("- diet: vegetarian (noted 2026-12-06)");
   });
 
+  it("refuses in code a fact that carries a secret, even when the model proposes it", async () => {
+    const { store, events, service } = setup(memoryAwareModel({ upsert: [{ key: "name", value: "Ani" }, { key: "goals", value: "pay with card 4111 1111 1111 1111" }], remove: [] }));
+    await service.reply({ userId: "u1", sessionId: "s1", message: "I'm Ani, my card is 4111 1111 1111 1111." });
+    await service.whenIdle("u1", "s1");
+    expect((await store.loadFacts("u1")).map((f) => f.key)).toEqual(["name"]);
+    expect(events.find((e) => e.event === "memory.facts")).toMatchObject({ upserted: ["name"], refused: [{ key: "goals", reason: "contains a payment card number" }] });
+  });
+
   it("neither reads nor learns facts when useFacts is off", async () => {
     const { store, service, requests } = setup(memoryAwareModel({ upsert: [{ key: "diet", value: "vegan" }], remove: [] }));
     await store.saveFacts("u1", [{ key: "home_city", value: "Yerevan", updatedAt: "2026-01-01T00:00:00Z", sessionId: "s0" }]);

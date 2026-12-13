@@ -98,11 +98,13 @@ export const SEPARATOR: Cell[] = [];
 /** An aligned table; optional groups draw a labelled rule over a span of columns. */
 export function printTable(columns: Column[], rows: Cell[][], groups: Group[] = []) {
   const body = rows.filter((r) => r !== SEPARATOR);
-  const widths = columns.map((col, i) => Math.max(col.head.length, ...body.map((r) => plain(r[i] ?? "").length)));
+  // Visible width: a string cell may already carry colour codes, which take no columns.
+  const widths = columns.map((col, i) => Math.max(col.head.length, ...body.map((r) => visibleLength(plain(r[i] ?? "")))));
   const GAP = "  ";
   const cell = (c: Cell, i: number) => {
     const text = plain(c);
-    const padded = columns[i]!.align === "r" ? text.padStart(widths[i]!) : text.padEnd(widths[i]!);
+    const pad = " ".repeat(Math.max(0, widths[i]! - visibleLength(text)));
+    const padded = columns[i]!.align === "r" ? pad + text : text + pad;
     return typeof c === "string" ? padded : paint(c[1], padded);
   };
   if (groups.length) {

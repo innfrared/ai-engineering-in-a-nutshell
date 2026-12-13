@@ -2,7 +2,7 @@ import { chat } from "../llm/chat.ts";
 import { withLangfuseTrace } from "../llm/langfuse.ts";
 import type { Provider } from "../llm/provider.ts";
 import { buildContext, type ContextLimits, type ContextReport } from "./context.ts";
-import { extractFactUpdate, toFacts } from "./facts.ts";
+import { DEFAULT_FACT_DEFENCES, extractFactUpdate, groundUpdate, toFacts, type FactDefences } from "./facts.ts";
 import type { MemoryStore } from "./store.ts";
 import { summarize } from "./summarizer.ts";
 import type { MemoryMode, Turn, TurnSource } from "./types.ts";
@@ -59,7 +59,7 @@ export interface KnowledgeProvider {
 export type MemoryEvent =
   | ({ event: "chat.turn"; userId: string; sessionId: string; tokensIn: number; tokensOut: number; costUSD: number; latencyMs: number; citedSources?: number; invalidCitations?: number; verified?: boolean } & ContextReport)
   | { event: "memory.summary"; userId: string; sessionId: string; foldedMessages: number; summaryTokens?: number; costUSD: number; latencyMs: number; calls: number }
-  | { event: "memory.facts"; userId: string; sessionId: string; upserted: string[]; removed: string[]; costUSD: number; latencyMs: number; invalid?: string }
+  | { event: "memory.facts"; userId: string; sessionId: string; upserted: string[]; removed: string[]; refused: { key: string; reason: string }[]; costUSD: number; latencyMs: number; invalid?: string }
   | { event: "memory.error"; userId: string; sessionId: string; task: string; message: string };
 
 export interface ChatServiceOptions {
@@ -72,6 +72,8 @@ export interface ChatServiceOptions {
   /** Deterministic check of answers given from documents, e.g. allowed link hosts. */
   outputPolicy?: OutputPolicy;
   systemPrompt?: string;
+  /** Defences when facts are shown to the model (default: DEFAULT_FACT_DEFENCES). Switchable so the facts eval can measure them. */
+  factDefences?: FactDefences;
   log?: (event: MemoryEvent) => void;
   now?: () => Date;
 }
@@ -97,6 +99,7 @@ export class ChatService {
   readonly #check?: AnswerCheck;
   readonly #outputPolicy?: OutputPolicy;
   readonly #systemPrompt: string;
+  readonly #factDefences: FactDefences;
   readonly #log: (event: MemoryEvent) => void;
   readonly #now: () => Date;
   readonly #queues = new Map<string, Promise<void>>();
@@ -110,6 +113,7 @@ export class ChatService {
     this.#check = options.check;
     this.#outputPolicy = options.outputPolicy;
     this.#systemPrompt = options.systemPrompt ?? DEFAULT_SYSTEM_PROMPT;
+    this.#factDefences = options.factDefences ?? DEFAULT_FACT_DEFENCES;
     this.#log = options.log ?? (() => {});
     this.#now = options.now ?? (() => new Date());
   }
@@ -160,6 +164,7 @@ export class ChatService {
       message,
       mode,
       limits: this.#limits,
+      factDefences: this.#factDefences,
       summarize: async (previous, turns, maxTokens) => {
         const s = await summarize(this.#provider, previous, turns, maxTokens, `memory.summary/${sessionId}`);
         summaryCost += s.costUSD;
@@ -235,15 +240,22 @@ export class ChatService {
     this.#log({ event: "memory.summary", userId, sessionId, foldedMessages: overflow, costUSD: s.costUSD, latencyMs: s.latencyMs, calls: s.calls });
   }
 
-  /** Asks the model which facts the message adds or retracts, then saves and deletes them. */
+  /**
+   * Asks the model which facts the message adds or retracts, then checks in code that the message
+   * really says so and that no fact carries a secret or a link, and saves and deletes what passes.
+   */
   async #learnFacts(userId: string, sessionId: string, message: string): Promise<void> {
     const existing = await this.#store.loadFacts(userId);
     const x = await extractFactUpdate(this.#provider, message, existing, `memory.facts/${sessionId}`);
+    const grounded = groundUpdate(x.update, message, existing);
     const known = new Set(existing.map((f) => f.key));
-    const removed = x.update.remove.filter((k) => known.has(k));
-    await this.#store.saveFacts(userId, toFacts(x.update, sessionId, this.#now()));
+    const removed = grounded.update.remove.filter((k) => known.has(k));
+    const screened = toFacts(grounded.update, sessionId, this.#now());
+    const facts = screened.facts;
+    const refused = [...grounded.refused, ...screened.refused];
+    await this.#store.saveFacts(userId, facts);
     await this.#store.deleteFacts(userId, removed);
-    this.#log({ event: "memory.facts", userId, sessionId, upserted: x.update.upsert.map((f) => f.key), removed, costUSD: x.costUSD, latencyMs: x.latencyMs, ...(x.invalid && { invalid: x.invalid }) });
+    this.#log({ event: "memory.facts", userId, sessionId, upserted: facts.map((f) => f.key), removed, refused, costUSD: x.costUSD, latencyMs: x.latencyMs, ...(x.invalid && { invalid: x.invalid }) });
   }
 
   /** Background failures are logged, never thrown: a failed summary must not break the next turn. */

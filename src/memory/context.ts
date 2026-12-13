@@ -1,4 +1,4 @@
-import { renderFacts } from "./facts.ts";
+import { renderFacts, type FactDefences } from "./facts.ts";
 import { countPromptTokens, countTextTokens, type PromptMessage } from "./tokens.ts";
 import type { Fact, MemoryMode, Session, Turn } from "./types.ts";
 
@@ -34,6 +34,8 @@ export interface ContextRequest<T = unknown> {
   /** Folds turns into a summary. Injected so the budget logic stays testable without a model. */
   summarize: (previous: string, turns: Turn[], maxTokens: number) => Promise<string>;
   knowledge?: Knowledge<T>;
+  /** How facts are shown; see renderFacts. */
+  factDefences?: FactDefences;
 }
 
 export interface ContextReport {
@@ -104,7 +106,7 @@ export async function buildContext<T>(req: ContextRequest<T>): Promise<Context<T
   const assemble = (): PromptMessage[] => {
     const system = [
       req.systemPrompt,
-      facts.length > 0 && renderFacts(facts),
+      facts.length > 0 && renderFacts(facts, req.factDefences),
       mode === "summary" && session.summary && `Summary of the earlier conversation:\n${session.summary}`,
     ]
       .filter(Boolean)

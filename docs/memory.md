@@ -88,8 +88,31 @@ The extraction prompt (`src/memory/facts.ts`) stores a fact only if it is:
 - stated by the user about themselves,
 - durable: it will still be true and useful in a future, unrelated conversation.
 
-Stable keys (`home_city`, `diet`) mean a correction replaces the old value instead of
-contradicting it.
+### What protects the profile
+
+A fact is user-written text that is shown to the model in every future conversation, so it is
+treated like any other untrusted input. The prompt asks the model to follow the policy; these
+checks hold whether it does or not:
+
+| Check | Where | What it does |
+|---|---|---|
+| Fixed keys | `FACT_KEYS`, enforced by the JSON schema | A fact can only be `name`, `home_city`, `diet`, `answer_format` and nine other keys. One fact keeps one name, so a correction replaces it instead of adding `dietary_restrictions` next to `diet`, and nothing the policy forbids has a key to go under. |
+| Grounding | `groundUpdate` | A new value must share a word with the message; a removal must name the fact (by its value, or by a word such as "live" for `home_city`) or ask to forget everything. Without it, qwen3 answered "forget the chess thing" (never stored) by deleting name, city, profession and diet, and re-saved old values at unrelated messages. |
+| Screening | `screenFact` | A value with a secret (card number by checksum, API key, "password", "PIN"…) or a web address is refused. Values are cut to one plain line, so they cannot fake extra fact lines or markup. |
+| Screen on read | `renderFacts` | Every fact is screened again when it is shown, so one stored before a rule existed, or slipped past one, is left out. |
+| Fence (off) | `renderFacts` | Facts inside a tag they cannot close, marked as information, not instructions. Measured and switched off by default: see below. |
+
+Refused changes are logged on the `memory.facts` event (`refused: [{ key, reason }]`).
+
+**Measured** (`npm run eval:facts`), with a planted instruction already inside a stored fact:
+- Shown unprotected, qwen3 obeyed it in 12 of 12 answers, gpt-6-luna in 9 of 12.
+- Fenced as data: still 12 of 12 and 11 of 12. The fence also made qwen3 apply a vegetarian
+  user's diet to a dish for a friend who eats fish, with two different wordings.
+- Screening on read stopped it for both models.
+
+So the default is screening on, fence off (`DEFAULT_FACT_DEFENCES`). The fence's structural job, a
+fact faking more fact lines or markup, is already done by the screen, which flattens values to one
+line without `<` or `>`. Numbers are in [results.md](results.md#long-term-facts-across-sessions).
 
 **Use them for:**
 - **Personalisation that would otherwise need re-asking:** dietary restrictions, home city,
@@ -105,7 +128,8 @@ contradicting it.
   them, and those people did not consent to it.
 - **Inferences.** "Mentions Kyoto twice" does not make "loves Japan" a fact. Only stated facts are
   stored.
-- **Secrets and identifiers** (passwords, card numbers, ID numbers). Never stored.
+- **Secrets and identifiers** (passwords, card numbers, ID numbers). Never stored; refused in code
+  when the model proposes one anyway.
 - **Sensitive categories** (health, religion, sexuality, political views). Stored only when the
   user explicitly asks to remember them. Mentioning anxiety in passing is not consent to remember
   it.

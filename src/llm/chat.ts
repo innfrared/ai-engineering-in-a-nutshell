@@ -54,32 +54,46 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
   // max_completion_tokens and only honours max_tokens. Callers use the OpenAI name. Every call is
   // capped, so a model caught in a repetition loop stops instead of generating forever.
   const { max_completion_tokens: maxOutput = DEFAULT_MAX_OUTPUT_TOKENS, ...rest } = params;
-  const response = await provider.client.chat.completions.create(
-    {
-      model: provider.model,
-      ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
-      ...(provider.temperature !== undefined && { temperature: provider.temperature }),
-      ...rest,
-      ...(provider.local ? { max_tokens: maxOutput } : { max_completion_tokens: maxOutput }),
-      stream: true,
-      // Streamed responses only carry token counts when this is set.
-      stream_options: { include_usage: true },
-    },
-    { signal: options.signal },
-  );
-  // Accumulating without the request params assembles content and tool calls but skips the SDK's
-  // automatic JSON parsing of structured output and strict tool arguments (see above).
-  const stream = ChatCompletionStream.fromReadableStream(response.toReadableStream());
+  const request = {
+    model: provider.model,
+    ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
+    ...(provider.temperature !== undefined && { temperature: provider.temperature }),
+    ...rest,
+    ...(provider.local ? { max_tokens: maxOutput } : { max_completion_tokens: maxOutput }),
+    stream: true as const,
+    // Streamed responses only carry token counts when this is set.
+    stream_options: { include_usage: true },
+  };
+  let streamed = false;
+  const attempt = async () => {
+    const response = await provider.client.chat.completions.create(request, { signal: options.signal });
+    // Accumulating without the request params assembles content and tool calls but skips the SDK's
+    // automatic JSON parsing of structured output and strict tool arguments (see above).
+    const stream = ChatCompletionStream.fromReadableStream(response.toReadableStream());
+    stream.on("chunk", (chunk) => {
+      // Usage arrives in a final chunk with no choices.
+      if (chunk.usage) usage = chunk.usage;
+      const delta = chunk.choices[0]?.delta;
+      if (ttftMs === null && (delta?.content || delta?.tool_calls?.length)) ttftMs = performance.now() - started;
+    });
+    stream.on("content.delta", ({ delta }) => {
+      streamed = true;
+      options.onToken?.(delta);
+    });
+    return stream.finalChatCompletion();
+  };
 
-  stream.on("chunk", (chunk) => {
-    // Usage arrives in a final chunk with no choices.
-    if (chunk.usage) usage = chunk.usage;
-    const delta = chunk.choices[0]?.delta;
-    if (ttftMs === null && (delta?.content || delta?.tool_calls?.length)) ttftMs = performance.now() - started;
-  });
-  if (options.onToken) stream.on("content.delta", ({ delta }) => options.onToken?.(delta));
-
-  const completion = await stream.finalChatCompletion();
+  let completion;
+  try {
+    completion = await attempt();
+  } catch (e) {
+    // Ollama under parallel load occasionally ends a stream without a finish reason. Retry once,
+    // unless tokens already reached a live listener, which would then see them twice.
+    if (!/missing finish_reason/.test((e as Error).message) || (streamed && options.onToken)) throw e;
+    ttftMs = null;
+    usage = undefined;
+    completion = await attempt();
+  }
   const latencyMs = performance.now() - started;
   const cost = costUSD(provider.model, usage, provider.local);
   recordSpend(cost ?? 0);
