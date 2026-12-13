@@ -18,6 +18,8 @@ export interface Summary {
   total: number;
   parseErrors: number;
   schemaErrors: number;
+  /** Truncated or refused output and failed requests; absent from results saved before it existed. */
+  otherErrors?: number;
   wrongValues: number;
   fieldAccuracy: number;
   repaired: number;
@@ -153,7 +155,7 @@ export function printCards(saved: Saved, items: Item[], today: string) {
 export function printRun(run: number, s: Summary) {
   const [p, style] = passCell(s) as [string, Parameters<typeof paint>[0]];
   console.log(
-    `  ${paint("bold", `run ${run}`)}  pass ${paint(style, p)}  ${paint("dim", `valid ${s.valid} · parse errors ${s.parseErrors} · schema errors ${s.schemaErrors} · wrong values ${s.wrongValues} · field accuracy ${s.fieldAccuracy} · median ${formatMs(s.medianLatencyMs)} · ${formatUSD(s.costUSD)}`)}`,
+    `  ${paint("bold", `run ${run}`)}  pass ${paint(style, p)}  ${paint("dim", `valid ${s.valid} · parse errors ${s.parseErrors} · schema errors ${s.schemaErrors}${s.otherErrors ? ` · other errors ${s.otherErrors}` : ""} · wrong values ${s.wrongValues} · field accuracy ${s.fieldAccuracy} · median ${formatMs(s.medianLatencyMs)} · ${formatUSD(s.costUSD)}`)}`,
   );
 }
 

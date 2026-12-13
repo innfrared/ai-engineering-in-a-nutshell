@@ -18,10 +18,10 @@
  */
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { EXTRACTION_REASONING_EFFORT, extractTicket, OUTPUT_MODES, type OutputMode } from "../../src/extraction/extractor.ts";
+import { EXTRACTION_REASONING_EFFORT, extractTicket, OUTPUT_MODES, type ExtractionResult, type OutputMode } from "../../src/extraction/extractor.ts";
 import { Ticket } from "../../src/extraction/ticket.ts";
 import { env, ReasoningEffort } from "../../src/config/env.ts";
-import { totalSpend } from "../../src/llm/budget.ts";
+import { BudgetExceededError, totalSpend } from "../../src/llm/budget.ts";
 import { createProvider } from "../../src/llm/provider.ts";
 import { describeProvider, loadDataset, mapLimit, median, resultPath, saveResult } from "../shared.ts";
 import { createStatus, paint } from "../terminal.ts";
@@ -92,6 +92,11 @@ async function evaluate(variant: PromptVariant) {
         reasoningEffort,
         repair: args.repair,
         tag: `eval.extraction/${variant}/${item.id}`,
+      }).catch((e: Error): ExtractionResult => {
+        // A failed request (network, timeout) fails this message, not the whole run; an exhausted
+        // budget still stops it.
+        if (e instanceof BudgetExceededError) throw e;
+        return { failure: { kind: "request", detail: e.message }, raw: "", attempts: 0, costUSD: 0, latencyMs: 0 };
       });
       const wrong = r.ticket ? wrongFields(r.ticket, item.gold) : [];
       const pass = Boolean(r.ticket) && wrong.length === 0;
@@ -117,6 +122,7 @@ async function evaluate(variant: PromptVariant) {
       total: results.length,
       parseErrors: results.filter((r) => r.failure?.kind === "parse").length,
       schemaErrors: results.filter((r) => r.failure?.kind === "schema").length,
+      otherErrors: results.filter((r) => r.failure && r.failure.kind !== "parse" && r.failure.kind !== "schema").length,
       wrongValues: results.filter((r) => r.valid && !r.pass).length,
       fieldAccuracy: valid ? +(1 - results.reduce((n, r) => n + r.wrongFields.length, 0) / (valid * FIELD_COUNT)).toFixed(3) : 0,
       repaired: results.filter((r) => r.attempts > 1).length,

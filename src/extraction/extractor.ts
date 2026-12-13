@@ -1,9 +1,9 @@
 import type { ChatCompletionMessageParam } from "openai/resources/chat/completions";
 import { z } from "zod";
-import { chat } from "../llm/chat.ts";
+import { chat, DEFAULT_MAX_OUTPUT_TOKENS, type ChatResult } from "../llm/chat.ts";
 import type { ReasoningEffort } from "../config/env.ts";
 import type { Provider } from "../llm/provider.ts";
-import { toTicket, TicketDraft } from "./draft.ts";
+import { DraftError, toTicket, TicketDraft } from "./draft.ts";
 import { buildExtractionPrompt, PRODUCTION_PROMPT, type PromptOptions } from "./prompt.ts";
 import type { Ticket } from "./ticket.ts";
 
@@ -16,7 +16,14 @@ import type { Ticket } from "./ticket.ts";
 export const OUTPUT_MODES = ["instructions", "json_object", "json_schema"] as const;
 export type OutputMode = (typeof OUTPUT_MODES)[number];
 
-export type ParseFailure = { kind: "parse" | "schema"; detail: string };
+/**
+ * Why there is no ticket:
+ * - parse, schema: the output is not a usable draft; the model can fix that, so it gets the repair turn
+ * - truncated: the output hit the token cap; a retry at the same cap would be cut off again
+ * - refused: the model or the provider's content filter declined to answer; retrying will not help
+ * - request: the call itself failed (network, timeout); set by callers that catch the exception
+ */
+export type ParseFailure = { kind: "parse" | "schema" | "truncated" | "refused" | "request"; detail: string };
 export type ParseResult = { ticket: Ticket; draft: TicketDraft; failure?: never } | { ticket?: never; draft?: never; failure: ParseFailure };
 
 export interface ExtractionResult {
@@ -73,9 +80,27 @@ export function parseTicket(raw: string, today: string): ParseResult {
   try {
     return { ticket: toTicket(draft.data, today), draft: draft.data };
   } catch (e) {
-    // A draft can be well-formed yet name an impossible date, such as February 30.
-    return { failure: { kind: "schema", detail: e instanceof z.ZodError ? z.prettifyError(e) : String(e) } };
+    // A draft can be well-formed yet unusable, such as February 30. Anything else is a bug in code,
+    // which the model cannot fix, so it is thrown rather than sent back in a repair turn.
+    if (e instanceof z.ZodError) return { failure: { kind: "schema", detail: z.prettifyError(e) } };
+    if (e instanceof DraftError) return { failure: { kind: "schema", detail: e.message } };
+    throw e;
   }
+}
+
+/** A response that ended without a complete answer: cut off at the token cap, or refused. */
+function stopFailure(r: ChatResult): ParseFailure | null {
+  const choice = r.completion.choices[0];
+  if (choice?.message.refusal) return { kind: "refused", detail: choice.message.refusal };
+  if (choice?.finish_reason === "content_filter") return { kind: "refused", detail: "the provider's content filter stopped the output" };
+  if (choice?.finish_reason === "length") {
+    const reasoning = r.usage?.completion_tokens_details?.reasoning_tokens;
+    return {
+      kind: "truncated",
+      detail: `the output hit the ${DEFAULT_MAX_OUTPUT_TOKENS}-token cap before it was complete${reasoning ? ` (${reasoning} of those tokens were reasoning)` : ""}`,
+    };
+  }
+  return null;
 }
 
 export async function extractTicket(provider: Provider, message: string, options: ExtractionOptions): Promise<ExtractionResult> {
@@ -89,6 +114,8 @@ export async function extractTicket(provider: Provider, message: string, options
     const r = await chat(provider, { messages, reasoning_effort: reasoningEffort, ...(response_format && { response_format }) }, { tag: options.tag });
     costUSD += r.costUSD ?? 0;
     latencyMs += r.latencyMs;
+    const stopped = stopFailure(r);
+    if (stopped) return { failure: stopped, raw: r.text, attempts: attempt, costUSD, latencyMs };
     const parsed = parseTicket(r.text, today);
     if (parsed.ticket || !repair || attempt === 2) return { ...parsed, raw: r.text, attempts: attempt, costUSD, latencyMs };
     messages.push(

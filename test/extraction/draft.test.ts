@@ -29,6 +29,7 @@ describe("resolveDate", () => {
   ])("%s (%s) → %s", (text, language, date) => expect(resolveDate(text, TODAY, language)).toBe(date));
   it("puts a date without a year on its next occurrence", () => expect(resolveDate("January 3", TODAY, "en")).toBe("2027-01-03"));
   it("falls back to the English parser for languages chrono-node lacks", () => expect(resolveDate("December 8", TODAY, "hy")).toBe("2026-12-08"));
+  it("leaves a date it cannot read unresolved when chrono-node lacks the language", () => expect(resolveDate("8 դեկտեմբերի", TODAY, "hy")).toBeNull());
   it("returns null when no date is asked for", () => expect(resolveDate(null, TODAY, "en")).toBeNull());
   it("throws on text that is not a date, so it is reported rather than dropped", () => expect(() => resolveDate("soonish", TODAY, "en")).toThrow());
   it("throws on a date that has already passed, which is not a requested date", () => expect(() => resolveDate("yesterday", TODAY, "en")).toThrow(/before today/));

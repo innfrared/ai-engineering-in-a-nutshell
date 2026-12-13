@@ -31,7 +31,9 @@ function urgencyReason(ticket: Ticket, draft: TicketDraft): string {
 
 function origin(field: Field, ticket: Ticket | null, draft: TicketDraft | undefined): string {
   if (!draft || !ticket) return "";
-  if (field === "requested_date" && draft.requested_date_text) return `"${draft.requested_date_text}" → chrono-node`;
+  if (field === "requested_date" && draft.requested_date_text) {
+    return `"${draft.requested_date_text}" → ${ticket.requested_date ? "chrono-node" : `unresolved (no date parser for "${draft.language}")`}`;
+  }
   if (field === "refund_amount" && draft.refund_amount) {
     const { amount, shipping } = draft.refund_amount;
     return `"${amount}"${shipping ? ` − shipping "${shipping}"` : ""} → parsed`;

@@ -47,6 +47,20 @@ describe("extractTicket", () => {
     expect(requests[0]).not.toHaveProperty("response_format");
   });
 
+  it("does not retry output cut off at the token cap", async () => {
+    const { provider, requests } = fakeProvider([{ ...say('{"intent":"ord'), finish: "length" }]);
+    const r = await extractTicket(provider, "?", { today: TODAY });
+    expect(r).toMatchObject({ attempts: 1, failure: { kind: "truncated" } });
+    expect(requests).toHaveLength(1);
+  });
+
+  it("does not retry a refusal", async () => {
+    const { provider, requests } = fakeProvider([{ deltas: [{ refusal: "I can't help with that." }] }]);
+    const r = await extractTicket(provider, "?", { today: TODAY });
+    expect(r).toMatchObject({ attempts: 1, failure: { kind: "refused", detail: "I can't help with that." } });
+    expect(requests).toHaveLength(1);
+  });
+
   it("reports the failure when repair is disabled", async () => {
     const { provider } = fakeProvider([say("not json")]);
     const r = await extractTicket(provider, "?", { today: TODAY, repair: false });

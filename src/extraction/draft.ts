@@ -44,6 +44,13 @@ export const TicketDraft = z.object({
 
 export type TicketDraft = z.infer<typeof TicketDraft>;
 
+/**
+ * A draft value code cannot use: a phrase that is not a date, a date already past, an amount that
+ * leaves nothing to refund. The model can correct these, so the extractor sends the message back
+ * in its repair turn. Any other exception from `toTicket` is a bug in code and propagates.
+ */
+export class DraftError extends Error {}
+
 // chrono-node's language parsers; other languages fall back to its default (English) parser.
 const DATE_PARSERS: Record<string, Pick<typeof chrono, "parseDate">> = {
   de: chrono.de, en: chrono.en, es: chrono.es, fr: chrono.fr, it: chrono.it, ja: chrono.ja,
@@ -58,14 +65,18 @@ const noon = (today: string) => parseISO(`${today}T12:00:00`);
  * Resolves the customer's date phrase against today (YYYY-MM-DD) with chrono-node; a date without
  * a year, or a weekday, is the next occurrence. Throws when the phrase is not a date, or is a date
  * that has already passed (the model copied when something happened, not what is asked for), so
- * the extractor reports it instead of silently dropping or misusing the date.
+ * the extractor reports it instead of silently dropping or misusing the date. For a language
+ * chrono-node has no parser for, an unreadable phrase may still be a good date, which the model
+ * cannot fix by retrying, so it is left unresolved (null) instead.
  */
 export function resolveDate(text: string | null, today: string, language: string): string | null {
   if (!text) return null;
-  const date = (DATE_PARSERS[language] ?? chrono).parseDate(text, noon(today), { forwardDate: true });
-  if (!date) throw new Error(`requested_date_text: "${text}" is not a date`);
+  const parser = DATE_PARSERS[language];
+  const date = (parser ?? chrono).parseDate(text, noon(today), { forwardDate: true });
+  if (!date && !parser) return null;
+  if (!date) throw new DraftError(`requested_date_text: "${text}" is not a date`);
   const iso = isoDate(date);
-  if (iso < today) throw new Error(`requested_date_text: "${text}" is ${iso}, before today; a date that already happened is not a requested date`);
+  if (iso < today) throw new DraftError(`requested_date_text: "${text}" is ${iso}, before today; a date that already happened is not a requested date`);
   return iso;
 }
 
@@ -101,12 +112,12 @@ export function urgencyOf(draft: TicketDraft, requestedDate: string | null, toda
 export function refundValue(refund: NonNullable<TicketDraft["refund_amount"]>): number {
   const amount = parseAmount(refund.amount);
   const shipping = refund.shipping ? parseAmount(refund.shipping) : 0;
-  if (amount == null) throw new Error(`refund_amount.amount: "${refund.amount}" is not a number`);
-  if (shipping == null) throw new Error(`refund_amount.shipping: "${refund.shipping}" is not a number`);
+  if (amount == null) throw new DraftError(`refund_amount.amount: "${refund.amount}" is not a number`);
+  if (shipping == null) throw new DraftError(`refund_amount.shipping: "${refund.shipping}" is not a number`);
   // Rounded to cents so 350.10 - 20.05 is 330.05, not 330.04999…
   const value = Math.round((amount - shipping) * 100) / 100;
   if (value <= 0) {
-    throw new Error(`refund_amount: "${refund.amount}" minus shipping "${refund.shipping}" leaves nothing to refund; set shipping only when the amount includes it`);
+    throw new DraftError(`refund_amount: "${refund.amount}" minus shipping "${refund.shipping}" leaves nothing to refund; set shipping only when the amount includes it`);
   }
   return value;
 }

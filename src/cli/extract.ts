@@ -43,11 +43,11 @@ const r = await extractTicket(provider, message, {
 if (values.json) {
   // Machine-readable: the ticket alone, or nothing and a non-zero exit when the output was invalid.
   if (r.ticket) console.log(JSON.stringify(r.ticket, null, 2));
-  else console.error(`Invalid output (${r.failure?.kind} error): ${r.failure?.detail}`);
+  else console.error(`Invalid output (${r.failure?.kind}): ${r.failure?.detail}`);
   process.exit(r.ticket ? 0 : 1);
 }
 if (r.ticket) for (const line of ticketLines(r.ticket, { draft: r.draft })) console.log(line);
-else console.log(`${styleText("red", `Invalid output (${r.failure?.kind} error):`)}\n${r.failure?.detail}\n\n${styleText("bold", "Raw model output:")}\n${styleText("dim", r.raw)}`);
+else console.log(`${styleText("red", `Invalid output (${r.failure?.kind}):`)}\n${r.failure?.detail}\n\n${styleText("bold", "Raw model output:")}\n${styleText("dim", r.raw)}`);
 console.log(
   `\n${statsLine([
     modelPart(provider.model, provider.name),
