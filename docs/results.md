@@ -497,70 +497,93 @@ are kept for comparison.
   `scripts/fetch-react-docs.sh`. MDX layout tags, heading anchors and hidden sandbox files are
   removed before chunking (`src/retrieval/markdown.ts`); the Kubernetes documents hash the same as
   before.
-- **Datasets:** written for this corpus before any run (`evals/datasets/`): 10 retrieval queries
-  (6 paraphrases, 4 identifiers), 20 golden questions, 9 two-turn conversations, 5 multi-part
-  agent questions. Expected sources are per document; 8 of the 20 golden questions list two.
+- **Datasets:** written for this corpus before any run (`evals/datasets/`): 50 retrieval queries
+  (30 paraphrases, 14 exact identifiers, 6 concepts spanning pages; 10 on 2026-12-12, 40 more on
+  2026-12-13), 20 golden questions, 9 two-turn conversations, 5 multi-part agent questions.
+  Expected sources are per document; 8 of the 20 golden questions list two.
 
-### Retrieval: cosine vs hybrid, by chunk size
+### Retrieval quality (`npm run eval:retrieval`, 2026-12-13)
 
-| Chunk size (overlap) | Chunks | Mean tokens | pgvector cosine | pgvector hybrid | Qdrant cosine | Qdrant hybrid |
-|---|---:|---:|---:|---:|---:|---:|
-| 256 (32) | 3,703 | 209 | **0.80** | 0.75 | **0.80** | 0.75 |
-| **512 (64), baseline** | 1,762 | 430 | 0.65 | **0.75** | 0.65 | 0.67 (0.65–0.70) |
-| 1024 (128) | 887 | 853 | 0.75 | 0.80 | 0.75 | **0.83** (0.80–0.85) |
+**Setup.**
+- **50 questions** with the pages that answer them labelled by hand (1–3 per question): 30 worded
+  differently from the docs, 14 naming an API or lint rule, 6 concepts whose answer spans pages.
+- **Every combination** of chunk size (256 / 512 / 1024 tokens), database (pgvector / Qdrant),
+  search mode (vector / keyword / hybrid), and results as returned or collapsed to one chunk per
+  page. Each query fetches the top 10 once.
+- **Metrics:** the share of a question's correct pages in the top 5 and top 10, nDCG@10 (higher
+  when correct pages come first; a page counts once however many of its chunks appear), the number
+  of different pages in the top 5, and the tokens in the top 5, which is what a RAG step would send.
+- **Uncertainty:** 95% bootstrap intervals over questions, and paired comparisons (which questions
+  got better or worse) with a bootstrap interval of the difference; "clear" means it excludes 0.
+- **Label check:** a judge (gpt-5.4-mini) looked at 655 retrieved pages that were not labelled
+  correct and flagged 107 as relevant. Reviewed by hand, 8 were added to the labels (for example
+  `react/useState` for "change one field of an object in state"). The rest are overview pages, lint
+  pages, or pages where the topic only appears in an example. The check stopped at the $0.50 budget
+  cap, leaving 43 pages of questions q47–q50 unchecked.
 
-recall@5, 5 repeats. MRR at 512: cosine 0.75 on both backends; hybrid 0.77 on pgvector, 0.83 on
-Qdrant.
+Share of correct pages in the top 5:
 
-Per query at 512 (recall@5):
+| Chunks | Database | Vector | Keyword | Hybrid | Hybrid, one per page | Tokens in top 5 |
+|---|---|---:|---:|---:|---:|---:|
+| 256 | pgvector | 77% | 56% | 70% | 82% | 1,068 |
+| 256 | Qdrant | 77% | 70% | 79% | **89%** | 1,056 |
+| 512 | pgvector | 76% | 50% | 74% (default) | 86% | 2,258 |
+| 512 | Qdrant | 76% | 67% | 79% | 85% | 2,186 |
+| 1024 | pgvector | 80% | 50% | 75% | 83% | 4,408 |
+| 1024 | Qdrant | 80% | 69% | 81% | 86% | 4,295 |
 
-| Query | Kind | Cosine (both) | pgvector hybrid | Qdrant hybrid |
-|---|---|---:|---:|---:|
-| q01 fresh form per profile (2 relevant) | paraphrase | 1 | 1 | 1 |
-| q02 `useLayoutEffect` measure before paint | identifier | 1 | 1 | 1 |
-| q03 theme without prop drilling (2 relevant) | paraphrase | 1 | 0.5 | 1 |
-| q04 skip re-render when props are the same | paraphrase | 0 | 0 | 0 |
-| q05 latest value in an effect (2 relevant) | paraphrase | 0 | **0.5** | **0.5** |
-| q06 `flushSync` scroll after update (2 relevant) | identifier | 1 | 1 | 1 |
-| q07 load code on first show (2 relevant) | paraphrase | 0.5 | **1** | 0.5 |
-| q08 `useSyncExternalStore` | identifier | 1 | 1 | 1 |
-| q09 typing lags behind a slow list (2 relevant) | paraphrase | 0.5 | 0.5 | 0.5 |
-| q10 `exhaustive-deps` warning (2 relevant) | identifier | 0.5 | **1** | 0.5 |
+Vector search alone with one chunk per page reaches 89% at 256 and 1024 tokens on both databases
+(95% interval 82–96% at 256). Vector results are identical on the two databases, as they should be.
 
 **Findings:**
-- **Hybrid helps less than on Kubernetes.** At 512 it gained 0.10 on pgvector and almost nothing
-  on Qdrant, and at 256 it lost to cosine on both. React's docs repeat the same vocabulary
-  (state, render, effect, component) on most pages, so the keyword side has fewer distinctive
-  words to work with than Kubernetes' object names had.
-- **The keyword side won where the query names an API or lint rule:** q10 ("exhaustive-deps …
-  missing dependency") and q07 on pgvector. It cost q03 on pgvector, where common words pulled
-  in a less relevant page.
-- **q04 fails everywhere.** "Stop a child from rendering again … props are the same" never
-  reaches `reference/react/memo.md`. The MCP agent hit the same gap (below), so it is the
-  clearest candidate for query rewriting.
-- **Smaller chunks did better on this corpus,** unlike Kubernetes (cosine 0.80 at 256 vs 0.65 at
-  512). Reference pages are long and cover many topics; 256-token chunks isolate a single
-  section well enough to rank it.
+- **Collapsing results to one chunk per page is the biggest win, and it is clear.** At the default
+  setting the top 5 held 2.6 different pages on average; one per page makes it 5, and the share of
+  correct pages found goes from 74% to 86%, better on 11 questions and worse on none. q04 ("stop a
+  child from rendering again…"), which no setup found before, is found this way: `memo.md` was
+  ranked 6th behind repeated chunks of other pages. `/search` now accepts `distinctDocuments: true`;
+  the RAG step should use it too, re-measured with the week 4 eval.
+- **Hybrid search is not clearly better than vector search here.** At 512 tokens it is −2 points on
+  pgvector (better on 4 questions, worse on 6) and +3 on Qdrant (better on 5, worse on 2): both
+  within noise. Its gain is on exact names: identifiers 96% hybrid vs 93% vector on pgvector. On
+  questions worded differently from the docs it is slightly worse (62% vs 66%).
+- **Keyword search alone is weak, and much weaker in Postgres** (50% vs Qdrant's 67% at 512).
+  Postgres' `ts_rank_cd` has no inverse document frequency, and React's docs repeat the same words
+  (state, render, effect) on most pages; Qdrant's BM25 weighs rare words up. So the comparison of
+  hybrid search between the two databases is as much a comparison of keyword algorithms.
+- **Chunk size matters less than it costs.** With one chunk per page, 256, 512 and 1024 tokens find
+  82%, 86% and 83% on pgvector hybrid (within noise of each other), but send 1,068, 2,258 and 4,408
+  tokens. Small chunks give the next step the same pages for a quarter of the tokens.
+- **Still missed by every setup:** q19 ("show a different message depending on whether the user is
+  logged in" → conditional rendering) is never in the top 5, and at 512 tokens on pgvector the
+  questions about optimistic updates and streaming HTML are found only by vector search. These are candidates for query
+  rewriting.
+- **Qdrant's hybrid results are not repeatable:** 14–19 of the 50 questions changed their results
+  between 3 identical runs, because RRF produces tied scores that Qdrant orders differently per run.
+  The numbers above use the first run.
 
-### pgvector vs Qdrant: performance
+### pgvector vs Qdrant: performance (`npm run eval:backends`, 2026-12-13)
 
-Same method as for Kubernetes (200 sequential queries for latency, 200 at concurrency 8 for QPS);
-the filter is `section = "learn"`.
+Database time only (the question is embedded once beforehand): 20 sequential passes over the 50
+questions for latency, 1,000 queries 8 at a time for throughput.
 
-| Collection | Backend | Cosine p50 / p95 | Cosine, filtered p50 | Hybrid p50 / p95 | QPS cosine / hybrid | Write | Index build | Disk |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 256 (3,703) | pgvector | 1.3 / 1.6 ms | 4.8 ms | 9.0 / 13.7 ms | 3,489 / 620 | 2.5 s | 1.4 s | 58.7 MB |
-| 256 (3,703) | Qdrant | 2.0 / 3.3 ms | 1.4 ms | 1.7 / 2.4 ms | 2,284 / 2,214 | 2.4 s | 0.4 s | 115.4 MB |
-| 512 (1,762) | pgvector | 1.0 / 1.6 ms | 2.6 ms | 4.6 / 7.0 ms | 4,727 / 1,111 | 1.5 s | 0.6 s | 29.3 MB |
-| 512 (1,762) | Qdrant | 1.2 / 1.8 ms | 1.3 ms | 1.8 / 2.7 ms | 2,238 / 2,101 | 1.8 s | 0.2 s | 70.7 MB |
-| 1024 (887) | pgvector | 2.7 / 3.3 ms | 1.6 ms | 2.6 / 3.5 ms | 1,770 / 1,965 | 0.9 s | 0.3 s | 17.6 MB |
-| 1024 (887) | Qdrant | 1.6 / 2.3 ms | 1.6 ms | 1.8 / 2.6 ms | 2,507 / 1,873 | 1.4 s | 0.2 s | 47.6 MB |
+| Collection | Database | Vector median | Keyword median | Hybrid median | Hybrid per second | Disk |
+|---|---|---:|---:|---:|---:|---:|
+| 256 (3,703 chunks) | pgvector | 1.5 ms | 3.5 ms | 12.2 ms | 380 | 58.7 MB |
+| 256 (3,703 chunks) | Qdrant | 1.5 ms | 1.1 ms | 2.2 ms | 1,664 | 115.4 MB |
+| 512 (1,762 chunks) | pgvector | 1.3 ms | 2.5 ms | 6.4 ms | 723 | 29.3 MB |
+| 512 (1,762 chunks) | Qdrant | 1.4 ms | 1.1 ms | 2.3 ms | 1,682 | 70.7 MB |
+| 1024 (887 chunks) | pgvector | 3.9 ms | 1.5 ms | 3.7 ms | 1,266 | 17.6 MB |
+| 1024 (887 chunks) | Qdrant | 1.6 ms | 1.3 ms | 2.4 ms | 1,647 | 47.6 MB |
 
-- HNSW recall@10 against an exact scan was 0.99–1.0 everywhere.
-- **pgvector's hybrid query gets slower as the table grows** (2.6 → 4.6 → 9.0 ms p50) because the
-  full-text side scores more chunks; Qdrant's stays at about 1.8 ms. With 3,703 chunks Qdrant
-  served 3.6× the hybrid QPS.
-- Embedding took 59–77 s per configuration, again far more than writing and indexing (≤ 4 s).
+- **Vector search is the same speed on both;** pgvector's keyword and hybrid queries get slower as
+  the table grows, because full-text scoring touches more rows, while Qdrant stays flat.
+- **The approximate index found 100% of the exact top 10** on both databases, and so did every
+  filtered search, from a filter keeping 47% of the chunks down to one page (1%). At this size that
+  says little: Postgres can skip the vector index for a selective filter and scan the matching rows
+  exactly, and a few thousand vectors are easy for HNSW. The filtered-recall check is in place for
+  a larger corpus.
+- **All of this is milliseconds,** far less than embedding the question, so speed does not decide
+  between the two at this size.
 
 ### Answering from documents (RAG)
 

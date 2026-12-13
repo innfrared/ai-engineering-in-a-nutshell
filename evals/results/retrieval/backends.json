@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12T20:15:29.182Z",
+  "date": "2026-12-13T18:05:20.052Z",
   "reps": 20,
   "concurrency": 8,
   "rows": [
@@ -8,162 +8,450 @@
       "backend": "pgvector",
       "annRecallAt10": 1,
       "vector": {
-        "p50": 1.25,
-        "p95": 1.64,
-        "p99": 2.32
+        "p50": 1.48,
+        "p95": 1.81,
+        "p99": 2.29
       },
-      "vectorFiltered": {
-        "p50": 4.79,
-        "p95": 5.37,
-        "p99": 5.8
+      "vectorQps": 3864,
+      "keyword": {
+        "p50": 3.47,
+        "p95": 11.16,
+        "p99": 13.23
       },
-      "vectorQps": 3489,
+      "keywordQps": 965,
       "hybrid": {
-        "p50": 8.98,
-        "p95": 13.72,
-        "p99": 14.92
+        "p50": 12.15,
+        "p95": 19.51,
+        "p99": 21.72
       },
-      "hybridFiltered": {
-        "p50": 4.69,
-        "p95": 7.43,
-        "p99": 7.79
-      },
-      "hybridQps": 620
+      "hybridQps": 380,
+      "filters": [
+        {
+          "name": "learn pages",
+          "prefix": "learn/",
+          "documents": 51,
+          "chunks": 1747,
+          "share": 0.47177963813124496,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 7.31
+        },
+        {
+          "name": "react-dom reference",
+          "prefix": "reference/react-dom/",
+          "documents": 42,
+          "chunks": 532,
+          "share": 0.14366729678638943,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 2.91
+        },
+        {
+          "name": "lint rules",
+          "prefix": "reference/eslint-plugin-react-hooks/",
+          "documents": 18,
+          "chunks": 65,
+          "share": 0.017553335133675397,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.05
+        },
+        {
+          "name": "server components",
+          "prefix": "reference/rsc/",
+          "documents": 5,
+          "chunks": 58,
+          "share": 0.015662975965433434,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.97
+        },
+        {
+          "name": "one page (useState)",
+          "prefix": "reference/react/useState.md",
+          "documents": 1,
+          "chunks": 48,
+          "share": 0.01296246286794491,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.92
+        }
+      ]
     },
     {
       "collection": "react_256",
       "backend": "qdrant",
       "annRecallAt10": 1,
       "vector": {
-        "p50": 2.01,
-        "p95": 3.25,
-        "p99": 3.61
+        "p50": 1.54,
+        "p95": 2.06,
+        "p99": 2.64
       },
-      "vectorFiltered": {
-        "p50": 1.41,
-        "p95": 2.6,
-        "p99": 3.33
+      "vectorQps": 2437,
+      "keyword": {
+        "p50": 1.06,
+        "p95": 1.41,
+        "p99": 2.04
       },
-      "vectorQps": 2284,
+      "keywordQps": 3099,
       "hybrid": {
-        "p50": 1.69,
-        "p95": 2.38,
-        "p99": 2.86
+        "p50": 2.17,
+        "p95": 2.73,
+        "p99": 3.84
       },
-      "hybridFiltered": {
-        "p50": 1.71,
-        "p95": 2.58,
-        "p99": 3.09
-      },
-      "hybridQps": 2214
+      "hybridQps": 1664,
+      "filters": [
+        {
+          "name": "learn pages",
+          "prefix": "learn/",
+          "documents": 51,
+          "chunks": 1747,
+          "share": 0.47177963813124496,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.73
+        },
+        {
+          "name": "react-dom reference",
+          "prefix": "reference/react-dom/",
+          "documents": 42,
+          "chunks": 532,
+          "share": 0.14366729678638943,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.48
+        },
+        {
+          "name": "lint rules",
+          "prefix": "reference/eslint-plugin-react-hooks/",
+          "documents": 18,
+          "chunks": 65,
+          "share": 0.017553335133675397,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.46
+        },
+        {
+          "name": "server components",
+          "prefix": "reference/rsc/",
+          "documents": 5,
+          "chunks": 58,
+          "share": 0.015662975965433434,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.41
+        },
+        {
+          "name": "one page (useState)",
+          "prefix": "reference/react/useState.md",
+          "documents": 1,
+          "chunks": 48,
+          "share": 0.01296246286794491,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.44
+        }
+      ]
     },
     {
       "collection": "react_512",
       "backend": "pgvector",
-      "annRecallAt10": 0.99,
+      "annRecallAt10": 0.998,
       "vector": {
-        "p50": 0.99,
-        "p95": 1.56,
-        "p99": 1.99
+        "p50": 1.33,
+        "p95": 1.59,
+        "p99": 2.07
       },
-      "vectorFiltered": {
-        "p50": 2.56,
-        "p95": 3.21,
-        "p99": 3.56
+      "vectorQps": 4098,
+      "keyword": {
+        "p50": 2.51,
+        "p95": 5.75,
+        "p99": 6.21
       },
-      "vectorQps": 4727,
+      "keywordQps": 1584,
       "hybrid": {
-        "p50": 4.63,
-        "p95": 7,
-        "p99": 7.77
+        "p50": 6.41,
+        "p95": 9.75,
+        "p99": 10.36
       },
-      "hybridFiltered": {
-        "p50": 2.78,
-        "p95": 3.93,
-        "p99": 4.96
-      },
-      "hybridQps": 1111
+      "hybridQps": 723,
+      "filters": [
+        {
+          "name": "learn pages",
+          "prefix": "learn/",
+          "documents": 51,
+          "chunks": 831,
+          "share": 0.4716231555051078,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 3.93
+        },
+        {
+          "name": "react-dom reference",
+          "prefix": "reference/react-dom/",
+          "documents": 42,
+          "chunks": 258,
+          "share": 0.14642451759364358,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.96
+        },
+        {
+          "name": "lint rules",
+          "prefix": "reference/eslint-plugin-react-hooks/",
+          "documents": 18,
+          "chunks": 33,
+          "share": 0.01872871736662883,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.96
+        },
+        {
+          "name": "server components",
+          "prefix": "reference/rsc/",
+          "documents": 5,
+          "chunks": 28,
+          "share": 0.015891032917139614,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.84
+        },
+        {
+          "name": "one page (useState)",
+          "prefix": "reference/react/useState.md",
+          "documents": 1,
+          "chunks": 23,
+          "share": 0.013053348467650397,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.81
+        }
+      ]
     },
     {
       "collection": "react_512",
       "backend": "qdrant",
       "annRecallAt10": 1,
       "vector": {
-        "p50": 1.16,
-        "p95": 1.77,
-        "p99": 2.44
-      },
-      "vectorFiltered": {
-        "p50": 1.32,
-        "p95": 1.9,
+        "p50": 1.44,
+        "p95": 2.16,
         "p99": 3.73
       },
-      "vectorQps": 2238,
+      "vectorQps": 2279,
+      "keyword": {
+        "p50": 1.15,
+        "p95": 1.58,
+        "p99": 2.18
+      },
+      "keywordQps": 2783,
       "hybrid": {
-        "p50": 1.79,
-        "p95": 2.66,
-        "p99": 3.16
+        "p50": 2.29,
+        "p95": 2.78,
+        "p99": 4.03
       },
-      "hybridFiltered": {
-        "p50": 1.79,
-        "p95": 2.4,
-        "p99": 2.91
-      },
-      "hybridQps": 2101
+      "hybridQps": 1682,
+      "filters": [
+        {
+          "name": "learn pages",
+          "prefix": "learn/",
+          "documents": 51,
+          "chunks": 831,
+          "share": 0.4716231555051078,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.74
+        },
+        {
+          "name": "react-dom reference",
+          "prefix": "reference/react-dom/",
+          "documents": 42,
+          "chunks": 258,
+          "share": 0.14642451759364358,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.56
+        },
+        {
+          "name": "lint rules",
+          "prefix": "reference/eslint-plugin-react-hooks/",
+          "documents": 18,
+          "chunks": 33,
+          "share": 0.01872871736662883,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.57
+        },
+        {
+          "name": "server components",
+          "prefix": "reference/rsc/",
+          "documents": 5,
+          "chunks": 28,
+          "share": 0.015891032917139614,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.53
+        },
+        {
+          "name": "one page (useState)",
+          "prefix": "reference/react/useState.md",
+          "documents": 1,
+          "chunks": 23,
+          "share": 0.013053348467650397,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.65
+        }
+      ]
     },
     {
       "collection": "react_1024",
       "backend": "pgvector",
       "annRecallAt10": 1,
       "vector": {
-        "p50": 2.72,
-        "p95": 3.29,
-        "p99": 4.48
+        "p50": 3.85,
+        "p95": 4.29,
+        "p99": 4.71
       },
-      "vectorFiltered": {
-        "p50": 1.57,
-        "p95": 2.08,
-        "p99": 2.52
+      "vectorQps": 1280,
+      "keyword": {
+        "p50": 1.46,
+        "p95": 2.63,
+        "p99": 3.22
       },
-      "vectorQps": 1770,
+      "keywordQps": 3590,
       "hybrid": {
-        "p50": 2.58,
-        "p95": 3.51,
-        "p99": 4.52
+        "p50": 3.7,
+        "p95": 4.98,
+        "p99": 5.65
       },
-      "hybridFiltered": {
-        "p50": 1.74,
-        "p95": 2.41,
-        "p99": 2.96
-      },
-      "hybridQps": 1965
+      "hybridQps": 1266,
+      "filters": [
+        {
+          "name": "learn pages",
+          "prefix": "learn/",
+          "documents": 51,
+          "chunks": 404,
+          "share": 0.455467869222097,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 2.49
+        },
+        {
+          "name": "react-dom reference",
+          "prefix": "reference/react-dom/",
+          "documents": 42,
+          "chunks": 140,
+          "share": 0.15783540022547915,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.55
+        },
+        {
+          "name": "lint rules",
+          "prefix": "reference/eslint-plugin-react-hooks/",
+          "documents": 18,
+          "chunks": 20,
+          "share": 0.02254791431792559,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.9
+        },
+        {
+          "name": "server components",
+          "prefix": "reference/rsc/",
+          "documents": 5,
+          "chunks": 15,
+          "share": 0.016910935738444193,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.84
+        },
+        {
+          "name": "one page (useState)",
+          "prefix": "reference/react/useState.md",
+          "documents": 1,
+          "chunks": 11,
+          "share": 0.012401352874859075,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 0.89
+        }
+      ]
     },
     {
       "collection": "react_1024",
       "backend": "qdrant",
       "annRecallAt10": 1,
       "vector": {
-        "p50": 1.56,
-        "p95": 2.32,
-        "p99": 3.53
+        "p50": 1.59,
+        "p95": 2.15,
+        "p99": 3.27
       },
-      "vectorFiltered": {
-        "p50": 1.55,
-        "p95": 2.11,
-        "p99": 2.62
+      "vectorQps": 2177,
+      "keyword": {
+        "p50": 1.31,
+        "p95": 1.75,
+        "p99": 2.69
       },
-      "vectorQps": 2507,
+      "keywordQps": 2534,
       "hybrid": {
-        "p50": 1.78,
-        "p95": 2.64,
-        "p99": 2.89
+        "p50": 2.41,
+        "p95": 2.96,
+        "p99": 3.81
       },
-      "hybridFiltered": {
-        "p50": 1.99,
-        "p95": 2.85,
-        "p99": 4.38
-      },
-      "hybridQps": 1873
+      "hybridQps": 1647,
+      "filters": [
+        {
+          "name": "learn pages",
+          "prefix": "learn/",
+          "documents": 51,
+          "chunks": 404,
+          "share": 0.455467869222097,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.9
+        },
+        {
+          "name": "react-dom reference",
+          "prefix": "reference/react-dom/",
+          "documents": 42,
+          "chunks": 140,
+          "share": 0.15783540022547915,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.72
+        },
+        {
+          "name": "lint rules",
+          "prefix": "reference/eslint-plugin-react-hooks/",
+          "documents": 18,
+          "chunks": 20,
+          "share": 0.02254791431792559,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.56
+        },
+        {
+          "name": "server components",
+          "prefix": "reference/rsc/",
+          "documents": 5,
+          "chunks": 15,
+          "share": 0.016910935738444193,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.72
+        },
+        {
+          "name": "one page (useState)",
+          "prefix": "reference/react/useState.md",
+          "documents": 1,
+          "chunks": 11,
+          "share": 0.012401352874859075,
+          "recall": 1,
+          "shortResults": 0,
+          "p50": 1.8
+        }
+      ]
     }
   ],
   "ingest": [

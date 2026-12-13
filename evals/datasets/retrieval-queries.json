@@ -5,61 +5,432 @@
       "id": "q01-reset-on-switch",
       "query": "My form keeps the old input after the user switches to a different profile; how do I start it fresh for each profile?",
       "kind": "paraphrase",
-      "relevant": ["learn/preserving-and-resetting-state.md", "learn/you-might-not-need-an-effect.md"]
+      "relevant": [
+        "learn/preserving-and-resetting-state.md",
+        "learn/you-might-not-need-an-effect.md"
+      ]
     },
     {
       "id": "q02-layout-effect",
       "query": "useLayoutEffect measure tooltip height before paint",
       "kind": "identifier",
-      "relevant": ["reference/react/useLayoutEffect.md"]
+      "relevant": [
+        "reference/react/useLayoutEffect.md"
+      ]
     },
     {
       "id": "q03-theme-deep",
       "query": "Give deeply nested components the current theme without passing it through every level in between",
       "kind": "paraphrase",
-      "relevant": ["learn/passing-data-deeply-with-context.md", "reference/react/useContext.md"]
+      "relevant": [
+        "learn/passing-data-deeply-with-context.md",
+        "reference/react/useContext.md",
+        "reference/react/createContext.md"
+      ]
     },
     {
       "id": "q04-skip-rerender",
       "query": "Stop a child from rendering again when the parent renders but the child's props are the same",
       "kind": "paraphrase",
-      "relevant": ["reference/react/memo.md"]
+      "relevant": [
+        "reference/react/memo.md"
+      ]
     },
     {
       "id": "q05-latest-value-in-effect",
       "query": "Read the latest value inside an effect without the effect reconnecting every time that value changes",
       "kind": "paraphrase",
-      "relevant": ["learn/separating-events-from-effects.md", "reference/react/useEffectEvent.md"]
+      "relevant": [
+        "learn/separating-events-from-effects.md",
+        "reference/react/useEffectEvent.md",
+        "learn/removing-effect-dependencies.md"
+      ]
     },
     {
       "id": "q06-flush-sync",
       "query": "flushSync scroll to the new item after state update",
       "kind": "identifier",
-      "relevant": ["reference/react-dom/flushSync.md", "learn/manipulating-the-dom-with-refs.md"]
+      "relevant": [
+        "reference/react-dom/flushSync.md",
+        "learn/manipulating-the-dom-with-refs.md"
+      ]
     },
     {
       "id": "q07-code-splitting",
       "query": "Load a heavy component's code only when it is first shown, with a spinner meanwhile",
       "kind": "paraphrase",
-      "relevant": ["reference/react/lazy.md", "reference/react/Suspense.md"]
+      "relevant": [
+        "reference/react/lazy.md",
+        "reference/react/Suspense.md"
+      ]
     },
     {
       "id": "q08-external-store",
       "query": "useSyncExternalStore subscribe getSnapshot",
       "kind": "identifier",
-      "relevant": ["reference/react/useSyncExternalStore.md"]
+      "relevant": [
+        "reference/react/useSyncExternalStore.md"
+      ]
     },
     {
       "id": "q09-responsive-typing",
       "query": "Typing in the search box lags because the filtered list below is slow to render",
       "kind": "paraphrase",
-      "relevant": ["reference/react/useDeferredValue.md", "reference/react/useTransition.md"]
+      "relevant": [
+        "reference/react/useDeferredValue.md",
+        "reference/react/useTransition.md"
+      ]
     },
     {
       "id": "q10-exhaustive-deps",
       "query": "exhaustive-deps React Hook useEffect has a missing dependency",
       "kind": "identifier",
-      "relevant": ["reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md", "learn/removing-effect-dependencies.md"]
+      "relevant": [
+        "reference/eslint-plugin-react-hooks/lints/exhaustive-deps.md",
+        "learn/removing-effect-dependencies.md"
+      ]
+    },
+    {
+      "id": "q11-batched-setter",
+      "query": "Why does the counter only go up by one when I call the setter three times in a row?",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/queueing-a-series-of-state-updates.md",
+        "learn/state-as-a-snapshot.md"
+      ]
+    },
+    {
+      "id": "q12-update-object",
+      "query": "How do I change one field of an object stored in state without mutating it?",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/updating-objects-in-state.md",
+        "reference/react/useState.md"
+      ]
+    },
+    {
+      "id": "q13-update-array",
+      "query": "Add an item to a list in state and remove another one without changing the original array",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/updating-arrays-in-state.md",
+        "reference/react/useState.md"
+      ]
+    },
+    {
+      "id": "q14-sibling-sync",
+      "query": "Two sibling components need to show the same value and stay in sync",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/sharing-state-between-components.md"
+      ]
+    },
+    {
+      "id": "q15-value-no-rerender",
+      "query": "Keep a number between renders without causing the component to re-render when it changes",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/referencing-values-with-refs.md",
+        "reference/react/useRef.md"
+      ]
+    },
+    {
+      "id": "q16-focus-input",
+      "query": "Focus a text input when a button is clicked",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/manipulating-the-dom-with-refs.md",
+        "reference/react/useRef.md"
+      ]
+    },
+    {
+      "id": "q17-mount-cleanup",
+      "query": "Run some code when the component appears on screen and clean up when it goes away",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/synchronizing-with-effects.md",
+        "reference/react/useEffect.md"
+      ]
+    },
+    {
+      "id": "q18-effect-twice",
+      "query": "My effect runs twice in development; is something wrong?",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/synchronizing-with-effects.md",
+        "reference/react/StrictMode.md",
+        "reference/react/useEffect.md"
+      ]
+    },
+    {
+      "id": "q19-logged-in-message",
+      "query": "Show a different message depending on whether the user is logged in",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/conditional-rendering.md"
+      ]
+    },
+    {
+      "id": "q20-list-identifiers",
+      "query": "Render an array of products as list items and avoid the warning about missing identifiers",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/rendering-lists.md"
+      ]
+    },
+    {
+      "id": "q21-actions-function",
+      "query": "Move complex state update logic out of the component into one function that handles actions",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/extracting-state-logic-into-a-reducer.md",
+        "reference/react/useReducer.md"
+      ]
+    },
+    {
+      "id": "q22-share-online-logic",
+      "query": "Share the logic for tracking whether the browser is online between several components",
+      "kind": "paraphrase",
+      "relevant": [
+        "learn/reusing-logic-with-custom-hooks.md"
+      ]
+    },
+    {
+      "id": "q23-modal-outside-parent",
+      "query": "Render a modal outside its parent's DOM node so an overflow: hidden container doesn't clip it",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react-dom/createPortal.md"
+      ]
+    },
+    {
+      "id": "q24-render-errors",
+      "query": "Catch rendering errors in part of the tree and show a fallback instead of a blank page",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/Component.md"
+      ]
+    },
+    {
+      "id": "q25-like-before-server",
+      "query": "Update the screen right away when the user clicks like, before the server confirms",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/useOptimistic.md"
+      ]
+    },
+    {
+      "id": "q26-disable-while-sending",
+      "query": "Disable the submit button while the form is being sent",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react-dom/hooks/useFormStatus.md",
+        "reference/react/useActionState.md"
+      ]
+    },
+    {
+      "id": "q27-label-ids",
+      "query": "Generate unique ids that link labels to inputs and match between server and client",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/useId.md"
+      ]
+    },
+    {
+      "id": "q28-expensive-list",
+      "query": "Avoid recalculating an expensive filtered list on every render",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/useMemo.md"
+      ]
+    },
+    {
+      "id": "q29-stable-function",
+      "query": "Keep a function the same between renders so a memoized child doesn't render again",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/useCallback.md",
+        "reference/react/memo.md"
+      ]
+    },
+    {
+      "id": "q30-stream-html",
+      "query": "Render the app to HTML on the server and stream it to the browser",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react-dom/server/renderToPipeableStream.md",
+        "reference/react-dom/server/renderToReadableStream.md"
+      ]
+    },
+    {
+      "id": "q31-attach-to-server-html",
+      "query": "Attach React to HTML that was already rendered on the server",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react-dom/client/hydrateRoot.md"
+      ]
+    },
+    {
+      "id": "q32-parent-calls-child",
+      "query": "Let a parent call a method like focus() on an input inside a child component",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/useImperativeHandle.md",
+        "reference/react/forwardRef.md"
+      ]
+    },
+    {
+      "id": "q33-hide-keep-state",
+      "query": "Hide part of the UI but keep its state so it comes back exactly as it was",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/Activity.md"
+      ]
+    },
+    {
+      "id": "q34-measure-render-time",
+      "query": "Measure how long rendering a part of the tree takes",
+      "kind": "paraphrase",
+      "relevant": [
+        "reference/react/Profiler.md",
+        "reference/dev-tools/react-performance-tracks.md"
+      ]
+    },
+    {
+      "id": "q35-use-action-state",
+      "query": "useActionState form action pending state",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react/useActionState.md"
+      ]
+    },
+    {
+      "id": "q36-create-portal",
+      "query": "createPortal modal",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react-dom/createPortal.md"
+      ]
+    },
+    {
+      "id": "q37-start-transition",
+      "query": "startTransition isPending",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react/useTransition.md",
+        "reference/react/startTransition.md"
+      ]
+    },
+    {
+      "id": "q38-use-client",
+      "query": "\"use client\" directive",
+      "kind": "identifier",
+      "relevant": [
+        "reference/rsc/use-client.md"
+      ]
+    },
+    {
+      "id": "q39-use-server",
+      "query": "\"use server\" server function form action",
+      "kind": "identifier",
+      "relevant": [
+        "reference/rsc/use-server.md",
+        "reference/rsc/server-functions.md"
+      ]
+    },
+    {
+      "id": "q40-panic-threshold",
+      "query": "React Compiler panicThreshold",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react-compiler/panicThreshold.md"
+      ]
+    },
+    {
+      "id": "q41-rules-of-hooks",
+      "query": "rules-of-hooks hook called conditionally",
+      "kind": "identifier",
+      "relevant": [
+        "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+        "reference/rules/rules-of-hooks.md"
+      ]
+    },
+    {
+      "id": "q42-preload-font",
+      "query": "preload font as",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react-dom/preload.md",
+        "reference/react-dom/components/link.md"
+      ]
+    },
+    {
+      "id": "q43-cache-fetch",
+      "query": "cache server components deduplicate fetch",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react/cache.md"
+      ]
+    },
+    {
+      "id": "q44-view-transition",
+      "query": "ViewTransition animate list reorder",
+      "kind": "identifier",
+      "relevant": [
+        "reference/react/ViewTransition.md"
+      ]
+    },
+    {
+      "id": "q45-pure-components",
+      "query": "What makes a component pure, and why does React require it?",
+      "kind": "concept",
+      "relevant": [
+        "learn/keeping-components-pure.md",
+        "reference/rules/components-and-hooks-must-be-pure.md"
+      ]
+    },
+    {
+      "id": "q46-when-no-effect",
+      "query": "When should I not use an effect?",
+      "kind": "concept",
+      "relevant": [
+        "learn/you-might-not-need-an-effect.md"
+      ]
+    },
+    {
+      "id": "q47-keep-or-reset-state",
+      "query": "How does React decide when to keep or reset a component's state?",
+      "kind": "concept",
+      "relevant": [
+        "learn/preserving-and-resetting-state.md"
+      ]
+    },
+    {
+      "id": "q48-compiler-existing-app",
+      "query": "How do I set up the React Compiler in an existing project, step by step?",
+      "kind": "concept",
+      "relevant": [
+        "learn/react-compiler/installation.md",
+        "learn/react-compiler/incremental-adoption.md"
+      ]
+    },
+    {
+      "id": "q49-server-vs-client",
+      "query": "What's the difference between server components and client components?",
+      "kind": "concept",
+      "relevant": [
+        "reference/rsc/server-components.md",
+        "reference/rsc/use-client.md"
+      ]
+    },
+    {
+      "id": "q50-render-commit",
+      "query": "How do the render and commit phases work?",
+      "kind": "concept",
+      "relevant": [
+        "learn/render-and-commit.md"
+      ]
     }
-  ]
+  ],
+  "labelReview": "Labels were checked with `npm run eval:retrieval -- --check-labels` on 2026-12-13: a judge flagged 107 retrieved, unlabelled pages as relevant; after review by hand, 8 that are a main answer to their question were added. The rest are overview pages, lint pages or pages where the topic appears only in an example."
 }

@@ -199,8 +199,8 @@ npm run eval:facts      -- --judge hosted                       # saving, keepin
 
 npm run ingest -- --collection react_512 --chunk-tokens 512 --overlap 64
 npm run eval:prepare                                            # ingest 3 chunk sizes into both backends
-npm run eval:retrieval                                          # recall@5: chunk size × backend × mode
-npm run eval:backends                                           # pgvector vs Qdrant latency, QPS, storage
+npm run eval:retrieval                                          # 50 questions: chunk size × database × mode × one per page
+npm run eval:backends                                           # pgvector vs Qdrant: latency, throughput, filtered search
 
 npm run eval:rag                                                # golden set: retrieval + faithfulness, all variants
 npm run eval:rag -- --no-answers                                # retrieval metrics only
@@ -268,8 +268,8 @@ command with `EVAL_RESULTS_DIR=/tmp/trial`.
 |---|---|---|
 | Ingest markdown into pgvector and Qdrant | `npm run ingest -- --collection react_512 --chunk-tokens 512 --overlap 64` | — |
 | Ingest three chunk sizes (rebuilds the collections) | `npm run eval:prepare` | `npm run eval:prepare -- --report` |
-| Cosine vs hybrid, recall@5 by chunk size | `npm run eval:retrieval` | `npm run eval:retrieval -- --report` |
-| pgvector vs Qdrant performance | `npm run eval:backends` | `npm run eval:backends -- --report` |
+| Vector vs keyword vs hybrid, by chunk size and database, 50 questions | `npm run eval:retrieval` (`--check-labels` asks a judge about unlabelled hits) | `npm run eval:retrieval -- --report` (`--answers` for what each setup retrieved) |
+| pgvector vs Qdrant: speed, filtered search | `npm run eval:backends` | `npm run eval:backends -- --report` |
 
 **Week 4: RAG**
 

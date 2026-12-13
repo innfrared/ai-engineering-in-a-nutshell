@@ -9,6 +9,7 @@ export interface SearchRequest {
   mode: SearchMode;
   backend: Backend;
   filter?: SearchFilter;
+  distinctDocuments?: boolean;
 }
 
 export interface SearchResult {
@@ -32,7 +33,7 @@ export function createSearch(embedder: Embedder, stores: VectorStore[]) {
     const t0 = performance.now();
     const { vectors } = await embedder.embed([req.query], `search/${req.collection}`);
     const t1 = performance.now();
-    const hits = await store.search(req.collection, { vector: vectors[0]!, text: req.query, k: req.k, mode: req.mode, filter: req.filter });
+    const hits = await store.search(req.collection, { vector: vectors[0]!, text: req.query, k: req.k, mode: req.mode, filter: req.filter, distinctDocuments: req.distinctDocuments });
     return { hits, timings: { embedMs: t1 - t0, searchMs: performance.now() - t1 } };
   };
 }

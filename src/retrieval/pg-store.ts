@@ -1,6 +1,6 @@
 import pg from "pg";
 import pgvector from "pgvector/pg";
-import { candidatesFor, RRF_K, type CollectionStats, type VectorStore } from "./store.ts";
+import { candidatesFor, collapseByDocument, RRF_K, type CollectionStats, type VectorStore } from "./store.ts";
 import type { Chunk, SearchHit, SearchQuery } from "./types.ts";
 
 const HNSW = { m: 16, efConstruction: 100, efSearch: 100 };
@@ -129,40 +129,62 @@ export class PgVectorStore implements VectorStore {
     const client = await this.#pool.connect();
     try {
       if (q.exact) await client.query("BEGIN; SET LOCAL enable_indexscan = off");
-      const params: unknown[] = [pgvector.toSql(q.vector), q.k];
-      const where = q.filter?.section ? `WHERE section = $${params.push(q.filter.section)}` : "";
+      // With distinct documents, fetch enough chunks that k documents remain after collapsing.
+      const limit = q.distinctDocuments ? candidatesFor(q.k) : q.k;
+      // Parameters are numbered as the query uses them, so each mode sends only what it needs.
+      const params: unknown[] = [];
+      const param = (value: unknown) => `$${params.push(value)}`;
+      const conditions = [
+        ...(q.filter?.section ? [`section = ${param(q.filter.section)}`] : []),
+        ...(q.filter?.docPaths ? [`doc_path = ANY(${param(q.filter.docPaths)})`] : []),
+      ];
+      const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+      const and = conditions.length ? `AND ${conditions.join(" AND ")}` : "";
       const columns = "c.id, c.doc_path, c.title, c.section, c.headings, c.content";
-
-      const sql =
-        q.mode === "vector"
-          ? `SELECT ${columns}, 1 - (c.embedding <=> $1) AS score
-             FROM ${t} c ${where.replace("section", "c.section")}
-             ORDER BY c.embedding <=> $1 LIMIT $2`
-          : `WITH vector_hits AS (
-               SELECT id, row_number() OVER (ORDER BY distance) AS rank
-               FROM (SELECT id, embedding <=> $1 AS distance FROM ${t} ${where} ORDER BY distance LIMIT $${params.push(candidatesFor(q.k))}) v
-             ),
-             keyword_query AS (
+      const keywordQuery = () => `keyword_query AS (
                SELECT to_tsquery('simple', coalesce(string_agg(quote_literal(term.word), ' | '), '')) AS query
-               FROM unnest(tsvector_to_array(to_tsvector('english', $${params.push(q.text)}))) AS lexeme(word)
+               FROM unnest(tsvector_to_array(to_tsvector('english', ${param(q.text)}))) AS lexeme(word)
                JOIN ${t}_terms term USING (word)
                WHERE term.ndoc <= greatest(${ALWAYS_KEEP_UP_TO}, ${MAX_DOCUMENT_FREQUENCY} * (SELECT count(*) FROM ${t}))
+             )`;
+
+      let sql: string;
+      if (q.mode === "vector") {
+        const vector = param(pgvector.toSql(q.vector));
+        sql = `SELECT ${columns}, 1 - (c.embedding <=> ${vector}) AS score
+             FROM ${t} c ${where}
+             ORDER BY c.embedding <=> ${vector} LIMIT ${param(limit)}`;
+      } else if (q.mode === "keyword") {
+        sql = `WITH ${keywordQuery()}
+             SELECT ${columns}, ts_rank_cd(c.tsv, query) AS score
+             FROM ${t} c, keyword_query
+             WHERE c.tsv @@ query ${and}
+             ORDER BY score DESC, c.id LIMIT ${param(limit)}`;
+      } else {
+        const vector = param(pgvector.toSql(q.vector));
+        const candidates = param(candidatesFor(q.k));
+        sql = `WITH vector_hits AS (
+               SELECT id, row_number() OVER (ORDER BY distance) AS rank
+               FROM (SELECT id, embedding <=> ${vector} AS distance FROM ${t} ${where} ORDER BY distance LIMIT ${candidates}) v
              ),
+             ${keywordQuery()},
              keyword_hits AS (
                SELECT id, row_number() OVER (ORDER BY ts_rank_cd(tsv, query) DESC) AS rank
                FROM ${t}, keyword_query
-               WHERE tsv @@ query ${where ? `AND ${where.slice(6)}` : ""}
-               ORDER BY ts_rank_cd(tsv, query) DESC LIMIT $${params.length - 1}
+               WHERE tsv @@ query ${and}
+               ORDER BY ts_rank_cd(tsv, query) DESC LIMIT ${candidates}
              )
              SELECT ${columns},
                     coalesce(1.0 / (${RRF_K} + v.rank), 0) + coalesce(1.0 / (${RRF_K} + k.rank), 0) AS score
              FROM vector_hits v FULL OUTER JOIN keyword_hits k USING (id)
              JOIN ${t} c USING (id)
-             ORDER BY score DESC, c.id LIMIT $2`;
+             ORDER BY score DESC, c.id LIMIT ${param(limit)}`;
+      }
 
       const { rows } = await client.query(sql, params);
       if (q.exact) await client.query("COMMIT");
-      return rows.map((r) => ({ id: r.id, docPath: r.doc_path, title: r.title, section: r.section, headings: r.headings, text: r.content, score: Number(r.score) }));
+      const hits = rows.map((r) => ({ id: r.id, docPath: r.doc_path, title: r.title, section: r.section, headings: r.headings, text: r.content, score: Number(r.score) }));
+      return q.distinctDocuments ? collapseByDocument(hits, q.k) : hits;
     } catch (e) {
       if (q.exact) await client.query("ROLLBACK");
       throw e;

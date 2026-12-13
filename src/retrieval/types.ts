@@ -30,18 +30,22 @@ export interface Chunk {
   tokens: number;
 }
 
-export const SEARCH_MODES = ["vector", "hybrid"] as const;
+/** vector: cosine similarity · keyword: full-text ranking alone · hybrid: both, fused with RRF. */
+export const SEARCH_MODES = ["vector", "keyword", "hybrid"] as const;
 export type SearchMode = (typeof SEARCH_MODES)[number];
 
 export interface SearchFilter {
   section?: string;
+  /** Only these documents. */
+  docPaths?: string[];
 }
 
 /**
  * What a store's search receives. The query is embedded once by the search service and passed as
  * `vector`, with the raw `text` alongside for the keyword half of hybrid search. `filter.section`
  * limits results to one top-level section; `exact` bypasses the approximate index and scans every
- * vector, which is how the index's recall is measured.
+ * vector, which is how the index's recall is measured. `distinctDocuments` returns at most one
+ * chunk per document (its best), so k results cover k documents instead of repeating one page.
  */
 export interface SearchQuery {
   vector: number[];
@@ -50,6 +54,7 @@ export interface SearchQuery {
   mode: SearchMode;
   filter?: SearchFilter;
   exact?: boolean;
+  distinctDocuments?: boolean;
 }
 
 /**

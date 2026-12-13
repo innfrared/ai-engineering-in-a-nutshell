@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import { QdrantClient } from "@qdrant/js-client-rest";
-import { candidatesFor, type CollectionStats, type VectorStore } from "./store.ts";
+import { candidatesFor, collapseByDocument, type CollectionStats, type VectorStore } from "./store.ts";
 import type { Chunk, SearchHit, SearchQuery } from "./types.ts";
 
 const HNSW = { m: 16, efConstruct: 100, efSearch: 100 };
@@ -106,24 +106,34 @@ export class QdrantStore implements VectorStore {
   }
 
   async search(collection: string, q: SearchQuery): Promise<SearchHit[]> {
-    const filter = q.filter?.section ? { must: [{ key: "section", match: { value: q.filter.section } }] } : undefined;
+    const must = [
+      ...(q.filter?.section ? [{ key: "section", match: { value: q.filter.section } }] : []),
+      ...(q.filter?.docPaths ? [{ key: "doc_path", match: { any: q.filter.docPaths } }] : []),
+    ];
+    const filter = must.length ? { must } : undefined;
     const params = { hnsw_ef: HNSW.efSearch, exact: q.exact ?? false };
+    // With distinct documents, fetch enough points that k documents remain after collapsing.
+    const limit = q.distinctDocuments ? candidatesFor(q.k) : q.k;
+    const keyword = { query: { text: q.text, model: "qdrant/bm25" }, using: "bm25" } as const;
     const response =
       q.mode === "vector"
-        ? await this.#client.query(collection, { query: q.vector, using: "dense", limit: q.k, filter, params, with_payload: true })
-        : await this.#client.query(collection, {
-            prefetch: [
-              { query: q.vector, using: "dense", limit: candidatesFor(q.k), filter, params },
-              { query: { text: q.text, model: "qdrant/bm25" }, using: "bm25", limit: candidatesFor(q.k), filter },
-            ],
-            query: { fusion: "rrf" },
-            limit: q.k,
-            with_payload: true,
-          });
-    return response.points.map((p) => {
+        ? await this.#client.query(collection, { query: q.vector, using: "dense", limit, filter, params, with_payload: true })
+        : q.mode === "keyword"
+          ? await this.#client.query(collection, { ...keyword, limit, filter, with_payload: true })
+          : await this.#client.query(collection, {
+              prefetch: [
+                { query: q.vector, using: "dense", limit: candidatesFor(q.k), filter, params },
+                { ...keyword, limit: candidatesFor(q.k), filter },
+              ],
+              query: { fusion: "rrf" },
+              limit,
+              with_payload: true,
+            });
+    const hits = response.points.map((p) => {
       const payload = p.payload as unknown as Payload;
       return { id: payload.chunk_id, docPath: payload.doc_path, title: payload.title, section: payload.section, headings: payload.headings, text: payload.content, score: p.score };
     });
+    return q.distinctDocuments ? collapseByDocument(hits, q.k) : hits;
   }
 
   async stats(collection: string): Promise<CollectionStats> {

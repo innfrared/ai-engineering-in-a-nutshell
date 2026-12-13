@@ -24,9 +24,10 @@ curl -s localhost:8787/search -H 'content-type: application/json' -d '{
 | `query` | text | (required) |
 | `collection` | collection name | `SEARCH_COLLECTION` |
 | `k` | 1–50 | 5 |
-| `mode` | `"vector"` or `"hybrid"` | `"hybrid"` |
+| `mode` | `"vector"`, `"keyword"` or `"hybrid"` | `"hybrid"` |
 | `backend` | `"pgvector"` or `"qdrant"` | `"pgvector"` |
 | `filter.section` | a top-level section | none |
+| `distinctDocuments` | `true` returns at most one chunk per page, so k results are k different pages | `false` |
 
 It returns the hits plus separate timings for embedding the query and for the database search.
 
@@ -65,8 +66,12 @@ have to be compared. How the keyword side works differs:
 | Fusion | One SQL query: two CTEs and a `FULL OUTER JOIN` | Two `prefetch`es with `query: { fusion: "rrf" }` |
 
 **Why prune frequent terms in Postgres:** `ts_rank_cd` has no inverse document frequency.
-- In this corpus "node" appears in 47% of chunks and "run" in 44%. Without pruning they outweighed
-  "drain" (1.6%) and "maintenance" (1.9%), and hybrid search scored **worse** than vector alone.
+- In the Kubernetes corpus this project used first, "node" appeared in 47% of chunks and "run" in
+  44%. Without pruning they outweighed "drain" (1.6%) and "maintenance" (1.9%), and hybrid search
+  scored **worse** than vector alone.
+- Pruning is not enough on the React docs, which repeat the same words (state, render, effect) on
+  most pages: keyword search alone finds 50% of the correct pages in Postgres against 67% with
+  Qdrant's BM25 (see [results](results.md#retrieval-quality-npm-run-evalretrieval-2026-12-13)).
 - A per-collection term table built with `ts_stat` lets the query drop terms that appear in more
   than 20% of chunks. That is the classic max-document-frequency rule.
 - Terms appearing in 10 or fewer chunks are always kept, so small collections are never pruned
@@ -74,9 +79,9 @@ have to be compared. How the keyword side works differs:
 
 **Ties:** RRF produces equal scores often (rank 3 in one list ties with rank 3 in the other).
 - Postgres breaks ties by id, so its results are deterministic.
-- Qdrant breaks them in no fixed order across its parallel segment searches. Three to five of the
-  10 queries changed their top 5 between identical runs, so the eval repeats each configuration
-  5 times and reports the range.
+- Qdrant breaks them in no fixed order across its parallel segment searches. 14–19 of the 50 test
+  questions changed their results between identical runs, so the eval repeats each configuration
+  and reports how many changed.
 
 ## pgvector or Qdrant
 
@@ -85,9 +90,9 @@ have to be compared. How the keyword side works differs:
 | **Setup** | One image (`pgvector/pgvector`, 702 MB), `CREATE EXTENSION vector`, a table and SQL indexes. Schema is DDL; full-text search is built in. | One image (`qdrant/qdrant`, 295 MB), a collection with named dense and sparse vectors, and payload indexes. No schema for payloads. BM25 needs no extra component. |
 | **Query API** | SQL. Vector, keyword, filters, joins and RRF compose in one statement. Results can join any other table. | REST/gRPC JSON. The universal `query` endpoint with `prefetch` and `fusion` expresses hybrid search directly. Less flexible than SQL, but nothing to hand-write. |
 | **Filtering** | `WHERE section = $3` with a B-tree index. HNSW plus a selective filter needs `hnsw.iterative_scan` (pgvector ≥ 0.8), otherwise the index returns fewer than k rows. | Payload indexes (`keyword`, `integer`, `text`…) are used *inside* the graph traversal, so filtered search keeps recall without tuning. |
-| **Index behaviour** | The cost-based planner chooses: here it used HNSW for the 2,531-row collection and an exact scan for 1,225 and 624 rows. That is correct at this size, but the plan has to be checked with `EXPLAIN`. | Always uses the graph once a segment is indexed. Small segments are brute-forced unless `indexing_threshold` is lowered, which this setup does. Indexing runs in the background, so a write is visible before it is indexed. |
-| **Performance here** | Vector p50 1.2–3.4 ms, hybrid 2.2–5.5 ms. Up to 4,000 queries/s at concurrency 8. | Vector p50 1.1–1.3 ms, hybrid 1.4–1.6 ms. About 2,000–2,900 queries/s, flat across collection sizes, so mostly REST/JSON overhead. |
-| **Storage here** | 13–39 MB per collection (table, HNSW, GIN, B-trees). 119 MB container RAM. | 14–34 MB on disk (blocks actually used; apparent size is ~30× larger because of preallocated mmap files). 484 MB container RAM. |
+| **Index behaviour** | The cost-based planner chooses between the HNSW index and an exact scan per query, so at a few thousand rows, or with a selective filter, it may not use the index at all. That is correct at this size, but the plan has to be checked with `EXPLAIN`. | Always uses the graph once a segment is indexed. Small segments are brute-forced unless `indexing_threshold` is lowered, which this setup does. Indexing runs in the background, so a write is visible before it is indexed. |
+| **Performance here** | Vector median 1.3–3.9 ms, keyword 1.5–3.5 ms, hybrid 3.7–12.2 ms, growing with the table. 380–1,266 hybrid queries/s at concurrency 8. | Vector median 1.4–1.6 ms, keyword 1.1–1.3 ms, hybrid 2.2–2.4 ms, flat across collection sizes. About 1,650 hybrid queries/s, mostly REST/JSON overhead. |
+| **Storage here** | 17.6–58.7 MB per collection (table, HNSW, GIN, B-trees). | 47.6–115.4 MB on disk (blocks actually used; apparent size is far larger because of preallocated mmap files). |
 | **Operations** | Backups, replication, access control and monitoring are the ones you already run for Postgres. One system for data and vectors, transactional consistency between them. | A separate system to run, secure, back up and monitor. Built for vector workloads: quantization, sharding, multi-vector and sparse vectors as first-class features. |
 | **Cost** | Self-hosted: free. Managed: included in ordinary Postgres plans (Supabase Free: 500 MB, Pro from $25/month; Neon Free: 1 GB per project). | Self-hosted: free (Apache 2.0). Qdrant Cloud: free 1 GB RAM / 4 GB disk cluster; paid clusters billed per vCPU, RAM and disk, about $150–200/month for typical early production. |
 
@@ -102,11 +107,13 @@ Prices as of December 2026: [Qdrant pricing](https://qdrant.tech/pricing/),
 
 ## Limits of this setup
 
-- **Small corpus.** 188 documents and 624–2,531 vectors. Latency differences mostly reflect
-  per-request overhead (REST vs. the Postgres wire protocol), not ANN algorithms. HNSW recall@10
-  was 1.0 for both backends.
+- **Small corpus.** 181 documents and 887–3,703 chunks. Latency differences mostly reflect
+  per-request overhead (REST vs. the Postgres wire protocol), not ANN algorithms. The approximate
+  index found 100% of the exact top 10 on both backends, with and without filters, which at this
+  size says little about behaviour at scale.
 - **Approximate chunk sizes.** Token counts use the o200k tokenizer; bge-m3 tokenizes differently,
   so sizes are approximate for the embedding model.
-- **No deduplication.** Top-5 lists often contain several chunks of the same document. Grouping by
-  document (Qdrant's `/points/query/groups`, or `DISTINCT ON` in SQL) would free slots for other
-  documents.
+- **Repeated pages by default.** A top 5 holds 2.6 different pages on average, because a page's
+  chunks rank together. `distinctDocuments: true` keeps the best chunk of each page (both backends
+  over-fetch and collapse in code) and raised the share of correct pages found from 74% to 86%; it
+  is opt-in until the RAG eval has been re-run with it.

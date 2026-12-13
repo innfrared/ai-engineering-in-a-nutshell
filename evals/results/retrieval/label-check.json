@@ -1,0 +1,2116 @@
+{
+  "date": "2026-12-13T18:02:33.009Z",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "checked": 655,
+  "failed": 43,
+  "verdicts": [
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react/useContext.md",
+      "verdict": "partly",
+      "reason": "This page is about using context with a login form and current user state, so it’s related, but it doesn’t explain how to reset a form when switching profiles or start the form fresh for each profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "learn/reacting-to-input-with-state.md",
+      "verdict": "partly",
+      "reason": "This page is about managing form state declaratively and changing UI states in response to user actions, which is related background. But it does not explain how to reset a form when switching between different profiles or how to start fresh for each profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react-dom/components/form.md",
+      "verdict": "partly",
+      "reason": "The page discusses how React preserves or resets form values after an Action and how to control initial/default values, which is related to form state. But it does not address resetting a form when switching between different profiles or starting fresh per profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains how to reset UI state when navigating to a different profile by giving the component or Suspense boundary a different key, so the previous content doesn’t persist while the new profile loads."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "learn/updating-objects-in-state.md",
+      "verdict": "partly",
+      "reason": "The page explains how to update form data stored in an object state and copy/replace fields correctly, which is useful background for form handling. But it does not address how to reset or reinitialize the form when switching to a different profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "learn/extracting-state-logic-into-a-reducer.md",
+      "verdict": "relevant",
+      "reason": "The page directly discusses clearing an input when switching between different recipients/tabs, which matches the problem of resetting a form’s old input when changing profiles."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react/useDeferredValue.md",
+      "verdict": "partly",
+      "reason": "This page is about React deferring updates and intentionally showing stale content while new data loads. That’s related to seeing old input, but it doesn’t explain how to reset a form for each different profile or start it fresh."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "learn/state-a-components-memory.md",
+      "verdict": "partly",
+      "reason": "This page is about form state and fixing inputs/resetting them, so it’s related background. But it doesn’t directly explain how to restart a form fresh when switching to a different profile, which is the key part of the query."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react-dom/requestFormReset.md",
+      "verdict": "relevant",
+      "reason": "This page explains `requestFormReset`, which is used to reset a React form to its initial state, especially for uncontrolled fields. That matches the need to start the form fresh when switching to a different profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "This page shows how to store and update form state with useState, which is related, but it doesn’t address resetting the form when switching profiles or remounting state for each profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "learn/referencing-values-with-refs.md",
+      "verdict": "partly",
+      "reason": "This page explains that React state/refs persist across re-renders, which is related to why old input might stick around, but it does not cover how to reset a form when switching profiles (for example, remounting with a key or clearing state)."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "reference/react-dom/hooks/useFormStatus.md",
+      "verdict": "partly",
+      "reason": "This page is about `useFormStatus` and form submission state, and it briefly mentions that handling submission with `onSubmit` does not automatically reset the form. But it does not explain how to reset a form when switching profiles or how to start it fresh for each profile."
+    },
+    {
+      "query": "q01-reset-on-switch",
+      "doc": "learn/passing-props-to-a-component.md",
+      "verdict": "partly",
+      "reason": "This page explains that props can change over time and are immutable, which is useful background for handling different profiles, but it does not show how to reset a form for each profile or how to reinitialize state when the profile changes."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "relevant",
+      "reason": "The page explicitly says to use useLayoutEffect when an effect needs to run before browser paint, including measuring and positioning a tooltip before the user sees it."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "reference/eslint-plugin-react-hooks/lints/set-state-in-effect.md",
+      "verdict": "relevant",
+      "reason": "This page includes the exact pattern for measuring tooltip height in useLayoutEffect and setting state from the measured DOM value before paint, which matches the query closely."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "reference/react/Component.md",
+      "verdict": "relevant",
+      "reason": "The page directly mentions using `useLayoutEffect` when code must run before browser paint, and specifically cites tooltips and measuring DOM size/position as a use case."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "reference/dev-tools/react-performance-tracks.md",
+      "verdict": "partly",
+      "reason": "The page mentions that `useLayoutEffect` runs during the commit phase before paint, which is relevant background for measuring layout before the browser paints. However, it’s about React performance tracks, not specifically about measuring a tooltip’s height or how to implement that pattern."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "reference/react/useInsertionEffect.md",
+      "verdict": "partly",
+      "reason": "This page is about `useInsertionEffect`, not measuring tooltip height with `useLayoutEffect`. It only mentions that `useLayoutEffect` is usually the right hook for reading layout before paint, so it’s related background rather than the main answer."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "learn/render-and-commit.md",
+      "verdict": "partly",
+      "reason": "This page explains React’s render/commit/paint timing, which is useful background for understanding when measurements can happen before the browser paints. However, it does not specifically cover useLayoutEffect or measuring tooltip height."
+    },
+    {
+      "query": "q02-layout-effect",
+      "doc": "reference/react/ViewTransition.md",
+      "verdict": "partly",
+      "reason": "The page mentions when `useLayoutEffect` runs relative to DOM mutations and layout measurement during `<ViewTransition>`, but it does not explain using `useLayoutEffect` to measure a tooltip’s height before paint."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "learn/choosing-the-state-structure.md",
+      "verdict": "partly",
+      "reason": "The page discusses deeply nested component/state structure and passing data through many levels, which is related background, but it does not answer how to give nested components the current theme without prop drilling (for example via context)."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "reference/eslint-plugin-react-hooks/lints/static-components.md",
+      "verdict": "partly",
+      "reason": "This page discusses passing theme data as props to components and avoiding defining components inside other components, but it does not answer how to share a theme with deeply nested components without prop drilling (for example via context)."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "learn/managing-state.md",
+      "verdict": "relevant",
+      "reason": "The page explains passing data deeply with context, which is the mechanism used to give deeply nested components the current theme without prop drilling."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "reference/react/hooks.md",
+      "verdict": "relevant",
+      "reason": "The page explains React Context, which lets distant/deeply nested components receive the current theme without passing props through every level, and shows useContext for reading it."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "reference/react/createContext.md",
+      "verdict": "relevant",
+      "reason": "This page explains creating context to pass values deep down without prop drilling, and includes a theme context example that matches giving nested components the current theme without passing it through every level."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "reference/react/apis.md",
+      "verdict": "partly",
+      "reason": "This page mentions using a context with `use(ThemeContext)` to read styling information, which is related to passing theme to deeply nested components. However, it’s a general React APIs reference and does not directly explain the pattern for providing the current theme through intermediate components, so it’s not the main answer."
+    },
+    {
+      "query": "q03-theme-deep",
+      "doc": "learn/removing-effect-dependencies.md",
+      "verdict": "partly",
+      "reason": "The page mentions reading the current theme with `useContext(ThemeContext)`, which is related to sharing theme data. However, it is about effect dependencies and event logic, not about giving deeply nested components the theme without prop drilling."
+    },
+    {
+      "query": "q04-skip-rerender",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "This page discusses a render-time setState pattern that can prevent children from rendering twice, which is related, but it does not directly answer how to stop a child from re-rendering when the parent re-renders with unchanged props."
+    },
+    {
+      "query": "q04-skip-rerender",
+      "doc": "reference/react/useDeferredValue.md",
+      "verdict": "partly",
+      "reason": "The page discusses skipping child re-renders when props are unchanged and explicitly recommends wrapping the child in `memo`, which is relevant to the query. However, the page is mainly about `useDeferredValue`, not the general parent/child re-render problem."
+    },
+    {
+      "query": "q04-skip-rerender",
+      "doc": "learn/tutorial-tic-tac-toe.md",
+      "verdict": "partly",
+      "reason": "This page explains that when the parent `Board` re-renders, all child `Square` components re-render too, which is related to the question. However, it does not show how to prevent a child from rendering again when its props are unchanged."
+    },
+    {
+      "query": "q04-skip-rerender",
+      "doc": "reference/eslint-plugin-react-hooks/lints/static-components.md",
+      "verdict": "partly",
+      "reason": "This page is about avoiding components being recreated on every parent render, which can cause remounts and extra renders. It’s related to the problem, but it does not specifically explain how to stop a child from re-rendering when the parent re-renders and the child props stay the same (e.g. memoization)."
+    },
+    {
+      "query": "q05-latest-value-in-effect",
+      "doc": "learn/lifecycle-of-reactive-effects.md",
+      "verdict": "relevant",
+      "reason": "The page directly addresses reading the latest props or state inside an Effect without causing it to re-synchronize on every change, and recommends using an Effect Event for exactly that."
+    },
+    {
+      "query": "q05-latest-value-in-effect",
+      "doc": "learn/removing-effect-dependencies.md",
+      "verdict": "relevant",
+      "reason": "The page specifically explains how to read the latest value inside an Effect without making the Effect re-run or reconnect on every change, using Effect Events and separating reactive from non-reactive code."
+    },
+    {
+      "query": "q05-latest-value-in-effect",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains how to read the latest props/state inside an Effect without re-running/reconnecting the Effect when that value changes, using Effect Events."
+    },
+    {
+      "query": "q05-latest-value-in-effect",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "partly",
+      "reason": "The page explains that each Effect captures the value from its render, which is related to reading values inside effects. But it does not answer how to read the latest value without re-running/reconnecting the effect every time the value changes."
+    },
+    {
+      "query": "q05-latest-value-in-effect",
+      "doc": "learn/referencing-values-with-refs.md",
+      "verdict": "partly",
+      "reason": "This page explains using refs to read the latest value from asynchronous code without relying on stale state, which is related to the problem. However, it does not specifically address reading the latest value inside an effect or preventing an effect from reconnecting when that value changes."
+    },
+    {
+      "query": "q05-latest-value-in-effect",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "This page is related to unnecessary Effects and when to avoid adding dependencies, but the excerpt is about removing Effects/state derivations, not specifically about reading the latest value inside an Effect without reconnecting on every change."
+    },
+    {
+      "query": "q06-flush-sync",
+      "doc": "learn/updating-arrays-in-state.md",
+      "verdict": "partly",
+      "reason": "This page explains how to add a new item to an array in React state, which is related to state updates, but it does not cover `flushSync` or scrolling to the new item after the update."
+    },
+    {
+      "query": "q06-flush-sync",
+      "doc": "reference/react/Fragment.md",
+      "verdict": "partly",
+      "reason": "The page is about scrolling newly rendered content into view using a Fragment ref, which is related to scrolling after updates, but it does not cover flushSync or the specific pattern of scrolling to a new item after a state update."
+    },
+    {
+      "query": "q06-flush-sync",
+      "doc": "reference/react/Component.md",
+      "verdict": "partly",
+      "reason": "This page shows how to scroll to newly added items after a state update using `getSnapshotBeforeUpdate` and `componentDidUpdate`, which is related to the goal. However, it does not discuss `flushSync` specifically, so it is not the main answer to that query."
+    },
+    {
+      "query": "q06-flush-sync",
+      "doc": "reference/react/useReducer.md",
+      "verdict": "partly",
+      "reason": "This page mentions `flushSync` and explains using it to force React to update the screen earlier so you can access the DOM after a state update, but it does not address scrolling to a new item or how to implement that behavior."
+    },
+    {
+      "query": "q06-flush-sync",
+      "doc": "reference/react-dom/server/renderToString.md",
+      "verdict": "partly",
+      "reason": "The page mentions `flushSync` and explains it forces the DOM to update before reading `innerHTML`, but it is about `renderToString`/client rendering, not scrolling to a new item after a state update."
+    },
+    {
+      "query": "q07-code-splitting",
+      "doc": "learn/build-a-react-app-from-scratch.md",
+      "verdict": "partly",
+      "reason": "The page discusses code-splitting and lazily loading a component with React.lazy, which is related to loading a heavy component only when needed. However, it does not specifically explain showing a spinner while the code loads or focus on the exact UI pattern you asked about."
+    },
+    {
+      "query": "q07-code-splitting",
+      "doc": "reference/react-dom/server/renderToPipeableStream.md",
+      "verdict": "partly",
+      "reason": "This page explains showing a fallback spinner with Suspense while content loads, but it is about streaming server-rendered HTML/data loading, not loading a component’s code only when it is first shown (code splitting/lazy loading)."
+    },
+    {
+      "query": "q07-code-splitting",
+      "doc": "reference/react-dom/server/renderToReadableStream.md",
+      "verdict": "partly",
+      "reason": "This page discusses using `<Suspense>` with a fallback spinner-like placeholder while content is loading, but it is about server-side streaming of rendered HTML/data, not loading a component’s code only when it is first shown."
+    },
+    {
+      "query": "q07-code-splitting",
+      "doc": "reference/react/useTransition.md",
+      "verdict": "partly",
+      "reason": "This page explains React transitions and the `isPending` state for showing feedback during non-blocking updates, but it does not cover lazy-loading a heavy component’s code on first render with a spinner. It’s related background, not the direct solution."
+    },
+    {
+      "query": "q07-code-splitting",
+      "doc": "reference/react/useDeferredValue.md",
+      "verdict": "partly",
+      "reason": "This page is about using Suspense with a loading fallback while new content/data is being prepared, which is related, but it does not explain loading a component’s code only when it is first shown (e.g. lazy/code-splitting)."
+    },
+    {
+      "query": "q08-external-store",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains using `useSyncExternalStore` with a `subscribe` function and snapshot getters (`getSnapshot`-style client/server functions), which matches the query."
+    },
+    {
+      "query": "q08-external-store",
+      "doc": "learn/reusing-logic-with-custom-hooks.md",
+      "verdict": "relevant",
+      "reason": "The page shows `useSyncExternalStore` being used with a `subscribe` function and snapshot getters, including the client/server snapshot functions, which directly matches the query."
+    },
+    {
+      "query": "q08-external-store",
+      "doc": "reference/react/useDebugValue.md",
+      "verdict": "partly",
+      "reason": "This page is mainly about useDebugValue, but it includes a useSyncExternalStore example showing the subscribe function and snapshot getter. It’s useful background, not a direct reference for useSyncExternalStore APIs."
+    },
+    {
+      "query": "q08-external-store",
+      "doc": "reference/react/hooks.md",
+      "verdict": "partly",
+      "reason": "This page mentions `useSyncExternalStore` and says it lets a component subscribe to an external store, but it does not explain the `subscribe` and `getSnapshot` arguments or provide the full API details the query is asking for."
+    },
+    {
+      "query": "q08-external-store",
+      "doc": "learn/lifecycle-of-reactive-effects.md",
+      "verdict": "partly",
+      "reason": "The page mentions `useSyncExternalStore` and recommends it for subscribing to external mutable values, but it does not explain the `subscribe` and `getSnapshot` arguments or how to use the hook."
+    },
+    {
+      "query": "q08-external-store",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "partly",
+      "reason": "This page is about useEffect and connecting to external systems, including subscriptions, but it does not document useSyncExternalStore or its subscribe/getSnapshot API."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "reference/react/useMemo.md",
+      "verdict": "relevant",
+      "reason": "This page is directly about using `useMemo` to skip expensive recalculations like filtering a list, which is the typical fix for a search box feeling laggy because the filtered results are slow to render."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "The page discusses typing in a search box and issues caused by updating results as the query changes, but it focuses on fetch race conditions from Effects, not on slow rendering of a filtered list causing input lag."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "learn/thinking-in-react.md",
+      "verdict": "partly",
+      "reason": "This page explains that the filtered list should be computed from state rather than stored, and mentions the search text as state. That’s related background, but it does not address why typing lags or how to fix slow rendering/performance."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "learn/sharing-state-between-components.md",
+      "verdict": "partly",
+      "reason": "The page is about a search box filtering a list and sharing state between components, so it’s related to the UI described in the query. However, it does not address performance issues or why typing lags because the filtered list is slow to render."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "learn/queueing-a-series-of-state-updates.md",
+      "verdict": "partly",
+      "reason": "This page is about batching/queueing state updates and how multiple updates affect rendering, which is related to UI responsiveness, but it does not specifically address typing lag in a search box or optimizing a slow filtered list render."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "relevant",
+      "reason": "This page shows how to keep a search input responsive while a filtered results list renders slowly, using useDeferredValue with Suspense to display stale content during loading."
+    },
+    {
+      "query": "q09-responsive-typing",
+      "doc": "reference/react/useCallback.md",
+      "verdict": "partly",
+      "reason": "This page is about using `useCallback` with `memo` to avoid unnecessary re-renders and keep a slow component responsive, which is related to fixing laggy UI. However, it doesn’t address a search box with a filtered list specifically or explain how to optimize that exact pattern."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains `useEffect` dependencies and shows the `React Hook useEffect has a missing dependency` / exhaustive-deps warning, which matches the query."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "partly",
+      "reason": "This page is about React's useEffect API and general caveats, but it does not address the exhaustive-deps lint rule or how to fix a missing dependency warning."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "reference/react/useLayoutEffect.md",
+      "verdict": "partly",
+      "reason": "This page explains the dependency array and linter checks for `useLayoutEffect`, which is related to missing dependency warnings, but it is not the `useEffect` exhaustive-deps documentation or the specific warning the query asks about."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "reference/react/useMemo.md",
+      "verdict": "partly",
+      "reason": "This page discusses Hook dependencies and memoization, which is related background, but it does not address the exhaustive-deps lint rule or a missing dependency in useEffect."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "reference/eslint-plugin-react-hooks/index.md",
+      "verdict": "partly",
+      "reason": "This page only lists the `exhaustive-deps` rule and says it validates dependency arrays, but it does not explain the React Hook `useEffect` missing dependency warning itself. It’s related background, not a direct answer."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "learn/lifecycle-of-reactive-effects.md",
+      "verdict": "partly",
+      "reason": "This page is about React Effect dependencies and the exhaustive-deps lint rule, including what to do when the linter says a dependency is missing. However, it’s more of a conceptual guide than a direct answer to the specific ‘useEffect has a missing dependency’ warning."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "learn/escape-hatches.md",
+      "verdict": "partly",
+      "reason": "This page is about removing Effect dependencies in React and points to guidance on making an Effect re-run less often, which is related to missing dependency issues. However, it does not directly explain the `exhaustive-deps` lint warning or the specific `useEffect has a missing dependency` error."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "learn/separating-events-from-effects.md",
+      "verdict": "relevant",
+      "reason": "This page directly discusses the React Hooks exhaustive-deps lint rule, including a `useEffect` with a missing dependency and why suppressing the linter is discouraged."
+    },
+    {
+      "query": "q10-exhaustive-deps",
+      "doc": "reference/react/hooks.md",
+      "verdict": "partly",
+      "reason": "This page covers React hooks and useEffect basics, but it does not explain the exhaustive-deps lint rule or how to fix a missing dependency warning."
+    },
+    {
+      "query": "q11-batched-setter",
+      "doc": "learn/separating-events-from-effects.md",
+      "verdict": "partly",
+      "reason": "This page is about a React counter/timer issue and state updates, so it’s related background. But it does not explain why calling a setter three times in a row only increments by one; that batching/state-update behavior is not the focus here."
+    },
+    {
+      "query": "q11-batched-setter",
+      "doc": "learn/adding-interactivity.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains the issue of calling a state setter three times in a row and why the counter may only increment once, under “Queueing a series of state updates.”"
+    },
+    {
+      "query": "q11-batched-setter",
+      "doc": "learn/index.md",
+      "verdict": "partly",
+      "reason": "This page explains basic `useState` updates and re-rendering, but it does not explain why multiple setter calls in the same event only produce one increment (batching/state updates using the same stale value)."
+    },
+    {
+      "query": "q11-batched-setter",
+      "doc": "reference/rules/components-and-hooks-must-be-pure.md",
+      "verdict": "partly",
+      "reason": "This page explains that you should use the state setter instead of mutating state directly, but it does not explain why calling the setter three times in a row only increments once. That behavior is about batched/asynchronous state updates, which is not covered here."
+    },
+    {
+      "query": "q11-batched-setter",
+      "doc": "learn/referencing-values-with-refs.md",
+      "verdict": "partly",
+      "reason": "The page explains refs vs state and mentions that state updates are queued and each render has its own snapshot, which is related to why multiple setter calls may not accumulate as expected. However, it does not directly answer the specific counter/setter-three-times question."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "reference/react/useState.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains how to update a single field in an object stored in React state without mutating it, including the `{ ...form, firstName: 'Taylor' }` pattern."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "learn/updating-arrays-in-state.md",
+      "verdict": "partly",
+      "reason": "This page discusses updating objects inside arrays in state without mutation and mentions making copies or using Immer, which is related. However, it is specifically about arrays in state rather than directly explaining how to change one field of a state object."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "learn/adding-interactivity.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains how to update an object in React state without mutating it, including creating a copy and using spread syntax."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "The page is about avoiding unnecessary effects and structuring state, including examples of storing IDs instead of whole objects, but it does not explain how to immutably update one field of an object in state."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "learn/extracting-state-logic-into-a-reducer.md",
+      "verdict": "partly",
+      "reason": "The page is related because it explains that reducers should update objects in state without mutations, but it does not directly show how to change one field of an object stored in state."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "learn/choosing-the-state-structure.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains how to update one field of an object in state without mutating it, including using object spread like `setPosition({ ...position, x: 100 })`."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "reference/eslint-plugin-react-hooks/lints/immutability.md",
+      "verdict": "relevant",
+      "reason": "The page is directly about React state immutability and shows the exact mistake of mutating an object field before calling setState, which is what the query asks about."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "reference/rules/components-and-hooks-must-be-pure.md",
+      "verdict": "partly",
+      "reason": "This page explains mutation and why mutating values in React render is bad, which is related background. But it does not answer how to update one field of an object in state immutably."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "reference/react/useRef.md",
+      "verdict": "partly",
+      "reason": "This page discusses `useRef` and notes that refs are mutable unlike state, but it does not explain how to update a field in an object stored in React state without mutating it. It’s only tangential background."
+    },
+    {
+      "query": "q12-update-object",
+      "doc": "reference/react/useReducer.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that state is read-only and shows how to update one field of an object immutably by returning a new object with the spread operator."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "reference/react/useOptimistic.md",
+      "verdict": "partly",
+      "reason": "This page is about `useOptimistic` and shows how to add and remove items with a reducer, which is related to updating a list without mutating it. However, it’s specifically about optimistic state handling rather than a general answer about immutable list updates in state."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "reference/react/useState.md",
+      "verdict": "relevant",
+      "reason": "This page is specifically about updating arrays in React state without mutation, including list update patterns and immutable updates."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "learn/adding-interactivity.md",
+      "verdict": "relevant",
+      "reason": "The page is about updating arrays in state and immutably changing arrays without mutating the original, which matches adding/removing items from a list in state."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "learn/choosing-the-state-structure.md",
+      "verdict": "relevant",
+      "reason": "This page shows how to update a list in React state immutably, including adding and removing items with setItems rather than mutating the original array."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "reference/react/useReducer.md",
+      "verdict": "partly",
+      "reason": "This page is about managing an array in React state with useReducer and mentions updating it without mutation, which is related to adding/removing items immutably. But the excerpt doesn’t actually show how to add and remove items; it only points to the arrays-in-state guide."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "learn/thinking-in-react.md",
+      "verdict": "partly",
+      "reason": "The page discusses using arrays in React state and keeping state minimal, but it does not explain how to add or remove items immutably without mutating the original array."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "learn/updating-objects-in-state.md",
+      "verdict": "partly",
+      "reason": "The page is about immutable state updates with Immer, which is related to adding/removing items without mutating the original array, but it focuses on objects in state rather than directly showing list/array operations."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "learn/tutorial-tic-tac-toe.md",
+      "verdict": "partly",
+      "reason": "The page is about rendering and updating lists in React (history array, list items, keys), which is related background, but it does not explain how to add/remove items in state without mutating the original array."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "learn/keeping-components-pure.md",
+      "verdict": "relevant",
+      "reason": "This page explains which array operations mutate state and which create new arrays, which is directly relevant to adding/removing items without changing the original array."
+    },
+    {
+      "query": "q13-update-array",
+      "doc": "reference/eslint-plugin-react-hooks/lints/immutability.md",
+      "verdict": "partly",
+      "reason": "This page explains how to update array state immutably by creating a new array, including an example of adding an item. It does not specifically show removing another item, but it is relevant background for doing both operations without mutating the original array."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/escape-hatches.md",
+      "verdict": "partly",
+      "reason": "This page is about using Effects to synchronize a component with an external system, not about keeping two sibling components in sync with the same shared value."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/removing-effect-dependencies.md",
+      "verdict": "partly",
+      "reason": "The page discusses React Effects as synchronization processes and separating independent sync logic, which is related background. But it does not answer how two sibling components can share the same value and stay in sync."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/writing-markup-with-jsx.md",
+      "verdict": "partly",
+      "reason": "The page explains JSX and keeping a component’s rendering logic and markup together so they stay in sync, but it does not address how two sibling components can share the same value or synchronize state between them."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/choosing-the-state-structure.md",
+      "verdict": "relevant",
+      "reason": "The page is about state structure and explicitly covers avoiding redundant/duplicate state and keeping values in sync, which matches the need for two sibling components to share the same value."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/keeping-components-pure.md",
+      "verdict": "partly",
+      "reason": "The page discusses a bug where two sibling `Profile` components end up showing the same person, which is related to sibling components sharing state. However, it’s about diagnosing/fixing that bug in a purity example, not about how to intentionally keep sibling components in sync."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/reusing-logic-with-custom-hooks.md",
+      "verdict": "partly",
+      "reason": "This page is about sharing reusable logic with custom Hooks and keeping a component synchronized with external state, which is related background. However, it does not directly answer how two sibling components can show the same value and stay in sync, which is more about sharing/lifting state between components."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "reference/react/cache.md",
+      "verdict": "relevant",
+      "reason": "This page explains how sibling components can share the same cached data snapshot so they receive the same value, which directly matches the need for two sibling components to stay in sync."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/state-a-components-memory.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that when sibling components need to stay in sync, state should be lifted to their closest shared parent. That matches the query exactly."
+    },
+    {
+      "query": "q14-sibling-sync",
+      "doc": "learn/preserving-and-resetting-state.md",
+      "verdict": "partly",
+      "reason": "This page discusses React state preservation/resetting and sibling-like counters, but it focuses on making two components independent or resetting state, not on keeping two sibling components synchronized to the same value."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "reference/react/memo.md",
+      "verdict": "partly",
+      "reason": "This page is about `memo` and reducing unnecessary re-renders by stabilizing props, which is related, but it does not explain how to keep a mutable number between renders without triggering re-renders (that would be more like `useRef`)."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "partly",
+      "reason": "The page discusses avoiding re-renders for data not used by rendering and explicitly points to useRef, but it is mainly about useEffect troubleshooting rather than how to keep a value between renders without re-rendering."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "learn/state-as-a-snapshot.md",
+      "verdict": "partly",
+      "reason": "This page explains React state and how updates trigger a new render, but it does not show how to keep a mutable number between renders without causing re-renders. That would be covered by refs, not this page."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "learn/preserving-and-resetting-state.md",
+      "verdict": "partly",
+      "reason": "This page is about preserving and resetting React state between renders, but it does not explain how to keep a mutable number without triggering re-renders (for example, using a ref). It’s related background, not the main answer."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "reference/react/useCallback.md",
+      "verdict": "partly",
+      "reason": "This page explains `useCallback`, which caches a function identity to avoid re-renders, but it does not address keeping a mutable number between renders without causing re-renders. That use case is more directly about `useRef`."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "learn/keeping-components-pure.md",
+      "verdict": "partly",
+      "reason": "This page explains that you should use state instead of mutating variables during render, and it discusses keeping components pure. However, it does not answer how to keep a number across renders without triggering re-renders, which is the core of the query (typically a ref/useRef topic)."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "reference/react/useEffectEvent.md",
+      "verdict": "partly",
+      "reason": "This page is about `useEffectEvent` for reading the latest values in effects without re-running the effect, which is related to keeping mutable values across renders. However, it does not directly explain how to keep a number between renders without triggering re-renders; that is more like `useRef`."
+    },
+    {
+      "query": "q15-value-no-rerender",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "This page is about storing information from previous renders with useState, but it discusses state updates that do trigger re-renders. The query asks for keeping a number between renders without causing re-renders, which is more like useRef than useState."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "reference/react/forwardRef.md",
+      "verdict": "relevant",
+      "reason": "This page directly shows how clicking a button can focus a text input by using a ref forwarded to the input and calling focus() in the click handler."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "partly",
+      "reason": "The page is about focusing an input with an Effect and conditional logic, including focusing an input when a form is shown/hidden. That’s related background, but it does not specifically answer how to focus a text input when a button is clicked."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "reference/react/Fragment.md",
+      "verdict": "relevant",
+      "reason": "This page shows a button click handler that calls focus() to focus the first input in a group, which directly matches the query."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "learn/escape-hatches.md",
+      "verdict": "relevant",
+      "reason": "The page directly shows how to focus an input when a button is clicked using a ref and an onClick handler."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "reference/react-dom/components/common.md",
+      "verdict": "partly",
+      "reason": "This page is about handling focus/blur events in React, which is related to focus behavior, but it does not show how to focus a text input when a button is clicked."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "reference/react/createRef.md",
+      "verdict": "relevant",
+      "reason": "The page directly shows how to focus an input when a button is clicked using a ref and a click handler."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "reference/react/useImperativeHandle.md",
+      "verdict": "relevant",
+      "reason": "The page shows an example where clicking a button calls a method that focuses an input field, which directly matches the query."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "learn/responding-to-events.md",
+      "verdict": "partly",
+      "reason": "This page explains how to add click event handlers in React, which is relevant background for wiring a button click. However, it does not show how to focus a text input or use refs to call focus(), so it does not directly answer the query."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "learn/index.md",
+      "verdict": "partly",
+      "reason": "This page explains how to handle button clicks in React, which is related, but it does not show how to focus a text input when a button is clicked."
+    },
+    {
+      "query": "q16-focus-input",
+      "doc": "learn/referencing-values-with-refs.md",
+      "verdict": "partly",
+      "reason": "The page is about refs and the DOM, which is related to controlling elements, but the excerpt is specifically about reading the latest state after a button click, not focusing a text input when a button is clicked."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "reference/react/Activity.md",
+      "verdict": "partly",
+      "reason": "This page is about cleaning up side effects when a component is hidden by an Activity boundary, including using an Effect with a cleanup function. It’s related background, but it does not directly answer how to run code when the component appears on screen and clean it up when it goes away."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "reference/react/StrictMode.md",
+      "verdict": "partly",
+      "reason": "The page explains that Effects run setup when a component mounts and cleanup when it unmounts, which matches the idea of running code when it appears on screen and cleaning up when it goes away. However, the page is specifically about Strict Mode and development-time re-running of Effects, not the general how-to for implementing that behavior."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "learn/removing-effect-dependencies.md",
+      "verdict": "partly",
+      "reason": "This page is about changing Effect dependencies, not about the basic pattern of running code when a component appears and cleaning up when it disappears. It may be useful background for Effects, but it does not answer the question directly."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "reference/rules/components-and-hooks-must-be-pure.md",
+      "verdict": "partly",
+      "reason": "This page is about React’s render phases and why components/hooks must be pure, which is related background, but it does not explain how to run code when a component appears on screen or clean it up when it disappears."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "reference/react/Component.md",
+      "verdict": "partly",
+      "reason": "This page is about React component lifecycle methods, which is related to running code when a component mounts and cleaning up when it unmounts. However, the excerpt shown is about error boundaries and doesn’t directly answer the query."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "learn/separating-events-from-effects.md",
+      "verdict": "relevant",
+      "reason": "The page explains using an Effect to run code when a component becomes active/visible and cleaning it up when it goes away, exactly matching the query’s lifecycle behavior."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "reference/react/useLayoutEffect.md",
+      "verdict": "partly",
+      "reason": "This page is about `useLayoutEffect`, which is an effect hook and mentions client-side execution, but the excerpt focuses on measuring layout before repainting. It does not directly answer how to run code when a component appears and clean it up when it unmounts."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "learn/escape-hatches.md",
+      "verdict": "relevant",
+      "reason": "The page is about React Effects, which are used to run code after a component renders, including when it appears on screen and for syncing with outside systems; this is the right topic for setup and cleanup behavior."
+    },
+    {
+      "query": "q17-mount-cleanup",
+      "doc": "learn/lifecycle-of-reactive-effects.md",
+      "verdict": "relevant",
+      "reason": "This page explains how a React Effect runs when a component appears, re-runs on changes, and cleans up when the component unmounts, which matches the query."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "relevant",
+      "reason": "The page directly answers the question by explaining that in development, Strict Mode intentionally runs an Effect setup and cleanup one extra time, and that this is expected rather than something wrong."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "learn/removing-effect-dependencies.md",
+      "verdict": "partly",
+      "reason": "This page is about Effect dependencies and splitting unrelated Effects, which can help understand why an Effect re-runs, but it does not directly answer the common React development behavior where Effects run twice (for example, under Strict Mode)."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "relevant",
+      "reason": "The page directly addresses Effects running twice in development, explains that this is expected behavior in React dev mode, and discusses how to handle it."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "learn/lifecycle-of-reactive-effects.md",
+      "verdict": "relevant",
+      "reason": "The page explicitly explains that React runs Effects an extra time in development to verify cleanup, and says this is expected rather than something wrong."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "learn/keeping-components-pure.md",
+      "verdict": "partly",
+      "reason": "This page explains that React Strict Mode intentionally calls component functions twice in development to help detect impure rendering, which is related to why you may see duplicate behavior. However, it does not directly answer why an effect runs twice or whether that is expected."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "This page explains React Strict Mode’s development-only double invocation behavior, which is related to functions running twice in dev. However, it specifically covers useState initializer/updater functions, not effects, so it doesn’t directly answer the question about an effect running twice."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "reference/eslint-plugin-react-hooks/lints/set-state-in-effect.md",
+      "verdict": "partly",
+      "reason": "This page explains that setting state synchronously inside an effect can cause extra re-renders, but it does not address the common development-only case where React runs effects twice in Strict Mode. It’s related background, not a direct answer."
+    },
+    {
+      "query": "q18-effect-twice",
+      "doc": "reference/rules/components-and-hooks-must-be-pure.md",
+      "verdict": "partly",
+      "reason": "This page explains that render must be pure and that React may render components multiple times, which is related background for double-running behavior. But it does not specifically answer why an effect runs twice in development or whether that is expected."
+    },
+    {
+      "query": "q19-logged-in-message",
+      "doc": "learn/reacting-to-input-with-state.md",
+      "verdict": "partly",
+      "reason": "The page is about changing UI based on component state, including switching between modes and updating a message, but it is not about user authentication or showing different content when a user is logged in."
+    },
+    {
+      "query": "q19-logged-in-message",
+      "doc": "learn/managing-state.md",
+      "verdict": "partly",
+      "reason": "The page explains how to conditionally show different UI, including messages, based on component state. That’s useful background for showing a message when logged in, but it does not specifically address login/authentication state or how to detect whether the user is logged in."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "learn/index.md",
+      "verdict": "relevant",
+      "reason": "The page directly shows how to render an array of products into <li> elements and explains using a unique key to avoid list-item identifier warnings."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "learn/choosing-the-state-structure.md",
+      "verdict": "partly",
+      "reason": "This page shows a list-based React example with items and ids, so it’s loosely related to rendering arrays into list items. However, it’s about state structure in a packing list, not about rendering products or fixing the missing identifier/key warning."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "learn/updating-arrays-in-state.md",
+      "verdict": "partly",
+      "reason": "The page is about updating arrays in React state and shows mapping over an array to render list items, but it does not address the warning about missing identifiers/keys directly."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "reference/react/cloneElement.md",
+      "verdict": "partly",
+      "reason": "The page is related because it shows rendering an array with `items.map(...)` and returning list items, but it is about `cloneElement` and render props, not about products specifically or how to avoid the missing-key/identifier warning."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "reference/react/useMemo.md",
+      "verdict": "partly",
+      "reason": "This page shows rendering an array into `<li>` elements with a `key={item.id}`, which relates to avoiding missing-key warnings, but it’s primarily about `useMemo`/`memo` and not specifically about products or the warning itself."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "reference/react/useCallback.md",
+      "verdict": "partly",
+      "reason": "This page shows how to render a mapped array as list items and includes adding a `key={item.id}` to avoid identifier/key warnings, but its main topic is `useCallback` troubleshooting rather than rendering products lists."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "reference/react/createElement.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains rendering a dynamic array as children with `createElement('ul', {}, listItems)` and notes that React will warn about missing `key`s for dynamic lists, which matches the query about list items and avoiding the warning."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "This page is about managing arrays in React state and rendering list items, which is related to displaying products as a list. However, the excerpt does not address the specific warning about missing identifiers/keys, so it is only background rather than a direct answer."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "learn/tutorial-tic-tac-toe.md",
+      "verdict": "partly",
+      "reason": "This page explains rendering a list with `map` and the React key warning (“missing identifiers”), which is relevant background. However, it’s about the Tic-Tac-Toe tutorial and list of moves, not rendering an array of products specifically."
+    },
+    {
+      "query": "q20-list-identifiers",
+      "doc": "learn/thinking-in-react.md",
+      "verdict": "partly",
+      "reason": "This page discusses the products array in the Thinking in React example, but the excerpt is about state and filtering, not how to render an array as list items or how to avoid React's missing key/identifier warning."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "reference/react/Component.md",
+      "verdict": "partly",
+      "reason": "This page discusses moving state and event-handler logic into functions within a function component, but it does not explain consolidating complex state update logic into a single action-handling function (for example, a reducer)."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "reference/react/useTransition.md",
+      "verdict": "relevant",
+      "reason": "The page explains React Actions and shows moving state update logic into an `action` function passed to a component, which matches the query about moving complex state update logic out of the component into one function that handles actions."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "reference/react-dom/components/form.md",
+      "verdict": "partly",
+      "reason": "This page is about form actions and mentions `useActionState` for managing form state, which is related to moving update logic into an action handler. However, it’s specifically about form submission actions, not a general guide to moving complex state update logic out of a component."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "The page discusses lifting state up and moving state management/logic to the parent component, which is related to centralizing updates. However, it does not specifically explain moving complex update logic into one action-handling function."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "learn/managing-state.md",
+      "verdict": "relevant",
+      "reason": "The page explicitly describes extracting state update logic into a single reducer function outside the component, with event handlers dispatching actions. That matches the query directly."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "learn/reusing-logic-with-custom-hooks.md",
+      "verdict": "partly",
+      "reason": "This page is about extracting reusable stateful logic into a custom Hook, which is related to moving logic out of a component. However, it does not explain handling complex state updates with a single action function or reducer-style action handling."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "reference/react/useOptimistic.md",
+      "verdict": "partly",
+      "reason": "This page is about `useOptimistic` and using an Action prop to handle optimistic updates, which is related to handling work in a function called as an action. However, it does not specifically explain moving complex state update logic out of the component into one function (like a reducer/action handler pattern)."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "learn/tutorial-tic-tac-toe.md",
+      "verdict": "partly",
+      "reason": "This Tic-Tac-Toe tutorial shows a component with state update handlers like `handlePlay` and `jumpTo`, but it does not explain extracting complex state update logic into a single action-handling function (for example, a reducer). It is related background, not the direct answer."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "learn/sharing-state-between-components.md",
+      "verdict": "partly",
+      "reason": "The page is about lifting state up and moving state/handlers out of child components, which is related, but it does not describe consolidating complex update logic into a single action-handling function (like a reducer)."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "reference/react/useActionState.md",
+      "verdict": "partly",
+      "reason": "The page is about React `useActionState`, which helps handle state updates through an action function and dispatching multiple action types, so it’s related. However, the excerpt doesn’t directly explain moving complex state update logic out of a component into one centralized function."
+    },
+    {
+      "query": "q21-actions-function",
+      "doc": "learn/scaling-up-with-reducer-and-context.md",
+      "verdict": "relevant",
+      "reason": "The page explains moving complex state update logic into a reducer function that handles actions, which directly matches the query."
+    },
+    {
+      "query": "q22-share-online-logic",
+      "doc": "reference/react/useSyncExternalStore.md",
+      "verdict": "relevant",
+      "reason": "This page shows how to extract online-status tracking into a custom Hook so multiple components can reuse the same logic without կրկpeating it."
+    },
+    {
+      "query": "q22-share-online-logic",
+      "doc": "reference/react/Fragment.md",
+      "verdict": "partly",
+      "reason": "This page shows how to share a single observer and route events to the right component instances, which is a useful pattern for shared state/logic. However, it is about IntersectionObserver and Fragment refs, not tracking browser online/offline status."
+    },
+    {
+      "query": "q22-share-online-logic",
+      "doc": "learn/escape-hatches.md",
+      "verdict": "relevant",
+      "reason": "The page explicitly discusses creating custom Hooks to track whether the user/browser is online and reuse that logic across components, which matches the query."
+    },
+    {
+      "query": "q22-share-online-logic",
+      "doc": "learn/managing-state.md",
+      "verdict": "partly",
+      "reason": "This page is a general guide to managing and sharing state between components, and it links to topics like lifting state up and passing data with context. That makes it relevant background for sharing online/offline tracking logic, but it does not directly answer how to implement browser online status sharing."
+    },
+    {
+      "query": "q22-share-online-logic",
+      "doc": "reference/react/useDebugValue.md",
+      "verdict": "relevant",
+      "reason": "This page shows a reusable custom Hook, `useOnlineStatus`, that centralizes the browser online/offline tracking logic with `useSyncExternalStore`, which is exactly the kind of shared logic between components the query asks about."
+    },
+    {
+      "query": "q22-share-online-logic",
+      "doc": "learn/sharing-state-between-components.md",
+      "verdict": "relevant",
+      "reason": "This page is about sharing state between components and lifting state up to a common parent, which is the pattern you’d use to track browser online status in one place and pass it to multiple components."
+    },
+    {
+      "query": "q23-modal-outside-parent",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "partly",
+      "reason": "This page is about React useEffect and includes a modal dialog example, but it does not address rendering a modal outside its parent DOM node to avoid overflow:hidden clipping. That topic is more about portals (e.g. createPortal) than useEffect."
+    },
+    {
+      "query": "q23-modal-outside-parent",
+      "doc": "reference/react/index.md",
+      "verdict": "partly",
+      "reason": "This is a general React DOM reference overview, so it’s related to rendering in the browser, but it does not specifically explain rendering a modal outside its parent DOM node or using a portal to avoid overflow clipping."
+    },
+    {
+      "query": "q24-render-errors",
+      "doc": "reference/react-dom/server/renderToReadableStream.md",
+      "verdict": "relevant",
+      "reason": "The page explains how React recovers from rendering errors in part of the tree by using a nearby <Suspense> fallback instead of leaving the page blank, which directly matches the query."
+    },
+    {
+      "query": "q24-render-errors",
+      "doc": "reference/react-dom/server/renderToPipeableStream.md",
+      "verdict": "relevant",
+      "reason": "This page explains how React can recover from rendering errors in part of the tree by using a nearby Suspense fallback instead of leaving a blank page, which matches the query."
+    },
+    {
+      "query": "q24-render-errors",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "partly",
+      "reason": "The page does describe using <Suspense> with a fallback when a component throws during server rendering, which can replace missing content with loading UI. However, it is not about general rendering error handling for part of the tree or error boundaries that catch errors and prevent a blank page."
+    },
+    {
+      "query": "q24-render-errors",
+      "doc": "reference/eslint-plugin-react-hooks/lints/error-boundaries.md",
+      "verdict": "relevant",
+      "reason": "The page explains that rendering errors in child components cannot be caught with try/catch and that Error Boundaries should be used to catch those errors and render a fallback UI instead of a blank page."
+    },
+    {
+      "query": "q24-render-errors",
+      "doc": "reference/react/use.md",
+      "verdict": "partly",
+      "reason": "The page is related because it mentions using an Error Boundary and Suspense fallback to handle rendering-related failures, but the excerpt is specifically about `use` and avoiding `try/catch`, not a general guide to catching render errors in part of the tree and showing a fallback instead of a blank page."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "learn/render-and-commit.md",
+      "verdict": "partly",
+      "reason": "The page explains React’s render/commit update flow, which is relevant background, but it does not address updating the UI immediately on a like click before server confirmation (optimistic UI)."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "reference/react-dom/components/form.md",
+      "verdict": "partly",
+      "reason": "The page explains optimistic UI updates with `useOptimistic`, which matches the idea of updating the interface before the server responds. However, the example is about form submission, not a like button specifically, so it is related background rather than a direct answer."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "reference/rsc/server-functions.md",
+      "verdict": "partly",
+      "reason": "This page is about Server Functions, form actions, and using `useActionState` for pending state. That’s related to updating UI while waiting for the server, but it does not specifically explain optimistic updates for a like button before confirmation."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "learn/queueing-a-series-of-state-updates.md",
+      "verdict": "partly",
+      "reason": "This page explains how React batches state updates and when the UI updates after an event handler, which is related to making the screen change immediately on click. However, it does not explain the optimistic UI pattern of updating a like before the server confirms, so it is not the main answer."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "reference/rsc/use-server.md",
+      "verdict": "partly",
+      "reason": "This page is about `use server` and mentions that Server Functions should be called in a Transition, but it does not explain how to update the UI immediately before the server response. It’s related background, not the direct answer to optimistic/instant screen updates."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "partly",
+      "reason": "This page discusses when `useEffect` runs relative to clicks and browser paint, which is related to UI timing, but it does not explain how to update the screen immediately on a like click before waiting for server confirmation."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "partly",
+      "reason": "This page explains event handlers vs effects and mentions user actions like clicks, but it does not specifically cover updating the UI immediately before a server response (optimistic updates / instant like feedback)."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "reference/react/useActionState.md",
+      "verdict": "partly",
+      "reason": "This page shows the optimistic UI pattern of updating the interface immediately before the server confirms, using `useOptimistic` with `useActionState`. However, it’s about a form stepper/cart update, not specifically a like button."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "learn/adding-interactivity.md",
+      "verdict": "partly",
+      "reason": "This page is about React interactivity and state updates, which is related to updating the UI on user clicks, but it does not specifically explain updating the screen immediately before a server confirmation (optimistic UI)."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "reference/react/useTransition.md",
+      "verdict": "partly",
+      "reason": "This page is about making UI feel responsive with `useTransition` and updating part of the screen right away while work is pending, which is related to the question. However, it’s a generic tab example and doesn’t specifically cover a like button or waiting for server confirmation."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "learn/index.md",
+      "verdict": "partly",
+      "reason": "This page explains updating React state and having the screen change immediately when a button is clicked, but it does not cover optimistic updates or updating before a server confirmation."
+    },
+    {
+      "query": "q25-like-before-server",
+      "doc": "learn/state-as-a-snapshot.md",
+      "verdict": "partly",
+      "reason": "This page explains that updating state triggers a re-render and that the UI changes in response to state, which is related to showing feedback immediately on click. However, it does not specifically cover updating the screen before a server confirmation or optimistic UI behavior for a like button."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "learn/responding-to-events.md",
+      "verdict": "partly",
+      "reason": "The page explains handling form submission and preventing the default submit behavior with `e.preventDefault()`, which is related to form submit logic, but it does not show how to disable the submit button while the form is being sent."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "This page is about handling form submission without Effects and may include related form state patterns, but the excerpt does not answer how to disable the submit button while the form is being sent."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "learn/managing-state.md",
+      "verdict": "relevant",
+      "reason": "The page shows a submit button being disabled when `status === 'submitting'`, which directly matches disabling the button while the form is being sent."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "learn/state-a-components-memory.md",
+      "verdict": "partly",
+      "reason": "The page shows a form submit example using state, but it does not explain disabling the submit button while the form is being sent."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "learn/choosing-the-state-structure.md",
+      "verdict": "relevant",
+      "reason": "The page shows a form submission example where the submit button is disabled with `disabled={isSending}` while the form is being sent, which directly answers the query."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "reference/react-dom/components/form.md",
+      "verdict": "relevant",
+      "reason": "The page shows exactly how to disable a submit button while a form is pending using `useFormStatus` and `disabled={pending}`."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "reference/rsc/use-server.md",
+      "verdict": "partly",
+      "reason": "The page discusses submitting forms with Server Functions and mentions useActionState for updating UI during form submission, but it does not directly explain how to disable the submit button while the form is being sent."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "reference/react/useActionState.md",
+      "verdict": "relevant",
+      "reason": "This page directly shows how to disable the submit button with `disabled={isPending}` while a form action is pending/sending."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "learn/reacting-to-input-with-state.md",
+      "verdict": "relevant",
+      "reason": "The page explicitly shows a form example where the submit button is disabled when `status === 'submitting'`, which directly answers how to disable the submit button while the form is being sent."
+    },
+    {
+      "query": "q26-disable-while-sending",
+      "doc": "reference/react-dom/hooks/index.md",
+      "verdict": "relevant",
+      "reason": "This page directly shows using `useFormStatus()` to get `pending` and setting `disabled={pending}` on a submit button while a form is being submitted."
+    },
+    {
+      "query": "q27-label-ids",
+      "doc": "reference/react-dom/components/input.md",
+      "verdict": "partly",
+      "reason": "This page explains associating `<label>` with `<input>` using matching `id`/`htmlFor`, and it mentions generating the ID with `useId` to avoid conflicts. However, it does not itself explain how `useId` works for matching server and client IDs in detail, so it is related but not the main answer."
+    },
+    {
+      "query": "q27-label-ids",
+      "doc": "reference/react-dom/components/select.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains generating a unique ID with `useId` to connect a `<label>` and `<select>`, including avoiding conflicts across multiple instances and matching IDs between server and client."
+    },
+    {
+      "query": "q27-label-ids",
+      "doc": "reference/react-dom/client/hydrateRoot.md",
+      "verdict": "partly",
+      "reason": "This page explains that server-rendered output must match the client during hydration, which is relevant to keeping IDs consistent between server and client. However, it does not specifically explain generating unique IDs for linking labels to inputs."
+    },
+    {
+      "query": "q27-label-ids",
+      "doc": "reference/react-dom/server/renderToString.md",
+      "verdict": "partly",
+      "reason": "This page mentions the `identifierPrefix` option for server rendering and says it must match `hydrateRoot` so `useId`-generated IDs stay consistent between server and client. That’s related to unique IDs for labels/inputs, but it’s not the main `useId` documentation or a full guide on linking labels to inputs."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains caching an expensive filtered list with useMemo so it is not recalculated on every render."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/eslint-plugin-react-hooks/lints/preserve-manual-memoization.md",
+      "verdict": "relevant",
+      "reason": "The page directly addresses avoiding recomputing a filtered list on every render by showing `useMemo` for `data.filter(filter)` and mentioning compiler-managed memoization."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/react/hooks.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains using `useMemo` to cache the result of an expensive calculation, including a filtered todo list example that matches the query."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/react/useDeferredValue.md",
+      "verdict": "partly",
+      "reason": "This page is about deferring re-rendering of an expensive part of the UI, such as a slow list, which is related to avoiding expensive work on every render. However, it focuses on `useDeferredValue` and rendering performance rather than specifically recalculating a filtered list."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "learn/react-compiler/introduction.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that React Compiler automatically memoizes expensive calculations during rendering, which matches avoiding recalculating an expensive filtered list on every render."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "learn/sharing-state-between-components.md",
+      "verdict": "partly",
+      "reason": "This page is about lifting state up and filtering a list in a React example, which is related to list filtering, but it does not address avoiding repeated expensive recalculations on render or using memoization/caching techniques."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/react/useDebugValue.md",
+      "verdict": "partly",
+      "reason": "The page explains deferring an expensive computation with `useDebugValue` so it doesn’t run on every render, which is related to avoiding unnecessary recalculation. However, it’s about formatting debug values for React DevTools, not about memoizing or filtering a list in normal rendering."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/react/useRef.md",
+      "verdict": "partly",
+      "reason": "This page is about using `useRef` to avoid recreating an expensive value on every render, which is related in spirit, but it does not address recalculating a filtered list. For that use case, a page about memoization (`useMemo`) would be a better match."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/react/useReducer.md",
+      "verdict": "partly",
+      "reason": "The page discusses avoiding expensive calculations on every render by lazily creating initial state in useReducer, which is related, but it does not specifically answer how to avoid recalculating an expensive filtered list (e.g. memoization/useMemo)."
+    },
+    {
+      "query": "q28-expensive-list",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "The excerpt mentions avoiding unnecessary recomputation and explicitly points to `useMemo`, but the page is mainly about `useState`, not specifically about memoizing an expensive filtered list on render."
+    },
+    {
+      "query": "q29-stable-function",
+      "doc": "reference/react/cache.md",
+      "verdict": "partly",
+      "reason": "This page is about React caching/memoization and mentions `memo`, but it does not explain how to keep a function reference stable between renders to prevent a memoized child from re-rendering. It’s related background, not the direct answer."
+    },
+    {
+      "query": "q29-stable-function",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "The page explains `useMemo` for caching a computed value between renders, which is related background, but it does not answer how to keep a function reference stable so a memoized child avoids re-rendering (that’s more about `useCallback`)."
+    },
+    {
+      "query": "q29-stable-function",
+      "doc": "learn/react-compiler/introduction.md",
+      "verdict": "partly",
+      "reason": "This page is about React Compiler memoization and notes that it memoizes components and hooks, not every function. That’s related to keeping references stable between renders, but it does not directly explain how to keep a function the same so a memoized child won’t rerender (for example, via `useCallback`)."
+    },
+    {
+      "query": "q29-stable-function",
+      "doc": "reference/eslint-plugin-react-hooks/lints/preserve-manual-memoization.md",
+      "verdict": "relevant",
+      "reason": "The page is about preserving manual memoization such as useCallback and React.memo, which is exactly how you keep a function stable between renders so a memoized child does not re-render."
+    },
+    {
+      "query": "q29-stable-function",
+      "doc": "reference/react/PureComponent.md",
+      "verdict": "partly",
+      "reason": "The page is about React `PureComponent` and `memo`, and it touches on avoiding re-renders in memoized components, but it does not specifically explain how to keep a function reference stable between renders (for example with `useCallback`)."
+    },
+    {
+      "query": "q29-stable-function",
+      "doc": "reference/eslint-plugin-react-hooks/index.md",
+      "verdict": "partly",
+      "reason": "This page only lists React Hooks ESLint rules and includes memoization-related entries, but it does not explain how to keep a function stable between renders or how that prevents a memoized child from re-rendering."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/server/renderToString.md",
+      "verdict": "partly",
+      "reason": "This page explains rendering a React app to HTML on the server with `renderToString`, but it explicitly says it does not support streaming to the browser. It’s related background, not the direct answer to streaming server rendering."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/static/prerender.md",
+      "verdict": "relevant",
+      "reason": "This page documents `prerender`, which renders a React app to HTML on the server and returns a Web Stream (`prelude`) that can be sent to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/static/prerenderToNodeStream.md",
+      "verdict": "relevant",
+      "reason": "The page is about prerendering a React tree to a stream of static HTML on the server and sending it to the browser, which matches the query closely."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/browser.md",
+      "verdict": "partly",
+      "reason": "The page is related to server rendering and handing off unfinished Suspense content to the browser, but it is specifically about browser-only rendering/bailouts and aborting server rendering, not a general guide to rendering the app to HTML on the server and streaming it to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/rsc/server-components.md",
+      "verdict": "partly",
+      "reason": "This page discusses server-side rendering Server Components to create initial HTML for the page, which is related to rendering on the server. However, it does not explain streaming the app to the browser, so it is only a partial match."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/server/index.md",
+      "verdict": "relevant",
+      "reason": "The page documents React server rendering APIs, including `renderToPipeableStream`, which is specifically for rendering HTML on the server and streaming it to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/client/hydrateRoot.md",
+      "verdict": "partly",
+      "reason": "This page explains hydrating server-rendered HTML in the browser with `hydrateRoot`, which is related to server rendering, but it does not explain how to render the app to HTML on the server or stream the HTML to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react/use.md",
+      "verdict": "partly",
+      "reason": "The page discusses server rendering and how React includes fallback HTML during suspension, which is related to streaming HTML to the browser. However, it is specifically about `use(browser())`, not a general guide to rendering the app to HTML on the server and streaming it to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/static/resumeAndPrerender.md",
+      "verdict": "relevant",
+      "reason": "This page documents `resumeAndPrerender`, a server rendering API that produces HTML and supports streaming options for sending the result to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/static/resumeAndPrerenderToNodeStream.md",
+      "verdict": "relevant",
+      "reason": "This page documents a React DOM server API for prerendering/resuming and streaming HTML to the browser, which matches the query about rendering the app to HTML on the server and streaming it to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/server/renderToStaticMarkup.md",
+      "verdict": "partly",
+      "reason": "This page is about server-side rendering React to static HTML, but it explicitly says the output is non-interactive and cannot be hydrated. It does not cover streaming the HTML to the browser; that would be a different server rendering API."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/server/resumeToPipeableStream.md",
+      "verdict": "relevant",
+      "reason": "This page documents `resumeToPipeableStream`, a server rendering API for streaming React HTML to the browser, which matches the query about rendering the app on the server and streaming it to the browser."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/static/index.md",
+      "verdict": "partly",
+      "reason": "This page is about React DOM static APIs that render components to static HTML, including stream-based output, but it is not the main documentation for server rendering and streaming HTML to the browser. It explicitly says the static APIs are limited compared to the streaming APIs."
+    },
+    {
+      "query": "q30-stream-html",
+      "doc": "reference/react-dom/server/resume.md",
+      "verdict": "partly",
+      "reason": "This page is about `resume()` for continuing a previously prerendered React document and supports streaming options, so it is related to server-side rendering and streaming. However, it is not the main API for initially rendering an app to HTML on the server and streaming it to the browser."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "learn/add-react-to-an-existing-project.md",
+      "verdict": "relevant",
+      "reason": "The page explains how to add React to an existing server-rendered page and render React components into HTML that was already produced by another stack, which matches the query."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/server/renderToString.md",
+      "verdict": "partly",
+      "reason": "This page explains server rendering with `renderToString` and mentions using `hydrateRoot` on the client to hydrate server-generated HTML, which is related to attaching React to existing HTML. However, it is not the main documentation for attaching/hydrating already-rendered HTML."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/browser.md",
+      "verdict": "partly",
+      "reason": "The page is about server rendering and browser-side hydration-related behavior, but it does not directly explain how to attach React to existing HTML (hydration via `hydrateRoot`). It’s related background, not the main answer."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/static/prerender.md",
+      "verdict": "partly",
+      "reason": "This page is about server rendering with `prerender`, and it briefly mentions using `hydrateRoot` to hydrate server-generated HTML, which is related to attaching React to existing HTML. However, it is not the main documentation for that task."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/static/prerenderToNodeStream.md",
+      "verdict": "partly",
+      "reason": "The page is about server-rendering static HTML with `prerenderToNodeStream` and briefly says to use `hydrateRoot` on the client to make that server-generated HTML interactive. It’s related background, but not the main documentation for attaching React to already-rendered HTML."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react/useId.md",
+      "verdict": "partly",
+      "reason": "The page discusses server rendering and hydration, including how React attaches event handlers to server-rendered HTML, but its main topic is `useId`, not how to attach React to existing server-rendered HTML in general."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "relevant",
+      "reason": "This page directly discusses server rendering and hydration, including React running on the client to attach event handlers to already server-rendered HTML."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/client/createRoot.md",
+      "verdict": "partly",
+      "reason": "This page explains `createRoot`, but it specifically says that if the DOM already contains HTML generated by React on the server, you should use `hydrateRoot()` instead. So it’s related background, not the main answer to the query."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/server/renderToPipeableStream.md",
+      "verdict": "partly",
+      "reason": "This page is about server rendering with `renderToPipeableStream`, but it does mention the client-side step of hydrating the already-rendered HTML with `hydrateRoot`. It’s related background, not the main answer to attaching React to existing server-rendered HTML."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/rsc/use-client.md",
+      "verdict": "partly",
+      "reason": "This page explains how to mark components as Client Components with `'use client'`, which is related to mixing server-rendered HTML and client-side React. However, it does not specifically explain how to attach/hydrate React onto HTML that was already rendered on the server."
+    },
+    {
+      "query": "q31-attach-to-server-html",
+      "doc": "reference/react-dom/server/renderToReadableStream.md",
+      "verdict": "relevant",
+      "reason": "This page explains server rendering to HTML and specifically points to hydrating the already-rendered document on the client with `hydrateRoot`, which matches attaching React to HTML that was already rendered on the server."
+    },
+    {
+      "query": "q32-parent-calls-child",
+      "doc": "reference/react/useRef.md",
+      "verdict": "relevant",
+      "reason": "This page directly explains how to expose a ref from a child component so the parent can call methods like focus() on an inner input."
+    },
+    {
+      "query": "q32-parent-calls-child",
+      "doc": "learn/manipulating-the-dom-with-refs.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains passing a ref from a parent to a child so the parent can access the child’s input DOM node and call methods like focus()."
+    },
+    {
+      "query": "q32-parent-calls-child",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "partly",
+      "reason": "The page shows how a child component can focus its internal input based on a prop from the parent, which is related to parent-driven focus behavior. However, it does not explain how a parent directly calls a method like `focus()` on a child’s input (for example via refs or imperative handles)."
+    },
+    {
+      "query": "q32-parent-calls-child",
+      "doc": "reference/react/Fragment.md",
+      "verdict": "relevant",
+      "reason": "The page directly shows a parent component using a ref to call focus() on elements inside a child component via <Fragment ref>, which matches the query closely."
+    },
+    {
+      "query": "q32-parent-calls-child",
+      "doc": "reference/react/createRef.md",
+      "verdict": "partly",
+      "reason": "The page shows how to attach a ref to an input and call `focus()` on it, which is directly related. However, it demonstrates this within the same component rather than a parent calling a method on an input inside a child component, so it does not fully answer the parent-child component pattern."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/preserving-and-resetting-state.md",
+      "verdict": "relevant",
+      "reason": "The page directly discusses hiding UI with CSS so components stay in the tree and their local state is preserved, which matches the query exactly."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/understanding-your-ui-as-a-tree.md",
+      "verdict": "partly",
+      "reason": "The page explains React’s UI tree and mentions state management concepts, but it does not answer how to hide part of the UI while preserving its state and restoring it exactly as before."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/reacting-to-input-with-state.md",
+      "verdict": "partly",
+      "reason": "This page explains React state and declarative UI, which is relevant background for preserving UI state when showing/hiding elements, but it does not specifically answer how to hide part of the UI while keeping its exact state intact."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/managing-state.md",
+      "verdict": "relevant",
+      "reason": "This page is about managing state and explicitly points to preserving/resetting state, which is the React concept for hiding UI while keeping its state so it can come back exactly as before."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/state-as-a-snapshot.md",
+      "verdict": "partly",
+      "reason": "This page explains React state as a snapshot and how state persists across renders, which is useful background for preserving UI state. However, it does not address hiding/unmounting part of the UI while keeping it around exactly as it was."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/thinking-in-react.md",
+      "verdict": "partly",
+      "reason": "The page explains React state vs props and how state preserves a component’s data, which is relevant background for keeping UI state while hiding/showing components. However, it does not directly answer how to hide part of the UI and restore it exactly as it was."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "partly",
+      "reason": "This Suspense page is related because it discusses hiding already revealed UI during loading and using transitions to avoid fallback flashes, but it is not specifically about hiding part of the UI while preserving its exact state for later restoration."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "This page discusses how React preserves or resets component state, which is related background, but it does not explain how to hide part of the UI and bring it back with its state intact."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "reference/react/useTransition.md",
+      "verdict": "partly",
+      "reason": "`useTransition` is related to rendering UI updates in the background, but this page is about marking state updates as transitions, not about hiding a UI section while preserving its state so it restores exactly as before."
+    },
+    {
+      "query": "q33-hide-keep-state",
+      "doc": "reference/react/ViewTransition.md",
+      "verdict": "relevant",
+      "reason": "This page shows how to hide UI with `<Activity>` while preserving component state, so when it is shown again it returns exactly as it was."
+    },
+    {
+      "query": "q34-measure-render-time",
+      "doc": "learn/understanding-your-ui-as-a-tree.md",
+      "verdict": "partly",
+      "reason": "The page explains the render tree and discusses performance concepts like top-level and leaf components, but it does not show how to measure how long a part of the tree takes to render."
+    },
+    {
+      "query": "q34-measure-render-time",
+      "doc": "reference/dev-tools/react-performance-tracks.md",
+      "verdict": "relevant",
+      "reason": "This page explains React Performance tracks and shows render duration for components in the tree, including how longer renders are indicated, which matches the goal of measuring how long part of the tree takes to render."
+    },
+    {
+      "query": "q34-measure-render-time",
+      "doc": "learn/describing-the-ui.md",
+      "verdict": "partly",
+      "reason": "The page discusses UI and dependency trees and mentions performance, but it does not explain how to measure how long rendering part of the tree takes."
+    },
+    {
+      "query": "q34-measure-render-time",
+      "doc": "learn/tutorial-tic-tac-toe.md",
+      "verdict": "partly",
+      "reason": "The page discusses re-rendering parts of the tree and performance considerations, but it does not explain how to measure how long rendering takes."
+    },
+    {
+      "query": "q34-measure-render-time",
+      "doc": "reference/react/useDeferredValue.md",
+      "verdict": "partly",
+      "reason": "This page is about deferring re-rendering for a slow part of the UI with useDeferredValue, which is related to performance, but it does not explain how to measure how long rendering a part of the tree takes."
+    },
+    {
+      "query": "q34-measure-render-time",
+      "doc": "reference/react/components.md",
+      "verdict": "relevant",
+      "reason": "The page lists React's `<Profiler>` component and says it measures rendering performance of a React tree programmatically, which matches measuring how long part of a tree takes to render."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/react-dom/hooks/useFormStatus.md",
+      "verdict": "partly",
+      "reason": "This page explains how to show a pending state for a form submitted via an `action` prop using `useFormStatus`, which is closely related to the query. However, it is not about `useActionState` itself, so it is useful background rather than the main answer."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/react/useOptimistic.md",
+      "verdict": "partly",
+      "reason": "This page discusses pending state for Action props and how it automatically shows `isPending`, which is related to form/action pending behavior. However, it is about `useOptimistic`, not `useActionState`, so it is not the main answer to that query."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/react-dom/components/form.md",
+      "verdict": "partly",
+      "reason": "The page explains how to show a pending state during form submission for a form action, but it uses `useFormStatus`, not `useActionState`. It’s related background, not the direct `useActionState` answer."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/rsc/server-functions.md",
+      "verdict": "partly",
+      "reason": "This page is about using `useActionState` with a form action and server functions, but it does not explain the pending state behavior. It’s related background, not the main answer for pending state."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/react-dom/requestFormReset.md",
+      "verdict": "partly",
+      "reason": "This page is about `requestFormReset` for React form Actions, which is related to form submission behavior, but it does not explain `useActionState` or pending state handling."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/react-dom/hooks/index.md",
+      "verdict": "partly",
+      "reason": "This page is related because it shows `useActionState` used with a form action and demonstrates reading a form `pending` state via `useFormStatus`, but it does not directly explain `useActionState` pending state itself as the main topic."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/react/useTransition.md",
+      "verdict": "partly",
+      "reason": "This page explains `useTransition` and its pending state, which is related to Actions, but it does not cover `useActionState` or form action pending state directly."
+    },
+    {
+      "query": "q35-use-action-state",
+      "doc": "reference/rsc/use-server.md",
+      "verdict": "partly",
+      "reason": "This page shows how to use `useActionState` with a form action in a Server Function, but it focuses on handling return values rather than the pending state. It is related background, not the main answer for pending state."
+    },
+    {
+      "query": "q36-create-portal",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "partly",
+      "reason": "The page is about controlling a modal dialog with `useEffect`, which is related to modals, but it does not explain `createPortal` or how to build a portal-based modal."
+    },
+    {
+      "query": "q36-create-portal",
+      "doc": "reference/react/forwardRef.md",
+      "verdict": "partly",
+      "reason": "This page discusses modal components and mentions avoiding imperative `open/close` APIs in favor of an `isOpen` prop, but it does not explain `createPortal` or how to build a portal-based modal."
+    },
+    {
+      "query": "q36-create-portal",
+      "doc": "reference/react/useImperativeHandle.md",
+      "verdict": "partly",
+      "reason": "The page discusses modal patterns and mentions exposing open/close methods, but it is about `useImperativeHandle`, not `createPortal` or how to build a portal-based modal."
+    },
+    {
+      "query": "q36-create-portal",
+      "doc": "reference/react/useLayoutEffect.md",
+      "verdict": "partly",
+      "reason": "This page shows `createPortal` in a React example, but it’s about a tooltip and `useLayoutEffect`, not specifically about rendering a modal with portals."
+    },
+    {
+      "query": "q36-create-portal",
+      "doc": "reference/react/isValidElement.md",
+      "verdict": "partly",
+      "reason": "This page is about `isValidElement`, not how to use `createPortal` for a modal. It only mentions portals in a caveat, so it’s related background but not the main answer."
+    },
+    {
+      "query": "q37-start-transition",
+      "doc": "reference/react/useOptimistic.md",
+      "verdict": "relevant",
+      "reason": "The page directly shows `useTransition` with `isPending` and `startTransition`, including how they work together for optimistic updates."
+    },
+    {
+      "query": "q37-start-transition",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "partly",
+      "reason": "The page discusses `startTransition` and explains that `isPending` comes from `useTransition`, not from `startTransition` itself. It’s related background, but not the main reference for `startTransition`/`isPending`."
+    },
+    {
+      "query": "q37-start-transition",
+      "doc": "reference/react/useActionState.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that `dispatchAction` must be called inside `startTransition` for `isPending` to update correctly, which matches the query about `startTransition` and `isPending`."
+    },
+    {
+      "query": "q37-start-transition",
+      "doc": "reference/react/use.md",
+      "verdict": "relevant",
+      "reason": "This page directly demonstrates `useTransition` returning `isPending` and `startTransition`, showing how they work together in a React component."
+    },
+    {
+      "query": "q37-start-transition",
+      "doc": "reference/rsc/server-functions.md",
+      "verdict": "relevant",
+      "reason": "The page shows the React `useTransition` pattern with `const [isPending, startTransition] = useTransition();`, directly addressing the relationship between `startTransition` and `isPending`."
+    },
+    {
+      "query": "q37-start-transition",
+      "doc": "reference/rsc/use-server.md",
+      "verdict": "relevant",
+      "reason": "The page directly shows `useTransition` with `startTransition` and `isPending`, including how they are used together in React."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/rsc/directives.md",
+      "verdict": "partly",
+      "reason": "This page mentions the `'use client'` directive and explains that it marks code that runs on the client, but it is only an overview and links to the dedicated page for the full documentation."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/rsc/use-server.md",
+      "verdict": "partly",
+      "reason": "This page is about the `'use server'` directive, not `'use client'`. It may be useful background because it references client code, but it does not answer the query directly."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/rsc/server-components.md",
+      "verdict": "partly",
+      "reason": "This page is about React Server Components and directives in general, and it mentions that Server Components do not use a directive. It does not explain the \"use client\" directive itself, so it is related background rather than a direct answer."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/react/use.md",
+      "verdict": "partly",
+      "reason": "The page mentions and demonstrates the `'use client'` directive in a React Client Component, but its main topic is the `use` hook and streaming Promises, not explaining the directive itself."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/rsc/server-functions.md",
+      "verdict": "partly",
+      "reason": "The page includes an example of the \"use client\" directive in a Client Component, but its main topic is Server Functions and \"use server\" rather than explaining the \"use client\" directive itself."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/react/index.md",
+      "verdict": "partly",
+      "reason": "This overview links to the React directives section, which is related to the \"use client\" directive, but it does not explain or document the directive itself."
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/react/experimental_taintUniqueValue.md",
+      "verdict": "partly",
+      "reason": "The page includes a `"
+    },
+    {
+      "query": "q38-use-client",
+      "doc": "reference/react/experimental_taintObjectReference.md",
+      "verdict": "partly",
+      "reason": "The page mentions and shows the \"use client\" directive in an example, but its main topic is experimental_taintObjectReference and preventing data leaks in Server Components, not explaining the directive itself."
+    },
+    {
+      "query": "q39-use-server",
+      "doc": "reference/react-dom/components/form.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that a form's `action` prop can run a Server Function marked with `'use server'`, which matches the query about `'use server'` and server function form actions."
+    },
+    {
+      "query": "q39-use-server",
+      "doc": "reference/react-dom/requestFormReset.md",
+      "verdict": "partly",
+      "reason": "This page is about `requestFormReset` and mentions `<form action={...}>` and custom form actions, but it does not explain `"
+    },
+    {
+      "query": "q39-use-server",
+      "doc": "reference/react/useActionState.md",
+      "verdict": "relevant",
+      "reason": "This page directly covers `useActionState` with `<form>` action props and discusses submitting forms to an action, which is closely related to server functions marked with `\"use server\"`."
+    },
+    {
+      "query": "q39-use-server",
+      "doc": "reference/react/useTransition.md",
+      "verdict": "partly",
+      "reason": "This page is about `useTransition` and Actions, which is related to React form/action workflows, but it does not explain the `"
+    },
+    {
+      "query": "q39-use-server",
+      "doc": "reference/react-dom/hooks/useFormStatus.md",
+      "verdict": "partly",
+      "reason": "This page is about `useFormStatus` and the parent `<form>`'s `action` prop, including when that action is a function. It’s related to server function form actions, but it does not directly explain `"
+    },
+    {
+      "query": "q39-use-server",
+      "doc": "reference/react/useOptimistic.md",
+      "verdict": "partly",
+      "reason": "This page is about `useOptimistic` with Action props and form submission feedback, which is related to React actions/forms, but it does not explain the `"
+    },
+    {
+      "query": "q40-panic-threshold",
+      "doc": "reference/react-compiler/configuration.md",
+      "verdict": "relevant",
+      "reason": "The page is the React Compiler configuration reference and explicitly documents `panicThreshold`, explaining what it does and showing an example."
+    },
+    {
+      "query": "q40-panic-threshold",
+      "doc": "reference/eslint-plugin-react-hooks/lints/config.md",
+      "verdict": "relevant",
+      "reason": "This page directly discusses the React Compiler configuration option `panicThreshold`, including valid values and an example configuration, so it answers the query."
+    },
+    {
+      "query": "q40-panic-threshold",
+      "doc": "learn/react-compiler/introduction.md",
+      "verdict": "partly",
+      "reason": "This is an introduction page for React Compiler and points to configuration docs, but it does not explain the `panicThreshold` option itself."
+    },
+    {
+      "query": "q40-panic-threshold",
+      "doc": "reference/react/index.md",
+      "verdict": "partly",
+      "reason": "This page is an overview of React Compiler and links to its configuration docs, so it’s related. But it does not explain the specific `panicThreshold` option itself."
+    },
+    {
+      "query": "q40-panic-threshold",
+      "doc": "learn/react-compiler/index.md",
+      "verdict": "partly",
+      "reason": "This page is only the React Compiler index and points to the configuration reference, but it does not itself explain the `panicThreshold` option. It’s related background, not the direct answer."
+    },
+    {
+      "query": "q41-rules-of-hooks",
+      "doc": "reference/rules/index.md",
+      "verdict": "relevant",
+      "reason": "This page explains the Rules of Hooks and explicitly says not to call Hooks inside conditions, which directly matches the query about a hook being called conditionally."
+    },
+    {
+      "query": "q41-rules-of-hooks",
+      "doc": "learn/reusing-logic-with-custom-hooks.md",
+      "verdict": "partly",
+      "reason": "The page discusses that only real Hooks must obey the Rules of Hooks and that regular functions can be called conditionally, which is related. However, it does not directly explain the rule about Hooks being called unconditionally or diagnose a conditional Hook call."
+    },
+    {
+      "query": "q41-rules-of-hooks",
+      "doc": "reference/rules/react-calls-components-and-hooks.md",
+      "verdict": "partly",
+      "reason": "This page is about React hook rules and warns against dynamically using/passing hooks around, which is related to hook misuse, but it does not directly answer the specific question about calling a hook conditionally."
+    },
+    {
+      "query": "q41-rules-of-hooks",
+      "doc": "learn/state-a-components-memory.md",
+      "verdict": "relevant",
+      "reason": "The page directly states the Rules of Hooks: Hooks can only be called at the top level and cannot be called inside conditions, loops, or nested functions."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react-dom/preinit.md",
+      "verdict": "partly",
+      "reason": "This page is about `preinit`, not `preload`, but it does mention using `preload` as an alternative and shows the `as` option for scripts/styles. It does not answer how to preload a font with `as`."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "partly",
+      "reason": "This page is about React Suspense waiting for a font to load, which is related to font loading, but it does not explain the HTML/React `preload` pattern or the `as` attribute for preloading fonts."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react-dom/index.md",
+      "verdict": "partly",
+      "reason": "This page mentions React DOM’s `preload` API and says it can fetch a font, but it doesn’t explain the `as` attribute or give the specific font-preload usage the query is likely asking about."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react-dom/static/prerenderToNodeStream.md",
+      "verdict": "partly",
+      "reason": "The page mentions font preloads as part of React resource hints, but it is about `prerenderToNodeStream`, not how to use `preload` with `as=\"font\"`."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react-dom/components/link.md",
+      "verdict": "relevant",
+      "reason": "This page documents the `<link>` `rel=\"preload\"` prop `as`, including `font` as a valid value, which directly matches the query about preloading a font and setting `as`."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react-dom/static/prerender.md",
+      "verdict": "partly",
+      "reason": "This page mentions React generating resource hints, including font preloads, but it is about `prerender()` rather than explaining how to use `preload` with a font `as` attribute or how to preload fonts directly."
+    },
+    {
+      "query": "q42-preload-font",
+      "doc": "reference/react-dom/server/renderToPipeableStream.md",
+      "verdict": "partly",
+      "reason": "This page mentions font preloads and resource hints emitted by `renderToPipeableStream`, but it does not explain how to preload a font with an `as` attribute. It’s related background, not a direct answer to the query."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "reference/react/use.md",
+      "verdict": "partly",
+      "reason": "This page discusses caching Promises for data fetching with `use`, and mentions framework caching/invalidation, which is related to deduplicating fetches. However, the excerpt is about client components and preloading rather than server components or a direct answer about server-component fetch deduplication."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "reference/react/cacheSignal.md",
+      "verdict": "relevant",
+      "reason": "This page is directly about React Server Components and shows using `cacheSignal()` with `cache(fetch)` to deduplicate/cancel in-flight fetches during rendering."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "partly",
+      "reason": "The page discusses deduplicating fetch requests and caching responses between components, which is related, but it is mainly about client-side Effects and not specifically about cache/server components."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "reference/dev-tools/react-performance-tracks.md",
+      "verdict": "partly",
+      "reason": "The page is about React Performance tracks for Server Requests and Server Components, and it mentions React combining multiple internal fetch calls into a single span for display. However, it does not explain caching or deduplicating fetches in Server Components, which is the main focus of the query."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "reference/eslint-plugin-react-hooks/lints/rules-of-hooks.md",
+      "verdict": "partly",
+      "reason": "The page mentions deduplicating requests and caching responses for data fetching, which is related to the query, but it is about React Hooks linting and fetching in effects, not server components or server-component fetch deduplication."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "learn/build-a-react-app-from-scratch.md",
+      "verdict": "partly",
+      "reason": "The page discusses data fetching, caching, and server rendering in React apps, which is related background, but it does not address server components or fetch deduplication specifically."
+    },
+    {
+      "query": "q43-cache-fetch",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "partly",
+      "reason": "The page discusses data fetching, caching responses, and avoiding network waterfalls, which is related background. However, it does not specifically explain cache behavior in Server Components or deduplicating fetch requests."
+    },
+    {
+      "query": "q44-view-transition",
+      "doc": "reference/react/addTransitionType.md",
+      "verdict": "partly",
+      "reason": "This page is about customizing ViewTransition animations by type, but the excerpt only covers navigation-related transition types, not animating a list reorder specifically."
+    },
+    {
+      "query": "q44-view-transition",
+      "doc": "reference/react/Suspense.md",
+      "verdict": "partly",
+      "reason": "This page is about React ViewTransition animations with Suspense content, which is related to ViewTransition, but it does not cover animating a list reorder."
+    },
+    {
+      "query": "q44-view-transition",
+      "doc": "reference/react/Activity.md",
+      "verdict": "partly",
+      "reason": "This page mentions ViewTransition animations for Activity enter/exit behavior, but it does not explain animating list reorders."
+    },
+    {
+      "query": "q44-view-transition",
+      "doc": "reference/react/components.md",
+      "verdict": "partly",
+      "reason": "The page mentions React’s `<ViewTransition>` and says it can animate a component tree, which is related to list reorder animations, but it does not explain how to animate a list reorder specifically."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "learn/describing-the-ui.md",
+      "verdict": "partly",
+      "reason": "The page briefly mentions keeping components pure and says to write them as pure, predictable functions, but it does not explain in detail what purity means or why React requires it."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/eslint-plugin-react-hooks/lints/purity.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that React components are pure when, given the same props, they always return the same JSX, and it states why React requires this: to preserve assumptions and avoid bugs like hydration mismatches, incorrect memoization, and unpredictable behavior."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/react/PureComponent.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains what makes a component pure: it must return the same output when props, state, and context haven’t changed. It also explains why React requires this for `PureComponent`: so React can skip unnecessary re-renders when props and state are unchanged."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/react/useReducer.md",
+      "verdict": "partly",
+      "reason": "The page mentions that components, initializers, and reducers need to be pure and points to related docs, but it does not explain what makes a component pure or why React requires purity in detail."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/rules/index.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains what makes a component pure (idempotent, no side effects in render, immutable props/state) and why React requires it (React may render components multiple times)."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/react/memo.md",
+      "verdict": "partly",
+      "reason": "This page explains that a pure component must return the same output when props, state, and context haven’t changed, and that React uses this assumption to skip re-rendering with `memo`. However, it doesn’t fully answer the broader question of what makes a component pure and why React generally requires purity."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "The excerpt mentions that component, initializer, and updater functions must be pure and explains that React may call them twice to expose mistakes, but it does not really explain what makes a component pure in general or give the full rationale the query asks for."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/rules/react-calls-components-and-hooks.md",
+      "verdict": "partly",
+      "reason": "The page explains that React, not you, should call components during rendering and hints that this helps React orchestrate rendering safely. However, it does not really explain what makes a component pure or the full reason React requires purity."
+    },
+    {
+      "query": "q45-pure-components",
+      "doc": "reference/react/StrictMode.md",
+      "verdict": "relevant",
+      "reason": "The excerpt explains that a component is pure if it always returns the same JSX for the same props, state, and context, and says React assumes components are pure because impure ones behave unpredictably and cause bugs."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "learn/separating-events-from-effects.md",
+      "verdict": "partly",
+      "reason": "This page is about separating events from effects and the limitations of Effect Events, so it provides related guidance on effect usage. However, it does not directly answer the broader question of when you should not use an effect."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/react/hooks.md",
+      "verdict": "relevant",
+      "reason": "The page directly addresses when not to use Effects: it says not to use them to orchestrate application data flow and that if you are not interacting with an external system, you might not need one."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/react/useEffectEvent.md",
+      "verdict": "partly",
+      "reason": "The page is about `useEffectEvent`, not general guidance on when not to use `useEffect`. It does contain related advice about not using Effect Events to hide dependencies in an Effect, but it doesn't directly answer the query."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "learn/synchronizing-with-effects.md",
+      "verdict": "relevant",
+      "reason": "The page directly addresses when you should avoid using an Effect, explaining that you usually don’t need one unless synchronizing with an external system."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "learn/removing-effect-dependencies.md",
+      "verdict": "partly",
+      "reason": "This page is about when to split or simplify React Effects by removing unnecessary dependencies, which is related to deciding whether to use an Effect at all. But it does not directly answer the broad question of when you should not use an Effect."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/react/use.md",
+      "verdict": "partly",
+      "reason": "This page briefly mentions that fetching data in an Effect is discouraged and links to the “You Might Not Need an Effect” guide, but it does not directly explain when you should not use an effect in general."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/eslint-plugin-react-hooks/lints/use-memo.md",
+      "verdict": "partly",
+      "reason": "The page is about not using `useMemo` for side effects and suggests using `useEffect` for synchronization with external state, but it does not answer the broader question of when you should not use an effect."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "learn/escape-hatches.md",
+      "verdict": "relevant",
+      "reason": "The page directly addresses when you should not use an Effect, including the section \"You Might Not Need An Effect\" and examples of cases where Effects are unnecessary."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/react/useEffect.md",
+      "verdict": "relevant",
+      "reason": "The page directly answers when you should not use an Effect: if you are not trying to synchronize with an external system, you probably don't need one."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/eslint-plugin-react-hooks/lints/set-state-in-effect.md",
+      "verdict": "partly",
+      "reason": "This page is about the specific lint rule for setting state in effects, and it briefly points to guidance on when you can avoid an effect by calculating during render. It’s related, but it does not directly answer the broad question of when not to use an effect."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/react/Activity.md",
+      "verdict": "partly",
+      "reason": "The page discusses Effects in the context of `<Activity>` and hidden components, including when cleanup is needed, but it does not answer the general question of when you should not use an Effect."
+    },
+    {
+      "query": "q46-when-no-effect",
+      "doc": "reference/rules/components-and-hooks-must-be-pure.md",
+      "verdict": "relevant",
+      "reason": "The page directly explains that effects should be a last resort and that side effects are usually better handled in event handlers, which answers when you should not use an effect."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "learn/state-a-components-memory.md",
+      "verdict": "partly",
+      "reason": "This page explains how React tracks Hook state by stable call order, which is related background, but it does not answer the main question about when React keeps or resets a component’s state."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "learn/managing-state.md",
+      "verdict": "relevant",
+      "reason": "The page directly discusses “Preserving and resetting state” and explains how React decides what to keep or discard when re-rendering a component, which matches the query."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "learn/thinking-in-react.md",
+      "verdict": "partly",
+      "reason": "This page explains where React state should live and how to choose a component to own state, but it does not explain React’s rules for keeping or resetting a component’s state (for example, based on position, identity, or keys)."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "learn/state-as-a-snapshot.md",
+      "verdict": "partly",
+      "reason": "This page explains how state is used during rendering and that React gives each render a snapshot of state, but it does not explain the rules React uses to keep or reset state between renders or component identity changes."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "learn/you-might-not-need-an-effect.md",
+      "verdict": "relevant",
+      "reason": "The excerpt directly explains when React preserves state versus resets it: state is kept when the same component is rendered in the same spot, and reset when its key changes, causing React to treat it as a different component."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "reference/react/useActionState.md",
+      "verdict": "partly",
+      "reason": "This page discusses resetting state for `useActionState`, including using a `key` to remount and when state resets after form submission, but it does not explain React’s general rules for when component state is preserved or reset."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "reference/react/useState.md",
+      "verdict": "partly",
+      "reason": "This page shows one way React resets state using a changing `key`, and links to the broader preserving/resetting state guide, but it does not fully explain the general rules React uses to keep or reset component state."
+    },
+    {
+      "query": "q47-keep-or-reset-state",
+      "doc": "reference/react-dom/client/createRoot.md",
+      "verdict": "partly",
+      "reason": "This page briefly mentions that React decides what to reuse by matching the newly rendered tree with the previously rendered tree, which is related to preserving or resetting state. However, it’s only a short caveat in the `createRoot` docs and does not fully explain the rules for when state is kept or reset."
+    }
+  ],
+  "hostedSpendUSD": 0.5055772499999996,
+  "failedReason": "the hosted budget cap ($0.50) was reached; the unchecked pages belong to questions q47–q50"
+}

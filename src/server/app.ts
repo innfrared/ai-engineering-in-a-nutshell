@@ -51,6 +51,8 @@ const SearchRequest = z.object({
   mode: z.enum(SEARCH_MODES).default("hybrid"),
   backend: z.enum(BACKENDS).default("pgvector"),
   filter: z.object({ section: z.string().regex(/^[a-z0-9-]+$/).optional() }).optional(),
+  /** At most one chunk per document, so k results cover k different pages. */
+  distinctDocuments: z.boolean().default(false),
 });
 
 export interface AppDependencies {

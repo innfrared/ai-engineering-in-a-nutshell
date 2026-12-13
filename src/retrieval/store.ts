@@ -41,3 +41,12 @@ export interface VectorStore {
 export const RRF_K = 60;
 
 export const candidatesFor = (k: number) => Math.max(40, k * 8);
+
+/**
+ * Keeps the best-ranked chunk of each document, up to k. Stores fetch `candidatesFor(k)` chunks
+ * when a query asks for distinct documents, so there are enough left after collapsing.
+ */
+export function collapseByDocument(hits: SearchHit[], k: number): SearchHit[] {
+  const seen = new Set<string>();
+  return hits.filter((h) => !seen.has(h.docPath) && (seen.add(h.docPath), true)).slice(0, k);
+}

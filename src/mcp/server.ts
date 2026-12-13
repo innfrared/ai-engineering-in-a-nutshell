@@ -65,7 +65,7 @@ export function createMcpServer(deps: McpServerDependencies): McpServer {
       inputSchema: {
         query: z.string().describe(`What to look for, in plain words or ${deps.topic} terms`),
         k: z.number().int().min(1).max(10).default(5).describe("Number of passages to return"),
-        mode: z.enum(SEARCH_MODES).default("hybrid").describe("hybrid (vector + keyword) or vector only"),
+        mode: z.enum(SEARCH_MODES).default("hybrid").describe("hybrid (vector + keyword), vector only, or keyword only"),
         section: z.string().regex(/^[a-z0-9-]+$/).optional().describe("Restrict to one top-level section (the documentation's top-level folder)"),
       },
     },
