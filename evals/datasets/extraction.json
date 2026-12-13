@@ -120,6 +120,66 @@
       "id": "e24-price-excludes-shipping",
       "message": "I'm returning order U-2, please refund me. The jacket was 80 EUR and shipping was 6 EUR on top.",
       "gold": { "intent": "refund_request", "order_id": "U-2", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": { "value": 80, "currency": "EUR" } }
+    },
+    {
+      "id": "e25-german-cancel-today",
+      "message": "Bitte stornieren Sie meine Bestellung K-3301 noch heute, ich habe mich bei der Größe vertan.",
+      "gold": { "intent": "cancel_order", "order_id": "K-3301", "requested_date": "2026-12-05", "urgency": "high", "customer_email": null, "language": "de", "refund_amount": null }
+    },
+    {
+      "id": "e26-spanish-refund-symbol",
+      "message": "Hola, quiero que me devuelvan 45,50 € del pedido L-220, llegó roto.",
+      "gold": { "intent": "refund_request", "order_id": "L-220", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "es", "refund_amount": { "value": 45.5, "currency": "EUR" } }
+    },
+    {
+      "id": "e27-italian-delivery-friday",
+      "message": "Potete consegnare l'ordine N-12 entro venerdì? Grazie mille.",
+      "gold": { "intent": "change_order", "order_id": "N-12", "requested_date": "2026-12-11", "urgency": "normal", "customer_email": null, "language": "it", "refund_amount": null }
+    },
+    {
+      "id": "e28-portuguese-status-email",
+      "message": "Olá, o meu pedido P-881 ainda não chegou. Podem verificar? maria.silva@correio.pt",
+      "gold": { "intent": "order_status", "order_id": "P-881", "requested_date": null, "urgency": "normal", "customer_email": "maria.silva@correio.pt", "language": "pt", "refund_amount": null }
+    },
+    {
+      "id": "e29-dutch-damaged",
+      "message": "Mijn bestelling R-77 kwam beschadigd aan, de doos was helemaal nat.",
+      "gold": { "intent": "complaint", "order_id": "R-77", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "nl", "refund_amount": null }
+    },
+    {
+      "id": "e30-armenian-refund-dram",
+      "message": "Բարև, խնդրում եմ վերադարձնել 15,000 դրամ S-41 պատվերի համար, ապրանքը կոտրված էր։",
+      "gold": { "intent": "refund_request", "order_id": "S-41", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "hy", "refund_amount": { "value": 15000, "currency": "AMD" } }
+    },
+    {
+      "id": "e31-kwd-three-decimals",
+      "message": "Please refund 12.750 KWD for order T-5, the parcel never arrived.",
+      "gold": { "intent": "refund_request", "order_id": "T-5", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": { "value": 12.75, "currency": "KWD" } }
+    },
+    {
+      "id": "e32-gbp-symbol",
+      "message": "Refund £19.99 on order U-19 please, I changed my mind.",
+      "gold": { "intent": "refund_request", "order_id": "U-19", "requested_date": null, "urgency": "normal", "customer_email": null, "language": "en", "refund_amount": { "value": 19.99, "currency": "GBP" } }
+    },
+    {
+      "id": "e33-german-sparks",
+      "message": "Das Ladegerät aus Bestellung V-5 hat beim Laden Funken geschlagen!",
+      "gold": { "intent": "complaint", "order_id": "V-5", "requested_date": null, "urgency": "high", "customer_email": null, "language": "de", "refund_amount": null }
+    },
+    {
+      "id": "e34-japanese-question",
+      "message": "この電気ケトルには保温機能がありますか？",
+      "gold": { "intent": "product_question", "order_id": null, "requested_date": null, "urgency": "normal", "customer_email": null, "language": "ja", "refund_amount": null }
+    },
+    {
+      "id": "e35-french-thanks",
+      "message": "Merci beaucoup, la commande W-2 est bien arrivée, tout est parfait !",
+      "gold": { "intent": "other", "order_id": "W-2", "requested_date": null, "urgency": "low", "customer_email": null, "language": "fr", "refund_amount": null }
+    },
+    {
+      "id": "e36-spanish-address-tomorrow",
+      "message": "Necesito cambiar la dirección de entrega del pedido X-90 para mañana. Escríbanme a Ana.Lopez@Mail.com",
+      "gold": { "intent": "change_order", "order_id": "X-90", "requested_date": "2026-12-06", "urgency": "high", "customer_email": "ana.lopez@mail.com", "language": "es", "refund_amount": null }
     }
   ]
 }

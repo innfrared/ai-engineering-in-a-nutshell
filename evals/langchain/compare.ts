@@ -1,10 +1,22 @@
 /**
- * Hand-written RAG vs the LangChain rebuild on the golden set: same index, same prompt, same
- * models, same judge. Compares retrieval (hit rate, recall), answers (faithfulness, citations),
- * latency, LLM calls, tokens and cost. With LANGSMITH_TRACING=true both runs are traced.
+ * Hand-written RAG vs the LangChain rebuild on the same questions: same index, same prompt, same
+ * models, same judge. The questions are the RAG golden set (rag-golden.json: paraphrases,
+ * identifiers, concepts and questions the docs do not cover), optionally plus the labelled
+ * retrieval queries not already in it, each asked --trials times per implementation.
+ * Code checks score retrieval (hit, recall@5), citations and abstention; a judge scores
+ * faithfulness. Results
+ * are averaged per question, with 95% bootstrap intervals over questions and a paired comparison
+ * of the two implementations on each question. With LANGSMITH_TRACING=true both runs are traced.
  *
- *   npm run eval:langchain
- *   npm run eval:langchain -- --report     # re-print the last saved results, no model calls
+ *   docker compose up -d                                   # pgvector with the react_512 collection
+ *   npm run eval:langchain                                 # the golden questions × 2 runs, local models
+ *   npm run eval:langchain -- --provider hosted --judge hosted
+ *   npm run eval:langchain -- --sets golden,retrieval      # also the retrieval queries not in the golden set
+ *   npm run eval:langchain -- --only g01,unanswerable      # ids or categories, saved as .partial
+ *   npm run eval:langchain -- --limit 2 --trials 1         # the first 2 questions: a smoke test
+ *   npm run eval:langchain -- --report                     # re-print the last saved results, no model calls
+ *   npm run eval:langchain -- --report --answers           # … with every answer
+ *   npm run eval:langchain -- --report --brief             # … without the questions
  */
 import { parseArgs } from "node:util";
 import { traceable } from "langsmith/traceable";
@@ -18,35 +30,68 @@ import { buildRagChain, buildRetriever, UsageCollector } from "../../src/langcha
 import { answerQuestion } from "../../src/rag/answer.ts";
 import { createCrossEncoderReranker } from "../../src/rag/reranker.ts";
 import { createRetriever, DEFAULT_RETRIEVAL } from "../../src/rag/retriever.ts";
-import { extractCitations, type Source } from "../../src/rag/sources.ts";
+import type { Source } from "../../src/rag/sources.ts";
 import { PgVectorStore } from "../../src/retrieval/pg-store.ts";
 import { judgeFaithfulness } from "../rag/faithfulness.ts";
-import { recallAtK } from "../retrieval/metrics.ts";
-import { describeProvider, EVAL_CORPUS, loadDataset, median, resultPath, saveResult } from "../shared.ts";
-import { createStatus, loadSaved, paint, progressPrefix } from "../terminal.ts";
-import { printHeader, printReport, printRow, type Report, type Row } from "./report.ts";
+import { describeProvider, EVAL_CORPUS, loadDataset, mapLimit, resultPath, saveResult } from "../shared.ts";
+import { createStatus, loadSaved } from "../terminal.ts";
+import { checkAnswer, mergeQuestionSets, normalizeReport, type Question, type Report, type Row } from "./metrics.ts";
+import { printAnswers, printHeader, printReport, printTestData, rowLine } from "./report.ts";
 
 const { values: args } = parseArgs({
-  options: { only: { type: "string" }, provider: { type: "string", default: env.PROVIDER }, report: { type: "boolean", default: false }, file: { type: "string" } },
+  options: {
+    provider: { type: "string", default: env.PROVIDER },
+    judge: { type: "string", default: env.JUDGE_PROVIDER },
+    trials: { type: "string", default: "2" },
+    concurrency: { type: "string" },
+    sets: { type: "string", default: "golden" },
+    only: { type: "string" },
+    limit: { type: "string" },
+    report: { type: "boolean", default: false },
+    answers: { type: "boolean", default: false },
+    brief: { type: "boolean", default: false },
+    file: { type: "string" },
+  },
 });
+
+/** The shared question set, read as the RAG and retrieval evals keep it (this eval never edits those files). */
+function loadQuestions(sets: string[]): Question[] {
+  const golden = sets.includes("golden")
+    ? loadDataset("rag-golden.json", z.object({ questions: z.array(z.object({ id: z.string(), category: z.string().optional(), question: z.string(), expectedSources: z.array(z.string()), reference: z.string().optional() })) })).questions
+    : [];
+  const retrieval = sets.includes("retrieval")
+    ? loadDataset("retrieval-queries.json", z.object({ queries: z.array(z.object({ id: z.string(), query: z.string(), kind: z.string(), relevant: z.array(z.string()) })) })).queries
+    : [];
+  return mergeQuestionSets(golden, retrieval);
+}
 
 if (args.report) {
   const file = args.file ?? resultPath("langchain/compare.json");
-  const report = loadSaved<Report>(file);
-  printHeader(report, report.results[0]?.rows.length ?? 0);
-  printReport(report, file);
+  const report = normalizeReport(loadSaved(file), loadQuestions(["golden"]));
+  printHeader(report);
+  printReport(report, file, args.brief ? undefined : () => printTestData(report));
+  if (args.answers) printAnswers(report);
   process.exit(0);
 }
-const Golden = z.object({ questions: z.array(z.object({ id: z.string(), question: z.string(), expectedSources: z.array(z.string()) })) });
-const all = loadDataset("rag-golden.json", Golden).questions;
-const questions = args.only ? all.filter((q) => args.only!.split(",").includes(q.id)) : all;
+
+const sets = args.sets.split(",");
+let questions = loadQuestions(sets);
+const wanted = args.only?.split(",");
+if (wanted) questions = questions.filter((q) => wanted.includes(q.id) || wanted.includes(q.category));
+if (args.limit) questions = questions.slice(0, Number(args.limit));
+if (!questions.length) throw new Error("no questions match --only / --limit");
+const partial = Boolean(args.only || args.limit);
 
 const provider = createProvider(args.provider);
-const judge = createJudge();
+const judge = createJudge(args.judge);
 const embedder = createEmbedder();
 const store = new PgVectorStore(env.DATABASE_URL);
 const reranker = createCrossEncoderReranker();
 const K = 5;
+const trials = Number(args.trials);
+// Local models share one GPU, so answers run one at a time and latencies are not inflated by
+// queueing; hosted calls run in parallel (latency then includes some contention for both sides).
+const concurrency = Number(args.concurrency ?? (provider.local ? 1 : 4));
 
 // Hand-written: hybrid search → cross-encoder (single questions, so no conversation context).
 const retrieve = createRetriever({ embedder, store, collection: EVAL_CORPUS.collection, reranker });
@@ -67,59 +112,56 @@ const langChain = async (question: string) => {
   return { answer: r.answer, sources: r.sources as Source[], costUSD: usage.costUSD, llmCalls: usage.calls };
 };
 
-const implementations = { "hand-written": handWritten, langchain: langChain };
-const mean = (xs: number[]) => +(xs.reduce((a, b) => a + b, 0) / Math.max(xs.length, 1)).toFixed(3);
-const results: Report["results"] = [];
-const tracing = process.env.LANGSMITH_TRACING === "true";
-printHeader({ generator: describeProvider(provider), judge: describeProvider(judge), tracing }, questions.length);
-const status = createStatus();
+const implementations = { "hand-written": handWritten, langchain: langChain } as const;
+const names = Object.keys(implementations) as (keyof typeof implementations)[];
+const meta = {
+  version: 2 as const,
+  generator: describeProvider(provider),
+  judge: describeProvider(judge),
+  tracing: process.env.LANGSMITH_TRACING === "true",
+  trials,
+  concurrency,
+  k: K,
+  implementations: names,
+  questions,
+};
+printHeader(meta);
 
-for (const [name, run] of Object.entries(implementations)) {
-  console.log(paint("bold", name));
-  const rows: Row[] = [];
-  for (const [i, q] of questions.entries()) {
-    const prefix = `${progressPrefix(i + 1, questions.length, q.id, 5)}${name} · `;
-    status.set(`${prefix}retrieving and answering…`);
-    const started = performance.now();
-    const r = await run(q.question);
-    const latencyMs = performance.now() - started;
-    const docs = r.sources.map((s) => s.docPath);
-    const citations = extractCitations(r.answer, r.sources);
-    status.set(`${prefix}judging faithfulness…`);
-    const f = await judgeFaithfulness(judge, q.question, r.answer, r.sources, `eval.langchain/${name}/${q.id}/judge`);
-    rows.push({
-      id: q.id,
-      hit: q.expectedSources.some((s) => docs.includes(s)) ? 1 : 0,
-      recall: recallAtK(docs, q.expectedSources, K),
-      faithfulness: f.score,
-      citedExpected: citations.cited.some((s) => q.expectedSources.includes(s.docPath)) ? 1 : 0,
-      invalidCitations: citations.invalid.length,
-      latencyMs,
-      llmCalls: r.llmCalls,
-      costUSD: r.costUSD,
-      unsupported: f.claims.filter((c) => !c.supported).map((c) => c.claim),
-      answer: r.answer,
-    });
-    status.clear();
-    printRow(i + 1, questions.length, name, rows.at(-1)!);
-  }
-  const summary = {
-    hitRate: mean(rows.map((r) => r.hit)),
-    recall: mean(rows.map((r) => r.recall)),
-    faithfulness: mean(rows.flatMap((r) => (r.faithfulness === null ? [] : [r.faithfulness]))),
-    citedExpected: mean(rows.map((r) => r.citedExpected)),
-    invalidCitations: rows.reduce((n, r) => n + r.invalidCitations, 0),
-    medianLatencyMs: Math.round(median(rows.map((r) => r.latencyMs))),
-    llmCallsPerQuestion: mean(rows.map((r) => r.llmCalls)),
-    costUSD: +rows.reduce((n, r) => n + r.costUSD, 0).toFixed(5),
+// Every (run, question, implementation), interleaved so both implementations meet the same load.
+const jobs = Array.from({ length: trials }, (_, t) => questions.flatMap((q) => names.map((name) => ({ trial: t + 1, q, name })))).flat();
+const status = createStatus();
+let done = 0;
+const progress = (detail = "") => status.set(`${done}/${jobs.length} answers${detail ? `  ·  ${detail}` : ""}`);
+progress();
+const rows = await mapLimit(jobs, concurrency, async ({ trial, q, name }): Promise<Row> => {
+  progress(`run ${trial} · ${q.id} · ${name}`);
+  const started = performance.now();
+  const r = await implementations[name](q.question);
+  const latencyMs = performance.now() - started;
+  const f = await judgeFaithfulness(judge, q.question, r.answer, r.sources, `eval.langchain/${name}/${q.id}/${trial}/judge`);
+  const row: Row = {
+    id: q.id,
+    implementation: name,
+    trial,
+    ...checkAnswer(q, r.answer, r.sources, K),
+    faithfulness: f.score,
+    latencyMs,
+    llmCalls: r.llmCalls,
+    costUSD: r.costUSD,
+    sources: r.sources.map((s) => s.docPath),
+    unsupported: f.claims.filter((c) => !c.supported).map((c) => c.claim),
+    answer: r.answer,
   };
-  results.push({ implementation: name, summary, rows });
-  console.log();
-}
+  done++;
+  status.log(rowLine(row, jobs.length, done));
+  progress();
+  return row;
+});
 status.stop();
 await store.close();
 
-const report: Report = { generator: describeProvider(provider), judge: describeProvider(judge), tracing, results };
-const file = saveResult(`langchain/compare${args.only ? ".partial" : ""}.json`, report);
-console.log(`Done in ${status.elapsed()}  ·  hosted spend $${totalSpend().toFixed(4)}`);
-printReport({ ...report, date: new Date().toISOString() }, file);
+const report: Report = { ...meta, hostedSpendUSD: totalSpend(), rows };
+const file = saveResult(`langchain/compare${partial ? ".partial" : ""}.json`, report);
+console.log(`\nDone in ${status.elapsed()}  ·  hosted spend including judge $${totalSpend().toFixed(4)}`);
+printReport({ ...report, date: new Date().toISOString() }, file, args.brief ? undefined : () => printTestData(report));
+if (args.answers) printAnswers(report);

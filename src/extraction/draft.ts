@@ -67,12 +67,13 @@ const noon = (today: string) => parseISO(`${today}T12:00:00`);
  * that has already passed (the model copied when something happened, not what is asked for), so
  * the extractor reports it instead of silently dropping or misusing the date. For a language
  * chrono-node has no parser for, an unreadable phrase may still be a good date, which the model
- * cannot fix by retrying, so it is left unresolved (null) instead.
+ * cannot fix by retrying, so it is left unresolved (null) instead. Models sometimes translate the
+ * phrase ("noch heute" copied as "today"), so English is tried after the message's own language.
  */
 export function resolveDate(text: string | null, today: string, language: string): string | null {
   if (!text) return null;
   const parser = DATE_PARSERS[language];
-  const date = (parser ?? chrono).parseDate(text, noon(today), { forwardDate: true });
+  const date = (parser ?? chrono).parseDate(text, noon(today), { forwardDate: true }) ?? (parser && chrono.en.parseDate(text, noon(today), { forwardDate: true }));
   if (!date && !parser) return null;
   if (!date) throw new DraftError(`requested_date_text: "${text}" is not a date`);
   const iso = isoDate(date);
@@ -84,18 +85,43 @@ export function resolveDate(text: string | null, today: string, language: string
  * Parses an amount as written. The separators decide, not the message language: customers copy
  * amounts in whatever style their bank or shop uses, so "49,90" turns up in English messages too.
  * The last "." or "," is the decimal separator unless exactly three digits follow it and it is the
- * only kind present ("12,500", "12.500" and "7,990" are thousands). Spaces and apostrophes are
- * always grouping ("1 249,50", "1'000"). Signs are dropped: an amount is a magnitude.
+ * only kind present ("12,500", "12.500" and "7,990" are thousands). Currencies with three minor
+ * digits (KWD, BHD, OMR…) are the exception: pass `fractionDigits` 3 and "12.750" is 12.75.
+ * Spaces and apostrophes are always grouping ("1 249,50", "1'000"). Signs are dropped: an amount
+ * is a magnitude.
  */
-export function parseAmount(text: string): number | null {
+export function parseAmount(text: string, fractionDigits = 2): number | null {
   const s = text.replace(/[^\d.,]/g, "");
   if (!/\d/.test(s)) return null;
   const last = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
   const other = s[last] === "." ? "," : ".";
-  const isDecimal = last >= 0 && (s.length - last - 1 !== 3 || s.slice(0, last).includes(other));
+  const isDecimal = last >= 0 && (s.length - last - 1 !== 3 || fractionDigits === 3 || s.slice(0, last).includes(other));
   const digits = isDecimal ? `${s.slice(0, last).replace(/[.,]/g, "")}.${s.slice(last + 1)}` : s.replace(/[.,]/g, "");
   const value = Number(digits);
   return Number.isFinite(value) ? value : null;
+}
+
+const ISO_CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
+
+/** Minor-unit digits of an ISO 4217 currency: 2 for EUR, 0 for JPY, 3 for KWD. */
+const fractionDigitsOf = (currency: string) => new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions().maximumFractionDigits ?? 2;
+
+/** Symbols that name exactly one currency. "$", "¥" and "kr" are shared by several, so they are not checked. */
+const SYMBOLS: Record<string, string> = { "€": "EUR", "£": "GBP", "₹": "INR", "֏": "AMD", "₽": "RUB", "₩": "KRW", "₺": "TRY", "₴": "UAH", "₪": "ILS", "₫": "VND", "₦": "NGN" };
+
+/**
+ * Checks the model's currency: it must be an ISO 4217 code, and when the message uses exactly one
+ * unambiguous symbol and writes no currency code, it must be that symbol's currency ("€" is EUR).
+ */
+export function checkCurrency(currency: string, message?: string): void {
+  if (!ISO_CURRENCIES.has(currency)) throw new DraftError(`refund_amount.currency: "${currency}" is not an ISO 4217 currency code`);
+  if (!message) return;
+  const symbols = new Set(Object.keys(SYMBOLS).filter((s) => message.includes(s)).map((s) => SYMBOLS[s]!));
+  const writesCode = [...ISO_CURRENCIES].some((code) => new RegExp(`\\b${code}\\b`).test(message));
+  const [only] = symbols;
+  if (symbols.size === 1 && !writesCode && only !== currency) {
+    throw new DraftError(`refund_amount.currency: the message writes the amount in ${only}, not ${currency}`);
+  }
 }
 
 /** Urgency policy: today to the day after tomorrow, a safety risk or the customer's own "urgent" is high. */
@@ -110,21 +136,27 @@ export function urgencyOf(draft: TicketDraft, requestedDate: string | null, toda
  * left to refund, which means the model copied an amount that does not include the shipping.
  */
 export function refundValue(refund: NonNullable<TicketDraft["refund_amount"]>): number {
-  const amount = parseAmount(refund.amount);
-  const shipping = refund.shipping ? parseAmount(refund.shipping) : 0;
+  const digits = fractionDigitsOf(refund.currency);
+  const amount = parseAmount(refund.amount, digits);
+  const shipping = refund.shipping ? parseAmount(refund.shipping, digits) : 0;
   if (amount == null) throw new DraftError(`refund_amount.amount: "${refund.amount}" is not a number`);
   if (shipping == null) throw new DraftError(`refund_amount.shipping: "${refund.shipping}" is not a number`);
-  // Rounded to cents so 350.10 - 20.05 is 330.05, not 330.04999…
-  const value = Math.round((amount - shipping) * 100) / 100;
+  // Rounded to the currency's minor unit so 350.10 - 20.05 is 330.05, not 330.04999…
+  const value = Math.round((amount - shipping) * 10 ** digits) / 10 ** digits;
   if (value <= 0) {
     throw new DraftError(`refund_amount: "${refund.amount}" minus shipping "${refund.shipping}" leaves nothing to refund; set shipping only when the amount includes it`);
   }
   return value;
 }
 
-/** Turns a validated draft into a ticket. Throws a ZodError if the result breaks the Ticket contract. */
-export function toTicket(draft: TicketDraft, today: string): Ticket {
+/**
+ * Turns a validated draft into a ticket. With the original `message`, the currency is also checked
+ * against the symbol the customer wrote. Throws a DraftError for a value the model can correct and
+ * a ZodError if the result breaks the Ticket contract.
+ */
+export function toTicket(draft: TicketDraft, today: string, message?: string): Ticket {
   const requested_date = resolveDate(draft.requested_date_text, today, draft.language);
+  if (draft.refund_amount) checkCurrency(draft.refund_amount.currency, message);
   return Ticket.parse({
     intent: draft.intent,
     order_id: draft.order_id,

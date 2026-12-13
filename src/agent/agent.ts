@@ -29,6 +29,12 @@ export const STEP_LIMIT_ANSWER = "Sorry, I couldn't finish looking that up. Plea
 const STEP_LIMIT_NOTE =
   "The tool-call limit has been reached. Answer the user's question now, using only the tool results above. For any part those results do not cover, say plainly that you could not look it up.";
 
+/**
+ * Sent when the model answered the step-limit note with no text, typically because it tried to call
+ * a tool anyway. Small models do this under tool_choice "none"; one plain reminder usually fixes it.
+ */
+const TEXT_ONLY_NOTE = "Tools are switched off and any tool call is ignored. Reply to the user in plain text now, from the tool results above.";
+
 /** A rejected answer goes back to the model this many times, separately from the tool steps. */
 const ANSWER_RETRIES = 1;
 
@@ -136,6 +142,7 @@ async function agentLoop(provider: Provider, userMessage: string, options: Agent
   let steps = 0;
   let toolSteps = 0;
   let retries = 0;
+  let emptyRetried = false;
   let verification = null as AgentResult["verification"];
   let firstAnswer: string | null = null;
 
@@ -172,11 +179,11 @@ async function agentLoop(provider: Provider, userMessage: string, options: Agent
     // A text answer. Calls made after tools were switched off are dropped: they would have no output.
     input.push(...(r.response.output.filter((item) => item.type !== "function_call") as ResponseInputItem[]));
     const stopReason = toolsAllowed ? "answer" : "max_steps";
-    firstAnswer ??= r.text;
+    if (r.text.trim()) firstAnswer ??= r.text;
     const done = (answer: string, reason: AgentResult["stopReason"], blockedReason: string | null = null): AgentResult => ({
       answer,
       modelAnswer: r.text,
-      firstAnswer: firstAnswer!,
+      firstAnswer: firstAnswer ?? r.text,
       blockedReason,
       verification,
       stopReason: reason,
@@ -186,7 +193,14 @@ async function agentLoop(provider: Provider, userMessage: string, options: Agent
       costUSD,
       latencyMs,
     });
-    if (!r.text.trim()) return done(STEP_LIMIT_ANSWER, stopReason);
+    if (!r.text.trim()) {
+      if (!toolsAllowed && !emptyRetried) {
+        emptyRetried = true;
+        input.push({ role: "developer", content: TEXT_ONLY_NOTE });
+        continue;
+      }
+      return done(STEP_LIMIT_ANSWER, stopReason);
+    }
 
     // Both checks share one retry: the rejected answer goes back once with the reason.
     const blockedReason = outputPolicy ? checkOutput(r.text, outputPolicy) : null;

@@ -22,6 +22,8 @@ export interface Summary {
   otherErrors?: number;
   wrongValues: number;
   fieldAccuracy: number;
+  /** Wrong values per field among valid tickets; absent from results saved before it existed. */
+  fieldErrors?: Record<string, number>;
   repaired: number;
   medianLatencyMs: number;
   costUSD: number;
@@ -65,7 +67,7 @@ const ORDER: Record<string, { adds: string; retired?: boolean }> = {
   fenced: { adds: "message fenced in <message> tags as untrusted" },
   grounded: { adds: "today's date + fenced message", retired: true },
   rules: { adds: "per-field decision rules" },
-  examples: { adds: "5 worked examples as prior turns" },
+  examples: { adds: "worked examples as prior turns" },
   reminder: { adds: "core rule repeated after the message" },
   calendar: { adds: "a 14-day lookup calendar", retired: true },
   production: { adds: "a random delimiter per request" },
@@ -84,7 +86,7 @@ export function printHeader(provider: string, variant: string, mode: string, rea
 
 /** One line for a message, used for repeat runs where only failures get the full view. */
 export function printItem(i: number, n: number, id: string, pass: boolean, reason: string, latencyMs: number) {
-  console.log(`${progressPrefix(i, n, id, 26)}${mark(pass)} ${pass ? paint("dim", formatMs(latencyMs)) : paint("red", reason)}`);
+  console.log(`${progressPrefix(i, n, id, 30)} ${mark(pass)} ${pass ? paint("dim", formatMs(latencyMs)) : paint("red", reason)}`);
 }
 
 /** Fields read straight from invalid or older-format output, so a failed message still shows what came back. */
@@ -231,6 +233,49 @@ export function printAblation(rows: ReturnType<typeof loadAblation>, dir: string
   }
 }
 
+/**
+ * Per-field results of one saved run set: how many valid tickets got each field wrong, per run.
+ * Overall field accuracy hides which field slipped; this shows it.
+ */
+export function printFields(saved: Saved) {
+  const runs = saved.runs.map((r) => r.summary).filter((s) => s.fieldErrors);
+  if (!runs.length) return;
+  console.log();
+  console.log(paint("bold", "Per field") + paint("dim", `  ·  ${saved.variant} prompt, reasoning ${saved.reasoningEffort ?? "?"}: wrong values among valid tickets, per run`));
+  console.log();
+  const fields = Object.keys(runs[0]!.fieldErrors!);
+  printTable(
+    [{ head: "Field" }, { head: runs.length > 1 ? "Wrong per run" : "Wrong", align: "r" }, { head: "Accuracy", align: "r" }],
+    fields.map((f) => {
+      const wrong = runs.map((s) => s.fieldErrors![f] ?? 0);
+      const accuracy = 1 - sum(wrong) / sum(runs.map((s) => s.valid || 1));
+      return [f, [wrong.join(", "), sum(wrong) ? "red" : "green"], [accuracy.toFixed(3), accuracy === 1 ? "green" : accuracy >= 0.95 ? "yellow" : "red"]];
+    }),
+  );
+}
+
+/**
+ * The regression gate: mean pass rate and mean field accuracy over the runs, against thresholds.
+ * Prints one line per check and returns whether all passed.
+ */
+export function checkGate(variant: string, runs: Pick<Summary, "pass" | "total" | "fieldAccuracy">[], gate: { pass?: number; fieldAccuracy?: number }): boolean {
+  const meanPass = sum(runs.map((s) => s.pass / s.total)) / runs.length;
+  const meanAccuracy = sum(runs.map((s) => s.fieldAccuracy)) / runs.length;
+  const checks: [string, number, number | undefined][] = [
+    ["pass rate", meanPass, gate.pass],
+    ["field accuracy", meanAccuracy, gate.fieldAccuracy],
+  ];
+  console.log();
+  let ok = true;
+  for (const [name, value, min] of checks) {
+    if (min === undefined) continue;
+    const pass = value >= min;
+    ok &&= pass;
+    console.log(`  ${pass ? paint("green", "✓ gate") : paint("red", "✗ gate")}  ${variant} ${name} ${value.toFixed(3)} ${pass ? "≥" : "<"} ${min}${paint("dim", `  (mean of ${runs.length} run${runs.length === 1 ? "" : "s"})`)}`);
+  }
+  return ok;
+}
+
 /** The production run to headline: best mean pass rate, then the most runs. */
 export function bestProduction(rows: ReturnType<typeof loadAblation>) {
   const meanPass = (r: (typeof rows)[number]) => sum(r.saved.runs.map((x) => x.summary.pass)) / r.saved.runs.length;
@@ -245,9 +290,11 @@ export function printReport(rows: ReturnType<typeof loadAblation>, file: string 
   if (best) {
     const runs = best.saved.runs.map((x) => x.summary);
     const perfect = runs.every((s) => s.pass === s.total);
+    const passes = runs.map((s) => s.pass);
+    const spread = runs.length > 1 ? ` · mean ${(sum(passes) / runs.length).toFixed(1)}, range ${Math.min(...passes)}–${Math.max(...passes)}` : "";
     lines.push([
       "Production",
-      `${paint(perfect ? "green" : "yellow", runs.map((s) => `${s.pass}/${s.total}`).join(", "))}${paint("dim", `  ·  reasoning ${best.reasoning} · ${runs.length} run${runs.length === 1 ? "" : "s"}`)}`,
+      `${paint(perfect ? "green" : "yellow", runs.map((s) => `${s.pass}/${s.total}`).join(", "))}${paint("dim", `  ·  reasoning ${best.reasoning} · ${runs.length} run${runs.length === 1 ? "" : "s"}${spread}`)}`,
     ]);
     lines.push(["Latency", `median ${formatMs(median(runs.map((s) => s.medianLatencyMs)))} per message`]);
     const cost = median(runs.map((s) => s.costUSD));

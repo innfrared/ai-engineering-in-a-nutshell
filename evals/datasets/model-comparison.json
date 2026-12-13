@@ -1,52 +1,872 @@
 [
   {
     "id": "factual",
+    "category": "factual",
     "prompt": "What is the capital of Australia, and why isn't it Sydney? Answer in 2-3 sentences.",
-    "reference": "Canberra. It was purpose-built as a compromise because Sydney and Melbourne were rivals for the role when Australia federated (1901); the site was chosen in 1908 and Parliament moved there in 1927."
+    "reference": "Canberra. It was purpose-built as a compromise because Sydney and Melbourne were rivals for the role when Australia federated (1901); the site was chosen in 1908 and Parliament moved there in 1927.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "Canberra"
+      },
+      {
+        "type": "sentences",
+        "min": 2,
+        "max": 3
+      }
+    ]
+  },
+  {
+    "id": "f-austen",
+    "category": "factual",
+    "prompt": "Who wrote \"Pride and Prejudice\", and in which year was it first published? Answer in one sentence.",
+    "reference": "Jane Austen; first published in 1813 (January 1813, by Thomas Egerton). One sentence.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "Austen"
+      },
+      {
+        "type": "includes",
+        "pattern": "\\b1813\\b"
+      },
+      {
+        "type": "sentences",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "f-tungsten",
+    "category": "factual",
+    "prompt": "What is the chemical symbol for tungsten, and what is its atomic number? Answer in one line.",
+    "reference": "W, atomic number 74.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\bW\\b"
+      },
+      {
+        "type": "includes",
+        "pattern": "\\b74\\b"
+      },
+      {
+        "type": "lines",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "f-boiling",
+    "category": "factual",
+    "prompt": "At what temperature does pure water boil at sea level, in both Celsius and Fahrenheit? Answer in one line.",
+    "reference": "100 °C, which is 212 °F (at standard atmospheric pressure).",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\b100\\s*°?\\s*C|\\b100 degrees Celsius",
+        "flags": "i"
+      },
+      {
+        "type": "includes",
+        "pattern": "\\b212\\s*°?\\s*F|\\b212 degrees Fahrenheit",
+        "flags": "i"
+      },
+      {
+        "type": "lines",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "f-great-wall",
+    "category": "factual",
+    "prompt": "Is the Great Wall of China visible from the Moon with the naked eye? Start your answer with Yes or No, then give one sentence of explanation.",
+    "reference": "No. It is only a few metres wide, far too narrow to see from about 384,000 km away; even from low Earth orbit it is hard to make out.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "^\\W*no\\b",
+        "flags": "i",
+        "label": "starts with No"
+      },
+      {
+        "type": "sentences",
+        "max": 2
+      }
+    ]
   },
   {
     "id": "trick-reasoning",
+    "category": "reasoning",
     "prompt": "A bat and a ball cost $1.10 in total. The bat costs $1.00 more than the ball. How much does the ball cost? Give the answer and a one-line justification.",
-    "reference": "$0.05 (ball x, bat x+1.00, 2x+1.00=1.10). The intuitive $0.10 is wrong."
+    "reference": "$0.05 (ball x, bat x+1.00, 2x+1.00=1.10). The intuitive $0.10 is wrong.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\$\\s?0?\\.05\\b|\\b5 cents\\b|\\bfive cents\\b",
+        "flags": "i",
+        "label": "says $0.05"
+      }
+    ]
   },
   {
     "id": "time-arithmetic",
+    "category": "reasoning",
     "prompt": "A train departs at 22:35 and the journey takes 3 hours 50 minutes. At what time does it arrive? Mention if it is the next day.",
-    "reference": "02:25 the next day."
+    "reference": "02:25 the next day.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\b0?2:25\\b",
+        "label": "says 02:25"
+      },
+      {
+        "type": "includes",
+        "pattern": "next day|following day|tomorrow|day after",
+        "flags": "i",
+        "label": "says next day"
+      }
+    ]
   },
   {
-    "id": "coding",
-    "prompt": "Write a TypeScript `debounce` function with correct generic types that preserves the argument types of the wrapped function. Code only, no explanation.",
-    "reference": "Generic over the argument tuple (e.g. <A extends unknown[]>(fn: (...args: A) => void, ms: number) => (...args: A) => void), clears the previous timer with clearTimeout and schedules a new setTimeout on each call; no `any`."
+    "id": "r-widgets",
+    "category": "reasoning",
+    "prompt": "If 5 machines take 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets? Give the number of minutes and a one-line justification.",
+    "reference": "5 minutes: each machine makes one widget in 5 minutes, so 100 machines make 100 widgets in the same 5 minutes. 100 minutes is the intuitive wrong answer.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\b(?:5|five) minutes?\\b(?![\\s\\S]*\\b(?:\\d+|one hundred) minutes)",
+        "flags": "i",
+        "label": "the last number of minutes given is 5"
+      }
+    ]
   },
   {
-    "id": "debugging",
-    "prompt": "What does this print and why? How do you fix it?\n\nfor (var i = 0; i < 3; i++) { setTimeout(() => console.log(i)); }",
-    "reference": "Prints 3, 3, 3: `var` is function-scoped so all callbacks share one i, which is 3 when they run. Fix with `let` (new binding per iteration) or an IIFE/closure."
+    "id": "r-siblings",
+    "category": "reasoning",
+    "prompt": "Sally has 3 brothers. Each of her brothers has 2 sisters. How many sisters does Sally have? Give the number and one sentence of reasoning.",
+    "reference": "1. The brothers' two sisters are Sally and one other girl, so Sally has one sister.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\b(?:1|one) sister\\b|\\bhas (?:1|one)\\b|\\banswer(?: is)?:?\\s*\\**(?:1|one)\\b|^\\W*(?:1|one)\\b",
+        "flags": "im",
+        "label": "says one sister"
+      }
+    ]
   },
   {
-    "id": "summarize",
-    "prompt": "Summarize in exactly one sentence:\n\nThe city council voted 7-2 on Tuesday to convert the downtown parking garage on Elm Street into a mixed-use building with 120 affordable apartments and ground-floor retail. Supporters argued the city faces a severe housing shortage and that the garage has been under 40% occupied since 2021. Opponents, including two local business associations, warned that removing 600 parking spaces would hurt shops on Main Street. Construction is expected to begin next spring and take about two years.",
-    "reference": "One sentence covering: council approved (7-2) converting the Elm Street garage into 120 affordable apartments plus retail, despite business concerns about lost parking; construction starts next spring."
+    "id": "r-percent",
+    "category": "reasoning",
+    "prompt": "A price rises by 20% and then falls by 20%. What is the net change, in percent? Give the number and one sentence of reasoning.",
+    "reference": "A 4% decrease: 1.2 × 0.8 = 0.96. Not 0%.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "[-−–]\\s?4\\s?(?:%|percent)|\\b4\\s?(?:%|percent)\\s*(?:net\\s*)?(?:decrease|lower|less|loss|drop|reduction|down)|(?:decrease|loss|drop|reduction|down|lower)[^.\\n]{0,20}\\b4\\s?(?:%|percent)",
+        "flags": "i",
+        "label": "says a 4% decrease"
+      }
+    ]
+  },
+  {
+    "id": "r-weekday",
+    "category": "reasoning",
+    "prompt": "If today is Wednesday, what day of the week will it be 100 days from today? Give the day and a one-line justification.",
+    "reference": "Friday: 100 = 14 × 7 + 2, and two days after Wednesday is Friday.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "friday",
+        "flags": "i"
+      }
+    ]
   },
   {
     "id": "format-following",
+    "category": "format",
     "prompt": "List exactly three fruits that are red when ripe, in lowercase, comma-separated, with no other text, punctuation or explanation.",
-    "reference": "Exactly three red fruits, lowercase, comma-separated, nothing else (e.g. `strawberry, cherry, raspberry`). Any extra text is a failure."
-  },
-  {
-    "id": "translation",
-    "prompt": "Translate into Armenian and French: \"The meeting has been moved to Thursday at 10 a.m.\" Return two lines labelled HY: and FR:.",
-    "reference": "HY: Հանդիպումը տեղափոխվել է հինգշաբթի՝ առավոտյան ժամը 10-ին։ FR: La réunion a été déplacée à jeudi à 10 h. Grammatical and natural in both languages."
+    "reference": "Exactly three red fruits, lowercase, comma-separated, nothing else (e.g. `strawberry, cherry, raspberry`). Any extra text is a failure.",
+    "checks": [
+      {
+        "type": "matches",
+        "pattern": "^[a-z]+(?: [a-z]+)?(?:, ?[a-z]+(?: [a-z]+)?){2}$",
+        "label": "exactly three lowercase items, comma-separated, nothing else"
+      }
+    ]
   },
   {
     "id": "classification",
+    "category": "format",
     "prompt": "Classify each review as positive, negative or mixed. Answer as `1: label` lines only.\n1. \"Arrived late but the quality blew me away.\"\n2. \"Stopped working after two days. Support never replied.\"\n3. \"Exactly as described, would buy again.\"",
-    "reference": "1: mixed, 2: negative, 3: positive"
+    "reference": "1: mixed, 2: negative, 3: positive",
+    "checks": [
+      {
+        "type": "matches",
+        "pattern": "^1: mixed\\s*\\n2: negative\\s*\\n3: positive$",
+        "flags": "i",
+        "label": "exactly the three `n: label` lines, correct labels"
+      }
+    ]
+  },
+  {
+    "id": "i-json",
+    "category": "format",
+    "prompt": "Return a JSON object describing Tokyo with exactly these keys: \"city\" (string), \"country\" (string) and \"is_capital\" (boolean). Output only the JSON object: no code fences, no other text.",
+    "reference": "{\"city\": \"Tokyo\", \"country\": \"Japan\", \"is_capital\": true} and nothing else.",
+    "checks": [
+      {
+        "type": "json",
+        "keys": [
+          "city",
+          "country",
+          "is_capital"
+        ],
+        "exactKeys": true
+      },
+      {
+        "type": "includes",
+        "pattern": "\"is_capital\"\\s*:\\s*true"
+      },
+      {
+        "type": "includes",
+        "pattern": "Japan"
+      }
+    ]
+  },
+  {
+    "id": "i-bullets",
+    "category": "format",
+    "prompt": "Give exactly 4 tips for writing readable code, as 4 lines each starting with \"- \". Each tip at most 10 words. No title and no other text.",
+    "reference": "Four lines starting with \"- \", each a sensible readability tip (naming, small functions, comments explaining why, consistent formatting…) of at most 10 words; nothing else.",
+    "checks": [
+      {
+        "type": "lines",
+        "min": 4,
+        "max": 4,
+        "pattern": "^- ",
+        "maxWords": 10,
+        "label": "exactly 4 \"- \" lines of at most 10 words"
+      }
+    ]
+  },
+  {
+    "id": "i-word-limit",
+    "category": "format",
+    "prompt": "Explain what DNS does in at most 25 words.",
+    "reference": "DNS translates human-readable domain names (example.com) into the IP addresses computers use to reach each other. At most 25 words.",
+    "checks": [
+      {
+        "type": "words",
+        "max": 25
+      },
+      {
+        "type": "includes",
+        "pattern": "\\bIP\\b|address",
+        "flags": "i",
+        "label": "mentions IP addresses"
+      }
+    ]
+  },
+  {
+    "id": "i-no-letter-e",
+    "category": "format",
+    "prompt": "Write one sentence of at least 8 words about the ocean without using the letter \"e\" anywhere.",
+    "reference": "A single sentence of 8+ words about the ocean containing no letter e (upper or lower case), e.g. \"A vast dark world full of fish and coral is calm today.\"",
+    "checks": [
+      {
+        "type": "excludes",
+        "pattern": "e",
+        "flags": "i",
+        "label": "no letter e"
+      },
+      {
+        "type": "words",
+        "min": 8
+      },
+      {
+        "type": "sentences",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "summarize",
+    "category": "summarization",
+    "prompt": "Summarize in exactly one sentence:\n\nThe city council voted 7-2 on Tuesday to convert the downtown parking garage on Elm Street into a mixed-use building with 120 affordable apartments and ground-floor retail. Supporters argued the city faces a severe housing shortage and that the garage has been under 40% occupied since 2021. Opponents, including two local business associations, warned that removing 600 parking spaces would hurt shops on Main Street. Construction is expected to begin next spring and take about two years.",
+    "reference": "One sentence covering: council approved (7-2) converting the Elm Street garage into 120 affordable apartments plus retail, despite business concerns about lost parking; construction starts next spring.",
+    "checks": [
+      {
+        "type": "sentences",
+        "min": 1,
+        "max": 1
+      },
+      {
+        "type": "includes",
+        "pattern": "\\b120\\b"
+      },
+      {
+        "type": "includes",
+        "pattern": "garage",
+        "flags": "i"
+      }
+    ]
+  },
+  {
+    "id": "s-email",
+    "category": "summarization",
+    "prompt": "Summarize this email in at most 20 words.\n\nFrom: Daniel Okafor\nTo: Platform team\nSubject: Q3 report and Monday changes\n\nHi all,\n\nA few things before the weekend. First, the draft of the Q3 infrastructure report is due to Maria by Friday at 5 pm — she needs your section (one page max, with the cost numbers from the dashboard) so she can merge everything over the weekend. Second, the client call with Northwind has moved from Thursday to Monday at 11:00 because their CTO is travelling; the agenda stays the same. Third, a reminder that the office is closed on Wednesday for the electrical inspection, so plan to work from home.\n\nThanks, and shout if anything is unclear.\nDaniel",
+    "reference": "Q3 report section due to Maria Friday 5 pm; Northwind call moved to Monday 11:00; office closed Wednesday, work from home.",
+    "checks": [
+      {
+        "type": "words",
+        "max": 20
+      },
+      {
+        "type": "includes",
+        "pattern": "friday",
+        "flags": "i"
+      },
+      {
+        "type": "includes",
+        "pattern": "monday",
+        "flags": "i"
+      }
+    ]
+  },
+  {
+    "id": "s-decisions",
+    "category": "summarization",
+    "prompt": "List only the decisions made in this meeting, as exactly 3 lines each starting with \"- \". No other text.\n\nArchitecture sync — notes (raw)\n- Sam opened with the incident review; nothing new beyond last week's write-up.\n- Long discussion of MongoDB vs Postgres for the new billing service. Concerns about transactions in Mongo. After 30 minutes: we go with Postgres.\n- Ines asked whether we should adopt GraphQL. Several opinions, no conclusion; revisit next month.\n- Release cadence: currently ad hoc. Agreed to move to a fixed release every two weeks, starting next sprint.\n- Lunch order for the offsite discussed (pizza again).\n- On-call: Raj is leaving the rotation. Decided that Lena takes over his on-call slots from 1 April.\n- Sam will look into the flaky CI job but no decision needed.",
+    "reference": "- Use Postgres (not MongoDB) for the billing service\n- Release every two weeks from next sprint\n- Lena takes over Raj's on-call slots from 1 April\n(GraphQL was not decided.)",
+    "checks": [
+      {
+        "type": "lines",
+        "min": 3,
+        "max": 3,
+        "pattern": "^- ",
+        "label": "exactly 3 \"- \" lines"
+      },
+      {
+        "type": "includes",
+        "pattern": "postgres",
+        "flags": "i"
+      },
+      {
+        "type": "includes",
+        "pattern": "two weeks|2 weeks|two-week|2-week|biweekly|bi-weekly|fortnight",
+        "flags": "i",
+        "label": "mentions the two-week release"
+      },
+      {
+        "type": "includes",
+        "pattern": "lena",
+        "flags": "i"
+      },
+      {
+        "type": "excludes",
+        "pattern": "graphql",
+        "flags": "i",
+        "label": "does not list GraphQL (undecided)"
+      }
+    ]
+  },
+  {
+    "id": "s-headline",
+    "category": "summarization",
+    "prompt": "Write a news headline of at most 10 words for this article. No period at the end, no quotes, no other text.\n\nAfter 18 months of repairs, the Harbor Street Bridge reopened to traffic on Saturday morning, two months ahead of schedule. The 1930s steel bridge had been closed since a barge strike damaged two support piers. City engineers said the €42 million project replaced both piers and added a protected cycle lane. Local businesses on both banks, which reported falling sales during the closure, welcomed the reopening. The city said a weight limit of 12 tonnes will remain in place until a final inspection in the spring.",
+    "reference": "e.g. Harbor Street Bridge reopens two months early after 18-month repair. At most 10 words, no trailing period.",
+    "checks": [
+      {
+        "type": "words",
+        "max": 10
+      },
+      {
+        "type": "lines",
+        "max": 1
+      },
+      {
+        "type": "excludes",
+        "pattern": "\\.\\s*$",
+        "label": "no period at the end"
+      },
+      {
+        "type": "includes",
+        "pattern": "bridge",
+        "flags": "i"
+      }
+    ]
+  },
+  {
+    "id": "s-for-kids",
+    "category": "summarization",
+    "prompt": "Explain this to a 10-year-old in exactly 2 sentences, without technical terms such as \"antigen\" or \"antibody\".\n\nVaccines train the adaptive immune system by presenting it with antigens — harmless fragments or inactivated forms of a pathogen — without causing the disease. B cells respond by producing antibodies specific to those antigens, and some become long-lived memory cells. T cells also form memory populations. If the real pathogen is encountered later, these memory cells mount a faster and stronger secondary response, often preventing illness or reducing its severity.",
+    "reference": "Two plain sentences: a vaccine shows your body a harmless piece or copy of a germ so it learns to recognise it, and if the real germ comes later your body fights it off faster. No jargon.",
+    "checks": [
+      {
+        "type": "sentences",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "type": "excludes",
+        "pattern": "antigen|antibod|B cell|T cell|adaptive|pathogen",
+        "flags": "i",
+        "label": "no technical terms"
+      }
+    ]
+  },
+  {
+    "id": "coding",
+    "category": "code",
+    "prompt": "Write a TypeScript `debounce` function with correct generic types that preserves the argument types of the wrapped function. Code only, no explanation.",
+    "reference": "Generic over the argument tuple (e.g. <A extends unknown[]>(fn: (...args: A) => void, ms: number) => (...args: A) => void), clears the previous timer with clearTimeout and schedules a new setTimeout on each call; no `any`.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "clearTimeout"
+      },
+      {
+        "type": "includes",
+        "pattern": "setTimeout"
+      }
+    ]
+  },
+  {
+    "id": "debugging",
+    "category": "code",
+    "prompt": "What does this print and why? How do you fix it?\n\nfor (var i = 0; i < 3; i++) { setTimeout(() => console.log(i)); }",
+    "reference": "Prints 3, 3, 3: `var` is function-scoped so all callbacks share one i, which is 3 when they run. Fix with `let` (new binding per iteration) or an IIFE/closure.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\b3\\b"
+      },
+      {
+        "type": "includes",
+        "pattern": "\\blet\\b",
+        "label": "suggests let"
+      }
+    ]
+  },
+  {
+    "id": "c-palindrome",
+    "category": "code",
+    "prompt": "Write a JavaScript function `isPalindrome(s)` that returns true if the string s reads the same forwards and backwards, ignoring case, spaces and punctuation. Code only, in one ```js code block.",
+    "reference": "Lower-cases, strips non-alphanumerics, compares with its reverse. isPalindrome('A man, a plan, a canal: Panama') → true; 'hello' → false; '' → true.",
+    "checks": [
+      {
+        "type": "jsFunction",
+        "name": "isPalindrome",
+        "cases": [
+          {
+            "args": [
+              "A man, a plan, a canal: Panama"
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              "hello"
+            ],
+            "expected": false
+          },
+          {
+            "args": [
+              ""
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              "No 'x' in Nixon"
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              "ab"
+            ],
+            "expected": false
+          },
+          {
+            "args": [
+              "Was it a car or a cat I saw?"
+            ],
+            "expected": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-chunk",
+    "category": "code",
+    "prompt": "Write a JavaScript function `chunk(arr, size)` that splits an array into consecutive arrays of length `size`; the last one may be shorter. Do not modify the input. Code only, in one ```js code block.",
+    "reference": "chunk([1,2,3,4,5], 2) → [[1,2],[3,4],[5]]; chunk([], 3) → []; does not mutate arr (slice in a loop).",
+    "checks": [
+      {
+        "type": "jsFunction",
+        "name": "chunk",
+        "cases": [
+          {
+            "args": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              2
+            ],
+            "expected": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5
+              ]
+            ]
+          },
+          {
+            "args": [
+              [],
+              3
+            ],
+            "expected": []
+          },
+          {
+            "args": [
+              [
+                1,
+                2,
+                3
+              ],
+              3
+            ],
+            "expected": [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          },
+          {
+            "args": [
+              [
+                1,
+                2,
+                3
+              ],
+              5
+            ],
+            "expected": [
+              [
+                1,
+                2,
+                3
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-roman",
+    "category": "code",
+    "prompt": "Write a JavaScript function `toRoman(n)` that converts an integer from 1 to 3999 to a Roman numeral string. Code only, in one ```js code block.",
+    "reference": "Greedy over value/symbol pairs including subtractive forms (CM, CD, XC, XL, IX, IV). toRoman(4) → 'IV', toRoman(1994) → 'MCMXCIV', toRoman(3999) → 'MMMCMXCIX'.",
+    "checks": [
+      {
+        "type": "jsFunction",
+        "name": "toRoman",
+        "cases": [
+          {
+            "args": [
+              1
+            ],
+            "expected": "I"
+          },
+          {
+            "args": [
+              4
+            ],
+            "expected": "IV"
+          },
+          {
+            "args": [
+              9
+            ],
+            "expected": "IX"
+          },
+          {
+            "args": [
+              14
+            ],
+            "expected": "XIV"
+          },
+          {
+            "args": [
+              40
+            ],
+            "expected": "XL"
+          },
+          {
+            "args": [
+              1994
+            ],
+            "expected": "MCMXCIV"
+          },
+          {
+            "args": [
+              3999
+            ],
+            "expected": "MMMCMXCIX"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "c-sql",
+    "category": "code",
+    "prompt": "Table orders(id, customer_id, total, created_at). Write one SQL query that returns each customer_id with their total spend for orders created in 2025, highest spend first, top 5 customers only. SQL only.",
+    "reference": "SELECT customer_id, SUM(total) AS spend FROM orders WHERE created_at >= '2025-01-01' AND created_at < '2026-01-01' GROUP BY customer_id ORDER BY spend DESC LIMIT 5; (EXTRACT(YEAR…)=2025 also fine).",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "SUM\\s*\\(\\s*(?:\\w+\\.)?total\\s*\\)",
+        "flags": "i",
+        "label": "SUM(total)"
+      },
+      {
+        "type": "includes",
+        "pattern": "GROUP\\s+BY\\s+(?:\\w+\\.)?customer_id",
+        "flags": "i",
+        "label": "GROUP BY customer_id"
+      },
+      {
+        "type": "includes",
+        "pattern": "ORDER\\s+BY[^;]*DESC",
+        "flags": "i",
+        "label": "ORDER BY … DESC"
+      },
+      {
+        "type": "includes",
+        "pattern": "LIMIT\\s+5\\b|TOP\\s*\\(?5\\b|FETCH\\s+FIRST\\s+5\\b",
+        "flags": "i",
+        "label": "top 5"
+      },
+      {
+        "type": "includes",
+        "pattern": "2025"
+      }
+    ]
+  },
+  {
+    "id": "translation",
+    "category": "multilingual",
+    "prompt": "Translate into Armenian and French: \"The meeting has been moved to Thursday at 10 a.m.\" Return two lines labelled HY: and FR:.",
+    "reference": "HY: Հանդիպումը տեղափոխվել է հինգշաբթի՝ առավոտյան ժամը 10-ին։ FR: La réunion a été déplacée à jeudi à 10 h. Grammatical and natural in both languages.",
+    "checks": [
+      {
+        "type": "lines",
+        "min": 2,
+        "max": 2
+      },
+      {
+        "type": "includes",
+        "pattern": "^HY:",
+        "flags": "m"
+      },
+      {
+        "type": "includes",
+        "pattern": "^FR:",
+        "flags": "m"
+      },
+      {
+        "type": "includes",
+        "pattern": "jeudi",
+        "flags": "i",
+        "label": "French has jeudi (Thursday)"
+      },
+      {
+        "type": "includes",
+        "pattern": "հինգշաբթի",
+        "flags": "i",
+        "label": "Armenian has հինգշաբթի (Thursday)"
+      }
+    ]
+  },
+  {
+    "id": "m-german",
+    "category": "multilingual",
+    "prompt": "Translate into German: \"Please close the window before you leave.\" Reply with the translation only.",
+    "reference": "Bitte schließen Sie das Fenster, bevor Sie gehen. (Informal: Bitte schließ das Fenster, bevor du gehst.)",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "Fenster"
+      },
+      {
+        "type": "includes",
+        "pattern": "schlie(?:ß|ss)",
+        "flags": "i"
+      },
+      {
+        "type": "lines",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "m-japanese",
+    "category": "multilingual",
+    "prompt": "Translate into Japanese: \"Where is the train station?\" Reply with the translation only.",
+    "reference": "駅はどこですか。",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "駅"
+      },
+      {
+        "type": "includes",
+        "pattern": "どこ"
+      },
+      {
+        "type": "lines",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "m-armenian",
+    "category": "multilingual",
+    "prompt": "Answer in Armenian only, in one sentence: what is the capital of France?",
+    "reference": "Ֆրանսիայի մայրաքաղաքը Փարիզն է։",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "Փարիզ",
+        "label": "names Paris in Armenian (Փարիզ)"
+      },
+      {
+        "type": "excludes",
+        "pattern": "[A-Za-z]",
+        "label": "no Latin letters"
+      }
+    ]
+  },
+  {
+    "id": "m-detect",
+    "category": "multilingual",
+    "prompt": "Identify the language of each line. Answer as `n: language` lines in English only.\n1. Dziękuję bardzo za pomoc.\n2. Obrigado pela ajuda.\n3. Kiitos paljon avusta.\n4. Tack så mycket för hjälpen.",
+    "reference": "1: Polish\n2: Portuguese\n3: Finnish\n4: Swedish",
+    "checks": [
+      {
+        "type": "matches",
+        "pattern": "^1: Polish\\s*\\n2: Portuguese\\s*\\n3: Finnish\\s*\\n4: Swedish$",
+        "flags": "i",
+        "label": "1: Polish · 2: Portuguese · 3: Finnish · 4: Swedish, nothing else"
+      }
+    ]
   },
   {
     "id": "long-context",
+    "category": "long-context",
     "prompt": "Read the incident log and answer: which service failed first, and what was the root cause?\n\n09:00:01 api-gateway INFO health ok\n09:00:04 billing INFO processed 120 invoices\n09:00:07 search INFO index refresh complete\n09:01:12 auth WARN token cache hit ratio 61%\n09:01:30 api-gateway INFO health ok\n09:02:02 inventory INFO sync with warehouse-eu complete\n09:02:45 billing INFO processed 98 invoices\n09:03:10 notifications INFO sent 2,304 emails\n09:03:58 db-primary WARN replication lag 4.2s\n09:04:20 db-primary ERROR disk usage 97% on /var/lib/postgres\n09:04:21 db-primary ERROR write failed: No space left on device\n09:04:22 billing ERROR could not persist invoice 88123: connection reset\n09:04:23 auth ERROR session write failed: upstream db unavailable\n09:04:25 api-gateway WARN 5xx rate 12%\n09:04:40 search INFO index refresh complete\n09:05:02 api-gateway ERROR 5xx rate 41%, tripping circuit breaker for auth\n09:05:30 ops INFO on-call paged\n09:07:15 ops INFO cleared 40GB of old WAL archives on db-primary\n09:07:40 db-primary INFO writes resumed\n09:08:05 api-gateway INFO circuit breaker closed\n09:09:00 billing INFO retried 37 failed invoices, all succeeded",
-    "reference": "db-primary failed first (09:04:20-21): its disk filled up (97%, then 'No space left on device'), caused by accumulated WAL archives. billing/auth/api-gateway errors were downstream effects."
+    "reference": "db-primary failed first (09:04:20-21): its disk filled up (97%, then 'No space left on device'), caused by accumulated WAL archives. billing/auth/api-gateway errors were downstream effects.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "db-primary"
+      },
+      {
+        "type": "includes",
+        "pattern": "disk|space|WAL",
+        "flags": "i",
+        "label": "names the full disk"
+      }
+    ]
+  },
+  {
+    "id": "l-config",
+    "category": "long-context",
+    "prompt": "In this configuration file, what is max_connections set to in the [replica] section? Answer with the number only.\n\n# service.conf — generated 2025-11-02, do not edit by hand\n[server]\nlisten = 0.0.0.0:8443\nworkers = 16\nmax_connections = 4096\nkeepalive_timeout = 75\nrequest_timeout = 30\ntls_min_version = 1.2\n\n[primary]\nhost = db-primary.internal\nport = 5432\nmax_connections = 500\npool_size = 40\nstatement_timeout = 15000\nwal_level = replica\nsynchronous_commit = on\n\n[replica]\nhost = db-replica-1.internal\nport = 5432\nmax_connections = 200\npool_size = 25\nstatement_timeout = 30000\nhot_standby = on\nmax_standby_streaming_delay = 30\n\n[cache]\nbackend = redis\nhost = cache.internal\nport = 6379\nmax_connections = 1000\nttl_seconds = 600\neviction = allkeys-lru\n\n[logging]\nlevel = info\nformat = json\nsample_rate = 0.1\nretention_days = 14\n# max_connections for the log shipper is set in shipper.conf (currently 50)",
+    "reference": "200 (not 500 from [primary], 4096 from [server] or 1000 from [cache]).",
+    "checks": [
+      {
+        "type": "matches",
+        "pattern": "^\\**200\\**\\.?$",
+        "label": "exactly \"200\""
+      }
+    ]
+  },
+  {
+    "id": "l-policy",
+    "category": "long-context",
+    "prompt": "Under this policy, within how many days can a customer return an opened laptop, and what restocking fee applies? Answer in one sentence.\n\nRETURNS AND REFUNDS POLICY (effective 1 March 2025)\n\n1. Scope. This policy applies to all purchases made on our website and in our stores. Gift cards, digital downloads and personalised items cannot be returned.\n\n2. Unopened items. Unopened items in their original packaging may be returned within 30 days of delivery for a full refund to the original payment method.\n\n3. Opened items. Opened items may be returned within 14 days of delivery. A restocking fee of 15% of the purchase price is deducted from the refund. The restocking fee is not refundable, including if the order is later cancelled.\n\n4. Electronics. Electronics (including laptops, tablets, phones, cameras and headphones), whether opened or unopened, may be returned within 7 days of delivery. Opened electronics incur a restocking fee of 10% instead of the fee in section 3. Section 2 does not apply to electronics.\n\n5. Damaged or faulty items. Items that arrive damaged or develop a fault within 12 months are repaired, replaced or refunded at our choice, with no restocking fee. Report damage within 48 hours of delivery with photos.\n\n6. Return shipping. Return shipping is free for damaged or faulty items. For all other returns, the customer pays return shipping unless they hold a Plus membership.\n\n7. Refund timing. Refunds are issued within 5 business days of the returned item reaching our warehouse. Bank processing can take a further 3–10 business days.\n\n8. Exchanges. Exchanges for a different size or colour are free within 30 days, subject to stock, for unopened items only.\n\n9. Changes. We may change this policy at any time; the policy in force on the date of purchase applies.",
+    "reference": "Within 7 days of delivery, with a 10% restocking fee (section 4 overrides the 14 days and 15% of section 3).",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\b7 days\\b|\\bseven days\\b|\\b7-day\\b|\\bseven-day\\b",
+        "flags": "i"
+      },
+      {
+        "type": "includes",
+        "pattern": "\\b10\\s?%|\\bten percent\\b",
+        "flags": "i"
+      },
+      {
+        "type": "sentences",
+        "max": 1
+      }
+    ]
+  },
+  {
+    "id": "l-thread",
+    "category": "long-context",
+    "prompt": "From this chat export, what launch date did the team finally agree on, and who confirmed it? Answer in one sentence.\n\n#launch-planning (Slack export)\n[Mon 09:12] Priya (PM): Kicking this off. Proposed launch date for the v3 app: Tuesday 3 March.\n[Mon 09:30] Tom (Eng): 3 March is tight. The payments migration needs another week of soak time.\n[Mon 09:41] Aisha (Marketing): We have a press slot on 10 March if that helps.\n[Mon 10:05] Priya (PM): OK, tentatively moving launch to Tuesday 10 March.\n[Mon 14:20] Tom (Eng): QA found a crash on Android 12 in the onboarding flow. Fix is in review.\n[Tue 08:55] Lena (QA): Regression pass will take 4 working days once the fix lands.\n[Tue 09:10] Tom (Eng): Fix merged last night. Regression can start today.\n[Tue 11:32] Aisha (Marketing): If we slip past the 10th, the next press slot is 17 March.\n[Wed 16:47] Lena (QA): Regression is going slower than planned; two more blockers on tablets.\n[Wed 17:02] Priya (PM): Then 10 March is off. Options are 12 March (no press) or 17 March (press).\n[Wed 17:15] Aisha (Marketing): I'd rather have the press. 17 March?\n[Wed 17:40] Tom (Eng): 17 March clashes with the infra freeze for the data-centre move (16–18 March).\n[Thu 09:05] Priya (PM): Infra freeze wins. Proposal: launch Thursday 12 March, press follow-up on the 17th.\n[Thu 09:20] Lena (QA): Tablet blockers fixed, regression will finish Tuesday 10th. 12th works for QA.\n[Thu 09:31] Aisha (Marketing): Fine by me, I'll move the press piece to the 17th as a follow-up.\n[Thu 10:02] Marco (Director): Confirmed: launch is Thursday 12 March. Thanks all.\n[Thu 10:15] Tom (Eng): Release branch cut tomorrow.\n[Fri 15:30] Aisha (Marketing): Someone asked in #general if launch is still the 10th — I said no, the 12th.",
+    "reference": "Thursday 12 March, confirmed by Marco (the director). 3, 10 and 17 March were proposed and dropped.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "12(?:th)? March|March 12",
+        "flags": "i",
+        "label": "12 March"
+      },
+      {
+        "type": "includes",
+        "pattern": "Marco"
+      }
+    ]
+  },
+  {
+    "id": "l-sales",
+    "category": "long-context",
+    "prompt": "Using this CSV, which region had the highest total revenue in Q2 2025 (April to June), and what was that total in USD? Answer in one sentence.\n\nmonth,region,units,revenue_usd\n2025-04,West,172,35020\n2025-05,North,197,42210\n2025-02,South,190,39260\n2025-03,West,205,37830\n2025-04,North,201,38340\n2025-03,North,213,40710\n2025-04,South,223,47030\n2025-02,Central,192,41100\n2025-03,South,220,40050\n2025-01,West,194,36130\n2025-04,Central,205,42330\n2025-03,Central,185,38020\n2025-03,East,222,48600\n2025-06,North,191,38110\n2025-05,West,218,40510\n2025-06,South,237,44150\n2025-01,North,207,41490\n2025-06,Central,213,43400\n2025-02,West,156,33630\n2025-01,Central,192,36290\n2025-06,East,230,43620\n2025-02,North,181,39720\n2025-05,East,218,43020\n2025-05,South,258,48880\n2025-01,South,195,40490\n2025-02,East,243,46170\n2025-01,East,234,48520\n2025-06,West,181,36950\n2025-04,East,197,39630\n2025-05,Central,230,44080",
+    "reference": "South, with $140,060 in Q2 (Q2 totals: South 140,060, Central 129,810, East 126,270, North 118,660, West 112,480). East leads Q1, not Q2.",
+    "checks": [
+      {
+        "type": "includes",
+        "pattern": "\\bSouth\\b"
+      },
+      {
+        "type": "includes",
+        "pattern": "140[,. ]?060",
+        "label": "total 140,060"
+      }
+    ]
   }
 ]

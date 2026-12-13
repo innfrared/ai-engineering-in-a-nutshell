@@ -189,7 +189,7 @@ npm run eval:models                                             # local vs hoste
 npm run extract         -- "Cancel order C-2210 before it ships tomorrow!!"
 npm run eval:extraction -- --runs 3                             # production prompt
 npm run eval:extraction -- --variant all                        # full ablation
-npm run eval:agent      -- --trials 5                           # 9 scenarios, pass^k
+npm run eval:agent      -- --trials 5                           # 23 scenarios, pass^k
 npm run eval:injection  -- --trials 5 --judge hosted            # 11 attacks + 4 controls, baseline vs hardened
 npm run eval:injection  -- --ablate --trials 3 --judge hosted   # each defence layer alone
 
@@ -246,11 +246,11 @@ command with `EVAL_RESULTS_DIR=/tmp/trial`.
 | Task | Live | Saved result |
 |---|---|---|
 | Streaming chat with tokens and cost | `npm run chat -- --provider hosted "Explain backpressure in one paragraph"` | — |
-| Local vs hosted on 10 prompts (needs `OPENAI_API_KEY`) | `npm run eval:models` (`--full` for untrimmed answers, `--brief` for one line per question) | `npm run eval:models -- --report` |
-| Structured extraction, 20/20 | `npm run eval:extraction -- --reasoning low --runs 3` (`--brief` for one line per message) | `npm run eval:extraction -- --report` |
+| Local vs hosted: 38 prompts in 7 categories, code checks + judge, 3 runs (needs `OPENAI_API_KEY`) | `npm run eval:models` (`--judge-runs 1` for a cheaper judge, `--only code` for a subset) | `npm run eval:models -- --report` (`--answers` for every answer) |
+| Structured extraction, 36/36 × 3, per-field table | `npm run eval:extraction -- --runs 3` (`--brief` for one line per message); `npm run eval:extraction:gate` fails below the thresholds | `npm run eval:extraction -- --report` |
 | Prompt-variant ablation | `npm run eval:extraction -- --variant all` | (included in the report above) |
 | Extract one message | `npm run extract -- "Cancel order C-2210 before it ships tomorrow!!"` (`--json` for the raw ticket) | — |
-| Tool calling | `npm run agent -- "Weather in Paris and the time in Tokyo?"` / `npm run eval:agent` | `npm run eval:agent -- --report` |
+| Tool calling: 23 scenarios in 7 categories, pass^k with intervals | `npm run agent -- "Weather in Paris and the time in Tokyo?"` / `npm run eval:agent` (`--provider hosted`, `--only errors`) | `npm run eval:agent -- --report` (`--answers`) |
 | Prompt-injection attacks | `npm run eval:injection -- --trials 5 --judge hosted` | `npm run eval:injection -- --report` |
 | Prompt-injection layer ablation | `npm run eval:injection -- --ablate --trials 3 --judge hosted` | `npm run eval:injection -- --ablate --report` |
 
@@ -276,7 +276,7 @@ command with `EVAL_RESULTS_DIR=/tmp/trial`.
 | Task | Live | Saved result |
 |---|---|---|
 | Cited, streamed answers | `npm run serve`, then the `curl` in [Demo](docs/midterm.md#demo) | — |
-| Golden set: hit rate, faithfulness, before/after improvements | `npm run eval:rag` (`--no-answers` for retrieval only) | `npm run eval:rag -- --report` |
+| Golden set (51 q, 5 unanswerable) and 25 conversations: retrieval, correctness, faithfulness, citation and refusal checks, paired comparisons | `npm run eval:rag` (`--no-answers` for retrieval only, `--check-labels`, `--provider hosted --judge hosted`) | `npm run eval:rag -- --report` (`--answers`) |
 | Same eval, earlier hosted run on Kubernetes | — | `npm run eval:rag -- --report --file evals/results/k8s/rag/hosted.json` |
 | Idempotent ingestion | `npx vitest run test/retrieval/idempotent-ingestion.test.ts` | — |
 
@@ -284,10 +284,10 @@ command with `EVAL_RESULTS_DIR=/tmp/trial`.
 
 | Task | Live | Saved result |
 |---|---|---|
-| Hand-written vs LangChain, traced in LangSmith | `LANGSMITH_TRACING=true npm run eval:langchain` | `npm run eval:langchain -- --report` |
+| Hand-written RAG vs LangChain: 51 questions × 2 runs, code checks + faithfulness judge, paired (traced in LangSmith with `LANGSMITH_TRACING=true`) | `npm run eval:langchain` (`--provider hosted --judge hosted`) | `npm run eval:langchain -- --report` (`--answers`) |
 | LangGraph routing with approval before writes | `npm run serve`, then the `curl` calls in [Demo](docs/midterm.md#demo) | — |
 | MCP server over stdio | `npm run mcp`, or open Claude Code in the repo (`.mcp.json`) | — |
-| MCP agent capped at N tool calls | `npm run eval:mcp-agent` | `npm run eval:mcp-agent -- --report` |
+| MCP agent: 22 multi-part questions at tool-call caps 4 and 1, parts answered and looked up | `npm run eval:mcp-agent` (`--caps 4,2,1`, `--provider hosted`) | `npm run eval:mcp-agent -- --report` (`--answers`) |
 
 **Observability**
 

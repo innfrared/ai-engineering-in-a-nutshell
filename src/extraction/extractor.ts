@@ -66,9 +66,10 @@ function responseFormat(mode: OutputMode) {
 /**
  * Parses the model's draft and derives the ticket from it. Strict: no stripping of code fences or
  * other leniency. Even with constrained decoding the draft is validated, because providers do not
- * enforce every JSON Schema keyword (Ollama ignores `pattern`, for example).
+ * enforce every JSON Schema keyword (Ollama ignores `pattern`, for example). With the customer's
+ * `message`, the refund currency is also checked against the symbol written in it.
  */
-export function parseTicket(raw: string, today: string): ParseResult {
+export function parseTicket(raw: string, today: string, message?: string): ParseResult {
   let json: unknown;
   try {
     json = JSON.parse(raw);
@@ -78,7 +79,7 @@ export function parseTicket(raw: string, today: string): ParseResult {
   const draft = TicketDraft.safeParse(json);
   if (!draft.success) return { failure: { kind: "schema", detail: z.prettifyError(draft.error) } };
   try {
-    return { ticket: toTicket(draft.data, today), draft: draft.data };
+    return { ticket: toTicket(draft.data, today, message), draft: draft.data };
   } catch (e) {
     // A draft can be well-formed yet unusable, such as February 30. Anything else is a bug in code,
     // which the model cannot fix, so it is thrown rather than sent back in a repair turn.
@@ -111,12 +112,14 @@ export async function extractTicket(provider: Provider, message: string, options
   let latencyMs = 0;
 
   for (let attempt = 1; ; attempt++) {
-    const r = await chat(provider, { messages, reasoning_effort: reasoningEffort, ...(response_format && { response_format }) }, { tag: options.tag });
+    // The repair attempt gets its own tag, so traces tell the two calls apart.
+    const tag = options.tag && attempt > 1 ? `${options.tag}/repair` : options.tag;
+    const r = await chat(provider, { messages, reasoning_effort: reasoningEffort, ...(response_format && { response_format }) }, { tag });
     costUSD += r.costUSD ?? 0;
     latencyMs += r.latencyMs;
     const stopped = stopFailure(r);
     if (stopped) return { failure: stopped, raw: r.text, attempts: attempt, costUSD, latencyMs };
-    const parsed = parseTicket(r.text, today);
+    const parsed = parseTicket(r.text, today, message);
     if (parsed.ticket || !repair || attempt === 2) return { ...parsed, raw: r.text, attempts: attempt, costUSD, latencyMs };
     messages.push(
       { role: "assistant", content: r.text },

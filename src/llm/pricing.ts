@@ -26,15 +26,29 @@ export const PRICES: Record<string, { input: number; cachedInput: number; output
  * completion_tokens and billed as output. Returns null for an unpriced hosted model so a
  * missing price never silently shows up as $0.
  */
+const priceOf = (model: string) => PRICES[model] ?? PRICES[model.replace(/-\d{4}-\d{2}-\d{2}$/, "")]; // dated snapshots
+
 export function costUSD(model: string, usage: CompletionUsage | undefined, local: boolean): number | null {
   if (local) return 0;
-  const price = PRICES[model] ?? PRICES[model.replace(/-\d{4}-\d{2}-\d{2}$/, "")]; // dated snapshots
+  const price = priceOf(model);
   if (!price || !usage) return null;
   const cached = usage.prompt_tokens_details?.cached_tokens ?? 0;
   return (
     ((usage.prompt_tokens - cached) * price.input + cached * price.cachedInput + usage.completion_tokens * price.output) /
     1_000_000
   );
+}
+
+/**
+ * The most a call can cost before it runs, for the budget reservation: the prompt estimated
+ * generously from its JSON size (about 3 characters per token, none of it cached) and the full
+ * output cap. Null for an unpriced model.
+ */
+export function maxCostUSD(model: string, prompt: unknown, maxOutputTokens: number): number | null {
+  const price = priceOf(model);
+  if (!price) return null;
+  const promptTokens = Math.ceil(JSON.stringify(prompt ?? "").length / 3);
+  return (promptTokens * price.input + maxOutputTokens * price.output) / 1_000_000;
 }
 
 /** USD per 1M input tokens for embedding models (same source and date as above). */

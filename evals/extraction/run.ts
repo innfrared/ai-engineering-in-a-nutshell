@@ -15,6 +15,11 @@
  *
  * The production variant runs at the extractor's own reasoning setting; the other variants run at
  * the provider's default, so they measure what the prompt alone achieves. --reasoning overrides both.
+ *
+ * Regression gate: --min-pass and --min-field-acc (fractions, e.g. 0.9 and 0.98) fail the command
+ * with exit code 1 when the mean over runs falls below them, so a prompt or code change that makes
+ * extraction worse cannot go unnoticed. `npm run eval:extraction:gate` runs it with the project's
+ * thresholds.
  */
 import { parseArgs } from "node:util";
 import { z } from "zod";
@@ -24,8 +29,8 @@ import { env, ReasoningEffort } from "../../src/config/env.ts";
 import { BudgetExceededError, totalSpend } from "../../src/llm/budget.ts";
 import { createProvider } from "../../src/llm/provider.ts";
 import { describeProvider, loadDataset, mapLimit, median, resultPath, saveResult } from "../shared.ts";
-import { createStatus, paint } from "../terminal.ts";
-import { bestProduction, loadAblation, printAblation, printCard, printCards, printHeader, printItem, printReport, printRun, type ItemResult } from "./report.ts";
+import { createStatus, loadSaved, paint } from "../terminal.ts";
+import { bestProduction, checkGate, loadAblation, printAblation, printCard, printCards, printFields, printHeader, printItem, printReport, printRun, type ItemResult } from "./report.ts";
 import { wrongFields } from "./scoring.ts";
 import { isPromptVariant, PROMPT_VARIANTS, type PromptVariant } from "./variants.ts";
 
@@ -40,8 +45,18 @@ const { values: args } = parseArgs({
     reasoning: { type: "string" },
     report: { type: "boolean", default: false },
     brief: { type: "boolean", default: false },
+    "min-pass": { type: "string" },
+    "min-field-acc": { type: "string" },
   },
 });
+
+const fraction = (name: string, value: string | undefined) => {
+  if (value === undefined) return undefined;
+  const n = Number(value);
+  if (!(n >= 0 && n <= 1)) throw new Error(`--${name} must be a fraction between 0 and 1, e.g. 0.9`);
+  return n;
+};
+const gate = { pass: fraction("min-pass", args["min-pass"]), fieldAccuracy: fraction("min-field-acc", args["min-field-acc"]) };
 
 const Dataset = z.object({ referenceDate: z.iso.date(), items: z.array(z.object({ id: z.string(), message: z.string(), gold: Ticket })) });
 const dataset = loadDataset("extraction.json", Dataset);
@@ -59,6 +74,7 @@ if (args.report) {
   }
   console.log();
   printAblation(rows, dir, instructions);
+  if (best) printFields(best.saved);
   printReport(rows, dir, instructions);
   process.exit(0);
 }
@@ -125,6 +141,8 @@ async function evaluate(variant: PromptVariant) {
       otherErrors: results.filter((r) => r.failure && r.failure.kind !== "parse" && r.failure.kind !== "schema").length,
       wrongValues: results.filter((r) => r.valid && !r.pass).length,
       fieldAccuracy: valid ? +(1 - results.reduce((n, r) => n + r.wrongFields.length, 0) / (valid * FIELD_COUNT)).toFixed(3) : 0,
+      // Wrong values per field among the valid tickets, so a drop in one field stays visible.
+      fieldErrors: Object.fromEntries(Object.keys(Ticket.shape).map((f) => [f, results.filter((r) => r.wrongFields.includes(f)).length])),
       repaired: results.filter((r) => r.attempts > 1).length,
       medianLatencyMs: Math.round(median(results.map((r) => r.latencyMs))),
       costUSD: +results.reduce((n, r) => n + r.costUSD, 0).toFixed(6),
@@ -147,7 +165,12 @@ async function evaluate(variant: PromptVariant) {
 }
 
 const saved: string[] = [];
-for (const variant of variants) saved.push(await evaluate(variant));
+const summaries: { variant: string; runs: { summary: { pass: number; total: number; fieldAccuracy: number } }[] }[] = [];
+for (const variant of variants) {
+  const file = await evaluate(variant);
+  saved.push(file);
+  summaries.push({ variant, runs: loadSaved<{ runs: { summary: { pass: number; total: number; fieldAccuracy: number } }[] }>(file).runs });
+}
 status.stop();
 console.log(`\nDone in ${status.elapsed()}  ·  hosted spend $${totalSpend().toFixed(4)}`);
 console.log();
@@ -155,4 +178,9 @@ console.log();
 const dir = resultPath("extraction/");
 const ablation = loadAblation(dir, provider.name, mode);
 printAblation(ablation, dir);
+if (saved.length === 1) printFields(loadSaved(saved[0]!));
 printReport(ablation, saved.length === 1 ? saved[0] : dir);
+if (gate.pass !== undefined || gate.fieldAccuracy !== undefined) {
+  const failed = summaries.filter((s) => !checkGate(s.variant, s.runs.map((r) => r.summary), gate));
+  if (failed.length) process.exit(1);
+}

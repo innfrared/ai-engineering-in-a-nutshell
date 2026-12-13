@@ -1,8 +1,8 @@
 import { ChatCompletionStream, type ChatCompletionStreamParams } from "openai/lib/ChatCompletionStream";
 import type { ChatCompletion } from "openai/resources/chat/completions";
 import type { CompletionUsage } from "openai/resources/completions";
-import { assertWithinBudget, recordSpend } from "./budget.ts";
-import { costUSD } from "./pricing.ts";
+import { recordSpend, reserveSpend } from "./budget.ts";
+import { costUSD, maxCostUSD } from "./pricing.ts";
 import type { Provider } from "./provider.ts";
 import { traceLangfuse } from "./langfuse.ts";
 import { writeTrace } from "./trace.ts";
@@ -43,8 +43,6 @@ export interface ChatResult {
  * JSON from a model is a result they can handle, not an exception thrown from inside the SDK.
  */
 export async function chat(provider: Provider, params: ChatParams, options: ChatOptions = {}): Promise<ChatResult> {
-  if (!provider.local) assertWithinBudget();
-
   const startTime = new Date();
   const started = performance.now();
   let ttftMs: number | null = null;
@@ -64,6 +62,8 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
     // Streamed responses only carry token counts when this is set.
     stream_options: { include_usage: true },
   };
+  // Paid calls reserve their worst-case cost first, so calls in flight cannot overshoot the budget together.
+  const release = provider.local ? undefined : reserveSpend(maxCostUSD(provider.model, [rest.messages, rest.tools], maxOutput ?? DEFAULT_MAX_OUTPUT_TOKENS) ?? 0);
   let streamed = false;
   const attempt = async () => {
     const response = await provider.client.chat.completions.create(request, { signal: options.signal });
@@ -89,11 +89,15 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
   } catch (e) {
     // Ollama under parallel load occasionally ends a stream without a finish reason. Retry once,
     // unless tokens already reached a live listener, which would then see them twice.
-    if (!/missing finish_reason/.test((e as Error).message) || (streamed && options.onToken)) throw e;
+    if (!/missing finish_reason/.test((e as Error).message) || (streamed && options.onToken)) {
+      release?.();
+      throw e;
+    }
     ttftMs = null;
     usage = undefined;
-    completion = await attempt();
+    completion = await attempt().finally(release);
   }
+  release?.();
   const latencyMs = performance.now() - started;
   const cost = costUSD(provider.model, usage, provider.local);
   recordSpend(cost ?? 0);
@@ -104,6 +108,7 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
     model: completion.model,
     id: completion.id,
     finishReason: completion.choices[0]?.finish_reason,
+    ...(request.reasoning_effort && { reasoningEffort: request.reasoning_effort }),
     usage,
     costUSD: cost,
     ttftMs,
@@ -115,10 +120,11 @@ export async function chat(provider: Provider, params: ChatParams, options: Chat
     startTime,
     ...(ttftMs !== null && { completionStartTime: new Date(startTime.getTime() + ttftMs) }),
     model: completion.model,
+    // What was sent: a call's own reasoning_effort or temperature overrides the provider default.
     modelParameters: {
       ...(maxOutput !== null && { max_tokens: maxOutput }),
-      ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
-      ...(provider.temperature !== undefined && { temperature: provider.temperature }),
+      ...(request.reasoning_effort && { reasoning_effort: request.reasoning_effort }),
+      ...(request.temperature != null && { temperature: request.temperature }),
     },
     input: rest.tools ? { messages: rest.messages, tools: rest.tools } : rest.messages,
     output: completion.choices[0]?.message,

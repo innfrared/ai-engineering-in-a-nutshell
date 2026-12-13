@@ -1,9 +1,9 @@
 import type { CompletionUsage } from "openai/resources/completions";
 import type { Response, ResponseCreateParamsStreaming, ResponseFunctionToolCall, ResponseUsage } from "openai/resources/responses/responses";
-import { assertWithinBudget, recordSpend } from "./budget.ts";
+import { recordSpend, reserveSpend } from "./budget.ts";
 import { DEFAULT_MAX_OUTPUT_TOKENS, type ChatOptions } from "./chat.ts";
 import { traceLangfuse } from "./langfuse.ts";
-import { costUSD } from "./pricing.ts";
+import { costUSD, maxCostUSD } from "./pricing.ts";
 import type { Provider } from "./provider.ts";
 import { writeTrace } from "./trace.ts";
 
@@ -37,37 +37,41 @@ export interface RespondResult {
  * Like chat(), it streams, enforces the budget, and records usage, cost and latency in the trace.
  */
 export async function respond(provider: Provider, params: RespondParams, options: ChatOptions = {}): Promise<RespondResult> {
-  if (!provider.local) assertWithinBudget();
-
   const startTime = new Date();
   const started = performance.now();
   let ttftMs: number | null = null;
 
   const { max_output_tokens: maxOutput = DEFAULT_MAX_OUTPUT_TOKENS, ...rest } = params;
-  const stream = await provider.client.responses.create(
-    {
-      model: provider.model,
-      ...(provider.reasoningEffort && { reasoning: { effort: provider.reasoningEffort } }),
-      ...(provider.temperature !== undefined && { temperature: provider.temperature }),
-      ...rest,
-      max_output_tokens: maxOutput,
-      store: false,
-      // Non-reasoning models (no effort configured) produce no reasoning to carry over.
-      ...(provider.reasoningEffort && { include: ["reasoning.encrypted_content"] }),
-      stream: true,
-    },
-    { signal: options.signal },
-  );
-
+  // Paid calls reserve their worst-case cost first, so calls in flight cannot overshoot the budget together.
+  const release = provider.local ? undefined : reserveSpend(maxCostUSD(provider.model, [rest.input, rest.instructions, rest.tools], maxOutput ?? DEFAULT_MAX_OUTPUT_TOKENS) ?? 0);
   let response: Response | undefined;
-  for await (const event of stream) {
-    if (ttftMs === null && (event.type === "response.output_text.delta" || event.type === "response.function_call_arguments.delta")) {
-      ttftMs = performance.now() - started;
+  try {
+    const stream = await provider.client.responses.create(
+      {
+        model: provider.model,
+        ...(provider.reasoningEffort && { reasoning: { effort: provider.reasoningEffort } }),
+        ...(provider.temperature !== undefined && { temperature: provider.temperature }),
+        ...rest,
+        max_output_tokens: maxOutput,
+        store: false,
+        // Non-reasoning models (no effort configured) produce no reasoning to carry over.
+        ...(provider.reasoningEffort && { include: ["reasoning.encrypted_content"] }),
+        stream: true,
+      },
+      { signal: options.signal },
+    );
+
+    for await (const event of stream) {
+      if (ttftMs === null && (event.type === "response.output_text.delta" || event.type === "response.function_call_arguments.delta")) {
+        ttftMs = performance.now() - started;
+      }
+      if (event.type === "response.output_text.delta") options.onToken?.(event.delta);
+      else if (event.type === "response.completed" || event.type === "response.incomplete") response = event.response;
+      else if (event.type === "response.failed") throw new Error(`Model call failed: ${event.response.error?.message ?? "unknown error"}`);
+      else if (event.type === "error") throw new Error(`Model call failed: ${event.message}`);
     }
-    if (event.type === "response.output_text.delta") options.onToken?.(event.delta);
-    else if (event.type === "response.completed" || event.type === "response.incomplete") response = event.response;
-    else if (event.type === "response.failed") throw new Error(`Model call failed: ${event.response.error?.message ?? "unknown error"}`);
-    else if (event.type === "error") throw new Error(`Model call failed: ${event.message}`);
+  } finally {
+    release?.();
   }
   if (!response) throw new Error("Model call failed: the stream ended without a final response.");
 
@@ -88,8 +92,9 @@ export async function respond(provider: Provider, params: RespondParams, options
     model: response.model,
     modelParameters: {
       ...(maxOutput !== null && { max_tokens: maxOutput }),
-      ...(provider.reasoningEffort && { reasoning_effort: provider.reasoningEffort }),
-      ...(provider.temperature !== undefined && { temperature: provider.temperature }),
+      // What was sent: a call's own reasoning or temperature overrides the provider default.
+      ...((rest.reasoning?.effort ?? provider.reasoningEffort) && { reasoning_effort: rest.reasoning?.effort ?? provider.reasoningEffort }),
+      ...((rest.temperature ?? provider.temperature) != null && { temperature: rest.temperature ?? provider.temperature }),
       ...(typeof rest.tool_choice === "string" && { tool_choice: rest.tool_choice }),
     },
     input: { instructions: rest.instructions, input: rest.input, tools: rest.tools },

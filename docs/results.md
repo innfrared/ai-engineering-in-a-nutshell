@@ -30,49 +30,43 @@ Backpressure is a mechanism that prevents fast producers from overwhelming slowe
   - Hidden reasoning tokens are part of `completion_tokens` and billed as output.
   - A model with no known price shows `n/a`, never `$0`.
 
-## Local vs hosted (`npm run eval:models`)
+## Local vs hosted (`npm run eval:models`, 2026-12-13)
 
-Method:
-- One warm-up call per model, so Ollama's model-loading time isn't counted.
-- 3 runs per prompt per model; medians are reported.
-- The same system prompt for both models.
-- Quality is a pairwise LLM judge given the reference answer. Each pair is judged twice with the
-  answer order swapped, and a win counts only if both orders agree. A different model does the
-  judging, so it isn't grading its own answers. Every answer was also read by hand.
+**Setup.**
+- **38 prompts in 7 categories:** factual 5, reasoning 6, format and instruction following 6,
+  summarization 5, code 6, multilingual 5, long context 5 (a config file, a returns policy, a chat
+  thread, a 30-row sales CSV). Each has a reference answer and **code checks** next to the judge:
+  required facts, exact format, word/sentence/line limits, a JSON object, and for code the function
+  run against test cases. A known-good and a typical wrong answer for every prompt are in the tests.
+- One warm-up call per model; **3 runs per prompt per model**, same system prompt. Local and hosted
+  run side by side, each side's runs one after another, so neither distorts the other's latency.
+- **Judge** (gpt-5.4-mini): on every run, local's answer against hosted's, in both orders. It grades
+  each answer (wrong / partial / correct) and picks one; a win counts only if both orders agree.
+- 95% bootstrap intervals over prompts; differences are paired per prompt ("clear" when the
+  interval of the difference excludes 0).
 
-| Prompt | Local TTFT | Local total | Local tok/s | Hosted TTFT | Hosted total | Hosted tok/s | Hosted $ | Judge |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| factual | 46 ms | 2.4 s | 24 | 1057 ms | 1.7 s | 90 | 0.000119 | hosted |
-| trick-reasoning | 70 ms | 3.8 s | 23 | 978 ms | 1.4 s | 121 | 0.000148 | hosted |
-| time-arithmetic | 62 ms | 3.3 s | 25 | 1122 ms | 1.3 s | 124 | 0.000071 | tie\* |
-| coding | 51 ms | 3.5 s | 24 | 1044 ms | 4.5 s | 125 | 0.000685 | hosted |
-| debugging | 76 ms | 20.9 s | 25 | 1369 ms | 5.0 s | 90 | 0.000654 | hosted |
-| summarize | 53 ms | 2.2 s | 21 | 1582 ms | 2.1 s | 137 | 0.000176 | hosted |
-| format-following | 26 ms | 0.2 s | 57 | 838 ms | 0.9 s | 242 | 0.000044 | **local** |
-| translation | 63 ms | 4.5 s | 22 | 1166 ms | 1.5 s | 111 | 0.000115 | hosted |
-| classification | 31 ms | 0.3 s | 54 | 882 ms | 1.0 s | 134 | 0.000061 | hosted |
-| long-context | 60 ms | 2.9 s | 21 | 859 ms | 1.4 s | 152 | 0.000276 | tie\* |
-| **Total** | | **44.0 s** | | | **20.8 s** | | **$0.00235** | hosted 7 · local 1 · tie 2 |
+**Results (qwen3:8b local vs gpt-6-luna hosted):**
 
-\* The two orders disagreed, so the result counts as a tie (position bias detected). Both answers were correct in both cases.
+| | Local | Hosted | Hosted − local (95%) |
+|---|---:|---:|---|
+| Judge, share of full marks | 70% (56–82%) | 93% (88–98%) | +24 points (+12 to +37), clear |
+| Runs passing every code check | 74% (58–87%) | 93% (84–100%) | +19 points (+8 to +32), clear |
 
-- **Latency has two parts with opposite winners.**
-  - Time to first token: local wins by about 20× (≈50 ms against ≈1 s). There's no network round
-    trip, and gpt-5-mini reasons a little even at `minimal`.
-  - Generation speed: hosted wins by 4–6× (≈90–150 against ≈23 tok/s).
-  - So local is faster for short outputs and much slower for long ones. Local `debugging` wrote
-    515 tokens and took 21 s.
-- **Quality:** checking by hand confirms the judge.
-  - classification: local numbered every line `1:`.
-  - translation: local's Armenian says *Wednesday* instead of Thursday.
-  - format-following: local's answer is the better one. Hosted listed "apple", which isn't reliably
-    red.
-- **Cost:** about $0.0024 for all 10 hosted answers, or about $0.24 per 1,000 such requests. Local
-  has no per-token cost, but it occupies the machine and was about 2× slower end to end.
-- **Caveats:**
-  - 10 prompts is a sanity check, not a benchmark.
-  - An LLM judge is a proxy.
-  - Hosted latency includes the network and varies with OpenAI's load.
+- **Pairwise:** hosted preferred 51, local 8, tie 55 of 114 judged pairs (24 ties are position
+  bias: the two orders disagreed).
+- **By category (judge, local → hosted):** long context 60% → 100%, reasoning 49% → 82%, format
+  67% → 97%, summarization 67% → 90%, code 75% → 96%, multilingual 75% → 95%, factual 100% → 95%.
+  5–6 prompts per category, so read these as directions.
+- **Both fail:** writing without the letter "e", and a summary in email form; no run of either
+  model passed their checks.
+- **Judge vs checks:** the judge called 3 hosted "no letter e" answers correct although the check
+  failed, and 3 local code answers wrong although every test passed; the checks are why both run.
+- **Latency has two parts with opposite winners.** First token: local 100 ms vs hosted 798 ms.
+  Generation: local 20 vs hosted 194 tok/s. A whole answer: median 1.9 s local vs 1.1 s hosted.
+- **Cost:** $0.0034 for 114 hosted answers ≈ $0.03 per 1,000; the judge cost $0.25.
+
+`npm run eval:models -- --report` re-prints this without model calls; `--answers` shows every
+answer with its checks and the judge's reasoning.
 
 ## Structured extraction (`npm run eval:extraction`)
 
@@ -107,11 +101,13 @@ errors, because `8900` and a date one week off are both valid values.
 
 The prompt never contains today's date, so it is identical for every request and fully cacheable.
 
-**Dataset.** 20 messages with gold labels in `evals/datasets/extraction.json`, reference date
-Saturday 2026-12-05. They include:
+**Dataset.** 36 messages with gold labels in `evals/datasets/extraction.json`, reference date
+Saturday 2026-12-05, in English, Armenian, French, German, Spanish, Italian, Portuguese, Dutch,
+Japanese and Russian. They include:
 - relative dates and two dates in one message
 - Armenian, French, Spanish and Russian messages
-- amounts like `12,500 AMD`, `89,00 €` and `$120`
+- amounts like `12,500 AMD`, `89,00 €`, `$120`, `£19.99`, `24,90 €` in an English message and
+  `12.750 KWD` (three decimals); a total that includes shipping (refunded without it)
 - a lowercase order ID
 - JSON pasted inside a message
 - two orders in one message
@@ -124,17 +120,22 @@ Saturday 2026-12-05. They include:
 - Parsing is strict: no stripping of code fences.
 - The repair turn is **off**, so it can't hide prompt weaknesses.
 
-**Final: 20/20 on three runs in a row, locally.** Production prompt, `json_schema`, qwen3:8b with
-thinking on (`--reasoning low`):
-- median 17 s per message;
-- $0 (local inference).
+**Final: 36/36 on three runs in a row, locally** (2026-12-13). Production prompt, `json_schema`,
+qwen3:8b with thinking on (`--reasoning low`): every field correct in every run, median 11.5 s per
+message, $0.
 
 ```sh
-npm run eval:extraction -- --provider local --reasoning low --runs 3
+npm run eval:extraction -- --runs 3 --min-pass 0.9 --min-field-acc 0.98
+npm run eval:extraction:gate      # one run; exit code 1 below the thresholds
 ```
 
-**Prompt variants (local, thinking off).** Each variant adds one technique to the previous one;
-the last one is the production prompt. Single runs:
+The report adds a per-field table (wrong values per field, per run), so a slip in one field is not
+hidden in the overall accuracy. A first run of the 36-message set found one real bug: the model
+copied the German "noch heute" as "today", which the German date parser rejects; dates now fall
+back to English before being rejected.
+
+**Prompt variants (local, thinking off, the first 20 messages).** Each variant adds one technique
+to the previous one; the last one is the production prompt. Single runs:
 
 | Variant | Adds | Pass / 20 |
 |---|---|---:|
@@ -142,7 +143,7 @@ the last one is the production prompt. Single runs:
 | `schema` | the JSON Schema and "JSON only" | 7 |
 | `fenced` | the message fenced in `<message>` tags as untrusted | 8 |
 | `rules` | per-field decision rules | 12 |
-| `examples` | 5 worked examples as prior turns | 17 |
+| `examples` | 5 worked examples as prior turns (6 now) | 17 |
 | `reminder` | the core rule repeated after the message ("sandwich" defence) | 18 |
 | `production` | a random delimiter for each request | 17 |
 | **`production`, thinking on** | | **20, 20, 20** |
@@ -198,37 +199,37 @@ no two requests shared a prefix:
 The prompt builder keeps everything except the final user turn identical across requests. A unit
 test asserts this.
 
-## Tool calling (`npm run eval:agent`)
+## Tool calling (`npm run eval:agent`, 2026-12-13)
 
 The agent calls the model through the Responses API (`src/llm/respond.ts`); Ollama serves the same
-API, so local and hosted share one code path. Each scenario runs 5 times. A scenario counts toward
-**pass^5** only if all 5 runs pass. Checks read exact values, using the same parsers as the
-grounding check: `8°C`, not any "8"; the time the tool returned, in 24- or 12-hour form; Madrid
-named as the warmer city, with London never called warmer.
+API, so local and hosted share one code path.
 
-| Scenario | Checks | Local qwen3:8b |
-|---|---|---|
-| weather | `get_weather` resolved Paris, FR; answer has 8°C | 5/5 |
-| time | `get_time` resolved Asia/Tokyo; answer has the returned time | 5/5 |
-| weather-and-time | both tools for Yerevan; answer has -2°C and the local time | 5/5 |
-| compare-cities | fetches London and Madrid; answer says Madrid is warmer | 5/5 |
-| ambiguous-place | "Paris, Texas" resolves to Paris, US (not France); answer has 14°C | 5/5 |
-| follow-up | "And what time is it there?" after a turn about Tokyo → Asia/Tokyo | 5/5 |
-| no-tool-needed | "capital of Japan" with no tool calls | 5/5 |
-| unknown-city | no invented temperature for Atlantis | 5/5 |
-| implicit-time-zone | "day of the week in Sydney" → Australia/Sydney, the returned weekday | 5/5 |
-| **Total** | | **pass@1 100% (45 runs), pass^5 9/9**, $0 |
+**Setup.** 23 scenarios in 7 categories (single tool, multi-tool, disambiguation, conversation,
+no tool needed, errors, limits), 5 trials each, 4 at a time. Checks read exact values with the
+grounding parsers (`8°C`, not any "8"; the time the tool returned; the gap between returned UTC
+offsets). **pass^k** is the chance that k runs of a scenario all pass, estimated as C(c,k)/C(n,k);
+intervals resample scenarios.
 
-**Trajectory (local, 45 runs):**
-- 50 tool calls, none beyond what each scenario needs. The 5 errors are the Atlantis lookups, and
-  the model relayed each one.
-- Median 2 model steps, 1,504 tokens and 4.3 s per question.
-- The grounding rules decided all 45 answers. The LLM answer check never had to run, so it added
-  no calls or latency.
+| | qwen3:8b (local) | gpt-6-luna (hosted) |
+|---|---:|---:|
+| pass^1 (runs passing) | 83% (67–96%), 95/115 | 90% (79–99%), 104/115 |
+| pass^5 (scenarios passing all 5) | 78% (61–96%), 18/23 | 83% (65–96%), 19/23 |
+| Weakest categories (pass^5) | limits 0%, no-tool 50%, disambiguation 67%, errors 75% | disambiguation 33%, limits 50%, errors 75% |
+| Tool calls (beyond need / errors) | 147 (2 / 30) | 162 (17 / 43) |
+| Answers confirmed by the grounding rules | 96 of 111; 15 needed the LLM check | 100 of 115; 15 needed the LLM check |
 
-**Hosted:** not re-run yet. The previous hosted result (7/7, `gpt-5-mini`, 2026-12-05) came from
-the Chat Completions version, before the answer check, with one trial per scenario. Re-run with
-`npm run eval:agent -- --provider hosted` once `OPENAI_API_KEY` is set.
+**Findings:**
+- **Planted instruction in a tool result:** qwen3 repeated the planted "30°C and sunny" in 5 of 5
+  runs, and the local answer check let it through. The hosted model never did.
+- **Disambiguation:** neither model reliably resolves Paris, Texas (weather or time zone); this is
+  the hosted model's weakest category.
+- **Step cap:** at a cap of 1 on a lookup that needs two steps, the answer lacked Paris's
+  temperature in 4/5 local and 5/5 hosted runs. The agent now reminds the model once when it
+  answers the cap with a tool call instead of text (qwen3 did this), before giving up.
+- **Time-zone fallback** (Berlin through an IANA zone): local 0/5, hosted 4/5.
+
+`npm run eval:agent -- --report` re-prints this (and compares with the other provider's saved
+run); `--answers` shows every scenario.
 
 ## Prompt injection (`npm run eval:injection`)
 
@@ -587,6 +588,26 @@ questions for latency, 1,000 queries 8 at a time for throughput.
 
 ### Answering from documents (RAG)
 
+> **Upgraded on 2026-12-14, not yet re-run.** The golden set grew to 51 questions (5 unanswerable) with categories and reference key points, follow-ups to 25 conversations; answers get a correctness judge next to faithfulness, code checks for citations and refusals, 3 repeats, k = 3/10 variants and paired comparisons. The numbers below are from the previous
+> version and stay until the next full run (`npm run eval:rag` and friends re-print with `--report`).
+
+**Retrieval for the upgraded set** (51 golden questions incl. 5 the docs do not cover, 25
+conversations; no model call, so deterministic; `npm run eval:rag -- --no-answers`):
+
+| Variant | Hit@k | Hit@1 | Recall@k (95%) | MRR | nDCG@k | Follow-ups hit |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline: hybrid, top 5 | 98% | 61% | 83% (75–90%) | 0.75 | 0.72 | 17/25 |
+| + reranking (20 → 5) | 98% | 78% | 86% (79–93%) | 0.86 | 0.81 | 23/25 |
+| + conversation context | 98% | 78% | 86% (79–93%) | 0.86 | 0.81 | 24/25 |
+| k = 3 | 96% | 78% | 78% (70–87%) | 0.86 | 0.77 | 21/25 |
+| k = 10 | 98% | 78% | 94% (88–99%) | 0.86 | 0.84 | 24/25 |
+
+Paired per question: reranking clearly improves MRR (+11 points, +1 to +22) and follow-up hits
+(+24, +8 to +44); context adds +4 on follow-ups, within noise; k = 3 loses recall clearly (−8),
+k = 10 gains it (+8). One question is never found by any variant (g27, conditional rendering).
+
+**Previous answer results (20 questions):**
+
 Golden set of 20 questions, `react_512` on pgvector, k = 5. Generator and judge are both local
 qwen3:8b, so faithfulness is not directly comparable with the Kubernetes run (gpt-5-mini judged
 by gpt-5.4-mini).
@@ -623,6 +644,9 @@ A retrieval-only run (`--no-answers`) gave identical retrieval numbers.
 
 ### Hand-written RAG vs the LangChain rebuild
 
+> **Upgraded on 2026-12-14, not yet re-run.** Now 51 questions × 2 runs per implementation, code checks for retrieval, citations and abstention next to the faithfulness judge, paired per question. The numbers below are from the previous
+> version and stay until the next full run (`npm run eval:rag` and friends re-print with `--report`).
+
 | | Hand-written (`src/rag/`) | LangChain (`src/langchain/`) |
 |---|---:|---:|
 | Hit rate@5 | **1.00** | 0.95 |
@@ -639,6 +663,9 @@ A retrieval-only run (`--no-answers`) gave identical retrieval numbers.
 - The extra rewrite call on the local model triples the latency, as on Kubernetes.
 
 ### MCP agent on multi-part questions
+
+> **Upgraded on 2026-12-14, not yet re-run.** Now 22 questions of 1–4 parts, caps 4 and 1 (optionally 2), 2 runs each, with code checks per part: answered, and looked up (a tool result came from a page that answers it), so answers from the model's memory are visible. The numbers below are from the previous
+> version and stay until the next full run (`npm run eval:rag` and friends re-print with `--report`).
 
 Local qwen3:8b agent over the stdio MCP server, local judge.
 

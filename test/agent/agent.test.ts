@@ -100,11 +100,19 @@ describe("runAgent", () => {
     expect(requests[3]!.input.at(-1)).toMatchObject({ role: "developer", content: expect.stringContaining("tool-call limit has been reached") });
   });
 
-  it("returns a fixed message when the last call after the step limit is empty", async () => {
+  it("reminds the model once when it answers the step limit with a tool call instead of text", async () => {
     const again = () => callTools({ name: "get_weather", args: paris });
-    const { provider } = fakeProvider([again(), again()]);
+    const { provider, requests } = fakeProvider([again(), again(), say("Paris is 8°C.")]);
     const r = await runAgent(provider, "?", { tools, maxSteps: 1, check: null });
-    expect(r).toMatchObject({ stopReason: "max_steps", answer: STEP_LIMIT_ANSWER, steps: 2 });
+    expect(r).toMatchObject({ stopReason: "max_steps", answer: "Paris is 8°C.", steps: 3 });
+    expect(requests[2]!.input.at(-1)).toMatchObject({ role: "developer", content: expect.stringContaining("plain text") });
+  });
+
+  it("returns a fixed message when the model still gives no text after the reminder", async () => {
+    const again = () => callTools({ name: "get_weather", args: paris });
+    const { provider } = fakeProvider([again(), again(), again()]);
+    const r = await runAgent(provider, "?", { tools, maxSteps: 1, check: null });
+    expect(r).toMatchObject({ stopReason: "max_steps", answer: STEP_LIMIT_ANSWER, steps: 3 });
   });
 
   it("gives an answer that violates the output policy one retry, as a developer message, then replaces it", async () => {

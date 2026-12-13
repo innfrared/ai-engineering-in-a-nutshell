@@ -8,6 +8,7 @@
     "agent": "node --env-file-if-exists=.env src/cli/agent.ts",
     "eval:models": "node --env-file-if-exists=.env evals/model-comparison/run.ts",
     "eval:extraction": "node --env-file-if-exists=.env evals/extraction/run.ts",
+    "eval:extraction:gate": "node --env-file-if-exists=.env evals/extraction/run.ts --brief --min-pass 0.9 --min-field-acc 0.98",
     "eval:agent": "node --env-file-if-exists=.env evals/agent/run.ts",
     "eval:injection": "node --env-file-if-exists=.env evals/injection/run.ts",
     "typecheck": "tsc",
