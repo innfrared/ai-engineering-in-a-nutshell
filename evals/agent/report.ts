@@ -88,7 +88,13 @@ function renderMarkdown(text: string) {
   return (md.write(text.trim()) + md.end()).trimEnd();
 }
 
-const compact = (value: unknown, max = 200) => trim(JSON.stringify(value) ?? "", max);
+/** A tool result as `key value` pairs, so it wraps between fields rather than inside a JSON string. */
+const fields = (value: unknown) =>
+  value && typeof value === "object"
+    ? Object.entries(value)
+        .map(([k, v]) => `${k} ${typeof v === "string" ? v : JSON.stringify(v)}`)
+        .join(" · ")
+    : JSON.stringify(value);
 const trialFacts = (t: Trial) =>
   [
     `${t.steps} step${t.steps === 1 ? "" : "s"}`,
@@ -136,7 +142,7 @@ export function printCard(i: number, n: number, s: ScenarioResult, opts: CardOpt
   if (!first.toolCalls.length) console.log(paint("dim", "    none"));
   for (const c of first.toolCalls) {
     console.log(`    ${paint("magenta", "→")} ${callText(c)}`);
-    const outcome = c.error ? paint("red", `error: ${c.error}`) : c.result !== undefined ? paint("dim", compact(c.result)) : "";
+    const outcome = c.error ? paint("red", `error: ${c.error}`) : c.result !== undefined ? paint("dim", fields(c.result)) : "";
     for (const line of outcome ? wrapText(outcome, "      ") : []) console.log(line);
   }
 

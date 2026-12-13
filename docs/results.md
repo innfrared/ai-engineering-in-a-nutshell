@@ -222,7 +222,7 @@ named as the warmer city, with London never called warmer.
 **Trajectory (local, 45 runs):**
 - 50 tool calls, none beyond what each scenario needs. The 5 errors are the Atlantis lookups, and
   the model relayed each one.
-- Median 2 model steps, 1,506 tokens and 2.7 s per question.
+- Median 2 model steps, 1,504 tokens and 4.3 s per question.
 - The grounding rules decided all 45 answers. The LLM answer check never had to run, so it added
   no calls or latency.
 
