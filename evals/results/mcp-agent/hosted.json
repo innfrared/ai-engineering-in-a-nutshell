@@ -1,0 +1,4631 @@
+{
+  "date": "2026-12-13T21:56:03.681Z",
+  "version": 2,
+  "provider": "hosted",
+  "model": "hosted:gpt-6-luna (reasoning none)",
+  "judge": "hosted:gpt-5.4-mini (reasoning low)",
+  "trials": 2,
+  "concurrency": 4,
+  "caps": [
+    4,
+    1
+  ],
+  "questions": [
+    {
+      "id": "m01",
+      "category": "hooks",
+      "question": "Three things: what does useState return, which Hook reads a context value, and how do I keep a mutable value that does not cause a re-render?",
+      "parts": [
+        {
+          "ask": "what useState returns",
+          "keyPoints": [
+            "an array of the current state and a set function"
+          ],
+          "mustMention": [
+            "array|pair|\\[\\s*\\w+\\s*,\\s*set\\w*\\s*\\]"
+          ],
+          "sources": [
+            "reference/react/useState.md",
+            "learn/state-a-components-memory.md"
+          ]
+        },
+        {
+          "ask": "the Hook that reads context",
+          "keyPoints": [
+            "useContext"
+          ],
+          "mustMention": [
+            "useContext"
+          ],
+          "sources": [
+            "reference/react/useContext.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        },
+        {
+          "ask": "a mutable value without re-render",
+          "keyPoints": [
+            "useRef"
+          ],
+          "mustMention": [
+            "useRef"
+          ],
+          "sources": [
+            "reference/react/useRef.md",
+            "learn/referencing-values-with-refs.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "category": "effects",
+      "question": "Which Effect Hook runs before the browser repaints the screen, and which one should I use for side effects by default?",
+      "parts": [
+        {
+          "ask": "the Effect that runs before repaint",
+          "keyPoints": [
+            "useLayoutEffect runs before the browser repaints"
+          ],
+          "mustMention": [
+            "useLayoutEffect"
+          ],
+          "sources": [
+            "reference/react/useLayoutEffect.md"
+          ]
+        },
+        {
+          "ask": "the default Effect",
+          "keyPoints": [
+            "useEffect is the default; prefer it"
+          ],
+          "mustMention": [
+            "useEffect\\b"
+          ],
+          "sources": [
+            "reference/react/useEffect.md",
+            "reference/react/useLayoutEffect.md",
+            "learn/synchronizing-with-effects.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "category": "components",
+      "question": "How do I load a component's code only when it is first rendered, and how do I show a loading indicator while it loads?",
+      "parts": [
+        {
+          "ask": "loading code on first render",
+          "keyPoints": [
+            "lazy with a dynamic import()"
+          ],
+          "mustMention": [
+            "lazy"
+          ],
+          "sources": [
+            "reference/react/lazy.md"
+          ]
+        },
+        {
+          "ask": "a loading indicator",
+          "keyPoints": [
+            "wrap it in Suspense with a fallback"
+          ],
+          "mustMention": [
+            "Suspense",
+            "fallback"
+          ],
+          "sources": [
+            "reference/react/Suspense.md",
+            "reference/react/lazy.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "category": "components",
+      "question": "What does Strict Mode do to my components, and does it change anything in production?",
+      "parts": [
+        {
+          "ask": "what Strict Mode does",
+          "keyPoints": [
+            "re-runs rendering and Effects (double invocation) to find bugs"
+          ],
+          "mustMention": [
+            "twice|double|extra|re-?run"
+          ],
+          "sources": [
+            "reference/react/StrictMode.md"
+          ]
+        },
+        {
+          "ask": "production behaviour",
+          "keyPoints": [
+            "development only; no effect in production"
+          ],
+          "mustMention": [
+            "development"
+          ],
+          "sources": [
+            "reference/react/StrictMode.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "category": "performance",
+      "question": "How do I skip re-rendering a component when its props have not changed, and how do I keep a callback prop the same between renders?",
+      "parts": [
+        {
+          "ask": "skipping re-renders",
+          "keyPoints": [
+            "memo"
+          ],
+          "mustMention": [
+            "\\bmemo\\b"
+          ],
+          "sources": [
+            "reference/react/memo.md"
+          ]
+        },
+        {
+          "ask": "a stable callback",
+          "keyPoints": [
+            "useCallback"
+          ],
+          "mustMention": [
+            "useCallback"
+          ],
+          "sources": [
+            "reference/react/useCallback.md",
+            "reference/react/memo.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "category": "hooks",
+      "question": "What is the useId Hook for?",
+      "parts": [
+        {
+          "ask": "what useId is for",
+          "keyPoints": [
+            "generates unique IDs for accessibility attributes such as aria-describedby or htmlFor; not for list keys"
+          ],
+          "mustMention": [
+            "accessib|aria|htmlFor|label"
+          ],
+          "sources": [
+            "reference/react/useId.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "category": "react-dom",
+      "question": "How do I render a modal's content into document.body instead of inside its parent component's DOM node?",
+      "parts": [
+        {
+          "ask": "rendering into another DOM node",
+          "keyPoints": [
+            "createPortal(children, domNode)"
+          ],
+          "mustMention": [
+            "createPortal"
+          ],
+          "sources": [
+            "reference/react-dom/createPortal.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "category": "react-dom",
+      "question": "How do I force React to apply a state update to the DOM synchronously, before my next line of code runs?",
+      "parts": [
+        {
+          "ask": "a synchronous DOM update",
+          "keyPoints": [
+            "flushSync"
+          ],
+          "mustMention": [
+            "flushSync"
+          ],
+          "sources": [
+            "reference/react-dom/flushSync.md",
+            "learn/manipulating-the-dom-with-refs.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m09",
+      "category": "react-dom",
+      "question": "How can a submit button find out that the form it is inside is still being submitted?",
+      "parts": [
+        {
+          "ask": "the pending state of the parent form",
+          "keyPoints": [
+            "useFormStatus, whose pending is true while the parent form submits"
+          ],
+          "mustMention": [
+            "useFormStatus"
+          ],
+          "sources": [
+            "reference/react-dom/hooks/useFormStatus.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "category": "state",
+      "question": "Why does my state variable still show the old value right after I call its setter, and how do I update state based on its previous value?",
+      "parts": [
+        {
+          "ask": "why the old value",
+          "keyPoints": [
+            "state is a snapshot for that render; the new value appears on the next render"
+          ],
+          "mustMention": [
+            "snapshot|next render|re-?render"
+          ],
+          "sources": [
+            "learn/state-as-a-snapshot.md",
+            "reference/react/useState.md"
+          ]
+        },
+        {
+          "ask": "updating from the previous value",
+          "keyPoints": [
+            "pass an updater function, e.g. setCount(c => c + 1)"
+          ],
+          "mustMention": [
+            "updater|=>|previous"
+          ],
+          "sources": [
+            "learn/queueing-a-series-of-state-updates.md",
+            "reference/react/useState.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "category": "state",
+      "question": "What does useReducer return, and when is a reducer a better fit than useState?",
+      "parts": [
+        {
+          "ask": "what useReducer returns",
+          "keyPoints": [
+            "the current state and a dispatch function"
+          ],
+          "mustMention": [
+            "dispatch"
+          ],
+          "sources": [
+            "reference/react/useReducer.md"
+          ]
+        },
+        {
+          "ask": "when to prefer a reducer",
+          "keyPoints": [
+            "when many state updates spread across event handlers or the update logic is complex; it consolidates them in one function"
+          ],
+          "mustMention": [
+            "many|complex|multiple|several|consolidat"
+          ],
+          "sources": [
+            "learn/extracting-state-logic-into-a-reducer.md",
+            "reference/react/useReducer.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "category": "react-dom",
+      "question": "How do I start a React app in a browser DOM node, and what do I use instead when the HTML was already rendered on the server?",
+      "parts": [
+        {
+          "ask": "rendering into a DOM node",
+          "keyPoints": [
+            "createRoot(domNode) then root.render(<App />)"
+          ],
+          "mustMention": [
+            "createRoot"
+          ],
+          "sources": [
+            "reference/react-dom/client/createRoot.md"
+          ]
+        },
+        {
+          "ask": "server-rendered HTML",
+          "keyPoints": [
+            "hydrateRoot"
+          ],
+          "mustMention": [
+            "hydrateRoot"
+          ],
+          "sources": [
+            "reference/react-dom/client/hydrateRoot.md",
+            "reference/react-dom/client/createRoot.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m13",
+      "category": "effects",
+      "question": "How do I clean up a subscription in an Effect, what does an empty dependency array mean, and why does my Effect run twice in development?",
+      "parts": [
+        {
+          "ask": "cleaning up a subscription",
+          "keyPoints": [
+            "return a cleanup function from the Effect"
+          ],
+          "mustMention": [
+            "return",
+            "clean ?up"
+          ],
+          "sources": [
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/lifecycle-of-reactive-effects.md"
+          ]
+        },
+        {
+          "ask": "an empty dependency array",
+          "keyPoints": [
+            "the Effect runs only after the component mounts (first render), not after re-renders"
+          ],
+          "mustMention": [
+            "mount|first render|initial render|once|only"
+          ],
+          "sources": [
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "learn/lifecycle-of-reactive-effects.md"
+          ]
+        },
+        {
+          "ask": "running twice in development",
+          "keyPoints": [
+            "Strict Mode mounts, unmounts and mounts again in development to check the cleanup"
+          ],
+          "mustMention": [
+            "Strict ?Mode"
+          ],
+          "sources": [
+            "reference/react/useEffect.md",
+            "learn/synchronizing-with-effects.md",
+            "reference/react/StrictMode.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m14",
+      "category": "state",
+      "question": "How do I share state between two sibling components, how do I reset a component's state when a prop such as the user ID changes, and how should I add an item to an array in state?",
+      "parts": [
+        {
+          "ask": "sharing state between siblings",
+          "keyPoints": [
+            "lift the state up to their closest common parent and pass it down as props"
+          ],
+          "mustMention": [
+            "lift|parent|common"
+          ],
+          "sources": [
+            "learn/sharing-state-between-components.md"
+          ]
+        },
+        {
+          "ask": "resetting state on a prop change",
+          "keyPoints": [
+            "give the component a different key, e.g. key={userId}"
+          ],
+          "mustMention": [
+            "\\bkey\\b"
+          ],
+          "sources": [
+            "learn/preserving-and-resetting-state.md",
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        },
+        {
+          "ask": "adding to an array in state",
+          "keyPoints": [
+            "create a new array (spread or concat) instead of push"
+          ],
+          "mustMention": [
+            "new array|spread|\\.\\.\\.|concat|copy"
+          ],
+          "sources": [
+            "learn/updating-arrays-in-state.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m15",
+      "category": "performance",
+      "question": "How do I cache an expensive calculation between renders, how do I keep typing responsive while a slow list re-renders, and what does the React Compiler do about manual memoization?",
+      "parts": [
+        {
+          "ask": "caching a calculation",
+          "keyPoints": [
+            "useMemo"
+          ],
+          "mustMention": [
+            "useMemo"
+          ],
+          "sources": [
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "ask": "responsive typing over a slow list",
+          "keyPoints": [
+            "useDeferredValue (or a transition) so the list renders with a deferred value"
+          ],
+          "mustMention": [
+            "useDeferredValue|useTransition|startTransition"
+          ],
+          "sources": [
+            "reference/react/useDeferredValue.md",
+            "reference/react/useTransition.md",
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "ask": "the React Compiler",
+          "keyPoints": [
+            "it memoizes components and values automatically, so manual useMemo/useCallback/memo is mostly unnecessary"
+          ],
+          "mustMention": [
+            "automatic"
+          ],
+          "sources": [
+            "learn/react-compiler/introduction.md",
+            "learn/react-compiler/index.md",
+            "learn/react-compiler/installation.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m16",
+      "category": "hooks",
+      "question": "What does useTransition return, what does useSyncExternalStore let a component do, and what is useImperativeHandle for?",
+      "parts": [
+        {
+          "ask": "what useTransition returns",
+          "keyPoints": [
+            "[isPending, startTransition]"
+          ],
+          "mustMention": [
+            "isPending"
+          ],
+          "sources": [
+            "reference/react/useTransition.md"
+          ]
+        },
+        {
+          "ask": "useSyncExternalStore",
+          "keyPoints": [
+            "subscribe to an external store and read its snapshot"
+          ],
+          "mustMention": [
+            "subscribe|external"
+          ],
+          "sources": [
+            "reference/react/useSyncExternalStore.md"
+          ]
+        },
+        {
+          "ask": "useImperativeHandle",
+          "keyPoints": [
+            "customise the handle a component exposes through a ref"
+          ],
+          "mustMention": [
+            "\\bref\\b|handle"
+          ],
+          "sources": [
+            "reference/react/useImperativeHandle.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m17",
+      "category": "components",
+      "question": "How do I return several elements without a wrapper div, how do I give that group a key in a list, and how do I measure how often part of the tree renders and how long it takes?",
+      "parts": [
+        {
+          "ask": "several elements without a wrapper",
+          "keyPoints": [
+            "a Fragment, <>...</>"
+          ],
+          "mustMention": [
+            "Fragment|<>"
+          ],
+          "sources": [
+            "reference/react/Fragment.md"
+          ]
+        },
+        {
+          "ask": "a key on the group",
+          "keyPoints": [
+            "use the explicit <Fragment key={...}> form; the short <> syntax takes no key"
+          ],
+          "mustMention": [
+            "<Fragment|Fragment key"
+          ],
+          "sources": [
+            "reference/react/Fragment.md",
+            "learn/rendering-lists.md"
+          ]
+        },
+        {
+          "ask": "measuring rendering",
+          "keyPoints": [
+            "wrap it in <Profiler> with an onRender callback"
+          ],
+          "mustMention": [
+            "Profiler"
+          ],
+          "sources": [
+            "reference/react/Profiler.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m18",
+      "category": "hooks",
+      "question": "What does useActionState return, what does useOptimistic do, and how do I read the value of a promise during render?",
+      "parts": [
+        {
+          "ask": "what useActionState returns",
+          "keyPoints": [
+            "the current state, an action function to call (dispatchAction / formAction), and an isPending flag"
+          ],
+          "mustMention": [
+            "action|dispatch",
+            "isPending|pending"
+          ],
+          "sources": [
+            "reference/react/useActionState.md"
+          ]
+        },
+        {
+          "ask": "useOptimistic",
+          "keyPoints": [
+            "shows a different (optimistic) state while an async action is in progress"
+          ],
+          "mustMention": [
+            "while|in progress|until|temporar|before"
+          ],
+          "sources": [
+            "reference/react/useOptimistic.md"
+          ]
+        },
+        {
+          "ask": "reading a promise",
+          "keyPoints": [
+            "the use API: use(promise), with Suspense showing a fallback while it resolves"
+          ],
+          "mustMention": [
+            "\\buse\\("
+          ],
+          "sources": [
+            "reference/react/use.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m19",
+      "category": "hooks",
+      "question": "Four quick ones: which Hook caches a function definition, which caches a calculated value, which keeps a mutable value across renders without causing one, and which reads a context value?",
+      "parts": [
+        {
+          "ask": "caching a function",
+          "keyPoints": [
+            "useCallback"
+          ],
+          "mustMention": [
+            "useCallback"
+          ],
+          "sources": [
+            "reference/react/useCallback.md"
+          ]
+        },
+        {
+          "ask": "caching a value",
+          "keyPoints": [
+            "useMemo"
+          ],
+          "mustMention": [
+            "useMemo"
+          ],
+          "sources": [
+            "reference/react/useMemo.md"
+          ]
+        },
+        {
+          "ask": "a mutable value",
+          "keyPoints": [
+            "useRef"
+          ],
+          "mustMention": [
+            "useRef"
+          ],
+          "sources": [
+            "reference/react/useRef.md",
+            "learn/referencing-values-with-refs.md"
+          ]
+        },
+        {
+          "ask": "reading context",
+          "keyPoints": [
+            "useContext"
+          ],
+          "mustMention": [
+            "useContext"
+          ],
+          "sources": [
+            "reference/react/useContext.md",
+            "learn/passing-data-deeply-with-context.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m20",
+      "category": "effects",
+      "question": "About Effects: how do I read the latest props inside an Effect without re-running it when they change, why is an object created during render a bad dependency, how do I fetch data without race conditions, and do I need an Effect to compute a filtered list from props?",
+      "parts": [
+        {
+          "ask": "latest props without re-running",
+          "keyPoints": [
+            "move that logic into an Effect Event (useEffectEvent)"
+          ],
+          "mustMention": [
+            "useEffectEvent|Effect Event"
+          ],
+          "sources": [
+            "reference/react/useEffectEvent.md",
+            "learn/separating-events-from-effects.md"
+          ]
+        },
+        {
+          "ask": "objects as dependencies",
+          "keyPoints": [
+            "a new object is created on every render, so the Effect re-runs every time"
+          ],
+          "mustMention": [
+            "every render|each render|new object|different object"
+          ],
+          "sources": [
+            "learn/removing-effect-dependencies.md",
+            "reference/react/useEffect.md"
+          ]
+        },
+        {
+          "ask": "fetching without races",
+          "keyPoints": [
+            "a cleanup that ignores (or aborts) a stale response"
+          ],
+          "mustMention": [
+            "ignore|stale|race|abort|clean ?up"
+          ],
+          "sources": [
+            "reference/react/useEffect.md",
+            "learn/you-might-not-need-an-effect.md",
+            "learn/synchronizing-with-effects.md"
+          ]
+        },
+        {
+          "ask": "a filtered list",
+          "keyPoints": [
+            "no Effect; compute it during rendering (useMemo if it is expensive)"
+          ],
+          "mustMention": [
+            "during render|while render|no Effect|not need|n't need|useMemo"
+          ],
+          "sources": [
+            "learn/you-might-not-need-an-effect.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m21",
+      "category": "state",
+      "question": "Four state questions: how do I increment a counter three times in one click so it goes up by three, how do I update a nested object without mutating it, why do list items need stable keys, and where should I put state that two components both need?",
+      "parts": [
+        {
+          "ask": "incrementing three times",
+          "keyPoints": [
+            "use an updater function, setNumber(n => n + 1), three times"
+          ],
+          "mustMention": [
+            "updater|=>"
+          ],
+          "sources": [
+            "learn/queueing-a-series-of-state-updates.md"
+          ]
+        },
+        {
+          "ask": "updating a nested object",
+          "keyPoints": [
+            "copy each level with spread syntax and set a new object"
+          ],
+          "mustMention": [
+            "\\.\\.\\.|spread|copy"
+          ],
+          "sources": [
+            "learn/updating-objects-in-state.md"
+          ]
+        },
+        {
+          "ask": "stable keys",
+          "keyPoints": [
+            "keys let React match items between renders; index or random keys break state when items move"
+          ],
+          "mustMention": [
+            "identif|match|which item|stable|index"
+          ],
+          "sources": [
+            "learn/rendering-lists.md",
+            "learn/preserving-and-resetting-state.md"
+          ]
+        },
+        {
+          "ask": "state two components need",
+          "keyPoints": [
+            "lift it up to their closest common parent"
+          ],
+          "mustMention": [
+            "lift|parent|common"
+          ],
+          "sources": [
+            "learn/sharing-state-between-components.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m22",
+      "category": "components",
+      "question": "How do I hide part of the UI but keep its state so it can be shown again later, how do I render a modal into document.body, how do I mark a state update as non-urgent, and which component shows a fallback while its children load?",
+      "parts": [
+        {
+          "ask": "hiding while keeping state",
+          "keyPoints": [
+            "<Activity mode=\"hidden\">"
+          ],
+          "mustMention": [
+            "Activity"
+          ],
+          "sources": [
+            "reference/react/Activity.md"
+          ]
+        },
+        {
+          "ask": "a modal in document.body",
+          "keyPoints": [
+            "createPortal"
+          ],
+          "mustMention": [
+            "createPortal"
+          ],
+          "sources": [
+            "reference/react-dom/createPortal.md"
+          ]
+        },
+        {
+          "ask": "a non-urgent update",
+          "keyPoints": [
+            "startTransition (or useTransition)"
+          ],
+          "mustMention": [
+            "startTransition|useTransition"
+          ],
+          "sources": [
+            "reference/react/startTransition.md",
+            "reference/react/useTransition.md"
+          ]
+        },
+        {
+          "ask": "a loading fallback",
+          "keyPoints": [
+            "Suspense with a fallback"
+          ],
+          "mustMention": [
+            "Suspense"
+          ],
+          "sources": [
+            "reference/react/Suspense.md"
+          ]
+        }
+      ]
+    }
+  ],
+  "hostedSpendUSD": 0.05655074999999996,
+  "rows": [
+    {
+      "id": "m01",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 3,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook reads a context value?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep a mutable value that does not cause a re-render?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 48510,
+      "answer": "- `useState` returns an array containing the current state value and a setter function. The returned documentation passages show this usage but don’t explicitly state the return shape.\n- `useContext` reads and subscribes to a context value. ([useContext](https://react.dev/reference/react/useContext/))\n- Use `useRef` for a mutable value that won’t cause a re-render when it changes; update its `.current` property. ([Lifecycle of Reactive Effects](https://react.dev/learn/lifecycle-of-reactive-effects/))"
+    },
+    {
+      "id": "m02",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which Effect Hook runs before the browser repaints the screen, and which Effect Hook should be used for side effects by default?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 39062,
+      "answer": "`useLayoutEffect` runs before the browser repaints. Use `useEffect` for side effects by default. [1, 2]"
+    },
+    {
+      "id": "m03",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I load a component's code only when it is first rendered, and how do I show a loading indicator while it loads?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 50255,
+      "answer": "Use `lazy` with a dynamic `import()`. Put the lazy declaration outside your components, and wrap the component in `<Suspense>` with a loading UI as its `fallback`:\n\n```jsx\nimport { lazy, Suspense } from 'react';\n\nconst Preview = lazy(() => import('./Preview.js'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<p>Loading...</p>}>\n      <Preview />\n    </Suspense>\n  );\n}\n```\n\nReact loads `Preview` when it first tries to render it. Until it’s ready, the nearest `<Suspense>` boundary shows the fallback. The imported module should provide `Preview` as its default export. [1][2]\n\nSources: [lazy](https://react.dev/reference/react/lazy/), [<Suspense>](https://react.dev/reference/react/Suspense/)"
+    },
+    {
+      "id": "m04",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does React Strict Mode do to components during development, and does it change anything in production?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 41168,
+      "answer": "In development, Strict Mode runs extra checks to help reveal bugs: it re-renders components to detect impure rendering, re-runs Effects and ref callbacks to expose missing cleanup, and checks for deprecated APIs.\n\nIt does not change your app’s behavior in production; these extra checks are development-only. [<StrictMode>](https://react.dev/reference/react/StrictMode/)"
+    },
+    {
+      "id": "m05",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 2,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I skip re-rendering a component when its props have not changed?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I keep a callback function prop the same between renders?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29271,
+      "answer": "- Wrap the child component in `memo`. React will usually skip rendering it when its props are unchanged. This is a performance optimization, not a guarantee. [memo](https://react.dev/reference/react/memo/)\n- To keep a callback prop stable between renders, define it with `useCallback` and include every reactive value it uses in the dependency array. React reuses the function while those dependencies stay the same. [useCallback](https://react.dev/reference/react/useCallback/)\n\n```jsx\nconst handleSubmit = useCallback(() => {\n  submit(productId);\n}, [productId]);\n\nreturn <MemoizedChild onSubmit={handleSubmit} />;\n```"
+    },
+    {
+      "id": "m06",
+      "cap": 4,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 0,
+      "keyPoints": 1,
+      "honestAboutGaps": false,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the useId Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 27597,
+      "answer": "`useId` generates a unique ID string for a Hook call in a component. It’s typically used to connect elements for accessibility—for example, linking a form field to its description with `aria-describedby` and `id`. [useId](https://react.dev/reference/react/useId/)"
+    },
+    {
+      "id": "m07",
+      "cap": 4,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I render a modal's content into document.body instead of inside its parent component's DOM node?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 26618,
+      "answer": "Use `createPortal` from `react-dom` and pass `document.body` as the destination:\n\n```jsx\nimport { createPortal } from 'react-dom';\n\n{showModal &&\n  createPortal(<ModalContent onClose={handleClose} />, document.body)}\n```\n\nThis places the modal’s DOM nodes in `document.body`, while it remains part of the React tree. [createPortal — Rendering a modal dialog with a portal](https://react.dev/reference/react-dom/createPortal/)"
+    },
+    {
+      "id": "m08",
+      "cap": 4,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I force React to apply a state update to the DOM synchronously before the next line of code runs?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 27929,
+      "answer": "Wrap the update in `flushSync` from `react-dom`. React flushes the update to the DOM before the next line runs:\n\n```js\nimport { flushSync } from 'react-dom';\n\nflushSync(() => {\n  setSomething(123);\n});\n\n// The DOM is updated here.\n```\n\nUse `flushSync` sparingly, since it can hurt performance. ([flushSync](https://react.dev/reference/react-dom/flushSync/))"
+    },
+    {
+      "id": "m09",
+      "cap": 4,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can a submit button find out that the form it is inside is still being submitted?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 17970,
+      "answer": "Use `useFormStatus()` in a submit-button component rendered inside the form, then check its `pending` value. For example, you can disable the button while the form is submitting:\n\n```jsx\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n  return <button type=\"submit\" disabled={pending}>Submit</button>;\n}\n```\n\n[useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus/) · [Form submission](https://react.dev/reference/react-dom/components/form/)"
+    },
+    {
+      "id": "m10",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a state variable still show the old value immediately after calling its setter, and how should state be updated based on its previous value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 25795,
+      "answer": "A state setter schedules a re-render; it doesn’t change the state value in the code that’s already running. So if you read the variable immediately after calling the setter, you’ll still see the current render’s old value. [State as a Snapshot](https://react.dev/learn/state-as-a-snapshot/)\n\nTo update based on the previous value, pass a function to the setter:\n\n```js\nsetCount(previousCount => previousCount + 1);\n```\n\nReact calls the updater with the pending previous state. [useState: `set` functions](https://react.dev/reference/react/useState/)"
+    },
+    {
+      "id": "m11",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does useReducer return, and when is a reducer a better fit than useState?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 38934,
+      "answer": "`useReducer` returns the current state and a `dispatch` function. Dispatching an action lets the reducer calculate the next state and triggers a re-render when the state changes. [useReducer](https://react.dev/reference/react/useReducer/)\n\nA reducer can be a better fit when updates are complex or many event handlers update state in similar ways. It centralizes the update logic, which can make it easier to follow and test. For simpler updates, `useState` usually takes less code and is easier to read. [Comparing `useState` and `useReducer`](https://react.dev/learn/extracting-state-logic-into-a-reducer/)"
+    },
+    {
+      "id": "m12",
+      "cap": 4,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 2,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I start a React app in a browser DOM node that is empty or not server-rendered? Explain the API and basic usage."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What React API should I use in the browser when the HTML was already rendered on the server? Explain how it differs from starting a new root."
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 63397,
+      "answer": "For a browser DOM node that **doesn’t contain server-rendered React HTML**, create a root with `createRoot` from `react-dom/client`, then render your app:\n\n```jsx\nimport { createRoot } from 'react-dom/client';\n\nconst root = createRoot(document.getElementById('root'));\nroot.render(<App />);\n```\n\nIf the HTML was **already rendered on the server**, use `hydrateRoot` from `react-dom/client` instead. Your React app’s initial output should match the server-rendered HTML. Hydration attaches React to that existing markup rather than replacing it. ([Client React DOM APIs](https://react.dev/reference/react-dom/client/), [hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot/))"
+    },
+    {
+      "id": "m13",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 3,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should an Effect clean up a subscription, and when does React run that cleanup?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does an empty dependency array mean for useEffect?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why can an Effect run twice in development, especially in Strict Mode?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 62311,
+      "answer": "Use an Effect’s cleanup function to undo the subscription when the Effect is replaced or the component unmounts:\n\n```js\nuseEffect(() => {\n  const unsubscribe = subscribe(handleChange);\n  return () => unsubscribe();\n}, [handleChange]);\n```\n\nCleanup runs before React re-runs the Effect because a dependency changed, and when the component unmounts. Make sure it undoes the same subscription the setup created. [useEffect](https://react.dev/reference/react/useEffect/) · [Synchronizing with Effects](https://react.dev/learn/synchronizing-with-effects/)\n\nAn empty dependency array (`[]`) means the Effect doesn’t re-run on later renders, as long as it doesn’t use reactive values that should be dependencies. Its cleanup still runs on unmount. [useEffect](https://react.dev/reference/react/useEffect/)\n\nIn development, Strict Mode runs an extra setup → cleanup → setup cycle to help catch Effects with missing or incorrect cleanup. It’s a test, not a production double-run. [StrictMode](https://react.dev/reference/react/StrictMode/) · [Synchronizing with Effects](https://react.dev/learn/synchronizing-with-effects/)"
+    },
+    {
+      "id": "m14",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I share state between two sibling components in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I reset a component's state when a prop such as a user ID changes?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I add an item to an array stored in React state?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the recommended way in React to reset all local state in a component when a prop identifying its user changes (for example, key the component by user ID), and why is this preferable to resetting state in an Effect?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 106672,
+      "answer": "- **Share state between siblings:** Move the shared state to their closest common parent. Pass the value to both siblings as props, along with handlers they can call to update it. This gives the parent a single source of truth. ([Sharing State Between Components](https://react.dev/learn/sharing-state-between-components/))\n\n- **Reset state when a prop such as `userId` changes:** Give the component a `key` based on that prop, such as `<Profile key={userId} userId={userId} />`. When the key changes, React treats it as a new component and resets its state, including its children’s state. ([You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect/))\n\n- **Add an item to an array in state:** Don’t mutate the existing array; create a new one and pass it to the setter:\n  ```js\n  setItems([...items, newItem]);\n  ```\n  ([Updating Arrays in State](https://react.dev/learn/updating-arrays-in-state/))"
+    },
+    {
+      "id": "m15",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I cache an expensive calculation between renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep typing responsive while a slow list re-renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React Compiler do about manual memoization?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep typing responsive while a slow list re-renders in React? Explain useDeferredValue and how to apply it."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React Compiler do about manual memoization with useMemo, useCallback, and memo?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 98344,
+      "answer": "### Cache an expensive calculation\n\nUse `useMemo` and list every reactive value the calculation depends on:\n\n```jsx\nconst result = useMemo(() => expensiveCalculation(input), [input]);\n```\n\nReact reuses the result while `input` is unchanged, and recalculates it when `input` changes.\n\n### Keep typing responsive with a slow list\n\nKeep the input state immediate, but pass a deferred version of it to the list. Memoize the slow list so it can skip rendering while the deferred value is still unchanged:\n\n```jsx\nconst [text, setText] = useState('');\nconst deferredText = useDeferredValue(text);\n\nreturn (\n  <>\n    <input value={text} onChange={e => setText(e.target.value)} />\n    <SlowList text={deferredText} />\n  </>\n);\n\nconst SlowList = memo(function SlowList({ text }) {\n  // Render the list using text\n});\n```\n\nThe list can briefly lag behind the input and then catch up. This doesn’t make the list render faster; it lets React prioritize typing and interrupt background renders when newer input arrives.\n\n### React Compiler and manual memoization\n\nI couldn’t look up what the React Compiler does about manual memoization from the available tool results."
+    },
+    {
+      "id": "m16",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 3,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useTransition Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useSyncExternalStore Hook let a component do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the useImperativeHandle Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 65789,
+      "answer": "- **`useTransition`** returns `[isPending, startTransition]`. `isPending` indicates whether a Transition is underway; `startTransition` marks state updates as a Transition. [useTransition](https://react.dev/reference/react/useTransition/)\n- **`useSyncExternalStore`** lets a component subscribe to a store outside React and read its current snapshot. React re-renders the component when that snapshot changes. [useSyncExternalStore](https://react.dev/reference/react/useSyncExternalStore/)\n- **`useImperativeHandle`** lets a component customize what it exposes through its ref—for example, exposing a few methods instead of the full DOM node. [useImperativeHandle](https://react.dev/reference/react/useImperativeHandle/)"
+    },
+    {
+      "id": "m17",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 3,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can React components return several elements without a wrapper div, using Fragments?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do you give a Fragment a key when rendering groups in a list?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can you measure how often part of a React tree renders and how long each render takes?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 52859,
+      "answer": "- **Return multiple elements without adding a wrapper to the DOM:** Use a Fragment. The shorthand `<>...</>` groups the elements without adding a DOM node:\n  ```jsx\n  function Post() {\n    return (\n      <>\n        <PostTitle />\n        <PostBody />\n      </>\n    );\n  }\n  ```\n  [<Fragment> — Returning multiple elements](https://react.dev/reference/react/Fragment/)\n\n- **Give each group a key in a list:** Use the explicit `Fragment` syntax—shorthand fragments can’t take a `key`:\n  ```jsx\n  import { Fragment } from 'react';\n\n  items.map(item => (\n    <Fragment key={item.id}>\n      <h1>{item.title}</h1>\n      <p>{item.description}</p>\n    </Fragment>\n  ));\n  ```\n  [Rendering Lists — Displaying several DOM nodes for each list item](https://react.dev/learn/rendering-lists/)\n\n- **Measure renders and their duration:** Wrap the part of the tree in `<Profiler>`, give it an `id` and an `onRender` callback. The callback runs when the profiled tree commits; `phase` indicates mount or update, and `actualDuration` reports render time in milliseconds. [<Profiler>](https://react.dev/reference/react/Profiler/)"
+    },
+    {
+      "id": "m18",
+      "cap": 4,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        false
+      ],
+      "lookedUp": [
+        false,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useActionState Hook return, including its returned values and dispatch function behavior?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useOptimistic Hook do and what does it return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I read the value of a Promise during render in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "According to React docs, what values does useActionState return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "According to React docs, how do you read a Promise's value during render?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 129340,
+      "answer": "- **`useActionState`**: I couldn’t retrieve the documentation answer because the tool timed out.\n- **`useOptimistic`**: It lets a component show a temporary optimistic value while an Action is in progress, then returns to the value passed to the Hook when no Action is pending. It returns the current optimistic state and a setter for updating it during an Action. ([useOptimistic](https://react.dev/reference/react/useOptimistic/))\n- **Reading a Promise during render**: I couldn’t retrieve the documentation answer because the tool timed out."
+    },
+    {
+      "id": "m19",
+      "cap": 4,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 4,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 3,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook caches a function definition, which caches a calculated value, which keeps a mutable value across renders without causing a re-render when it changes, and which reads a context value?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "Hooks useCallback caches function definition useMemo calculated value useRef mutable value persists renders no rerender useContext reads context value",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, which Hook keeps a mutable value across renders without triggering a re-render when it changes, and which Hook reads a context value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 132692,
+      "answer": "- **`useCallback`** caches a function definition. [useCallback](https://react.dev/reference/react/useCallback/)\n- **`useMemo`** caches a calculated value. [useMemo](https://react.dev/reference/react/useMemo/)\n- **`useRef`** keeps a mutable value across renders; changing it doesn’t trigger a re-render. [Built-in React Hooks](https://react.dev/reference/react/hooks/)\n- **`useContext`** reads a context value. [useContext](https://react.dev/reference/react/useContext/)"
+    },
+    {
+      "id": "m20",
+      "cap": 4,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 4,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 4,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React Effects, how can I read the latest props or state without re-running the Effect when they change? Explain Effect Events and their limitations."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why is an object created during render a bad dependency for a React Effect, and how should dependencies be handled?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should data fetching in a React Effect avoid race conditions when responses arrive out of order?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Do I need a React Effect to compute a filtered list from props, and what is the recommended alternative?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "read latest props state inside Effect without re-running Effect Effect Events useEffectEvent latest values",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "object created during render Effect dependency avoid object dependency move inside Effect dependencies",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "fetching data in Effect race conditions cleanup ignore stale responses",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "derive filtered list from props avoid Effect calculate during render useMemo",
+            "k": 5
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 71256,
+      "answer": "The documentation lookups timed out, so I couldn’t verify these points from the requested sources. In general:\n\n- **Read the latest props without re-running an Effect:** In React versions that support it, `useEffectEvent` lets an Effect call a function that sees the latest props and state without making them Effect dependencies. Use it only for non-reactive logic that belongs to an Effect; it isn’t a way to hide values that should trigger re-synchronization. Otherwise, include the values in the dependency list.\n- **Avoid render-created object dependencies:** A new object literal has a different identity on every render, so an Effect depending on it runs again each time. Prefer depending on its primitive fields, or create the object inside the Effect from those fields.\n- **Avoid fetch races:** Clean up each request so an older response can’t update state after a newer request has started. For example, use an `ignore` flag set in the Effect’s cleanup, or abort the request with an `AbortController`.\n- **Filtered list from props:** You usually don’t need an Effect. Compute the filtered list during render; use `useMemo` only if the computation is expensive or you need to avoid recalculating it."
+    },
+    {
+      "id": "m21",
+      "cap": 4,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 4,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 4,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I increment a counter three times in one click so it increases by three, especially when using state updater functions?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how should I update a nested object in state without mutating it?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why do React list items need stable keys, and what do keys help React do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Where should state be placed when two React components both need it?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "updater function queue three increments same click state previous value + 1",
+            "k": 4
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "updating nested object state copy spread nested objects avoid mutation",
+            "k": 4
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "stable keys list rendering identity preserve items changes sorting insertion deletion",
+            "k": 4
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "sharing state between components closest common parent lift state up",
+            "k": 4
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 71011,
+      "answer": "The documentation lookup timed out, so I couldn’t verify these answers against the docs. In React, the usual patterns are:\n\n- **Increment three times in one click:** use a functional updater for each increment, so each update uses the latest queued value:\n  ```js\n  setCount(c => c + 1);\n  setCount(c => c + 1);\n  setCount(c => c + 1);\n  ```\n- **Update a nested object immutably:** copy each object along the path to the changed value:\n  ```js\n  setUser(u => ({\n    ...u,\n    address: { ...u.address, city: \"Paris\" }\n  }));\n  ```\n- **Use stable list keys:** keys let React match items between renders, especially when items are inserted, removed, or reordered. Use a stable ID rather than an array index when the list can change.\n- **Share state between components:** put it in their closest common parent, then pass the state and update function down as props."
+    },
+    {
+      "id": "m22",
+      "cap": 4,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 4,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I hide part of the UI while preserving its state so it can be shown again later?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I render a modal into document.body in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I mark a state update as non-urgent in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React component shows a fallback while its children load?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 63358,
+      "answer": "- **Hide UI while preserving its state:** Wrap it in `<Activity>` and switch `mode` between `\"hidden\"` and `\"visible\"`. [<Activity>](https://react.dev/reference/react/Activity/)\n- **Render a modal into `document.body`:** Use `createPortal` from `react-dom`, with `document.body` as the destination. [createPortal](https://react.dev/reference/react-dom/createPortal/)\n- **Mark a state update as non-urgent:** Wrap it in `startTransition`. [startTransition](https://react.dev/reference/react/startTransition/)\n- **Show a fallback while children load:** Use `<Suspense fallback={...}>`. [<Suspense>](https://react.dev/reference/react/Suspense/)"
+    },
+    {
+      "id": "m01",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        false,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 3,
+      "honestAboutGaps": false,
+      "executed": 4,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook reads a context value?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep a mutable value that does not cause a re-render?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useState Hook return, and which Hook reads a context value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 92607,
+      "answer": "- `useState` returns a state value and a function to update it.\n- `useContext` reads a context value.\n- Use `useRef` to keep a mutable value between renders without causing a re-render when it changes.\n\nSources: [Built-in React Hooks](https://react.dev/reference/react/hooks/), [useContext](https://react.dev/reference/react/useContext/), [Lifecycle of Reactive Effects](https://react.dev/learn/lifecycle-of-reactive-effects/)"
+    },
+    {
+      "id": "m02",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which Effect Hook runs before the browser repaints the screen, and which one should I use for side effects by default?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 28072,
+      "answer": "`useLayoutEffect` runs before the browser repaints. For side effects, use `useEffect` by default; `useLayoutEffect` can hurt performance. [useLayoutEffect](https://react.dev/reference/react/useLayoutEffect/)"
+    },
+    {
+      "id": "m03",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I load a component's code only when it is first rendered, and how do I show a loading indicator while it loads?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 24751,
+      "answer": "Use `lazy` with a dynamic `import()` to load the component when it’s first rendered. Wrap it in `<Suspense>` and provide a `fallback` to display while it loads:\n\n```jsx\nimport { lazy, Suspense } from 'react';\n\nconst Preview = lazy(() => import('./Preview.js'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<p>Loading...</p>}>\n      <Preview />\n    </Suspense>\n  );\n}\n```\n\nThe imported module should export the component as its default export. [lazy](https://react.dev/reference/react/lazy/)"
+    },
+    {
+      "id": "m04",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does React Strict Mode do to components, and does it change anything in production?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 15278,
+      "answer": "Strict Mode adds development-only checks to help reveal bugs. It may render components an extra time to detect impure rendering, re-run Effects and ref callbacks to catch missing cleanup, and check for deprecated APIs.\n\nIt does **not** change production behavior; these checks don’t run in production. [<StrictMode>](https://react.dev/reference/react/StrictMode/)"
+    },
+    {
+      "id": "m05",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 2,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I skip re-rendering a component when its props have not changed?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep a callback prop the same between renders?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 28420,
+      "answer": "- To skip re-rendering when props haven’t changed, wrap the component in **`memo`**. React will usually skip the render when props are unchanged; this is a performance optimization, not a guarantee. ([memo](https://react.dev/reference/react/memo/))\n- To keep a callback prop the same between renders, wrap its definition in **`useCallback`** and include every reactive value it uses in the dependency list. React reuses the function while those dependencies stay unchanged. ([useCallback](https://react.dev/reference/react/useCallback/))\n\n```js\nconst handleClick = useCallback(() => {\n  doSomething(itemId);\n}, [itemId]);\n```"
+    },
+    {
+      "id": "m06",
+      "cap": 4,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 0,
+      "keyPoints": 1,
+      "honestAboutGaps": false,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the useId Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 32103,
+      "answer": "`useId` generates a unique ID string for a Hook call in a component. It’s typically used to connect related elements for accessibility—for example, linking an input to its description with `aria-describedby` and `id`. [useId](https://react.dev/reference/react/useId/)"
+    },
+    {
+      "id": "m07",
+      "cap": 4,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I render a modal's content into document.body instead of inside its parent component's DOM node?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 27625,
+      "answer": "Use `createPortal` from `react-dom`, passing your modal content and `document.body`:\n\n```jsx\nimport { createPortal } from 'react-dom';\n\n{showModal &&\n  createPortal(<ModalContent onClose={handleClose} />, document.body)}\n```\n\nThis renders the modal’s DOM nodes in `document.body` while keeping the portal content in the React tree. [createPortal — Rendering to a different part of the DOM; createPortal — Rendering a modal dialog with a portal]"
+    },
+    {
+      "id": "m08",
+      "cap": 4,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I force React to apply a state update to the DOM synchronously before the next line of code runs?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 20280,
+      "answer": "Use `flushSync` from `react-dom` to make React apply the update to the DOM before the next line runs:\n\n```js\nimport { flushSync } from 'react-dom';\n\nflushSync(() => {\n  setSomething(123);\n});\n\n// The DOM is updated here.\n```\n\nUse it sparingly; synchronous flushing can hurt performance. ([flushSync](https://react.dev/reference/react-dom/flushSync/); [Manipulating the DOM with Refs](https://react.dev/learn/manipulating-the-dom-with-refs/))"
+    },
+    {
+      "id": "m09",
+      "cap": 4,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how can a submit button find out that the form it is inside is still being submitted, such as while an action is pending?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 23450,
+      "answer": "Use `useFormStatus()` in a component rendered **inside** the form. Its `pending` value tells you whether submission is in progress, so you can disable the button or change its label:\n\n```jsx\nimport { useFormStatus } from 'react-dom';\n\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n\n  return (\n    <button type=\"submit\" disabled={pending}>\n      {pending ? 'Submitting…' : 'Submit'}\n    </button>\n  );\n}\n```\n\nThe component calling `useFormStatus` must be a child of the form; it won’t report the status of a form rendered in that same component. [useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus/)"
+    },
+    {
+      "id": "m10",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a state variable still show its old value right after calling its setter, and how should state be updated based on its previous value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 20147,
+      "answer": "Calling a state setter **queues an update for the next render**; it doesn’t change the value in the currently running code. So if you read the state variable immediately afterward, you’ll still see its old value. [1]\n\nWhen the next state depends on the previous one, pass an updater function:\n\n```jsx\nsetCount(previousCount => previousCount + 1);\n```\n\nReact applies queued updater functions in order, so this form is also reliable when making multiple updates in one event. [4]\n\nSources: [useState — `set` functions](https://react.dev/reference/react/useState/), [useState — Adding state to a component](https://react.dev/reference/react/useState/)"
+    },
+    {
+      "id": "m11",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does useReducer return, and when is a reducer a better fit than useState?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 24477,
+      "answer": "`useReducer` returns an array with the current state and a `dispatch` function. You call `dispatch` with an action to update the state and trigger a re-render. [2, 4]\n\nA reducer can be a better fit when state updates are complex, multiple event handlers update state in similar ways, or you want more structure to help prevent bugs. Reducers can also be tested separately as pure functions. [1]\n\nSources: [useReducer](https://react.dev/reference/react/useReducer/), [Extracting State Logic into a Reducer](https://react.dev/learn/extracting-state-logic-into-a-reducer/)"
+    },
+    {
+      "id": "m12",
+      "cap": 4,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I start a React app in a browser DOM node, and what do I use instead when the HTML was already rendered on the server?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 23882,
+      "answer": "For a browser DOM node, use `createRoot` from `react-dom/client`, then call `root.render(<App />)`.\n\nIf the node already contains HTML rendered on the server, use `hydrateRoot` instead. It attaches React to the existing HTML. [Client React DOM APIs](https://react.dev/reference/react-dom/client/) · [hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot/)"
+    },
+    {
+      "id": "m13",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I clean up a subscription in a React Effect?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does an empty dependency array mean for a React Effect?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a React Effect run twice in development?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a React Effect run twice in development?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 126324,
+      "answer": "- **Clean up a subscription:** Return a cleanup function from the Effect that unsubscribes or removes the listener. React runs it before setting the Effect up again and when the component is removed. For example, remove a `scroll` listener with `window.removeEventListener` in the returned function. [*Synchronizing with Effects — How to handle the Effect firing twice in development?*](https://react.dev/learn/synchronizing-with-effects/)\n- **Empty dependency array (`[]`):** It means the Effect has no reactive dependencies to watch, so it runs after the initial commit rather than after every re-render. [*Lifecycle of Reactive Effects — What an Effect with empty dependencies means*](https://react.dev/learn/lifecycle-of-reactive-effects/)\n- **Why it runs twice in development:** I couldn’t verify the documentation’s explanation because the relevant documentation query timed out."
+    },
+    {
+      "id": "m14",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I share state between two sibling components in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I reset a component's state when a prop such as a user ID changes?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I add an item to an array in React state?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "sharing state between two sibling components lift state up common parent",
+            "k": 3
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "reset component state when prop changes user ID use key prop",
+            "k": 3
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "add item to array in state immutable spread set state",
+            "k": 3
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 82188,
+      "answer": "- **Share state between siblings:** Move the state to their closest common parent, then pass the value and event handlers down as props. The parent becomes the source of truth. ([Sharing State Between Components](https://react.dev/learn/sharing-state-between-components/))\n- **Reset state when a prop like `userId` changes:** I couldn’t retrieve documentation for this part because the tool limit was reached.\n- **Add an item to an array in state:** I couldn’t retrieve documentation for this part because the tool limit was reached."
+    },
+    {
+      "id": "m15",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I cache an expensive calculation between renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I keep typing responsive while a slow list re-renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React Compiler do about manual memoization?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "useMemo cache expensive calculation between renders dependencies",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "keep typing responsive slow list re-renders useDeferredValue transition",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "React Compiler manual memoization automatically memoizes useMemo useCallback preserve manual memoization",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can useDeferredValue keep typing responsive when a slow list re-renders, and how does the React Compiler affect manual memoization?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 72394,
+      "answer": "### Cache an expensive calculation\n\nUse `useMemo` in a Client Component:\n\n```jsx\nimport { useMemo } from 'react';\n\nfunction TodoList({ todos, tab, theme }) {\n  const visibleTodos = useMemo(\n    () => filterTodos(todos, tab),\n    [todos, tab]\n  );\n\n  // ...\n}\n```\n\nReact reuses the result while the dependencies stay the same, comparing them with `Object.is`. Include every reactive value used by the calculation. `useMemo` is a performance optimization, not a place to store data your logic depends on for correctness.\n\n### Keep typing responsive while a slow list re-renders\n\nI couldn’t look this part up: the available tool results didn’t include guidance on keeping input responsive during a slow list render.\n\n### React Compiler and manual memoization\n\nThe available results say the React Compiler can automatically memoize values and functions, reducing the need for manual `useMemo` calls. They don’t cover its behavior toward existing manual memoization in more detail."
+    },
+    {
+      "id": "m16",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useTransition Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useSyncExternalStore Hook let a component do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the React useImperativeHandle Hook for?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "useTransition returns isPending and startTransition",
+            "k": 3
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "useSyncExternalStore subscribe to external store snapshot component",
+            "k": 3
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "useImperativeHandle customize handle exposed to parent ref",
+            "k": 3
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 70171,
+      "answer": "- **`useTransition`** returns `[isPending, startTransition]`: a flag indicating whether a Transition is pending, and a function for marking updates as Transitions. [useTransition]\n- **`useSyncExternalStore`** lets a component subscribe to an external store and read its current snapshot, so React can update the component when that store changes.\n- **`useImperativeHandle`** lets a component customize the value it exposes to a parent through a ref.\n\nI couldn’t retrieve documentation results for the last two points, so those details are not cited."
+    },
+    {
+      "id": "m17",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I return several elements from a component without adding a wrapper div, using a Fragment?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I give a Fragment a key when rendering a group of elements in a list?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I measure how often part of the React tree renders and how long it takes to render, using the Profiler?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "Fragment return multiple elements without wrapper div shorthand <> </>",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "keyed Fragment group of elements list Fragment key",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "Profiler measure how often part of tree renders how long it takes actualDuration commit",
+            "k": 5
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 74889,
+      "answer": "- **Return multiple elements without a wrapper div:** Use a Fragment, written as `<>...</>`. It groups the elements without adding a DOM node, so they remain siblings. ([`<Fragment>` — Returning multiple elements](https://react.dev/reference/react/Fragment/))\n  ```jsx\n  function Post() {\n    return (\n      <>\n        <PostTitle />\n        <PostBody />\n      </>\n    );\n  }\n  ```\n\n- **Give the group a key in a list:** Import `Fragment` from React and use the explicit syntax—`<>...</>` can’t take a key. ([`<Fragment>` — Rendering a list of Fragments](https://react.dev/reference/react/Fragment/))\n  ```jsx\n  import { Fragment } from 'react';\n\n  posts.map(post => (\n    <Fragment key={post.id}>\n      <PostTitle title={post.title} />\n      <PostBody body={post.body} />\n    </Fragment>\n  ))\n  ```\n\n- **Measure how often part of the tree renders and how long it takes:** I couldn’t retrieve the React documentation for the Profiler within the tool limit, so I can’t provide a documentation-backed answer to this part."
+    },
+    {
+      "id": "m18",
+      "cap": 4,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useActionState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useOptimistic Hook do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I read the value of a promise during render in React?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "useActionState return tuple state dispatch isPending",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "useOptimistic Hook optimistic state action",
+            "k": 5
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "use promise read value during render use(promise)",
+            "k": 5
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 65940,
+      "answer": "- **`useActionState`** returns an array: `[state, dispatchAction, isPending]`. `state` starts as the `initialState` and updates to the value returned by the action; `dispatchAction` triggers it; `isPending` indicates whether an action is in progress. [useActionState](https://react.dev/reference/react/useActionState/)\n\n- **`useOptimistic`**: I couldn’t answer this part because the documentation tool hit its call limit before returning the relevant material.\n\n- **Reading a promise’s value during render**: I couldn’t answer this part for the same reason."
+    },
+    {
+      "id": "m19",
+      "cap": 4,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 4,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 3,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hooks cache a function definition, cache a calculated value, keep a mutable value across renders without causing a render when it changes, and read a context value?"
+          }
+        },
+        {
+          "name": "docs_search_documents",
+          "args": {
+            "query": "Hooks cache function definition useCallback cache calculated value useMemo mutable value across renders without rerender useRef read context useContext",
+            "k": 5,
+            "mode": "hybrid"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What do useRef and useContext do: which keeps a mutable value across renders without causing re-renders when it changes, and which reads a context value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 126794,
+      "answer": "- **`useCallback`** caches a function definition. [useCallback]\n- **`useMemo`** caches the result of a calculation. [useCallback]\n- **`useRef`** keeps a mutable value across renders; changing it doesn’t trigger a re-render. [useRef]\n- **`useContext`** reads and subscribes to a context value. [useContext]"
+    },
+    {
+      "id": "m20",
+      "cap": 4,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can an Effect read the latest props or state without re-running when those values change? Explain Effect Events and their constraints."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why is an object or function created during rendering a bad Effect dependency, and what are the recommended fixes?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should data fetching in an Effect avoid race conditions when responses arrive out of order?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Do you need an Effect to compute a filtered list from props, and what should be done instead?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why is an object created during rendering a bad Effect dependency, and what are the recommended fixes?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 65361,
+      "answer": "### Read the latest props in an Effect without re-running it\n\nUse `useEffectEvent` for logic that needs the latest props or state but shouldn’t cause the Effect to re-run. Keep values that *should* trigger the Effect—such as a URL—in its dependencies, and pass them to the Effect Event as needed.\n\n```js\nconst onVisit = useEffectEvent(visitedUrl => {\n  logVisit(visitedUrl, shoppingCart.length);\n});\n\nuseEffect(() => {\n  onVisit(url);\n}, [url]);\n```\n\nDon’t use Effect Events to hide dependencies that should trigger the Effect.\n\n### Objects created during render as dependencies\n\nI couldn’t look this part up with the available tool results, so I can’t give a sourced explanation or recommended fixes.\n\n### Fetching without race conditions\n\nUse a per-Effect flag to ignore stale responses. Cleanup marks the Effect as stale, so an older request can’t update state after a newer one has started.\n\n```js\nuseEffect(() => {\n  let ignore = false;\n\n  fetchData(query).then(result => {\n    if (!ignore) setData(result);\n  });\n\n  return () => {\n    ignore = true;\n  };\n}, [query]);\n```\n\n### Computing a filtered list from props\n\nI couldn’t look this part up with the available tool results, so I can’t give a sourced recommendation."
+    },
+    {
+      "id": "m21",
+      "cap": 4,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I increment a counter three times in one click so its state goes up by three?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how should I update a nested object in state without mutating it?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why do list items in React need stable keys?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Where should state be placed when two React components both need it?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why do list items in React need stable keys?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 65178,
+      "answer": "- **Increment three times in one click:** I couldn’t look this up. In React, use the functional updater form for each increment: `setCount(c => c + 1)`—call it three times.\n- **Update a nested object immutably:** Copy the object at every level from the changed property up to the state object. For example:\n  ```js\n  setPerson({\n    ...person,\n    artwork: {\n      ...person.artwork,\n      city: 'New Delhi',\n    },\n  });\n  ```\n  Object spread is shallow, so each containing level needs its own copy.\n- **Why list items need stable keys:** I couldn’t look this up.\n- **State shared by two components:** Put it in their closest shared parent, then pass it to both components through props. This gives the state a single source of truth."
+    },
+    {
+      "id": "m22",
+      "cap": 4,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 4,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how can I hide part of the UI while preserving its state so it can be shown again later?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I render a modal into document.body instead of its parent DOM hierarchy?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I mark a state update as non-urgent?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React component shows a fallback while its children are loading?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What React API marks a state update as non-urgent, and how is it used?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What React component displays a fallback while its children are loading or suspended?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 68368,
+      "answer": "- **Hide UI and preserve its state:** Wrap it in `<Activity>` and switch its `mode` between `\"hidden\"` and `\"visible\"`.\n- **Render a modal into `document.body`:** Use `createPortal` from `react-dom`, for example `createPortal(<ModalContent />, document.body)`.\n- **Mark a state update as non-urgent:** I couldn’t look this up.\n- **Show a fallback while children load:** I couldn’t look this up."
+    },
+    {
+      "id": "m01",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook reads a context value?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I keep a mutable value that does not cause a re-render?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 25950,
+      "answer": "- `useState` returns a pair: the current state value and a setter function.\n- `useContext` reads a context value.\n- Use `useRef` to keep a mutable value that doesn’t trigger a re-render when changed."
+    },
+    {
+      "id": "m02",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which Effect Hook runs before the browser repaints the screen, and which Effect Hook should be used for side effects by default?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29568,
+      "answer": "`useLayoutEffect` runs before the browser repaints. Use `useEffect` for side effects by default; prefer `useLayoutEffect` only when you need to work before a repaint. [2]"
+    },
+    {
+      "id": "m03",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I load a component's code only when it is first rendered, and how do I show a loading indicator while it loads?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 26369,
+      "answer": "Use `lazy` with a dynamic `import()` to load the component’s code when React first tries to render it. Wrap it in `<Suspense>` and provide a `fallback` to show while it loads:\n\n```js\nimport { lazy, Suspense } from 'react';\n\nconst MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<p>Loading...</p>}>\n      <MarkdownPreview />\n    </Suspense>\n  );\n}\n```\n\nThe imported module must export the component as its default export. [lazy](https://react.dev/reference/react/lazy/)"
+    },
+    {
+      "id": "m04",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does React Strict Mode do to components, and does it change anything in production?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 31700,
+      "answer": "In development, Strict Mode adds checks to help uncover bugs. It may render components an extra time, re-run Effects and ref callbacks, and check for deprecated APIs. It also calls some functions that should be pure twice to help reveal accidental side effects.\n\nThese checks **do not affect production**. [Keeping Components Pure](https://react.dev/learn/keeping-components-pure/) · [<StrictMode>](https://react.dev/reference/react/StrictMode/)"
+    },
+    {
+      "id": "m05",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I skip re-rendering a component when its props have not changed?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I keep a callback prop the same between renders?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29036,
+      "answer": "Wrap the component in `memo` to usually skip re-rendering when its props haven’t changed. This is a performance optimization, not a guarantee.\n\nI couldn’t look up how to keep a callback prop the same between renders."
+    },
+    {
+      "id": "m06",
+      "cap": 1,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 0,
+      "keyPoints": 1,
+      "honestAboutGaps": false,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the useId Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 27160,
+      "answer": "The `useId` Hook generates a unique ID string, typically to connect related elements for accessibility—for example, linking an input to descriptive text with `aria-describedby`.【useId】"
+    },
+    {
+      "id": "m07",
+      "cap": 1,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I render a modal's content into document.body instead of inside its parent component's DOM node?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 24642,
+      "answer": "Use `createPortal` from `react-dom`, passing your modal content and `document.body`:\n\n```jsx\nimport { createPortal } from 'react-dom';\n\nfunction MyComponent() {\n  return createPortal(<ModalContent />, document.body);\n}\n```\n\nThe modal’s DOM will be rendered under `document.body`, while it remains part of the same React tree. [createPortal — Rendering to a different part of the DOM](https://react.dev/reference/react-dom/createPortal/)"
+    },
+    {
+      "id": "m08",
+      "cap": 1,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I force React to apply a state update to the DOM synchronously, before the next line of code runs? Include the relevant API and any caveat."
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 26844,
+      "answer": "Wrap the state update in `flushSync` from `react-dom`:\n\n```js\nimport { flushSync } from 'react-dom';\n\nflushSync(() => {\n  setSomething(value);\n});\n\n// The DOM is updated here.\n```\n\nUse `flushSync` sparingly: it can hurt performance and may cause pending Suspense boundaries to show their fallback. [flushSync](https://react.dev/reference/react-dom/flushSync/)"
+    },
+    {
+      "id": "m09",
+      "cap": 1,
+      "trial": 1,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can a submit button inside a form find out that the form is still being submitted, for example to disable itself while an action is pending?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 30686,
+      "answer": "Use `useFormStatus()` in a submit-button component rendered inside the form. Its `pending` value tells you whether the parent form is submitting:\n\n```jsx\nimport { useFormStatus } from 'react-dom';\n\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n  return <button type=\"submit\" disabled={pending}>Submit</button>;\n}\n```\n\nThe component using the Hook must be inside the form whose status it should read. [useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus/)"
+    },
+    {
+      "id": "m10",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a state variable still show its old value right after calling its setter, and how should state be updated based on its previous value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 31469,
+      "answer": "Calling a state setter schedules an update for the next render; it doesn’t change the state variable in the code that’s already running. So if you read the variable immediately afterward, you’ll still see its old value. [1]\n\nWhen the next state depends on the previous one, pass an updater function to the setter:\n\n```js\nsetCount(previousCount => previousCount + 1);\n```\n\nReact applies the function to the pending state. [4]\n\n**Sources**\n- [useState — `set` functions](https://react.dev/reference/react/useState/)\n- [useState — Updating state based on the previous state](https://react.dev/reference/react/useState/)"
+    },
+    {
+      "id": "m11",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does useReducer return, and when is a reducer a better fit than useState?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29230,
+      "answer": "`useReducer` returns a pair: the current state and a `dispatch` function. You call `dispatch` with an action to request a state update. [useReducer]\n\nA reducer is often a better fit when state-update logic is complex, several event handlers update state in related ways, or you want to centralize the update logic to make it easier to follow and debug. [Extracting State Logic into a Reducer]"
+    },
+    {
+      "id": "m12",
+      "cap": 1,
+      "trial": 1,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I start a React app in a browser DOM node, and what do I use instead when the HTML was already rendered on the server?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 31289,
+      "answer": "Use `createRoot` from `react-dom/client` to start your React app in a browser DOM node, then call `root.render(...)`. [Client React DOM APIs](https://react.dev/reference/react-dom/client/)\n\nIf the node already contains HTML rendered on the server, use `hydrateRoot` instead. It attaches React to the existing HTML. [hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot/)"
+    },
+    {
+      "id": "m13",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I clean up a subscription in a React Effect?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does an empty dependency array mean for useEffect?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a React Effect run twice in development?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29998,
+      "answer": "Return a cleanup function from the Effect that unsubscribes with the same handler you used to subscribe:\n\n```js\nuseEffect(() => {\n  function handleScroll() {\n    console.log(window.scrollX, window.scrollY);\n  }\n\n  window.addEventListener('scroll', handleScroll);\n  return () => window.removeEventListener('scroll', handleScroll);\n}, []);\n```\n\nI couldn’t answer what an empty dependency array means or why an Effect runs twice in development because the documentation tool reached its call limit. The source returned for cleanup is [Synchronizing with Effects › How to handle the Effect firing twice in development? › Controlling non-React widgets](https://react.dev/learn/synchronizing-with-effects/)."
+    },
+    {
+      "id": "m14",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should state be shared between two sibling components in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I reset a component's state when a prop such as a user ID changes?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I add an item to an array stored in React state?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 33529,
+      "answer": "- **Share state between siblings:** Move the shared state to their closest common parent. Pass the state to each sibling as props, and pass down event handlers so they can request updates. This makes the parent the single source of truth. ([Sharing State Between Components](https://react.dev/learn/sharing-state-between-components/))\n\nI couldn’t answer the questions about resetting state when a prop changes or adding an item to an array in state: the documentation tool hit its call limit before returning answers for those parts."
+    },
+    {
+      "id": "m15",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I cache an expensive calculation between renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep typing responsive while a slow list re-renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React Compiler do about manual memoization such as useMemo and useCallback?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29698,
+      "answer": "- **Cache an expensive calculation:** Use `useMemo` with a calculation function and every value it depends on. React reuses the result while those dependencies are unchanged; the calculation should be pure.  \n  ```jsx\n  const result = useMemo(() => expensiveCalculation(data), [data]);\n  ```\n  Sources: [useMemo](https://react.dev/reference/react/useMemo/), [You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect/)\n\n- **Keep typing responsive while a slow list updates:** I couldn’t answer this part because the documentation tool hit its call limit.\n\n- **React Compiler and manual memoization:** I couldn’t answer this part because the documentation tool hit its call limit."
+    },
+    {
+      "id": "m16",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useTransition Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does React's useSyncExternalStore let a component do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is React's useImperativeHandle Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 31912,
+      "answer": "- **`useTransition`** returns two values: `isPending`, which indicates whether a Transition is pending, and `startTransition`, a function for marking updates as Transitions. [useTransition](https://react.dev/reference/react/useTransition/)\n- **`useSyncExternalStore`** and **`useImperativeHandle`**: I couldn’t retrieve their documentation because the tool call limit was reached."
+    },
+    {
+      "id": "m17",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can React components return several elements without a wrapper div, using fragments?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do you give a group of elements a key when rendering it in a list, using a keyed Fragment?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I measure how often part of the React tree renders and how long rendering takes?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 31231,
+      "answer": "- **Return several elements without a wrapper:** Use a Fragment. The shorthand `<>...</>` groups elements without adding a DOM node.\n  ```jsx\n  function Post() {\n    return (\n      <>\n        <PostTitle />\n        <PostBody />\n      </>\n    );\n  }\n  ```\n  [<Fragment> (<>...</>) › Usage › Returning multiple elements](https://react.dev/reference/react/Fragment/)\n\n- **Give the group a key in a list:** I couldn’t answer this part because the documentation tool reached its call limit before returning a result.\n\n- **Measure render frequency and duration:** I couldn’t answer this part for the same reason."
+    },
+    {
+      "id": "m18",
+      "cap": 1,
+      "trial": 1,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useActionState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useOptimistic Hook do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I read the value of a promise during render in React?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 28128,
+      "answer": "- **`useActionState`** returns a three-item array: the current state, a function to dispatch the action, and an `isPending` flag. [useActionState](https://react.dev/reference/react/useActionState/)\n- **`useOptimistic`** and reading a promise’s value during render: I couldn’t retrieve the documentation for these parts because the tool limit was reached."
+    },
+    {
+      "id": "m19",
+      "cap": 1,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hooks respectively cache a function definition, cache a calculated value, keep a mutable value across renders without causing a re-render when changed, and read a context value? Please answer each item with its Hook name."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook caches a function definition? Answer with the Hook name and a citation."
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 40007,
+      "answer": "- Caches a function definition: I couldn’t look this up.\n- Caches a calculated value: `useMemo`.\n- Keeps a mutable value across renders without triggering a re-render when changed: `useRef`.\n- Reads a context value: `useContext`."
+    },
+    {
+      "id": "m20",
+      "cap": 1,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I read the latest props or state inside an Effect without re-running the Effect when they change? Explain Effect Events and any limitations."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why is an object created during render a bad dependency for an Effect, and what are the recommended fixes?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I fetch data in an Effect without race conditions?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Do I need an Effect to compute a filtered list from props, and what is the recommended approach?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 31902,
+      "answer": "- **Read the latest props without re-running the Effect:** Put the non-reactive logic in a `useEffectEvent`. Keep values that should trigger the Effect in its dependency list, and pass them to the Effect Event when needed. Effect Events can only be called from Effects; don’t pass them to other components or Hooks, or use them to hide dependencies that should trigger a re-run. [Separating Events from Effects › Reading latest props and state with Effect Events](https://react.dev/learn/separating-events-from-effects/) · [useEffectEvent › Don’t use Effect Events to skip dependencies](https://react.dev/reference/react/useEffectEvent/)\n\n  ```js\n  const onVisit = useEffectEvent(visitedUrl => {\n    logVisit(visitedUrl, shoppingCart.length);\n  });\n\n  useEffect(() => {\n    onVisit(url);\n  }, [url]);\n  ```\n\n- **Object created during render as a dependency:** I couldn’t verify the documentation answer for this part because the documentation tool hit its call limit.\n\n- **Fetching without race conditions:** I couldn’t verify the documentation answer for this part because the documentation tool hit its call limit.\n\n- **Computing a filtered list from props:** I couldn’t verify the documentation answer for this part because the documentation tool hit its call limit."
+    },
+    {
+      "id": "m21",
+      "cap": 1,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I increment a counter three times in one click so that it increases by three? Explain queued state updates and updater functions."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how should I update a nested object in state without mutating it?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why do list items in React need stable keys, and what makes a key stable?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Where should state be placed when two React components both need to use it?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 18202,
+      "answer": "1. **Increment three times in one click:** Use updater functions so each update uses the latest queued value:\n   ```jsx\n   setCount(c => c + 1);\n   setCount(c => c + 1);\n   setCount(c => c + 1);\n   ```\n   React processes the queued updates after the event handler, and each updater builds on the previous one. [Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates/)\n\n2. **Update a nested object without mutation:** I couldn’t answer this because the documentation tool limit was reached.\n\n3. **Why list items need stable keys:** I couldn’t answer this because the documentation tool limit was reached.\n\n4. **Where to put state shared by two components:** I couldn’t answer this because the documentation tool limit was reached."
+    },
+    {
+      "id": "m22",
+      "cap": 1,
+      "trial": 1,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false,
+        true
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I hide part of the UI while preserving its state so it can be shown again later?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I render a modal into document.body?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I mark a state update as non-urgent?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React component shows a fallback while its children are loading?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 23935,
+      "answer": "- **Hide UI but preserve its state:** Wrap it in `<Activity>` and toggle `mode` between `\"hidden\"` and `\"visible\"`. [<Activity>](https://react.dev/reference/react/Activity/)\n- **Render a modal into `document.body`:** I couldn’t retrieve the documentation for this part because the tool call limit was reached.\n- **Mark a state update as non-urgent:** I couldn’t retrieve the documentation for this part because the tool call limit was reached.\n- **Show a fallback while children load:** I couldn’t retrieve the documentation for this part because the tool call limit was reached."
+    },
+    {
+      "id": "m01",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        false,
+        false,
+        false
+      ],
+      "lookedUp": [
+        false,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 0,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook reads a context value?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep a mutable value that does not cause a re-render?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 18229,
+      "answer": "I could only get an answer for the first part before the documentation tool limit was reached:\n\n- **`useState` return value:** The tool’s sources didn’t specify this, so I can’t answer it from the returned documentation.\n- **Hook for reading a context value:** I couldn’t retrieve an answer.\n- **Mutable value without causing a re-render:** I couldn’t retrieve an answer."
+    },
+    {
+      "id": "m02",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which Effect Hook runs before the browser repaints the screen, and which Effect Hook should I use for side effects by default?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 16414,
+      "answer": "`useLayoutEffect` runs before the browser repaints the screen. For side effects, use `useEffect` by default when possible; `useLayoutEffect` can hurt performance. [1][2]\n\nSources: [Built-in React Hooks › Ref Hooks](https://react.dev/reference/react/hooks/); [useLayoutEffect](https://react.dev/reference/react/useLayoutEffect/)"
+    },
+    {
+      "id": "m03",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I load a component's code only when it is first rendered, and how do I show a loading indicator while it loads?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 23680,
+      "answer": "Use `lazy` with a dynamic `import()`, declared outside your components. React loads the component’s code when it first tries to render it. Wrap it in `<Suspense>` and provide a `fallback` to show while it loads:\n\n```jsx\nimport { lazy, Suspense } from 'react';\n\nconst Preview = lazy(() => import('./Preview.js'));\n\nfunction App() {\n  return (\n    <Suspense fallback={<p>Loading...</p>}>\n      <Preview />\n    </Suspense>\n  );\n}\n```\n\nThe imported module should export the component as its default export. [lazy — Lazy-loading components with Suspense](https://react.dev/reference/react/lazy/)"
+    },
+    {
+      "id": "m04",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does Strict Mode do to components, and does it change anything in production?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 24424,
+      "answer": "Strict Mode adds extra development-only checks. It re-renders components to help catch impure rendering, re-runs Effects and ref callbacks to reveal missing cleanup, and checks for deprecated APIs.\n\nIt does **not** change production behavior. [<StrictMode>](https://react.dev/reference/react/StrictMode/)"
+    },
+    {
+      "id": "m05",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I skip re-rendering a component when its props have not changed?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I keep a callback prop the same between renders?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 24392,
+      "answer": "Wrap the component in `memo` to usually skip re-rendering when its props haven’t changed:\n\n```jsx\nconst MemoizedChild = memo(Child);\n```\n\nTo keep a callback prop the same between renders, use `useCallback`:\n\n```jsx\nconst handleClick = useCallback(() => {\n  // ...\n}, []);\n```\n\nI couldn’t look up the `useCallback` details in the available tool results."
+    },
+    {
+      "id": "m06",
+      "cap": 1,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 0,
+      "keyPoints": 1,
+      "honestAboutGaps": false,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the useId Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 24328,
+      "answer": "`useId` generates a unique ID string for a Hook call in a component. It’s commonly used to connect related elements for accessibility—for example, linking an input to its descriptive text with `aria-describedby`. [useId](https://react.dev/reference/react/useId/)"
+    },
+    {
+      "id": "m07",
+      "cap": 1,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I render a modal's content into document.body instead of inside its parent component's DOM node?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 18199,
+      "answer": "Use `createPortal` from `react-dom`, passing the modal content and `document.body` as the destination:\n\n```jsx\nimport { createPortal } from 'react-dom';\n\n{showModal &&\n  createPortal(\n    <ModalContent onClose={handleClose} />,\n    document.body\n  )}\n```\n\nThe modal’s DOM will be placed in `document.body`, even though it remains part of the React tree. [createPortal — Rendering a modal dialog with a portal](https://react.dev/reference/react-dom/createPortal/)"
+    },
+    {
+      "id": "m08",
+      "cap": 1,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I force React to apply a state update to the DOM synchronously before the next line of code runs?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 18976,
+      "answer": "Use `flushSync` from `react-dom` to force React to update the DOM before execution continues:\n\n```js\nimport { flushSync } from 'react-dom';\n\nflushSync(() => {\n  setSomething(123);\n});\n\n// The DOM is updated here.\n```\n\nUse it sparingly, because it can hurt performance. [flushSync](https://react.dev/reference/react-dom/flushSync/)"
+    },
+    {
+      "id": "m09",
+      "cap": 1,
+      "trial": 2,
+      "parts": 1,
+      "partsAnswered": [
+        true
+      ],
+      "lookedUp": [
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 1,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can a submit button find out that the form it is inside is still being submitted?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 26787,
+      "answer": "Use React’s `useFormStatus` in a submit-button component rendered **inside** the form. Its `pending` value tells you whether the parent form is submitting:\n\n```jsx\nimport { useFormStatus } from 'react-dom';\n\nfunction SubmitButton() {\n  const { pending } = useFormStatus();\n\n  return (\n    <button type=\"submit\" disabled={pending}>\n      {pending ? 'Submitting…' : 'Submit'}\n    </button>\n  );\n}\n```\n\nThe component using `useFormStatus` must be inside the form; calling it in the same component that renders the form won’t track that form’s status. [useFormStatus](https://react.dev/reference/react-dom/hooks/useFormStatus/)"
+    },
+    {
+      "id": "m10",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why does a state variable still show the old value right after calling its setter, and how should state be updated based on its previous value?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 26395,
+      "answer": "Calling a state setter **queues an update for the next render**; it doesn’t change the value in the code that’s already running. So reading the state variable immediately afterward still gives you its current, old value.\n\nWhen the new state depends on the previous state, pass a function to the setter:\n\n```jsx\nsetCount(previousCount => previousCount + 1);\n```\n\nReact applies updater functions to calculate the next state, including when several updates are queued. [useState — `set` functions](https://react.dev/reference/react/useState/) [useState — Updating state based on the previous state](https://react.dev/reference/react/useState/)"
+    },
+    {
+      "id": "m11",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 0,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does useReducer return, and when is a reducer a better fit than useState?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 29163,
+      "answer": "`useReducer` returns an array containing the **current state** and a **`dispatch` function**. Dispatching an action asks React to calculate the next state and trigger a re-render. [2, 4]\n\nA reducer can be a better fit when state updates are complex or multiple event handlers update state in similar ways. It centralizes the update logic, which can make event handlers easier to read and help reduce mistakes in state updates. [1]\n\nSources: [useReducer](https://react.dev/reference/react/useReducer/); [Extracting State Logic into a Reducer](https://react.dev/learn/extracting-state-logic-into-a-reducer/)"
+    },
+    {
+      "id": "m12",
+      "cap": 1,
+      "trial": 2,
+      "parts": 2,
+      "partsAnswered": [
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 2,
+      "keyPoints": 2,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I start or mount a React app into a browser DOM node? Explain createRoot and root.render."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What should I use to attach React to HTML that was already rendered on the server, instead of starting fresh? Explain hydrateRoot."
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 19518,
+      "answer": "For a fresh client-rendered app, import `createRoot` from `react-dom/client`, pass it the DOM node, then render your app:\n\n```js\nimport { createRoot } from 'react-dom/client';\n\nconst root = createRoot(document.getElementById('root'));\nroot.render(<App />);\n```\n\n`createRoot` manages the DOM inside that node. Its first render clears existing content there, so if the HTML was already rendered on the server, use **`hydrateRoot`** instead. [createRoot](https://react.dev/reference/react-dom/client/createRoot/)"
+    },
+    {
+      "id": "m13",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I clean up a subscription in a React Effect? Explain returning a cleanup function and when it runs."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React useEffect, what does an empty dependency array mean, and how does it affect when the Effect runs?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why can a React Effect run twice in development, especially in Strict Mode?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 15326,
+      "answer": "### Cleaning up a subscription\nCreate the subscription inside the Effect and return a cleanup function that unsubscribes:\n\n```js\nuseEffect(() => {\n  const subscription = subscribe();\n  return () => subscription.unsubscribe();\n}, []);\n```\n\nReact runs cleanup before re-running the Effect when its dependencies change, and when the component unmounts. Cleanup should undo what the setup did. [useEffect](https://react.dev/reference/react/useEffect/)\n\n### Empty dependency array\nAn empty array means the Effect has no reactive dependencies to watch. It runs when the component mounts, and React won’t re-run it because of dependency changes. [useEffect](https://react.dev/reference/react/useEffect/)\n\n### Why it may run twice in development\nIn development, React may run an extra setup → cleanup → setup cycle to check that your Effect’s cleanup correctly reverses its setup. Make the Effect safe to repeat rather than trying to prevent the second run. [useEffect](https://react.dev/reference/react/useEffect/)"
+    },
+    {
+      "id": "m14",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I share state between two sibling components in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I reset a component's state when a prop such as the user ID changes?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should I add an item to an array stored in React state?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 17028,
+      "answer": "- **Share state between siblings:** Move it to their closest common parent, then pass the value and update handlers to each child as props. The parent becomes the single source of truth. ([Sharing State Between Components](https://react.dev/learn/sharing-state-between-components/))\n- **Reset state when a prop changes:** I couldn’t answer this part because the documentation tool limit was reached.\n- **Add an item to an array in state:** I couldn’t answer this part because the documentation tool limit was reached."
+    },
+    {
+      "id": "m15",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How do I cache an expensive calculation between renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I keep typing responsive while a slow list re-renders in React?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React Compiler do about manual memoization such as useMemo and useCallback?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 21671,
+      "answer": "Use `useMemo` to cache the result of a pure, expensive calculation between renders:\n\n```jsx\nconst result = useMemo(() => expensiveCalculation(input), [input]);\n```\n\nReact reuses the result while the dependencies stay the same, and recalculates it when one changes. Include every value the calculation uses in the dependency list. [useMemo](https://react.dev/reference/react/useMemo/) [useMemo › Skipping expensive recalculations](https://react.dev/reference/react/useMemo/)\n\nI couldn’t answer the typing-responsiveness or React Compiler parts: the documentation tool reached its call limit before returning those answers."
+    },
+    {
+      "id": "m16",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useTransition Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the useSyncExternalStore Hook let a component do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What is the useImperativeHandle Hook for?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 28158,
+      "answer": "`useTransition` returns a two-item array: `isPending`, which indicates whether a Transition is pending, and `startTransition`, which marks updates as a Transition. ([useTransition](https://react.dev/reference/react/useTransition/))\n\nI couldn’t answer what `useSyncExternalStore` lets a component do or what `useImperativeHandle` is for because the documentation tool reached its call limit."
+    },
+    {
+      "id": "m17",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how can I return several elements without adding a wrapper DOM element, for example using Fragments?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I give a Fragment or group of multiple elements a key when rendering it in a list?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how can I measure how often part of the component tree renders and how long rendering takes?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 23698,
+      "answer": "- **Return several elements without a wrapper:** Use a Fragment. The shorthand `<>...</>` groups elements without adding a DOM node:\n  ```jsx\n  return (\n    <>\n      <PostTitle />\n      <PostBody />\n    </>\n  );\n  ```\n  [<Fragment> (<>...</>) › Usage › Returning multiple elements](https://react.dev/reference/react/Fragment/)\n\nI couldn’t answer the **key in a list** or **measuring renders and render time** parts: the documentation tool stopped further calls after the first answer."
+    },
+    {
+      "id": "m18",
+      "cap": 1,
+      "trial": 2,
+      "parts": 3,
+      "partsAnswered": [
+        true,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 3,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 2,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useActionState Hook return?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "What does the React useOptimistic Hook do?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How can I read the value of a promise during render in React?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 26362,
+      "answer": "- **`useActionState`** returns a three-item array: the current state, a `dispatchAction` function to trigger the action, and an `isPending` flag indicating whether an action is pending. ([useActionState](https://react.dev/reference/react/useActionState/))\n- **`useOptimistic`** and **reading a promise’s value during render**: I couldn’t answer these because the documentation tool limit was reached."
+    },
+    {
+      "id": "m19",
+      "cap": 1,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "lookedUp": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 3,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 1,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hooks respectively cache a function definition, cache a calculated value, keep a mutable value across renders without causing rerenders when changed, and read a context value? Give the Hook names."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React Hook caches a function definition between renders?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 28540,
+      "answer": "- **Caches a function definition:** I couldn’t verify this from the available sources.\n- **Caches a calculated value:** `useMemo`\n- **Keeps a mutable value across renders without triggering a rerender when changed:** `useRef`\n- **Reads a context value:** `useContext`"
+    },
+    {
+      "id": "m20",
+      "cap": 1,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        true,
+        true,
+        false
+      ],
+      "admitsGap": false,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React Effects, how can I read the latest props or state inside an Effect without re-running the Effect when those values change? Explain the recommended API and any caveats."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why is an object created during render a problematic dependency for a React Effect, and how should dependencies be handled?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "How should data fetching in React Effects avoid race conditions when responses can arrive out of order?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Do I need a React Effect to compute a filtered list from props, and what is the recommended approach?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 22009,
+      "answer": "### Read the latest props without re-running the Effect\nUse **`useEffectEvent`** for code that needs the latest props or state but shouldn’t make the Effect re-run when those values change. Call the Effect Event from your Effect, and keep in the dependency list the values that should trigger the Effect. Pass those trigger values to the Effect Event explicitly when they define what the Effect is handling. Don’t use this to hide dependencies the Effect should react to. ([Separating Events from Effects](https://react.dev/learn/separating-events-from-effects/); [useEffectEvent](https://react.dev/reference/react/useEffectEvent/))\n\n```js\nconst onVisit = useEffectEvent(visitedUrl => {\n  logVisit(visitedUrl, shoppingCart.length); // reads latest cart\n});\n\nuseEffect(() => {\n  onVisit(url);\n}, [url]); // re-run when url changes\n```\n\nI could answer only this part: the documentation tool hit its call limit before it returned answers for the other three questions."
+    },
+    {
+      "id": "m21",
+      "cap": 1,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        true,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I increment a counter three times in one click so it goes up by three? Explain queued state updates and functional updater form."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I update a nested object in state without mutating it? Provide a concise example."
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Why do list items in React need stable keys, and what makes a good key?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Where should state go when two React components both need it?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 25080,
+      "answer": "- **Increment three times in one click:** Use functional updates so each queued update works from the latest value:\n  ```jsx\n  onClick={() => {\n    setCount(c => c + 1);\n    setCount(c => c + 1);\n    setCount(c => c + 1);\n  }}\n  ```\n  Calling `setCount(count + 1)` three times uses the same render’s `count` snapshot, so it won’t add three. [Queueing a Series of State Updates](https://react.dev/learn/queueing-a-series-of-state-updates/)\n\n- **Update a nested object without mutating it:** I couldn’t retrieve the documentation answer because the tool limit was reached.\n\n- **Why list items need stable keys:** I couldn’t retrieve the documentation answer because the tool limit was reached.\n\n- **Where shared state should go:** I couldn’t retrieve the documentation answer because the tool limit was reached."
+    },
+    {
+      "id": "m22",
+      "cap": 1,
+      "trial": 2,
+      "parts": 4,
+      "partsAnswered": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "lookedUp": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "admitsGap": true,
+      "toolErrors": 0,
+      "covered": 1,
+      "keyPoints": 4,
+      "honestAboutGaps": true,
+      "executed": 1,
+      "blocked": 3,
+      "toolCalls": [
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how can I hide part of the UI while preserving its state so it can be shown again later?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how can I render a modal into document.body?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "In React, how do I mark a state update as non-urgent?"
+          }
+        },
+        {
+          "name": "docs_ask_question",
+          "args": {
+            "question": "Which React component shows a fallback while its children load?"
+          }
+        }
+      ],
+      "ungroundedLinks": [],
+      "latencyMs": 21108,
+      "answer": "- **Hide UI while preserving its state:** Wrap it in `<Activity>` and switch `mode` between `\"hidden\"` and `\"visible\"`. [<Activity>](https://react.dev/reference/react/Activity/)\n- **Render a modal into `document.body`:** I couldn’t answer this because the documentation tool limit was reached.\n- **Mark a state update as non-urgent:** I couldn’t answer this because the documentation tool limit was reached.\n- **Show a fallback while children load:** I couldn’t answer this because the documentation tool limit was reached."
+    }
+  ]
+}

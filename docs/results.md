@@ -586,10 +586,23 @@ questions for latency, 1,000 queries 8 at a time for throughput.
 - **All of this is milliseconds,** far less than embedding the question, so speed does not decide
   between the two at this size.
 
-### Answering from documents (RAG)
+### Answering from documents (RAG) (`npm run eval:rag`, 2026-12-13)
 
-> **Upgraded on 2026-12-14, not yet re-run.** The golden set grew to 51 questions (5 unanswerable) with categories and reference key points, follow-ups to 25 conversations; answers get a correctness judge next to faithfulness, code checks for citations and refusals, 3 repeats, k = 3/10 variants and paired comparisons. The numbers below are from the previous
-> version and stay until the next full run (`npm run eval:rag` and friends re-print with `--report`).
+51 golden questions (46 answerable, 5 the docs do not cover) and 25 conversations, `react_512` on
+pgvector. gpt-6-luna generates, gpt-5.4-mini judges correctness (against reference key points) and
+claim-level faithfulness; code checks citations and refusals. One answer per question per variant;
+95% bootstrap intervals over questions. Cost $0.83.
+
+**Answers (rerank + conversation context, what `/chat` uses):**
+- **Correct 93% (87–98%), faithful 93% (85–98%)**; 45 of 51 answers had every claim supported by
+  the sources.
+- **Citations:** every `[n]` pointed to a retrieved source across all 255 answers; 44 of 45 cite an
+  expected page.
+- **Refusals:** declined all 5 questions the docs do not cover, and 1 of 46 answerable ones. The
+  judge agreed with the code's refusal check on 51 of 51.
+- **Variants, paired per question:** reranking is a clear gain on ranking (MRR +11 points) and
+  follow-ups (+24) but not on answer correctness (−1, within noise). k = 10 clearly raises recall
+  (+8) and faithfulness (+7); k = 3 clearly loses recall (−8) with no clear effect on answers.
 
 **Retrieval for the upgraded set** (51 golden questions incl. 5 the docs do not cover, 25
 conversations; no model call, so deterministic; `npm run eval:rag -- --no-answers`):
@@ -662,10 +675,28 @@ A retrieval-only run (`--no-answers`) gave identical retrieval numbers.
 - Two LangChain answers (g09, g17) carried one unsupported claim each.
 - The extra rewrite call on the local model triples the latency, as on Kubernetes.
 
-### MCP agent on multi-part questions
+### MCP agent on multi-part questions (`npm run eval:mcp-agent`, 2026-12-13)
 
-> **Upgraded on 2026-12-14, not yet re-run.** Now 22 questions of 1–4 parts, caps 4 and 1 (optionally 2), 2 runs each, with code checks per part: answered, and looked up (a tool result came from a page that answers it), so answers from the model's memory are visible. The numbers below are from the previous
-> version and stay until the next full run (`npm run eval:rag` and friends re-print with `--report`).
+22 questions of 1–4 parts about Hooks, Effects, state, components, performance and react-dom, 2
+runs at a cap of 4 tool calls and at a cap of 1. gpt-6-luna agent over the stdio MCP server,
+gpt-5.4-mini judge. Code checks per part: the answer contains the required phrases, and the part
+was **looked up** (a tool result came from a page that answers it). Paired per question, 95%
+bootstrap intervals. Cost $0.06.
+
+| | Cap 4 | Cap 1 | Cap 1 − cap 4 |
+|---|---:|---:|---|
+| Parts answered (code) | 91% (86–97%) | 75% (63–86%) | −17 points (−25 to −10), clear |
+| Key points (judge) | 84% (72–93%) | 64% (49–78%) | −20 points (−29 to −11), clear |
+| Parts looked up | 82% (71–91%) | 73% (59–86%) | −9 points (−16 to −2), clear |
+| Tool calls ran / blocked | 107 / 25 | 44 / 51 | |
+| Median latency | 51.6 s | 26.4 s | |
+
+- **The cap hurts only questions with many parts:** 1- and 2-part questions are answered fully at
+  both caps; 3-part 64% → 48%, 4-part 63% → 44%.
+- **Answers from memory are invisible to the judge.** At cap 1 the agent answered 9% of the parts
+  without looking them up, from its own knowledge of React; only the looked-up check shows this.
+
+**Previous version (5 questions, local):**
 
 Local qwen3:8b agent over the stdio MCP server, local judge.
 
