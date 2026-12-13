@@ -141,6 +141,10 @@ export class QdrantStore implements VectorStore {
     return { chunks: info.points_count ?? 0 };
   }
 
+  async dropCollection(collection: string): Promise<void> {
+    if ((await this.#client.collectionExists(collection)).exists) await this.#client.deleteCollection(collection);
+  }
+
   async ping(): Promise<boolean> {
     return Boolean((await this.#client.versionInfo()).version);
   }

@@ -26,6 +26,10 @@ describe.each([
 ] as [keyof typeof available, VectorStore][])("idempotent ingestion on %s (integration)", (backend, store) => {
   const it_ = available[backend] ? it : it.skip;
   const collection = `idem_${backend}_${process.pid}`;
+  // Each run uses its own collection; drop it so runs don't pile up tables in the shared databases.
+  afterAll(async () => {
+    if (available[backend]) await store.dropCollection(collection);
+  });
 
   it_("re-uploading a document replaces its old chunks and leaves other documents alone", async () => {
     const embedder = fakeEmbedder();

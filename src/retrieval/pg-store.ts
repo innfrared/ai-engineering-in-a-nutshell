@@ -199,6 +199,11 @@ export class PgVectorStore implements VectorStore {
     return { chunks: rows[0].chunks, bytes: Number(rows[0].bytes) };
   }
 
+  async dropCollection(collection: string): Promise<void> {
+    const t = table(collection);
+    await this.#pool.query(`DROP TABLE IF EXISTS ${t}, ${t}_terms`);
+  }
+
   async ping(): Promise<boolean> {
     return (await this.#pool.query("SELECT 1 AS ok")).rows[0]?.ok === 1;
   }

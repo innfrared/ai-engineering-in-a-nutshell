@@ -17,7 +17,8 @@ export interface CollectionStats {
  * `replaceDocument` swaps all chunks of a changed document in one atomic step, `deleteDocuments`
  * removes documents that left the corpus, and `finalize` builds or refreshes the indexes once the
  * load is done. `search` serves queries; `documentChunks` and `stats` are for inspection and
- * reporting (`bytes` is on-disk size where the backend reports it).
+ * reporting (`bytes` is on-disk size where the backend reports it). `dropCollection` removes a
+ * collection and everything in it; it is a no-op when the collection does not exist.
  */
 export interface VectorStore {
   readonly backend: Backend;
@@ -29,6 +30,7 @@ export interface VectorStore {
   finalize(collection: string): Promise<{ indexMs: number }>;
   search(collection: string, query: SearchQuery): Promise<SearchHit[]>;
   stats(collection: string): Promise<CollectionStats>;
+  dropCollection(collection: string): Promise<void>;
   close(): Promise<void>;
 }
 

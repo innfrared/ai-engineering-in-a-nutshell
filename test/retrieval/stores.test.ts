@@ -30,6 +30,10 @@ describe.each([
   ["qdrant", qdrant],
 ] as [keyof typeof available, VectorStore][])("%s store (integration)", (backend, store) => {
   const it_ = available[backend] ? it : it.skip;
+  // Each run uses its own collection; drop it so runs don't pile up tables in the shared databases.
+  afterAll(async () => {
+    if (available[backend]) await store.dropCollection(collection);
+  });
 
   it_("stores, searches by vector, filters, fuses keywords and replaces documents", async () => {
     await store.ensureCollection(collection, 3, { rebuild: true });
