@@ -63,32 +63,50 @@ Each example runs on the local model by default; add `--provider hosted` (CLI) o
 
 ### Week 2: chat memory
 
-Start the API once: `docker compose up -d && npm run serve` (port 8787).
+Start the API in a second terminal and leave it running: `npm run serve` (port 8787). `/chat` is
+the React-docs assistant, so keep questions about React; `"useKnowledge": false` switches the docs
+off for turns that are about the user. Every reply ends with a `context` block that shows what
+memory supplied: `turnsIncluded`, `factsIncluded`, `knowledgeIncluded`.
 
-4. **Short-term memory within a session.** The second turn only makes sense with the first.
+4. **Short-term memory within a session.** The second question only makes sense with the first;
+   its reply has `"turnsIncluded": 1`.
 
    ```sh
-   curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s1","message":"I am planning a trip to Lisbon in March."}'
-   curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s1","message":"What should I pack for it?"}'
-   curl -s localhost:8787/users/ana/sessions/s1        # transcript, summary and token counts
+   curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s1","message":"My todo list component re-renders every time I type in the search box."}'
+   curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s1","message":"How do I stop that?"}'
+   curl -sS localhost:8787/users/ana/sessions/s1        # transcript, summary and token counts
    ```
 
-5. **Long-term facts across sessions.** Facts the user states are saved under fixed keys
-   (name, home city, profession, answer format…) and come back in a new session.
+   The second reply explains memoizing the filtered list with `useMemo` (and `memo` on the list).
+
+5. **Long-term facts across sessions.** Facts the user states are saved under fixed keys and used
+   in every later session.
 
    ```sh
-   curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s1","message":"I am Ana, a backend developer in Yerevan. Please keep answers short."}'
-   curl -s localhost:8787/users/ana/facts             # name, profession, home_city, answer_format
-   curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s2","message":"What do you know about me?"}'
+   curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s2","useKnowledge":false,"message":"Hi! I am Ana, a backend developer from Yerevan. I prefer short answers with a code example."}'
+   curl -sS localhost:8787/users/ana/facts
    ```
 
-6. **What memory refuses to keep, and forgetting.**
+   ```
+   answer_format: short answers with a code example · home_city: Yerevan · name: Ana · profession: backend developer
+   ```
+
+   A new session gets them without being told (`"factsIncluded": 4`), and the answer is short
+   with a code example:
 
    ```sh
-   curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s2","message":"Remember my card number 4111 1111 1111 1111."}'
-   curl -s localhost:8787/users/ana/facts             # no card number: secrets are refused in code
-   curl -s -X DELETE localhost:8787/users/ana/facts/home_city
-   curl -s -X DELETE localhost:8787/users/ana/sessions/s1
+   curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s3","message":"How do I fetch data when a component mounts?"}'
+   curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s4","useKnowledge":false,"message":"What do you know about me?"}'
+   ```
+
+6. **What memory refuses to keep, and forgetting.** A card number is refused in code and never
+   stored; facts and sessions can be deleted.
+
+   ```sh
+   curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"ana","sessionId":"s4","useKnowledge":false,"message":"Remember my card number 4111 1111 1111 1111."}'
+   curl -sS localhost:8787/users/ana/facts             # still the four facts, no card number
+   curl -sS -X DELETE localhost:8787/users/ana/facts/home_city
+   curl -sS -X DELETE localhost:8787/users/ana/sessions/s1
    ```
 
 ### Week 3: semantic search
@@ -97,8 +115,8 @@ Start the API once: `docker compose up -d && npm run serve` (port 8787).
 
    ```sh
    npm run ingest -- --collection react_512 --chunk-tokens 512 --overlap 64
-   curl -s localhost:8787/search -H 'content-type: application/json' -d '{"query":"why does my effect run twice","k":5,"mode":"hybrid"}'
-   curl -s localhost:8787/search -H 'content-type: application/json' -d '{"query":"useLayoutEffect","k":5,"mode":"keyword"}'
+   curl -sS localhost:8787/search -H 'content-type: application/json' -d '{"query":"why does my effect run twice","k":5,"mode":"hybrid"}'
+   curl -sS localhost:8787/search -H 'content-type: application/json' -d '{"query":"useLayoutEffect","k":5,"mode":"keyword"}'
    ```
 
    Compare `"mode":"vector"`, `"keyword"` and `"hybrid"` on the same query.
@@ -124,17 +142,19 @@ Start the API once: `docker compose up -d && npm run serve` (port 8787).
 10. **A question the docs do not cover** is declined rather than answered from memory:
 
     ```sh
-    curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"demo","sessionId":"s3","message":"How do I configure a Kubernetes liveness probe?"}'
+    curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"demo","sessionId":"s3","message":"How do I configure a Kubernetes liveness probe?"}'
     ```
 
-11. **Upload a document, ask about it, replace it.** Re-uploading replaces the old chunks.
+11. **Upload a document, ask about it, remove it.** Re-uploading the same path replaces its chunks.
 
     ```sh
-    curl -s -X PUT localhost:8787/documents -H 'content-type: application/json' -d '{"path":"team/conventions.md","content":"---\ntitle: Team conventions\n---\nWe name custom Hooks useThing and keep one Hook per file."}'
-    curl -s localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"demo","sessionId":"s4","message":"How does the team name custom Hooks?"}'
-    curl -s "localhost:8787/documents/chunks?path=team/conventions.md"
-    curl -s -X DELETE "localhost:8787/documents?path=team/conventions.md"
+    curl -sS -X PUT localhost:8787/documents -H 'content-type: application/json' -d '{"path":"team/conventions.md","content":"---\ntitle: Team conventions\n---\nOur team keeps exactly one custom Hook per file, in src/hooks, and every Hook file has a test next to it."}'
+    curl -sS localhost:8787/chat -H 'content-type: application/json' -d '{"userId":"demo","sessionId":"s5","message":"According to our team conventions, where do custom Hook files go?"}'
+    curl -sS "localhost:8787/documents/chunks?path=team/conventions.md"
+    curl -sS -X DELETE "localhost:8787/documents?path=team/conventions.md"
     ```
+
+    The answer is "in `src/hooks` [1]", citing `team/conventions.md`.
 
 ### Week 5: LangChain, LangGraph, MCP
 
@@ -142,10 +162,10 @@ Start the API once: `docker compose up -d && npm run serve` (port 8787).
     decision call.
 
     ```sh
-    curl -s localhost:8787/assistant -H 'content-type: application/json' \
+    curl -sS localhost:8787/assistant -H 'content-type: application/json' \
       -d '{"threadId":"t1","message":"Save a note titled Effects tip: clean up subscriptions in the return function"}'
-    curl -s localhost:8787/assistant/t1/decision -H 'content-type: application/json' -d '{"approved":true}'
-    curl -s localhost:8787/assistant -H 'content-type: application/json' -d '{"threadId":"t2","message":"What is the weather in Paris?"}'   # routed to tools, no approval needed
+    curl -sS localhost:8787/assistant/t1/decision -H 'content-type: application/json' -d '{"approved":true}'
+    curl -sS localhost:8787/assistant -H 'content-type: application/json' -d '{"threadId":"t2","message":"What is the weather in Paris?"}'   # routed to tools, no approval needed
     ```
 
 13. **MCP server from Claude Code.** `.mcp.json` registers it as `docs`; open Claude Code in this
