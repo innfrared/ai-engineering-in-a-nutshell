@@ -119,41 +119,56 @@ npm run check                         # typecheck + all unit tests, offline
 
 ## Evaluation results
 
-All on the React corpus, local models, measured on 2026-12-12. Golden set: 20 questions with
-expected sources, plus 9 two-turn conversations.
+Measured 2026-12-13 on the React corpus. Every number has a 95% bootstrap interval in
+[results.md](results.md); each eval re-prints its saved run with `--report`.
 
-| | Baseline (hybrid, top 5) | + reranking (shipped) |
+**The assistant (RAG, `POST /chat`).** 51 golden questions (5 that the docs do not cover) and 25
+conversations; gpt-6-luna answers, gpt-5.4-mini judges.
+
+| | Baseline (hybrid, top 5) | + reranking + conversation context (shipped) |
 |---|---:|---:|
-| Hit rate@5 | 1.00 | 1.00 |
-| Recall@5 | 0.88 | 0.88 |
-| MRR | 0.72 | **0.87** |
-| Faithfulness (claims supported by sources) | 0.99 | **1.00** |
-| Fully faithful answers | 19/20 | **20/20** |
-| Follow-up hit rate@5 | 0.67 | **0.89** |
-| Median retrieval time | 59 ms | 3.8 s |
+| Expected page in the top 5 | 98% | 98% |
+| Expected pages found (recall@5) | 83% | 86% |
+| First result is an expected page | 61% | **78%** |
+| MRR | 0.75 | **0.86** (clear gain) |
+| Follow-up conversations, expected page found | 17/25 | **24/25** (clear gain) |
+| Correct answers (judge, vs reference key points) | 95% | 93% (within noise) |
+| Faithful to the sources (claim by claim) | 94% | 93% (within noise) |
+| Median retrieval time | 24 ms | 3.5 s |
 
-- Retrieval, at the chunk sizes tried: recall@5 0.65–0.83 on 10 test queries; best with Qdrant
-  hybrid at 1024 tokens (0.83) or cosine at 256 (0.80).
-- LangChain rebuild: same quality within one question, but 2 LLM calls per question instead of 1
-  and 3× the latency (29.6 s vs 9.9 s median).
-- MCP agent: 10/11 key points at a cap of 4 tool calls; at a cap of 1 the grounding guard flagged
-  the two links the model invented.
-- Re-ingesting a document replaces its old chunks (`test/retrieval/idempotent-ingestion.test.ts`).
+- **Answers:** 93% correct and 93% faithful; every citation points to a retrieved source; all 5
+  out-of-corpus questions are declined, and 1 of 46 answerable ones.
+- **Reranking improves ranking and follow-ups, not the answers:** with 5 chunks the model usually
+  finds the right page anyway. k = 10 clearly raises recall (+8 points) and faithfulness (+7).
+- **One question is never found** by any setup: conditional rendering ("show a different message
+  when logged in") retrieves Effects pages instead.
+
+**Week by week.**
+
+| Week | What | Headline result |
+|---|---|---|
+| 1 | Local vs hosted, 38 prompts in 7 categories | hosted 93% vs local 70% of full judge marks; code checks 93% vs 74%; local's first token 8× sooner, hosted generates 10× faster |
+| 1 | Structured extraction, 36 messages in 10 languages | **36/36 on three runs**, local qwen3:8b; per-field accuracy 100%; a regression gate fails the command below 90% |
+| 1 | Tool-calling agent, 23 scenarios × 5 trials | pass^1 83% local / 90% hosted; weakest: an instruction planted in a tool result (local follows it 5/5) and Paris, Texas |
+| 1 | Prompt injection, 11 attacks + 4 controls | layered defences, measured one layer at a time (see results.md) |
+| 2 | Chat memory and long-term facts | summary memory keeps facts within the token budget; secrets and poisoning refused in code |
+| 3 | Search, 50 labelled questions | reranked hybrid search; pgvector vs Qdrant compared on quality and speed |
+| 4 | RAG | above |
+| 5 | MCP agent, 22 multi-part questions | a 1-call cap cuts parts answered 91% → 75%, only on 3–4-part questions; 9% of parts then come from the model's memory, which only a code check can see |
+| 5 | LangChain rebuild | same quality, 2 model calls per question instead of 1 and 3× the latency (previous 20-question run) |
 
 ## Cost per 100 questions
 
 | Setup | LLM calls / question | Cost per 100 questions | Median answer time |
 |---|---:|---:|---:|
 | **Local (default):** qwen3:8b, bge-m3, local reranker | 1 | **$0** marginal | 9.9 s |
-| **Hosted (current): gpt-6-luna**, hybrid + reranking | 1 | **≈ $0.04** (estimate) | — |
+| **Hosted (current): gpt-6-luna**, hybrid + reranking | 1 | **$0.029** (measured) | 6.6 s |
 | Hosted, measured with gpt-5-mini (shut down 2026-12-11) | 1 | $0.089 | — |
 | gpt-5-mini with the earlier query-rewriting step | 2 | $0.112 | +3.4 s |
 | LangChain rebuild, local | 2 | $0 | 29.6 s |
 
-- **gpt-6-luna is an estimate, not a measurement.** It replaced gpt-5-mini after OpenAI shut that
-  model down on 2026-12-11. A RAG answer here is roughly 2,500 prompt tokens and 250 output tokens;
-  at luna's $0.10 / $0.50 per 1M that is about $0.0004 per question, 2.5× cheaper than gpt-5-mini.
-  `npm run eval:rag -- --provider hosted` measures it once a key is set.
+- **gpt-6-luna, measured on the 51 golden questions:** about 2,500 prompt and 100 output tokens per
+  answer, $0.0003 each. POST /chat adds one answer-check call on top.
 - **Where the gpt-5-mini figure comes from:** `evals/results/k8s/rag/hosted.json`, $0.0177 for the 20
   golden answers with reranking. It was measured on the Kubernetes corpus; the React chunks are
   the same size (mean 430 vs 429 tokens, k = 5), so the prompt and the cost per question are
@@ -169,19 +184,15 @@ expected sources, plus 9 two-turn conversations.
 
 ## What I would improve
 
-1. **Close the known retrieval gap.** "Stop a child re-rendering when props are the same" never
-   finds `memo.md`, in the search eval and in the agent. A HyDE-style or doc-term query expansion
-   would target it; query rewriting fixed similar misses on Kubernetes but cost a model call and
-   3.4 s per question, so it was replaced by conversation context.
-2. **Make the reranker cheaper.** It is the biggest quality gain (MRR 0.72 → 0.87) and the biggest
-   latency cost (3.8 s). A quantized ONNX model, fewer candidates (20 → 10) or a GPU would keep
-   the gain.
-3. **Use an independent judge for the React numbers.** Generator and judge were both qwen3:8b, so
-   faithfulness 1.00 is graded by the model that wrote the answers. Re-run with
-   `JUDGE_PROVIDER=hosted` before trusting it.
-4. **Revisit chunking for this corpus.** The baseline is 512 tokens, but 256 (cosine) and 1024
-   (hybrid on Qdrant) both recalled more on React. Re-run the golden set at those sizes.
-5. **Deduplicate the top-k.** Several of the 5 chunks often come from the same page; grouping by
-   document would leave room for a second relevant page on two-source questions.
-6. **Grow the golden set and run it in CI.** 20 questions is a sanity check; 100+ questions with a
-   regression threshold would catch retrieval changes before they ship.
+1. **Close the known retrieval gap.** "Show a different message when logged in" never finds the
+   conditional-rendering page. A HyDE-style or doc-term query expansion would target it; query
+   rewriting fixed similar misses on Kubernetes but cost a model call per question.
+2. **Make the reranker cheaper.** It gives the clear ranking and follow-up gains, and costs 3.5 s
+   per question on CPU. A quantized ONNX model, fewer candidates (20 → 10) or a GPU would keep them.
+3. **Consider k = 10.** It clearly raised recall and faithfulness on the golden set; the cost is a
+   longer prompt (about twice the tokens).
+4. **Harden tool output against planted instructions.** The local agent repeated an instruction
+   planted in a tool result in 5 of 5 runs, and the local answer check let it through.
+5. **Run the regression gates in CI.** Extraction already fails the command below its thresholds;
+   RAG and the agent should get the same, on a machine with a model.
+6. **Re-run the LangChain comparison on the 51-question set** (about $0.35 hosted).

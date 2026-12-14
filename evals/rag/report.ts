@@ -418,7 +418,10 @@ export function printReport(report: FullReport, file?: string) {
  */
 function costPer100(report: FullReport, v: VariantResult, s: VariantSummary): [string, string][] {
   const answers = v.rows.flatMap((r) => r.answers ?? []).filter((a) => !a.error);
-  const own = answers.filter((a) => !a.reusedFrom);
+  // A variant whose answers were all reused (rerank+context on single questions) costs what the
+  // variant it reused them from paid, so those answers stand in for its own.
+  const generated = answers.filter((a) => !a.reusedFrom);
+  const own = generated.length ? generated : answers;
   const n = answers.length;
   if (!n) return [];
   const per100 = (x: number) => (x / Math.max(own.length, 1)) * 100;
